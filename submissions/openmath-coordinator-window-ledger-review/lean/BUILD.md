@@ -3,8 +3,11 @@
 **Toolchain:** `leanprover/lean4:v4.35.0` (pinned in `lean-toolchain`).
 **Dependency:** Mathlib at the same toolchain. The verified build used the
 environment's prebuilt Mathlib snapshot (v4.35.0 toolchain; the snapshot carries
-no git metadata, so a re-player pins their own checkout's commit in
-`lakefile.lean` and records it in their receipt).
+no git metadata). `lakefile.lean` pins mathlib4 to
+`1e75e9dd53d483fa01eff9ac7d4ea0472ce9d1fa` — the last master commit on the
+v4.35.0 toolchain, the next commit being the v4.36.0-rc1 bump — and
+`lake-manifest.json` carries that commit's dependency revisions. A re-player
+whose own checkout differs records their commit in their receipt.
 
 ## The verified path (what the referee and the replaying lane ran)
 
