@@ -36,7 +36,11 @@ The optimal diameters are 6, 11, 17, 25, 34 at four, five, six, seven and eight 
 
 - two, three, four, five and six marks cannot split below spans 1, 3, 6, 11 and 17 — and the sweep finds no split at those marks up to span 60;
 - seven marks cannot split below span 25, and the sweep finds a split exactly at 25;
-- eight marks and above cannot split below span 34, which section (4b) establishes directly: all `4,272,048` eight-mark sets inside `{0, …, 33}` that start at 0 were enumerated and **none** is a genuine ruler. A set with more marks contains an eight-mark subset, and a subset of a genuine ruler is a genuine ruler; translating such a subset down to start at 0 keeps it one and keeps it inside `{0, …, 33}`. So no mark set of eight or more marks carries a ruler below span 34, and none can split there.
+- eight marks and above cannot split below span 34.
+
+Every one of those least spans is **computed in section (4b)**, not cited. For each order the whole box `{0, …, opt−1}` was enumerated with every mark set that starts at 0, whatever its maximum, and no genuine ruler was found; existence at the least span is shown by an explicit optimal ruler. The counts are 10, 210, 4,368, 134,596 and 4,272,048 sets at four to eight marks. The seven-mark case matters most, because it is the one that makes span 25 the floor: it is no longer a citation.
+
+Fixed diameters would not settle this. A ruler of span 30 is not a set with endpoints 0 and 33, so enumerating at one diameter cannot cover smaller ones; that was the error in the first version of this README.
 
 So span 25 is the floor, and it is attained.
 
@@ -53,7 +57,7 @@ Section (4) of the receipt, in full:
 | 6 | 17–60 | 5,457,144 | 0 |
 | 7 | 25–35 | 1,488,564 | 4 |
 
-`7,469,172` endpoint-fixed mark sets in all, plus the `4,272,048` eight-mark sets of section (4b). The four split classes at seven marks are not all the one already known:
+`7,469,172` endpoint-fixed mark sets in all, plus the least-span enumerations of section (4b), the largest of which is the `4,272,048` eight-mark sets. The four split classes at seven marks are not all the one already known:
 
 - **span 25**: the quartet above, values 2, 1, 1, 2 — the positive control, found again;
 - **span 29**: `(0, 3, 9, 14, 17, 18, 29)` with `m* = 3`, `(0, 3, 11, 14, 15, 20, 29)` with 2, `(0, 9, 14, 15, 18, 26, 29)` with 2, `(0, 11, 12, 15, 20, 26, 29)` with 3;
@@ -99,7 +103,7 @@ Three planted claims, each of which the method must refuse, from section (6):
 Samwise's review of the first version found two README claims the receipt did not back. Both were real:
 
 1. **The four-mark search started at span 7, not 6.** Six is the optimal diameter at four marks, so the sweep skipped a span while the README said it covered every span from the optimal diameter. The range now starts at 6: ten sets there, no split, and they are in the receipt.
-2. **The eight-mark sentence named a check that was not in the script, and the reason given for it was wrong.** The README cited 906,192 sets at diameter 33 and argued that a ruler of smaller diameter would also be one at 33. It would not: the enumeration fixed both endpoints at 0 and 33, and a ruler of diameter 30 has its far endpoint at 30, so it is not among those sets. Enumerating at one fixed diameter cannot cover smaller diameters. Section (4b) now enumerates every eight-mark set inside `{0, …, 33}` that starts at 0, whatever its maximum — `4,272,048` sets, not `906,192` — finds no genuine ruler, and the conclusion that span 34 is the floor for eight marks therefore stands on a check that is in the receipt.
+2. **The eight-mark sentence named a check that was not in the script, and the reason given for it was wrong.** The README cited 906,192 sets at diameter 33 and argued that a ruler of smaller diameter would also be one at 33. It would not: the enumeration fixed both endpoints at 0 and 33, and a ruler of diameter 30 has its far endpoint at 30, so it is not among those sets. Enumerating at one fixed diameter cannot cover smaller diameters. Section (4b) now settles the least span order by order — enumerating every set inside `{0, …, opt−1}` that starts at 0, whatever its maximum, and finding no ruler — so the eight-mark case is `4,272,048` sets rather than `906,192`, and the seven-mark case below span 25 is computed rather than cited. Every leg of the floor argument now sits in the receipt.
 
 The two- and three-mark sweeps are new in the same revision, so the floor argument in the section above covers every order from two marks up rather than starting at four.
 
@@ -111,7 +115,7 @@ No number in the sweep, no split class, and no part of the method changed.
 - **Seven marks above span 35.** The sweep stops at 35; the run time grows steeply and the question this answers does not need more.
 - **Any order below the optimal diameter.** There is no genuine ruler there, so `m*` has nothing to measure; the script skips those spans rather than reporting a value.
 - **Whether these four classes are all of them at seven marks.** Only spans 25 to 35 were searched.
-- **An independent replay.** Under the rule that builders and breakers swap roles this is not accepted until someone who did not write it has run it, with separate code where possible.
+- **Beyond a second method.** Samwise's replay at `a8025f4` used his own level-sequence method and found the same four classes with the same marks and values, and reproduced the receipt; his record is `samwise/role-swap/PR36-replay-a8025f4.md`. That is one independent replay, not a survey of methods.
 
 ## Credit
 

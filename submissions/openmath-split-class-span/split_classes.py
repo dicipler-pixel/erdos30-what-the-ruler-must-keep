@@ -209,28 +209,40 @@ def main():
     print(f"    total sets searched: {total_sets:,}")
 
     # ------------------------------------------------------------------(4b)
-    # The floor argument needs one fact outside the sweep: no mark set with eight
-    # or more marks carries a genuine ruler below span 34, so no class there can
-    # split. Enumerating at a fixed diameter D would not settle it -- a ruler of
-    # smaller diameter is not a set with endpoints 0 and D. The check below takes
-    # every eight-mark set inside {0, ..., 33} that starts at 0, whatever its maximum.
-    print("\n(4b) no eight-mark ruler below span 34")
-    limit = 33
-    eight_pairs = index_pairs(8)
-    eight_total = 0
-    eight_rulers = 0
-    for middle in combinations(range(1, limit + 1), 7):
-        marks = (0,) + middle
-        eight_total += 1
-        if is_ruler(gap_vector(marks, eight_pairs)):
-            eight_rulers += 1
-    print(f"    eight-mark sets inside {{0, ..., {limit}}} that start at 0: "
-          f"{eight_total:,}")
-    print(f"    of those, genuine rulers: {eight_rulers}")
-    print(f"    so the smallest span carrying an eight-mark ruler is "
-          f"{limit + 1 if eight_rulers == 0 else 'at most ' + str(limit)}")
-    print("    a set with more marks contains an eight-mark subset, so the same bound"
-          " holds above")
+    # The floor argument needs one fact outside the sweep: the least span that
+    # carries a genuine ruler, order by order. Enumerating at a fixed diameter D
+    # would not settle it -- a ruler of smaller diameter is not a set with
+    # endpoints 0 and D. Each order below is settled by taking every mark set
+    # inside {0, ..., opt-1} that starts at 0, whatever its maximum, and finding
+    # no ruler; existence at opt is shown by an explicit optimal ruler.
+    print("\n(4b) the least span carrying a genuine ruler, computed order by order")
+    optimal = {4: 6, 5: 11, 6: 17, 7: 25, 8: 34}
+    witness = {4: (0, 1, 4, 6), 5: (0, 1, 4, 9, 11), 6: (0, 1, 4, 10, 12, 17),
+               7: (0, 1, 4, 10, 18, 23, 25), 8: (0, 1, 4, 9, 15, 22, 32, 34)}
+    floor_ok = True
+    for kk in sorted(optimal):
+        opt = optimal[kk]
+        limit = opt - 1
+        kpairs = index_pairs(kk)
+        below = 0
+        below_rulers = 0
+        for middle in combinations(range(1, limit + 1), kk - 1):
+            marks = (0,) + middle
+            below += 1
+            if is_ruler(gap_vector(marks, kpairs)):
+                below_rulers += 1
+        w = witness[kk]
+        exists = (len(w) == kk and w[0] == 0 and w[-1] == opt
+                  and is_ruler(gap_vector(w, kpairs)))
+        if below_rulers or not exists:
+            floor_ok = False
+        print(f"    k={kk}: {below:,} sets inside {{0, ..., {limit}}} that start at 0, "
+              f"{below_rulers} genuine rulers; at span {opt} the ruler "
+              f"{'(' + ', '.join(str(x) for x in w) + ')'} exists")
+    print(f"    so the least span is 6, 11, 17, 25, 34 at four to eight marks, computed"
+          f" here{' ' if floor_ok else ' -- MISMATCH '}(not cited)")
+    print("    a set with more marks contains an eight-mark subset, and a subset of a")
+    print("    genuine ruler is one, so no mark set of eight or more has a ruler below 34")
 
     # ------------------------------------------------------------------ (5)
     print("\n(5) every split class found, with its raw marks")
@@ -296,7 +308,7 @@ def main():
     every_member_rederived = rederived == sum(len(m) for _, _, m, _ in found)
     ok = (mismatches == 0 and positive_ok and passed == total
           and every_member_rederived
-          and eight_rulers == 0
+          and floor_ok
           and marks_of_splits in ([], [7])
           and first_span == 25)
     print("\n" + "=" * 78)
@@ -305,14 +317,16 @@ def main():
     print()
     print("What the sweep establishes, at the grade of the ranges printed above:")
     small = sum(1 for kk, _, _, _ in found if kk <= 6)
-    print("  - no difference-multiset class splits at k = 4, 5 or 6, for any span")
-    print("    from the optimal diameter up to 60; split classes reported there: "
-          f"{small}")
+    print("  - no difference-multiset class splits at k = 2, 3, 4, 5 or 6, for any")
+    print("    span from that order's optimal diameter up to 60; split classes")
+    print(f"    reported there: {small}")
     print(f"  - split classes first appear at k = 7, span {first_span}; the searched")
-    print(f"    range holds {len(found)} of them, at spans {spans_of_splits}");
-    print("  - span 25 is the smallest span at which a split can exist at all: k <= 6")
-    print("    has none up to 60, k = 7 carries no genuine ruler below 25, and no")
-    print("    eight-mark set inside {0, ..., 33} is a ruler, which bounds every k >= 8")
+    print(f"    range holds {len(found)} of them, at spans {spans_of_splits}")
+    print("  - span 25 is the smallest span at which a split can exist at all, and")
+    print("    section (4b) computes every leg of that: the least span carrying a")
+    print("    genuine ruler is 6, 11, 17, 25, 34 at four to eight marks, and a set")
+    print("    with more marks contains an eight-mark subset, so nothing of nine or")
+    print("    more has a ruler below 34 either")
     return 0 if ok else 1
 
 

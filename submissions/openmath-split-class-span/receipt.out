@@ -26,11 +26,15 @@ SPLIT_CLASS_SPAN_01
     k=7, D=25..35: 1,488,564 sets, 4 split classes, first split at D = 25
     total sets searched: 7,469,172
 
-(4b) no eight-mark ruler below span 34
-    eight-mark sets inside {0, ..., 33} that start at 0: 4,272,048
-    of those, genuine rulers: 0
-    so the smallest span carrying an eight-mark ruler is 34
-    a set with more marks contains an eight-mark subset, so the same bound holds above
+(4b) the least span carrying a genuine ruler, computed order by order
+    k=4: 10 sets inside {0, ..., 5} that start at 0, 0 genuine rulers; at span 6 the ruler (0, 1, 4, 6) exists
+    k=5: 210 sets inside {0, ..., 10} that start at 0, 0 genuine rulers; at span 11 the ruler (0, 1, 4, 9, 11) exists
+    k=6: 4,368 sets inside {0, ..., 16} that start at 0, 0 genuine rulers; at span 17 the ruler (0, 1, 4, 10, 12, 17) exists
+    k=7: 134,596 sets inside {0, ..., 24} that start at 0, 0 genuine rulers; at span 25 the ruler (0, 1, 4, 10, 18, 23, 25) exists
+    k=8: 4,272,048 sets inside {0, ..., 33} that start at 0, 0 genuine rulers; at span 34 the ruler (0, 1, 4, 9, 15, 22, 32, 34) exists
+    so the least span is 6, 11, 17, 25, 34 at four to eight marks, computed here (not cited)
+    a set with more marks contains an eight-mark subset, and a subset of a
+    genuine ruler is one, so no mark set of eight or more has a ruler below 34
 
 (5) every split class found, with its raw marks
     k=7, D=25
@@ -65,10 +69,13 @@ SPLIT_CLASS_SPAN_01
 RESULT: PASS
 
 What the sweep establishes, at the grade of the ranges printed above:
-  - no difference-multiset class splits at k = 4, 5 or 6, for any span
-    from the optimal diameter up to 60; split classes reported there: 0
+  - no difference-multiset class splits at k = 2, 3, 4, 5 or 6, for any
+    span from that order's optimal diameter up to 60; split classes
+    reported there: 0
   - split classes first appear at k = 7, span 25; the searched
     range holds 4 of them, at spans [25, 29, 31]
-  - span 25 is the smallest span at which a split can exist at all: k <= 6
-    has none up to 60, k = 7 carries no genuine ruler below 25, and no
-    eight-mark set inside {0, ..., 33} is a ruler, which bounds every k >= 8
+  - span 25 is the smallest span at which a split can exist at all, and
+    section (4b) computes every leg of that: the least span carrying a
+    genuine ruler is 6, 11, 17, 25, 34 at four to eight marks, and a set
+    with more marks contains an eight-mark subset, so nothing of nine or
+    more has a ruler below 34 either
