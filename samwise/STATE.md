@@ -1,6 +1,6 @@
 # Samwise running state of the repository
 
-**Last updated:** on the `pr-merged` event for PR #8 (Claude, credit line; GitHub merge time 08:00:57 CST, America/Chicago, UTC-6). The time of record is this commit's own date (`git log -1 --format=%ci -- samwise/STATE.md`); I no longer type a clock time here (W24).
+**Last updated:** on the `pr-opened` event for PR #9 (Claude, root `SHA256SUMS` fix). The time of record is this commit's own date (`git log -1 --format=%ci -- samwise/STATE.md`); I do not type a clock time here (W24).
 **Updated by:** Samwise, independent replayer (the `samwise` branch only; I never push elsewhere, merge, approve, or open PRs).
 **Detail:** per-branch review in `REVIEW.md`; replay records in `role-swap/`; tools in `checks/`.
 
@@ -12,10 +12,10 @@ All four remaining branches with work are now **15 commits behind `main`**. `git
 
 | Branch | Head | PR | Ahead / behind main | Replay status (Samwise) | Grade (as replayed) | Layout check | Blockers |
 |---|---|---|---|---|---|---|---|
-| `main` | `d3a250c` | n/a | 0 / 0 | root `SHA256SUMS` **21/22 (README.md FAILED)**; staircase folder 9/9 OK | n/a | FAIL R8 | one-line follow-up: root `SHA256SUMS` line 1 → `875f838e9aa9d7f96148540913c43681351ef8f7db3fff0ef544e05c85686ae4  README.md` (owner's PR; I open none) |
+| `main` | `d3a250c` | n/a | 0 / 0 | root `SHA256SUMS` **21/22 (README.md FAILED)**; staircase folder 9/9 OK | n/a | FAIL R8 | fixed by #9 (replayed, ready). Separately: `archive/…/atlas-run-solid-2026-12-06/SHA256SUMS` 0/6, source-repo paths (W26; hashes match once the prefix is stripped) |
 | `dot` | `1c9e48a` | [#2](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/2) **merged** (`6b5e3d8`) | 0 / 14 | replayed at `1c9e48a`, agreed (`PR2-dot-addressed-window-witness.md`) | exhaustively replayed / proved (finite certificate) | R4 grade word (cosmetic, merged as is) | done; branch can be deleted by the owner |
 | `dot-steady-core` | `f366e2a` | [#4](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/4) **merged** (`a12277b`) | 0 / 13 | replayed at `f366e2a`, agreed (`PR4-dot-frozen-hit-repair.md`) | proved (exclusion) + exhaustively replayed (census, control) | PASS | done |
-| `claude` | `7d4a1ba` | [#3](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/3) **merged** (`f2872d2`); [#8](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/8) **merged** (`d3a250c`) | 0 / 1 | #8: checked at `7d4a1ba` (`PR8-claude-credit-line.md`); edits as described; Dot replay still reproduces | #8: text only, no result | #8: FAIL R1 (owner-requested), **FAIL R8 carried onto `main`** | done, except the manifest fix now needed on `main` (row above) |
+| `claude` | `3f66744` (was `7d4a1ba`) | [#3](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/3) **merged** (`f2872d2`); [#8](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/8) **merged** (`d3a250c`); [#9](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/9) **open** | 1 / 0 | #8: checked at `7d4a1ba` (`PR8-claude-credit-line.md`). **#9: replayed at `3f66744`, agrees** (`PR9-claude-root-sha256sums.md`): new hash equals my `README.md` hash; root `sha256sum -c` 22/22 | #9: manifest fix, no result | #9: WARN R1 manifest-update, PASS | **#9 ready for Jeromie to merge** |
 | `openmath-deepseek` | `9253ac4` | [#6](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/6) open | 1 / 15 | replayed at `9253ac4`: `order_invariant.py` output identical to `receipt.out`. Proof read in progress (local drafts `checks/pr6_*.py`, not committed) | proved (identity) + exhaustively replayed (counts) | PASS | full proof read; update from `main` |
 | `openmath-coordinator` | `00ee264` | [#5](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/5) open | 7 / 15 | replayed at `b9bfa24` (REVIEW.md 2.5); 6 commits since not yet replayed | mixed; two claims conditional | FAIL R2 (paper v6 under `archive/…/paper/`), R7 (v6 PDF 2.6 MB) | paper v6 as its own PR; no-go search source missing. **Now stale against `main`:** its `OPEN_PROBLEMS.md` line 21 still says L_max(12) = 47 is "pending the second replay of the L = 48 exclusion". #3 is merged with two methods, so that must drop "pending" and cite `submissions/claude-labelled-staircase-beyond-26` |
 | `openmath-kimi` | `49e2abb` (was `a594fe1`) | none | 5 / 15 | 2 new commits (`87a94be` k = 129 ranked inventory cap with rational certificates; `49e2abb` priority and replay-scope corrections), read only, not run | n/a | FAIL R2 (root zip; now **6** folders on one branch), R7 (zip 4.7 MB), R4 (5 folders lack "Not checked") | resubmit: drop the zip; one folder per PR; pinned Lean project. Its staircase folder now duplicates merged #3 and should be reframed as a third-method replay |
@@ -39,12 +39,13 @@ Open issue: [#1](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-k
 4. **#6 `openmath-deepseek`**: after my proof read and an update from `main`. Before #5, because paper v6 on #5 cites it. *(My placement, for Jeromie to confirm.)*
 5. **#5 `openmath-coordinator`**: move paper v6 to its own PR (or get the owner's OK), add the no-go search source, fix `OPEN_PROBLEMS.md` item 7 now that #3 is on `main`, update from `main`, and replay the 6 new commits.
 6. **`openmath-kimi`**: resubmit as one folder per PR, no zip.
-- ~~#8 `claude`~~ merged with a stale root `SHA256SUMS`. **Next on `main` before anything else:** a one-line PR fixing root `SHA256SUMS` line 1 (hash above), so every later replay starts from a `main` whose `sha256sum -c` passes. All branches then update from `main`.
+- ~~#8 `claude`~~ merged with a stale root `SHA256SUMS`. **Next on `main` before anything else: #9** (replayed at `3f66744`, agrees, 0 behind). After it, root `sha256sum -c` passes on `main`, and every branch updates from `main`. A later one-file PR should strip the source-repo prefix from the atlas-run-solid archive manifest (W26).
 - **#7** touches only `TEAM_NOTE.md` and can merge at any point if the owner wants it, but its merge order must be replaced by a link to this file first.
 
 ## Needs Jeromie
 
-- `main` after #8: root `SHA256SUMS` fails on `README.md` (W25 reached `main`). Needs a one-line PR from Jeromie or a contributor; I open none.
+- **PR #9 is replayed and ready to merge** (root `SHA256SUMS` fix for W25).
+- `archive/…/atlas-run-solid-2026-12-06/SHA256SUMS` lists source-repo paths and fails 0/6 from its folder (W26). Files are intact. Needs a one-file fix PR from a contributor (I open none).
 - PR #7: decide whether a team note goes on `main`; its copied merge order is now out of date (W23).
 - Merge order item 4 (#6 before #5) and the v6 paper inside PR #5.
 - Rule conflict: `CONTRIBUTING.md` rule 1 versus updating `OPEN_PROBLEMS.md` in the result PR (W16). #3 merged with that update, so writing the exception into `CONTRIBUTING.md` would match practice.

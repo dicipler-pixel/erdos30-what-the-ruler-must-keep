@@ -16,6 +16,10 @@ Rules (each failure is printed as FAIL <rule>: <detail>; exit 1 if any):
   R7 no-binaries      : no added file larger than 1 MiB, and no .zip/.tar/.gz/.pdf/.olean/__pycache__.
   R8 manifest-hash    : every added or modified file that is listed in a SHA256SUMS in its own or a
                         parent folder (at <head>) still matches that line (REVIEW.md W25).
+  R9 manifest-resolves: every added or modified SHA256SUMS lists only paths that exist relative to
+                        its own folder at <head> and match their hash (REVIEW.md W26). A modified
+                        SHA256SUMS is then a WARN under R1, not a FAIL (a manifest fix, PR #9).
+  Whole-repo sweep of every manifest at one ref: check_manifests.py <ref>.
 """
 import hashlib, re, subprocess, sys
 
@@ -37,6 +41,8 @@ LIVING = {"OPEN_PROBLEMS.md"}
 for s, p in changes:
     if s == "M" and p in LIVING:
         print(f"WARN R1 living-file: {s} {p} (allowed; check only the matching item changed)")
+    elif s == "M" and p.split("/")[-1] == "SHA256SUMS":
+        print(f"WARN R1 manifest-update: {s} {p} (allowed when R9 passes for it)")
     elif s != "A":
         fail("R1 no-overwrite", f"{s} {p}")
 folders = set()
@@ -107,6 +113,24 @@ for s_, p in changes:
                 name = name[2:]
             if name == rel and hashlib.sha256(blob(p)).hexdigest() != h:
                 fail("R8 manifest-hash", f"{p} differs from its line in {man}")
+
+# R9: a changed manifest must resolve from its own folder and match (W26, PR #9).
+for s_, p in changes:
+    if s_ == "D" or p.split("/")[-1] != "SHA256SUMS":
+        continue
+    d = p[: -len("SHA256SUMS")]
+    for line in blob(p).decode("utf8", "replace").splitlines():
+        if not line.strip():
+            continue
+        h, name = line.split(None, 1)
+        name = name.strip().lstrip("*")
+        if name.startswith("./"):
+            name = name[2:]
+        try:
+            if hashlib.sha256(blob(d + name)).hexdigest() != h:
+                fail("R9 manifest-resolves", f"{p}: {name} hash differs")
+        except subprocess.CalledProcessError:
+            fail("R9 manifest-resolves", f"{p}: {name} not found relative to {d or './'}")
 
 print("PASS" if not fails else f"{len(fails)} failure(s)")
 sys.exit(1 if fails else 0)
