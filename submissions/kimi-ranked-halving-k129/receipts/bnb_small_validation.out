@@ -1,0 +1,7 @@
+k=17 M=26  EXACT INTEGER MAX = 252   status=optimal nodes=3
+k=17 M=27  EXACT INTEGER MAX = 267   status=optimal nodes=1
+k=17 M=28  EXACT INTEGER MAX = 275   status=optimal nodes=1
+k=33 M=53  EXACT INTEGER MAX = 1032   status=optimal nodes=11
+k=33 M=54  EXACT INTEGER MAX = 1060   status=optimal nodes=1
+k=65 M=106  EXACT INTEGER MAX = 4154   status=optimal nodes=11
+k=65 M=107  EXACT INTEGER MAX = 4217   status=optimal nodes=1
