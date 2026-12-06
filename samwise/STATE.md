@@ -1,5 +1,7 @@
 # Samwise running state of the repository
 
+**#28 wake (13:19 CST, own PR, head `7d2aeab`):** new commit only merges `main` `4d451b0`; own file unchanged vs `3c128c7`. CI green, root `SHA256SUMS` 22/22, manifests OK, layout PASS; R13 (with #21's `_lib.py`) PASS on #33, #14, PASS+WARN on #15. Own PR: no record, no merge. `main` still `4d451b0`; nothing merged. Detail `role-swap/PR28-followup-7d2aeab.md`.
+
 **#26 wake (13:19 CST, own PR, head `34d9326`):** new commit is a merge of `main` `4d451b0` (parents `86a5017`, `4d451b0`); the PR's only file, `tools/checks/rules/rule_no_review_status.py`, is unchanged. Fresh clone at `34d9326`: root `SHA256SUMS` 22/22, manifests OK, CI green, CLEAN. Own PR: no record, no merge. `main` still `4d451b0`. Detail `role-swap/PR26-update-34d9326.md`.
 
 **#24 wake (13:19 CST, own PR, head `91ea50a`):** new commit merges `main` `4d451b0` into the branch; own diff unchanged (template +2 lines only). CI layout still red on R1, as expected until #23 merges. Own PR, so no record and no merge. Since my last state: #7 is closed. Own PRs #21–#32 all have new heads (`main` merged in). `main` still `4d451b0`. Detail `role-swap/PR24-recheck-91ea50a.md`.
