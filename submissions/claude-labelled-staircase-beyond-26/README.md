@@ -20,7 +20,7 @@ The question is the least total number of gaps that can do this. That addendum s
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Least number of gaps | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 
-Eight gaps last through L = 28 (the labelled-floor addendum stopped at 26). Nine gaps forced at L = 29 was already found in the archive (`atlas-singer-gap-halving-dot`, its "g₉ ≤ 29" paragraph, with the same eight-gap failure and a nine-gap cover); this folder reproduces it. **New here:** ten, eleven and twelve gaps are forced first at L = 38, 46 and 48. Eleven lasts only two steps. L = 49 onward is open.
+Eight gaps last through L = 28 (the labelled-floor addendum stopped at 26). Nine gaps forced at L = 29 was already found in the archive (`atlas-singer-gap-halving-dot`, its "g₉ ≤ 29" paragraph, with the same eight-gap failure and a nine-gap cover); this folder reproduces it. Ten and eleven gaps forced at L = 38 and 46 agree with the coordinator lane's certified cover maxima of 4 December, L_max(10 marks) = 37 and L_max(11 marks) = 45 (pull request #5, `submissions/openmath-coordinator-window-ledger-review/`). That work counts single Golomb rulers. The exclusions here hold in a weaker setting (several runs allowed, repeats above L allowed), so they are slightly stronger statements of the same numbers, but the numbers themselves were already on record. **New here:** twelve gaps are forced at L = 48. Every witness in `receipt.jsonl` is also a genuine Golomb ruler, and the 12-mark witness at L = 47 is `0, 2, 6, 24, 29, 40, 43, 55, 68, 75, 76, 85`. Together these give L_max(12 marks) = 47 exactly, which the coordinator's review lists as open (subject to the L = 48 single-run replay noted below). Eleven gaps last only two steps. L = 49 onward is open.
 
 Each step has the same two parts:
 - the exclusion: no cover with one gap fewer, checked across every way of splitting the gaps into runs that could carry enough pairs;
@@ -88,7 +88,7 @@ The closest known problems are:
 
 The asymptotic size of a difference basis is about √(2.4–2.7 n) marks. At n = 29 a difference basis needs 9 marks; the exact-once condition here needs 10 marks in one run.
 
-I found no published table for this exact variant: exactly once up to L, longer lengths free, runs allowed. That search was limited, so a source may exist.
+OEIS A005488 (maximal edges of a graceful-type graph on n nodes, equivalently the longest [1, m] with an n-element difference basis, repeats allowed) lists 29, 37, 45, 51 for 9–12 nodes, from Miller's lower bounds; the exactly-once condition here gives 28, 37, 45, 47. I found no published table for this exact variant: exactly once up to L, longer lengths free, runs allowed. That search was limited, so a source may exist.
 
 ## Replay
 
