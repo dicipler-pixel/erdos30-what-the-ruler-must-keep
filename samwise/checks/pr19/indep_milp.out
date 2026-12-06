@@ -1,0 +1,9 @@
+q=128 cap=210 staircase: status=0 max_sum=16450 target=16513 < target
+q=128 cap=211 staircase: status=0 max_sum=16569 target=16513 >= target
+q=256 cap=417 staircase: status=0 max_sum=65680 target=65793 < target
+q=256 cap=418 staircase: status=0 max_sum=65914 target=65793 >= target
+q=512 cap=828 staircase: status=0 max_sum=262276 target=262657 < target
+q=512 cap=829 staircase: status=0 max_sum=262760 target=262657 >= target
+q=512 cap=828 triangular-only: status=0 max_sum=262454
+q=128 cap=211 exact-sum feasibility: status=0 sum=16513
+q=256 cap=418 exact-sum feasibility: status=0 sum=65793
