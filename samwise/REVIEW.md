@@ -302,3 +302,8 @@ Status of the CI holes: **W37 closed** (#17: checkers read from `main`). **W42 c
 ## W60: R16 (own PR #31) rejects a real control that uses the word "none" (6 Dec 11:58 CST)
 
 `rule_control_section.py` at `30e78c4` treats a bare `\bnone\b` or "not run" anywhere in a control section's body as a denial. A proper `## Negative control` section saying "We planted a wrong cap; none of the 37 starts passes it." FAILS R16 (synthetic S6, `scratch/pr31-selftest`). No merged README trips it today. **Rule:** a denial counts only when it is the whole line (`^\s*(none|n/a)\.?\s*$`) or sits within 40 characters after "control" in the same sentence (`controls?[^.]{0,40}\b(none|not run|not included)\b`); every rule PR's proof set must include one true-positive sentence that contains the rule's own trigger words in an innocent sense.
+
+## W61: a PR branch is rebuilt onto another PR's branch and loses its own change (PR #7, seen 6 Dec 11:56 CST)
+
+`openmath-deepseek-team-note` (#7, "Correct the team note") at `45faa3f` holds #15's three erratum commits (`8810527`, `f8418b2`, `b8954ee`) plus a merge of `main`; `git diff --name-only main...45faa3f` is only `submissions/openmath-order-invariant/ERRATUM.md`, the file #15 adds. Title and body no longer describe the content; two open PRs carry one change, and whichever merges first empties the other.
+**Rule:** at every new head, the replayer compares the PR's `main...head` file list with its title/body and with every other open PR; if it is a subset of another open PR's list, record `CHANGES NEEDED` ("duplicates #N: restore your own change or close"). Check: for each open pair (a, b), `set(diff --name-only main...a) <= set(diff --name-only main...b)` → flag in STATE.
