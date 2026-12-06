@@ -184,7 +184,8 @@ def main():
     # ------------------------------------------------------------------ (4)
     print("\n(4) the sweep. Only spans at or above the optimal diameter can split,")
     print("    because below it there is no genuine ruler and m* is undefined.")
-    ranges = [(4, 7, 60), (5, 11, 60), (6, 17, 60), (7, 25, 35)]
+    ranges = [(2, 1, 60), (3, 3, 60), (4, 6, 60), (5, 11, 60),
+              (6, 17, 60), (7, 25, 35)]
     total_sets = 0
     found = []
     for kk, lo, hi in ranges:
@@ -206,6 +207,30 @@ def main():
         print(f"    k={kk}, D={lo}..{hi}: {span_total:,} sets, "
               f"{span_splits} split classes, {note}")
     print(f"    total sets searched: {total_sets:,}")
+
+    # ------------------------------------------------------------------(4b)
+    # The floor argument needs one fact outside the sweep: no mark set with eight
+    # or more marks carries a genuine ruler below span 34, so no class there can
+    # split. Enumerating at a fixed diameter D would not settle it -- a ruler of
+    # smaller diameter is not a set with endpoints 0 and D. The check below takes
+    # every eight-mark set inside {0, ..., 33} that starts at 0, whatever its maximum.
+    print("\n(4b) no eight-mark ruler below span 34")
+    limit = 33
+    eight_pairs = index_pairs(8)
+    eight_total = 0
+    eight_rulers = 0
+    for middle in combinations(range(1, limit + 1), 7):
+        marks = (0,) + middle
+        eight_total += 1
+        if is_ruler(gap_vector(marks, eight_pairs)):
+            eight_rulers += 1
+    print(f"    eight-mark sets inside {{0, ..., {limit}}} that start at 0: "
+          f"{eight_total:,}")
+    print(f"    of those, genuine rulers: {eight_rulers}")
+    print(f"    so the smallest span carrying an eight-mark ruler is "
+          f"{limit + 1 if eight_rulers == 0 else 'at most ' + str(limit)}")
+    print("    a set with more marks contains an eight-mark subset, so the same bound"
+          " holds above")
 
     # ------------------------------------------------------------------ (5)
     print("\n(5) every split class found, with its raw marks")
@@ -271,6 +296,7 @@ def main():
     every_member_rederived = rederived == sum(len(m) for _, _, m, _ in found)
     ok = (mismatches == 0 and positive_ok and passed == total
           and every_member_rederived
+          and eight_rulers == 0
           and marks_of_splits in ([], [7])
           and first_span == 25)
     print("\n" + "=" * 78)
@@ -285,8 +311,8 @@ def main():
     print(f"  - split classes first appear at k = 7, span {first_span}; the searched")
     print(f"    range holds {len(found)} of them, at spans {spans_of_splits}");
     print("  - span 25 is the smallest span at which a split can exist at all: k <= 6")
-    print("    has none up to 60, k = 7 carries no genuine ruler below 25, and k >= 8")
-    print("    carries none below 34.")
+    print("    has none up to 60, k = 7 carries no genuine ruler below 25, and no")
+    print("    eight-mark set inside {0, ..., 33} is a ruler, which bounds every k >= 8")
     return 0 if ok else 1
 
 

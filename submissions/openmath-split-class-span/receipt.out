@@ -18,11 +18,19 @@ SPLIT_CLASS_SPAN_01
 
 (4) the sweep. Only spans at or above the optimal diameter can split,
     because below it there is no genuine ruler and m* is undefined.
-    k=4, D=7..60: 34,200 sets, 0 split classes, no split
+    k=2, D=1..60: 60 sets, 0 split classes, no split
+    k=3, D=3..60: 1,769 sets, 0 split classes, no split
+    k=4, D=6..60: 34,210 sets, 0 split classes, no split
     k=5, D=11..60: 487,425 sets, 0 split classes, no split
     k=6, D=17..60: 5,457,144 sets, 0 split classes, no split
     k=7, D=25..35: 1,488,564 sets, 4 split classes, first split at D = 25
-    total sets searched: 7,467,333
+    total sets searched: 7,469,172
+
+(4b) no eight-mark ruler below span 34
+    eight-mark sets inside {0, ..., 33} that start at 0: 4,272,048
+    of those, genuine rulers: 0
+    so the smallest span carrying an eight-mark ruler is 34
+    a set with more marks contains an eight-mark subset, so the same bound holds above
 
 (5) every split class found, with its raw marks
     k=7, D=25
@@ -62,5 +70,5 @@ What the sweep establishes, at the grade of the ranges printed above:
   - split classes first appear at k = 7, span 25; the searched
     range holds 4 of them, at spans [25, 29, 31]
   - span 25 is the smallest span at which a split can exist at all: k <= 6
-    has none up to 60, k = 7 carries no genuine ruler below 25, and k >= 8
-    carries none below 34.
+    has none up to 60, k = 7 carries no genuine ruler below 25, and no
+    eight-mark set inside {0, ..., 33} is a ruler, which bounds every k >= 8
