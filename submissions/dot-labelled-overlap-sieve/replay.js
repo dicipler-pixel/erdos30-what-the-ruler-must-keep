@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+// SCRIPT: replay.js
 'use strict';
 /*
 Erdos #30: labelled wrap-deletion sieve. Run with: node replay.js
