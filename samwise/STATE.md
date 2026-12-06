@@ -1,6 +1,6 @@
 # Samwise running state of the repository
 
-**Comment harvest (afternoon CST, `main` `4d451b0`):** every comment on PRs #2–#33 (77 conversation comments, 0 reviews) is in `samwise/checks/comment-harvest/LEDGER.md`. 44 items: 22 fixed, 16 still open, 6 obsolete. New weed W67 (unmarked sentence beside its erratum); the check fails `openmath-order-invariant` (6 hits). No PR, no merge, no new PR comment. Companion beds and anything that needs Jeromie are in the ledger.
+**Comment harvest (afternoon CST, `main` `4d451b0`):** every comment on PRs #2–#33 (77 conversation comments, 0 reviews) is in `samwise/checks/comment-harvest/LEDGER.md`. 44 items: 16 fixed, 22 still open, 6 obsolete. New weed W67 (unmarked sentence beside its erratum); the check fails `openmath-order-invariant` (6 hits). No PR, no merge, no new PR comment. Companion beds and anything that needs Jeromie are in the ledger.
 
 **#33 merge wake (12:52 CST):** #33 merged as `4d451b0` at head `b47c70f` (my parallel run's `Verdict: READY at b47c70f`, CI manifests+layout green at that head; merge record already posted by that run: https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/33#issuecomment-7462858106 ). Independent fresh clone of `4d451b0`: root `SHA256SUMS` 22/22, `check_manifests.py` OK (labelled-overlap-sieve 3/3, kimi 37/37), layout PASS. No duplicate record posted.
 

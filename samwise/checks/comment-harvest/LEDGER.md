@@ -6,7 +6,7 @@ Harvest: every conversation comment and review on PRs #1–#33 (open, merged, or
 
 Each row is one distinct actionable item (nits, deferred fixes, promised follow-ups, open questions, wording/errata, non-blocking notes). Status is against `main` `4d451b0` today. A later comment that closes an earlier one is not a second item.
 
-**Counts:** 44 items harvested. **22 fixed** on `main`. **16 still open**. **6 obsolete**. Of the 16 still open, 8 are already covered by a proposed rule R11–R17 (PRs #21–#32, not merged), 4 are the unmarked erratum sentences (new W67), and 4 need a later receipt, a living paper, or a process backfill.
+**Counts:** 44 items harvested. **16 fixed** on `main`. **22 still open**. **6 obsolete**. Of the 22 still open, several are already covered by proposed rules R11–R17 (PRs #21–#32, not merged); 4 are the unmarked erratum sentences (new W67); the rest need a later receipt, a living paper, a #5 push, or a process backfill.
 
 ## Ledger
 
