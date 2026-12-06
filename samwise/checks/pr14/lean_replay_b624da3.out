@@ -1,0 +1,22 @@
+ℹ [2/3] Built RankedInventory (2.7s)
+info: RankedInventory.lean:13:0: 129
+info: RankedInventory.lean:14:0: 16538
+info: RankedInventory.lean:15:0: 16513
+info: RankedInventory.lean:52:0: 'RankedInventory.witness_size' does not depend on any axioms
+info: RankedInventory.lean:53:0: 'RankedInventory.witness_sum' does not depend on any axioms
+info: RankedInventory.lean:54:0: 'RankedInventory.witness_distinct' does not depend on any axioms
+info: RankedInventory.lean:55:0: 'RankedInventory.witness_positive' does not depend on any axioms
+info: RankedInventory.lean:56:0: 'RankedInventory.witness_cap' does not depend on any axioms
+info: RankedInventory.lean:57:0: 'RankedInventory.witness_halving' depends on axioms: [propext, Quot.sound]
+info: RankedInventory.lean:58:0: 'RankedInventory.witness_rank_row' does not depend on any axioms
+Build completed successfully (3 jobs).
+129
+16538
+16513
+'RankedInventory.witness_size' does not depend on any axioms
+'RankedInventory.witness_sum' does not depend on any axioms
+'RankedInventory.witness_distinct' does not depend on any axioms
+'RankedInventory.witness_positive' does not depend on any axioms
+'RankedInventory.witness_cap' does not depend on any axioms
+'RankedInventory.witness_halving' depends on axioms: [propext, Quot.sound]
+'RankedInventory.witness_rank_row' does not depend on any axioms
