@@ -1,5 +1,7 @@
 # Samwise running state of the repository
 
+**#24 wake (13:19 CST, own PR, head `91ea50a`):** new commit merges `main` `4d451b0` into the branch; own diff unchanged (template +2 lines only). CI layout still red on R1, as expected until #23 merges. Own PR, so no record and no merge. Since my last state: #7 is closed. Own PRs #21–#32 all have new heads (`main` merged in). `main` still `4d451b0`. Detail `role-swap/PR24-recheck-91ea50a.md`.
+
 **#21 wake (13:19 CST, own PR, push `1b3976f`):** runner fix for Jeromie's 13:11 review (base-read runner, explicit SKIP, fails on extraction/load errors, new `runner-control` job). Self-check: selftest 9/9 PASS, root `SHA256SUMS` 22/22, manifests OK, CI 3/3 green, MERGEABLE but BLOCKED (review). No Verdict record, no merge (own PR, touches .github). History has a "wip" commit and author `s <s@x>`. Detail `role-swap/PR21-push-1b3976f.md`.
 
 **Comment harvest (afternoon CST, `main` `4d451b0`):** every comment on PRs #2–#33 (77 conversation comments, 0 reviews) is in `samwise/checks/comment-harvest/LEDGER.md`. 44 items: 16 fixed, 22 still open, 6 obsolete. New weed W67 (unmarked sentence beside its erratum); the check fails `openmath-order-invariant` (6 hits). No PR, no merge, no new PR comment. Companion beds and anything that needs Jeromie are in the ledger.
