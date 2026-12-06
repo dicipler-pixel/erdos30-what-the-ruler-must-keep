@@ -1,0 +1,20 @@
+checker diff vs 51d492b: 0 lines
+head: main manifests exit=0
+OK   submissions/claude-labelled-staircase-beyond-26/SHA256SUMS: 9/9
+head: main layout exit=0
+WARN R1/R2 process-file: M tools/checks/check_branch_layout.py (process pull request; allowed)
+PASS
+head: own layout exit=0
+PASS
+root SHA256SUMS OK 22
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import yaml,sys; yaml.safe_load(open('.github/workflows/checks.yml')); print('yaml ok')
+    ^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'yaml'
+NC-L6 PR-own layout exit=0
+PASS
+NC-L6 main layout exit=1
+FAIL R1 no-overwrite: M submissions/dot-frozen-hit-repair/receipt.json
+NC-L6 main manifests exit=0
+OK   submissions/claude-labelled-staircase-beyond-26/SHA256SUMS: 9/9
