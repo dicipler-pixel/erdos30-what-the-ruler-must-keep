@@ -1,0 +1,21 @@
+(6,17): sets=1820 rulers=8 classes=923 multi=895 split=0
+   m* dist={1: 1490, 2: 246, 3: 52, 4: 20, 5: 4, inf: 8}
+   ruler-ruler first-difference levels=[1, 2, 3]
+   closed form vs literal definition: 0 disagreements on 1820 sets
+   non-rulers with >1 ruler surviving through level 3: 0
+   longest survival of a reference ruler vs a non-ruler: through level 4 (first diff 5); example (0, 1, 4, 9, 11, 17) vs (0, 1, 4, 10, 12, 17), deltas [5, 3, 3, 2, 1, 1, 1, 1]
+(7,25): sets=42504 rulers=10 classes=21248 multi=21248 split=1
+   m* dist={1: 30264, 2: 10524, 3: 1260, 4: 352, 5: 78, 6: 16, inf: 10}
+   ruler-ruler first-difference levels=[1, 2, 3]
+   closed form vs literal definition: 0 disagreements on 2024 sets
+   non-rulers with >1 ruler surviving through level 3: 0
+   longest survival of a reference ruler vs a non-ruler: through level 5 (first diff 6); example (0, 1, 4, 11, 18, 23, 25) vs (0, 1, 4, 10, 18, 23, 25), deltas [6, 3, 3, 1, 1, 1, 1, 1, 1, 1]
+   split class: [((0, 3, 7, 10, 15, 16, 25), 2), ((0, 3, 9, 10, 13, 18, 25), 1), ((0, 7, 12, 15, 16, 22, 25), 1), ((0, 9, 10, 15, 18, 22, 25), 2)]
+Dot example: B is ruler: True  delta(A,B) literal = 6  deltas to all rulers: [6, 3, 3, 1, 1, 1, 1, 1, 1, 1]
+(6,17) control: delta literal = 5
+(7,26): sets=53130 rulers=14 classes=26594 multi=26528 split=0
+   m* dist={1: 37626, 2: 12592, 3: 2462, 4: 296, 5: 88, 6: 44, 7: 8, inf: 14}
+   ruler-ruler first-difference levels=[1, 2, 3, 4]
+   closed form vs literal definition: 0 disagreements on 502 sets
+   non-rulers with >1 ruler surviving through level 3: 172
+   longest survival of a reference ruler vs a non-ruler: through level 6 (first diff 7); example (0, 1, 6, 13, 16, 24, 26) vs (0, 1, 6, 14, 17, 24, 26), deltas [7, 4, 3, 3, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1]
