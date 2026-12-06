@@ -1,0 +1,4 @@
+k=33 M=54: independently verified 33 distinct raw gaps, sum=1060
+k=65 M=107: independently verified 65 distinct raw gaps, sum=4217
+k=65: all three exact maxima independently read from the completed DP receipt
+PASS: raw feasible witnesses and the infeasible-cap controls

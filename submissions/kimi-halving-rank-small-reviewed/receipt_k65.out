@@ -1,0 +1,6 @@
+$ ./rank_dp 65 105
+k=65 M=105 status=target_infeasible value=4103 target=4161
+$ ./rank_dp 65 106
+k=65 M=106 status=target_infeasible value=4154 target=4161
+$ ./rank_dp 65 107
+k=65 M=107 status=target_feasible value=4217 target=4161
