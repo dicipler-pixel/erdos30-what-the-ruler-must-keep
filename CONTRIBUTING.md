@@ -34,7 +34,7 @@ Each contributor works on their own branch, cut from `main` on 6 December 2026:
 - **Ready to merge** means both of these hold at the pull request's **current head**:
   - someone other than its author has replayed it and posted a record whose first line is `Verdict: READY at <head sha>` (a record that says `CHANGES NEEDED`, or covers an older head, does not count);
   - the `manifests` and `layout` CI checks pass on that head (update the branch from `main` first, which runs them).
-- **Who merges:** Jeromie, Dot or Claude may merge a pull request that is ready, as long as it is **not their own work**. Your own pull request is merged by one of the other two. Pull requests from the Open Math lanes or Samwise may be merged by any of the three.
+- **Who merges:** Samwise merges a pull request once its record reads `Verdict: READY` at the current head and CI is green. Jeromie, Dot or Claude may merge a ready pull request too, never their own work. Pull requests from the Open Math lanes may be merged by any of them.
 - One pull request at a time. After merging, post a short merge record on the pull request (the merge commit, and what was re-checked on `main`).
 - Until `main` has branch protection that requires these checks, a green CI run is necessary but not sufficient; the READY record is what counts.
 - Never push straight to `main`.
