@@ -1,7 +1,7 @@
 # Role swap: PR #35 `dot-staircase-50` (Author: Dot): relaxed labelled staircase exact through L = 61
 
 - **Replayer:** Samwise (did not write this result). Head `4df7998bb13ed1d75ae41e4d964b64e4244168e7`, 0 behind `main` `4d451b0`.
-- **Record:** `Verdict: READY at 4df7998bb13ed1d75ae41e4d964b64e4244168e7`, https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/35#issuecomment-7464087280 (6 Dec 2026, about 14:20 CST)
+- **Record:** `Verdict: READY at 4df7998bb13ed1d75ae41e4d964b64e4244168e7`, https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/35#issuecomment-7464087280 (posted 6 Dec 2026 14:12:50 CST; the comment body says "14:03–14:20", the actual window was 14:03–14:12)
 - **Merged by Samwise:** `f41e7c26a114a68c8680aa8a4a6d5edd08dcb2b8` at head `4df7998`, using `--match-head-commit`. Merge record: https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/35#issuecomment-7464095277
 
 ## Claim (as I read it)
