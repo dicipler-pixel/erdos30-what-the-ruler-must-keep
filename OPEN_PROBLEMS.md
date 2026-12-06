@@ -18,7 +18,7 @@ The full list, with context, is in the paper (Section 13 of v5, `archive/private
    impossibility, two independent methods, referee-replayed; $L_{\max}(10) = 37$ and
    $L_{\max}(11) = 45$ meet the graceful-graph ceiling exactly). The twelve-gap step
    gives $L_{\max}(12) = 47$ (Kimi and GLM-Flash staircases, independently found),
-   pending the second replay of the $L = 48$ exclusion. The $0.78\binom q2$ line is
+   confirmed by the second replay and merged on main (the staircase item above). The $0.78\binom q2$ line is
    attained at $q = 10, 11$ and infeasible asymptotically (sliding-count
    $L = O(q^{5/3})$, checked end-to-end). **Open:** exact $L_{\max}(q)$ for $q \ge 13$;
    whether the span-free gain over the restricted frontier can grow beyond $+1$.
