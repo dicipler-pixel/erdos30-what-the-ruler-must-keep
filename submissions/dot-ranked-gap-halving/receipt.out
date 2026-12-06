@@ -1,0 +1,10 @@
+q=128: cap 210 rejected (49361 < 49539 at scale 3)
+  cap 211: 129 entries, sum 16513, target 16513 (exact-sum)
+  controls: lower-cap readback and missing-half witness rejected
+q=256: cap 417 rejected (262721 < 263172 at scale 4)
+  cap 418: 257 entries, sum 65793, target 65793 (exact-sum)
+  controls: lower-cap readback and missing-half witness rejected
+q=512 control: triangular cap 828 rejected (1049822 < 1050628 at scale 4)
+q=512: cap 828 rejected (524573 < 525314 at scale 2)
+  cap 829: 513 entries, sum 262760, target 262657 (threshold only)
+  controls: lower-cap readback and missing-half witness rejected

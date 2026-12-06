@@ -1,6 +1,7 @@
 # SCRIPT: check_branch_layout.py
 # Written by Samwise (samwise/checks/check_branch_layout.py, samwise branch at aa1f4aa). Two additions
-# by Claude, marked "Claude:" below: process files in a process pull request (R1/R2 WARN), and R10.
+# by Claude, marked "Claude:" below: process files in a process pull request (R1/R2 WARN), R10, and
+# folder rules R4/R5/R6/R10 judged on the whole folder at <head>, not only on added files.
 """Enforce CONTRIBUTING.md mechanically on a contributor branch.
 
 Usage: python3 check_branch_layout.py <base-ref> <head-ref>      e.g. origin/main origin/claude
@@ -97,7 +98,10 @@ for p in added:
 for f in sorted(folders):
     root = f"submissions/{f}/"
     files = [p for p in added if p.startswith(root)]
-    rel = {p[len(root):] for p in files}
+    # Claude: judge README, receipt and control on the whole folder as it stands at <head>, so an
+    # erratum or other file added beside a merged folder is checked against that folder's own README
+    # and receipt (the never-overwrite pattern, e.g. ERRATUM.md in PR #15).
+    rel = {p[len(root):] for p in git("ls-tree", "-r", "--name-only", head, "--", root).splitlines()}
     if "README.md" not in rel:
         fail("R4 readme-grade", f"{root}README.md missing")
     else:
