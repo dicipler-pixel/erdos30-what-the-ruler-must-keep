@@ -1,0 +1,128 @@
+== build ok
+== 1. independent verification of every extremal cover, with negative controls at L+1
+{"ok": true, "gaps": 1, "marks": 2, "pairs": 1, "short": 1, "long": 0, "span": 1, "label": "h1_L1_POS", "L": 1, "expected": true, "PASS": true}
+{"ok": false, "gaps": 1, "marks": 2, "pairs": 1, "short": 1, "long": 0, "span": 1, "label": "h1_L2_NEGCTL", "L": 2, "expected": false, "PASS": true}
+{"ok": true, "gaps": 2, "marks": 3, "pairs": 3, "short": 3, "long": 0, "span": 3, "label": "h2_L3_POS", "L": 3, "expected": true, "PASS": true}
+{"ok": false, "gaps": 2, "marks": 3, "pairs": 3, "short": 3, "long": 0, "span": 3, "label": "h2_L4_NEGCTL", "L": 4, "expected": false, "PASS": true}
+{"ok": true, "gaps": 3, "marks": 4, "pairs": 6, "short": 6, "long": 0, "span": 6, "label": "h3_L6_POS", "L": 6, "expected": true, "PASS": true}
+{"ok": false, "gaps": 3, "marks": 4, "pairs": 6, "short": 6, "long": 0, "span": 6, "label": "h3_L7_NEGCTL", "L": 7, "expected": false, "PASS": true}
+{"ok": true, "gaps": 4, "marks": 5, "pairs": 10, "short": 9, "long": 1, "span": 11, "label": "h4_L9_POS", "L": 9, "expected": true, "PASS": true}
+{"ok": false, "gaps": 4, "marks": 5, "pairs": 10, "short": 9, "long": 1, "span": 11, "label": "h4_L10_NEGCTL", "L": 10, "expected": false, "PASS": true}
+{"ok": true, "gaps": 5, "marks": 6, "pairs": 15, "short": 13, "long": 2, "span": 17, "label": "h5_L13_POS", "L": 13, "expected": true, "PASS": true}
+{"ok": false, "gaps": 5, "marks": 6, "pairs": 15, "short": 13, "long": 2, "span": 17, "label": "h5_L14_NEGCTL", "L": 14, "expected": false, "PASS": true}
+{"ok": true, "gaps": 6, "marks": 7, "pairs": 21, "short": 18, "long": 3, "span": 31, "label": "h6_L18_POS", "L": 18, "expected": true, "PASS": true}
+{"ok": false, "gaps": 6, "marks": 7, "pairs": 21, "short": 18, "long": 3, "span": 31, "label": "h6_L19_NEGCTL", "L": 19, "expected": false, "PASS": true}
+{"ok": true, "gaps": 7, "marks": 8, "pairs": 28, "short": 21, "long": 7, "span": 35, "label": "h7_L21_POS", "L": 21, "expected": true, "PASS": true}
+{"ok": false, "gaps": 7, "marks": 8, "pairs": 28, "short": 21, "long": 7, "span": 35, "label": "h7_L22_NEGCTL", "L": 22, "expected": false, "PASS": true}
+{"ok": true, "gaps": 8, "marks": 9, "pairs": 36, "short": 28, "long": 8, "span": 57, "label": "h8_L28_POS", "L": 28, "expected": true, "PASS": true}
+{"ok": false, "gaps": 8, "marks": 9, "pairs": 36, "short": 28, "long": 8, "span": 57, "label": "h8_L29_NEGCTL", "L": 29, "expected": false, "PASS": true}
+{"ok": true, "gaps": 9, "marks": 10, "pairs": 45, "short": 37, "long": 8, "span": 73, "label": "h9_L37_POS", "L": 37, "expected": true, "PASS": true}
+{"ok": false, "gaps": 9, "marks": 10, "pairs": 45, "short": 37, "long": 8, "span": 73, "label": "h9_L38_NEGCTL", "L": 38, "expected": false, "PASS": true}
+{"ok": true, "gaps": 10, "marks": 11, "pairs": 55, "short": 45, "long": 10, "span": 91, "label": "h10_L45_POS", "L": 45, "expected": true, "PASS": true}
+{"ok": false, "gaps": 10, "marks": 11, "pairs": 55, "short": 45, "long": 10, "span": 91, "label": "h10_L46_NEGCTL", "L": 46, "expected": false, "PASS": true}
+{"ok": true, "gaps": 11, "marks": 12, "pairs": 66, "short": 47, "long": 19, "span": 85, "label": "h11_L47_POS", "L": 47, "expected": true, "PASS": true}
+{"ok": false, "gaps": 11, "marks": 12, "pairs": 66, "short": 47, "long": 19, "span": 85, "label": "h11_L48_NEGCTL", "L": 48, "expected": false, "PASS": true}
+ALL_CHECKS_PASS
+== 2. validations against numbers published in the repository
+./labcover count 22 7      -> count L=22 H=7 need=22 found=0 nodes=249887 capped=0
+./labcover count 19 6      -> count L=19 H=6 need=19 found=0 nodes=14298 capped=0
+./labcover count 14 5      -> count L=14 H=5 need=14 found=0 nodes=2057 capped=0
+./labcover count 22 8      -> count L=22 H=8 need=22 found=34 nodes=3025209 capped=0
+./labcover ncount 22 7 1   -> ncount L=22 H=7 need=21 found=34 nodes=319794 capped=0
+./labcover count 18 6      -> count L=18 H=6 need=18 found=4 nodes=16393 capped=0
+./labcover count 21 7      -> count L=21 H=7 need=21 found=2 nodes=210997 capped=0
+./labcover count 10 4      -> count L=10 H=4 need=10 found=0 nodes=335 capped=0
+./golomb 7 22              -> golomb K=7 S=22 exists=0 bestSpan=-1 nodes=4051
+./golomb 7 25              -> golomb K=7 S=25 exists=1 bestSpan=25 nodes=9014 wit: 0 1 4 10 18 23 25
+./golomb 8 29              -> golomb K=8 S=29 exists=0 bestSpan=-1 nodes=24082
+./golomb 10 46             -> golomb K=10 S=46 exists=0 bestSpan=-1 nodes=896879
+./golomb 10 48             -> golomb K=10 S=48 exists=0 bestSpan=-1 nodes=1320349
+./golomb 10 55             -> golomb K=10 S=55 exists=1 bestSpan=55 nodes=4832742 wit: 0 1 6 10 23 26 34 41 53 55
+./golomb 11 56             -> golomb K=11 S=56 exists=0 bestSpan=-1 nodes=5744855
+== 3. Law 2: the only partitions that can reach Lam(h)+1
+h= 1  Lam= 1  L=Lam+1= 2  partitions reaching L: []
+h= 2  Lam= 3  L=Lam+1= 4  partitions reaching L: []
+h= 3  Lam= 6  L=Lam+1= 7  partitions reaching L: []
+h= 4  Lam= 9  L=Lam+1=10  partitions reaching L: [((4,), 10)]
+h= 5  Lam=13  L=Lam+1=14  partitions reaching L: [((5,), 15)]
+h= 6  Lam=18  L=Lam+1=19  partitions reaching L: [((6,), 21)]
+h= 7  Lam=21  L=Lam+1=22  partitions reaching L: [((7,), 28), ((6, 1), 22)]
+h= 8  Lam=28  L=Lam+1=29  partitions reaching L: [((8,), 36), ((7, 1), 29)]
+h= 9  Lam=37  L=Lam+1=38  partitions reaching L: [((9,), 45)]
+h=10  Lam=45  L=Lam+1=46  partitions reaching L: [((10,), 55), ((9, 1), 46)]
+h=11  Lam=47  L=Lam+1=48  partitions reaching L: [((11,), 66), ((10, 1), 56), ((9, 2), 48)]
+== 4. R2 ceiling and R3 panel
+prefix caps (prior)   : [1, 2, 4, 7, 11, 16, 21, 28, 36, 45, 55]
+prefix caps (8 levels): [1, 2, 4, 7, 10, 14, 19, 22, 36, 45, 55]
+prefix caps (11 levels): [1, 2, 4, 7, 10, 14, 19, 22, 29, 38, 46]
+prime powers tested: 3590
+gains with 8 levels (published): 17
+   [(23, 37, 38), (25, 40, 41), (32, 51, 52), (53, 83, 84), (59, 92, 93), (61, 95, 96), (113, 174, 175), (277, 422, 423), (383, 582, 583), (647, 980, 981), (1381, 2085, 2086), (1607, 2425, 2426), (1849, 2789, 2790), (4013, 6042, 6043), (9619, 14463, 14464), (15391, 23130, 23131), (28949, 43483, 43484)]
+gains with 11 levels (this work): 43
+   [(23, 37, 38, 38), (25, 40, 41, 41), (32, 51, 52, 52), (47, 74, 74, 75), (49, 77, 77, 78), (53, 83, 84, 84), (59, 92, 93, 93), (61, 95, 96, 96), (97, 150, 150, 151), (101, 156, 156, 157), (103, 159, 159, 160), (107, 165, 165, 166), (109, 168, 168, 169), (113, 174, 175, 175), (173, 265, 265, 266), (179, 274, 274, 275), (181, 277, 277, 278), (269, 410, 410, 411), (271, 413, 413, 414), (277, 422, 423, 423), (379, 576, 576, 577), (383, 582, 583, 583), (503, 763, 763, 764), (643, 974, 974, 975), (647, 980, 981, 981), (977, 1477, 1477, 1478), (1171, 1769, 1769, 1770), (1381, 2085, 2086, 2086), (1607, 2425, 2426, 2426), (1847, 2786, 2786, 2787), (1849, 2789, 2790, 2790), (2381, 3589, 3589, 3590), (2383, 3592, 3592, 3593), (4013, 6042, 6043, 6043), (5189, 7809, 7809, 7810), (7993, 12021, 12021, 12022), (9059, 13622, 13622, 13623), (9619, 14463, 14464, 14464), (11393, 17127, 17127, 17128), (12659, 19028, 19028, 19029), (14683, 22067, 22067, 22068), (15391, 23130, 23131, 23131), (28949, 43483, 43484, 43484)]
+strictly new gains from levels 9-11: 26
+   q=    47 prior=     74 8lvl=     74 11lvl=     75 (arg j=10)
+   q=    49 prior=     77 8lvl=     77 11lvl=     78 (arg j=10)
+   q=    97 prior=    150 8lvl=    150 11lvl=    151 (arg j=12)
+   q=   101 prior=    156 8lvl=    156 11lvl=    157 (arg j=13)
+   q=   103 prior=    159 8lvl=    159 11lvl=    160 (arg j=13)
+   q=   107 prior=    165 8lvl=    165 11lvl=    166 (arg j=13)
+   q=   109 prior=    168 8lvl=    168 11lvl=    169 (arg j=13)
+   q=   173 prior=    265 8lvl=    265 11lvl=    266 (arg j=15)
+   q=   179 prior=    274 8lvl=    274 11lvl=    275 (arg j=16)
+   q=   181 prior=    277 8lvl=    277 11lvl=    278 (arg j=16)
+   q=   269 prior=    410 8lvl=    410 11lvl=    411 (arg j=19)
+   q=   271 prior=    413 8lvl=    413 11lvl=    414 (arg j=19)
+   q=   379 prior=    576 8lvl=    576 11lvl=    577 (arg j=22)
+   q=   503 prior=    763 8lvl=    763 11lvl=    764 (arg j=25)
+   q=   643 prior=    974 8lvl=    974 11lvl=    975 (arg j=28)
+   q=   977 prior=   1477 8lvl=   1477 11lvl=   1478 (arg j=34)
+   q=  1171 prior=   1769 8lvl=   1769 11lvl=   1770 (arg j=37)
+   q=  1847 prior=   2786 8lvl=   2786 11lvl=   2787 (arg j=46)
+   q=  2381 prior=   3589 8lvl=   3589 11lvl=   3590 (arg j=52)
+   q=  2383 prior=   3592 8lvl=   3592 11lvl=   3593 (arg j=52)
+   q=  5189 prior=   7809 8lvl=   7809 11lvl=   7810 (arg j=76)
+   q=  7993 prior=  12021 8lvl=  12021 11lvl=  12022 (arg j=94)
+   q=  9059 prior=  13622 8lvl=  13622 11lvl=  13623 (arg j=100)
+   q= 11393 prior=  17127 8lvl=  17127 11lvl=  17128 (arg j=112)
+   q= 12659 prior=  19028 8lvl=  19028 11lvl=  19029 (arg j=118)
+   q= 14683 prior=  22067 8lvl=  22067 11lvl=  22068 (arg j=127)
+R2: certified G with the smallest admissible caps A_j=C(j,2)+1 vs 1.5q+sqrt(q)/3
+  q=100        certified=155          1.5q+sqrt(q)/3=153.3            (M=10)
+  q=1000       certified=1512         1.5q+sqrt(q)/3=1510.5           (M=29)
+  q=10000      certified=15035        1.5q+sqrt(q)/3=15033.3          (M=96)
+  q=1000000    certified=1500335      1.5q+sqrt(q)/3=1500333.3        (M=984)
+  q=100000000  certified=150003335    1.5q+sqrt(q)/3=150003333.3      (M=9944)
+R2: at the published orders, caps in force vs exact minima
+  q=32    certified=52    1.5q=48.0    c*q=51.2    exact=76
+  q=64    certified=100   1.5q=96.0    c*q=102.5   exact=185
+  q=81    certified=126   1.5q=121.5   c*q=129.7   exact=245
+  q=128   certified=197   1.5q=192.0   c*q=204.9   exact=464
+== 5. FULL: level boundaries (exact values and extremal covers)
+./labcover count 28 8      -> count L=28 H=8 need=28 found=6 nodes=2231109 capped=0
+./labcover count 29 8      -> count L=29 H=8 need=29 found=0 nodes=2418278 capped=0
+./labcover multi 29 8      -> multi L=29 S=8  (partitions with capacity>=L only)
+multi L=29 S=8 found=0 nodes=2597669
+./labcover count 37 9      -> count L=37 H=9 need=37 found=2 nodes=23636506 capped=0
+./labcover count 38 9      -> count L=38 H=9 need=38 found=0 nodes=19261890 capped=0
+./labcover count 45 10     -> count L=45 H=10 need=45 found=2 nodes=213766468 capped=0
+./labcover count 46 10     -> count L=46 H=10 need=46 found=0 nodes=218999301 capped=0
+./labcover near 48 10 1    -> near L=48 H=10 need=47 found=0 nodes=238327417 capped=0
+./labcover first 47 11     -> first L=47 H=11 need=47 found=1 nodes=108050999 capped=0
+./labcover count 48 11 40000000000 -> count L=48 H=11 need=48 found=0 nodes=5798278203 capped=0
+== 6. FULL: census of covers
+./labcover count 23 8      -> count L=23 H=8 need=23 found=24 nodes=3673339 capped=0
+./labcover count 24 8      -> count L=24 H=8 need=24 found=14 nodes=3098024 capped=0
+./labcover count 25 8      -> count L=25 H=8 need=25 found=12 nodes=2518763 capped=0
+./labcover count 26 8      -> count L=26 H=8 need=26 found=10 nodes=2207710 capped=0
+./labcover count 27 8      -> count L=27 H=8 need=27 found=10 nodes=2072285 capped=0
+./labcover count 29 9      -> count L=29 H=9 need=29 found=40 nodes=41256014 capped=0
+./labcover count 30 9      -> count L=30 H=9 need=30 found=22 nodes=47775156 capped=0
+./labcover count 31 9      -> count L=31 H=9 need=31 found=10 nodes=39551154 capped=0
+./labcover count 32 9      -> count L=32 H=9 need=32 found=6 nodes=32035557 capped=0
+./labcover count 33 9      -> count L=33 H=9 need=33 found=6 nodes=26488594 capped=0
+./labcover count 34 9      -> count L=34 H=9 need=34 found=6 nodes=21971849 capped=0
+./labcover count 35 9      -> count L=35 H=9 need=35 found=6 nodes=21655617 capped=0
+./labcover count 36 9      -> count L=36 H=9 need=36 found=4 nodes=21792917 capped=0
+./labcover count 38 10     -> count L=38 H=10 need=38 found=14 nodes=586461764 capped=0
+== done

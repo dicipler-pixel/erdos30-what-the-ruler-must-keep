@@ -1,0 +1,26 @@
+# SCRIPT: census.cpp receipts
+=== ./census 8 2
+# q 8 p 2 V 73 k 9 orbits 9 (size>=8: 8) largest 9
+orbit unions of size k: 8
+planar p-invariant sets: 8
+exact floor (min over all planar sets of the largest gap): 18
+=== ./census 16 2
+# q 16 p 2 V 273 k 17 orbits 27 (size>=8: 21) largest 12
+orbit unions of size k: 44
+planar p-invariant sets: 12
+exact floor (min over all planar sets of the largest gap): 44
+=== ./census 27 3
+# q 27 p 3 V 757 k 28 orbits 85 (size>=8: 84) largest 9
+orbit unions of size k: 95284
+planar p-invariant sets: 84
+exact floor (min over all planar sets of the largest gap): 67
+=== ./census 32 2
+# q 32 p 2 V 1057 k 33 orbits 73 (size>=8: 70) largest 15
+orbit unions of size k: 4830
+planar p-invariant sets: 60
+exact floor (min over all planar sets of the largest gap): 76
+=== ./census 64 2
+# q 64 p 2 V 4161 k 65 orbits 237 (size>=8: 235) largest 18
+orbit unions of size k: 16839776
+planar p-invariant sets: 144
+exact floor (min over all planar sets of the largest gap): 185

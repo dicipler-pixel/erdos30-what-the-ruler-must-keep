@@ -1,0 +1,11 @@
+# SCRIPT: addressing.py
+q 16 V 273 k 17: longest gap of the trace-zero set = 62 starting at 234; |W| = 61
+   certificates per address: min 17 max 17   (Theorem A: exactly k = 17)
+   greedy addressing set: 10 marks of 17; counting bound >= 5; Poisson heuristic ~11
+q 32 V 1057 k 33: longest gap of the trace-zero set = 91 starting at 349; |W| = 90
+   certificates per address: min 33 max 33   (Theorem A: exactly k = 33)
+   greedy addressing set: 14 marks of 33; counting bound >= 6; Poisson heuristic ~17
+q 64 V 4161 k 65: longest gap of the trace-zero set = 185 starting at 432; |W| = 184
+   certificates per address: min 65 max 65   (Theorem A: exactly k = 65)
+   greedy addressing set: 26 marks of 65; counting bound >= 8; Poisson heuristic ~28
+occupied control q 32: window enlarged to contain the bounding mark 349; certificates at that address = 0 -> the window cannot be addressed (as proved)

@@ -1,0 +1,31 @@
+# SCRIPT: census.cpp receipts
+=== ./census 8 2
+# q 8 p 2 V 73 k 9 orbits 9 (size>=8: 8) largest 9
+orbit unions of size k: 8
+planar p-invariant sets: 8
+exact floor (min over all planar sets of the largest gap): 18
+witness dial: 1 2 4 8 16 32 37 55 64
+=== ./census 16 2
+# q 16 p 2 V 273 k 17 orbits 27 (size>=8: 21) largest 12
+orbit unions of size k: 44
+planar p-invariant sets: 12
+exact floor (min over all planar sets of the largest gap): 44
+witness dial: 25 50 91 100 117 121 127 149 182 195 197 200 211 234 235 242 254
+=== ./census 27 3
+# q 27 p 3 V 757 k 28 orbits 85 (size>=8: 84) largest 9
+orbit unions of size k: 95284
+planar p-invariant sets: 84
+exact floor (min over all planar sets of the largest gap): 67
+witness dial: 0 11 28 33 84 99 124 134 182 203 252 256 297 313 320 359 372 402 449 514 546 590 609 676 730 748 754 756
+=== ./census 32 2
+# q 32 p 2 V 1057 k 33 orbits 73 (size>=8: 70) largest 15
+orbit unions of size k: 4830
+planar p-invariant sets: 60
+exact floor (min over all planar sets of the largest gap): 76
+witness dial: 3 6 12 24 48 96 151 165 192 263 265 302 330 384 417 479 526 530 604 611 660 661 737 768 834 859 897 958 977 1017 1037 1047 1052
+=== ./census 64 2
+# q 64 p 2 V 4161 k 65 orbits 237 (size>=8: 235) largest 18
+orbit unions of size k: 16839776
+planar p-invariant sets: 144
+exact floor (min over all planar sets of the largest gap): 185
+witness dial: 27 54 108 216 371 432 617 627 651 742 775 851 855 864 1047 1133 1197 1203 1234 1253 1254 1302 1341 1387 1484 1505 1550 1702 1710 1717 1728 1775 1859 2039 2094 2266 2389 2394 2406 2468 2506 2508 2604 2647 2679 2682 2707 2751 2774 2833 2939 2968 3010 3100 3275 3404 3420 3434 3456 3497 3550 3718 3829 3995 4078

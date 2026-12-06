@@ -1,0 +1,8 @@
+# SCRIPT: excl.py -- Theorem A: exact exclusion census of a planar difference set
+# R(x) = #{(b,c,d) in D^3 : x = b+c-d} = k + (k-1)[x in D]
+# W(x) = #{... c != d, x not in {b,c,d}}  = k[x not in D]
+q 2  V 7  k 3  R identity True  W identity True  sum W = 12 = k(V-k) = 12
+q 4  V 21  k 5  R identity True  W identity True  sum W = 80 = k(V-k) = 80
+q 8  V 73  k 9  R identity True  W identity True  sum W = 576 = k(V-k) = 576
+q 16  V 273  k 17  R identity True  W identity True  sum W = 4352 = k(V-k) = 4352
+# all four orders agree

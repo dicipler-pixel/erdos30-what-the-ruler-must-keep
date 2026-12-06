@@ -1,0 +1,13 @@
+q 16 V 273 k 17: longest gap of D = 62 (start 234); |W| = 61
+   certificates per address: min 17 max 17  (Theorem A predicts exactly k=17)
+   greedy addressing set: 10 marks of 17  (counting bound >= 5, Poisson heuristic ~11)
+   steps: [('triple-completion', (23, 155, 195)), ('covered', 3, 58), (107, 6), (74, 7), (214, 10), (117, 11), (184, 13), (46, 8), (234, 3)]
+q 32 V 1057 k 33: longest gap of D = 91 (start 349); |W| = 90
+   certificates per address: min 33 max 33  (Theorem A predicts exactly k=33)
+   greedy addressing set: 14 marks of 33  (counting bound >= 6, Poisson heuristic ~17)
+   steps: [('triple-completion', (1, 349, 698)), ('covered', 2, 88), (4, 4), (32, 6), (703, 10), (8, 10), (755, 12), (64, 14), (16, 12), (440, 9), (678, 7), (278, 2), (339, 2)]
+q 64 V 4161 k 65: longest gap of D = 185 (start 432); |W| = 184
+   certificates per address: min 65 max 65  (Theorem A predicts exactly k=65)
+   greedy addressing set: 26 marks of 65  (counting bound >= 8, Poisson heuristic ~28)
+   steps: [('triple-completion', (27, 2266, 2751)), ('covered', 1, 183), (3718, 2), (3275, 3), (1047, 4), (2833, 6), (1484, 7), (2389, 9), (54, 9), (2394, 12), (1387, 13), (1859, 15), (2406, 18), (108, 12), (1505, 11), (2774, 10), (432, 10), (3829, 8), (2679, 7), (864, 7), (4078, 7), (1702, 4), (3550, 4), (617, 3), (371, 2)]
+occupied control q 32: the window includes the bounding mark 349 ; certificates at that mark: 0 -> no certificate exists, the addressing procedure cannot cover it (proved by Theorem A)

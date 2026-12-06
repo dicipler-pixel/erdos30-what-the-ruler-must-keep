@@ -1,0 +1,6 @@
+q=16 v=273 centered planar sets=12 dial classes per orbit=6
+  orbits where max_u G(uE) == max_u L0(uE): 12/12
+  failures (G_max, L0_max, set): []
+q=32 v=1057 centered planar sets=60 dial classes per orbit=30
+  orbits where max_u G(uE) == max_u L0(uE): 60/60
+  failures (G_max, L0_max, set): []

@@ -1,0 +1,8 @@
+_build/
+labcover
+golomb
+dialscan
+census
+forces
+addrmap
+__pycache__/

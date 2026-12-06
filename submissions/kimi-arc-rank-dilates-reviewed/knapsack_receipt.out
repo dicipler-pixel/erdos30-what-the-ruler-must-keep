@@ -1,0 +1,23 @@
+=== knapsack.c  (FLOOR_inv and rank-only thresholds)
+k=  33 q=  32 v=1057  FLOOR_inv(k)=52  M(FLOOR_inv)=1071  rank_only_threshold=39  M_rankbound_at_FLOOR=1371
+k=  65 q=  64 v=4161  FLOOR_inv(k)=103  M(FLOOR_inv)=4203  rank_only_threshold=73  M_rankbound_at_FLOOR=5722
+k= 129 q= 128 v=16513  FLOOR_inv(k)=205  M(FLOOR_inv)=16549  rank_only_threshold=140  M_rankbound_at_FLOOR=23695
+k= 257 q= 256 v=65793  FLOOR_inv(k)=410  M(FLOOR_inv)=65850  rank_only_threshold=273  M_rankbound_at_FLOOR=97569
+k= 513 q= 512 v=262657  FLOOR_inv(k)=820  M(FLOOR_inv)=262803  rank_only_threshold=535  M_rankbound_at_FLOOR=398560
+k=1025 q=1024 v=1049601  FLOOR_inv(k)=1639  M(FLOOR_inv)=1049685  rank_only_threshold=1056  M_rankbound_at_FLOOR=1617465
+
+=== knapsack2.c  (smallest elements of the chain optimum + rank test)
+smallest6: 9 11 13 15 17 18  k=  33 q=  32 v=1057 G=52 M=1071 slack=14 distinct=1 rank_ok=0 tight_j=0 <== RANK VIOLATION
+# tested=1 rank_violations=1
+smallest6: 45 47 49 51 73 75  k= 257 q= 256 v=65793 G=410 M=65850 slack=57 distinct=1 rank_ok=0 tight_j=0 <== RANK VIOLATION
+# tested=1 rank_violations=1
+smallest6: 91 93 95 97 99 101  k= 513 q= 512 v=262657 G=820 M=262803 slack=146 distinct=1 rank_ok=0 tight_j=0 <== RANK VIOLATION
+# tested=1 rank_violations=1
+smallest6: 179 181 183 185 187 189  k=1025 q=1024 v=1049601 G=1639 M=1049685 slack=84 distinct=1 rank_ok=0 tight_j=0 <== RANK VIOLATION
+# tested=1 rank_violations=1
+
+=== knapsack2.c  sweep k=9..40 and every 97th k
+smallest6: 7 13 14 15 19 21  k=  40 q=  39 v=1561 G=63 M=1594 slack=33 distinct=1 rank_ok=0 tight_j=0 <== RANK VIOLATION
+# tested=32 rank_violations=32
+smallest6: 355 357 359 361 363 365  k=2037 q=2036 v=4147333 G=3260 M=4148903 slack=1570 distinct=1 rank_ok=0 tight_j=0 <== RANK VIOLATION
+# tested=24 rank_violations=24

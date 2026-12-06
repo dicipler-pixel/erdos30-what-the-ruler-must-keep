@@ -1,0 +1,7 @@
+# python3 singer.py  (construction + planarity)
+m=2 q=4 v=21 |D|=5 primitive_f=0x43 planar=True D[:8]=[3, 6, 7, 12, 14]
+m=3 q=8 v=73 |D|=9 primitive_f=0x211 planar=True D[:8]=[17, 33, 34, 45, 53, 59, 63, 66]
+m=4 q=16 v=273 |D|=17 primitive_f=0x1107 planar=True D[:8]=[23, 37, 46, 74, 91, 92, 95, 107]
+m=5 q=32 v=1057 |D|=33 primitive_f=0x8003 planar=True D[:8]=[1, 2, 4, 8, 16, 32, 55, 64]
+m=6 q=64 v=4161 |D|=65 primitive_f=0x40081 planar=True D[:8]=[27, 54, 108, 216, 371, 432, 617, 627]
+m=7 q=128 v=16513 |D|=129 primitive_f=0x200005 planar=True D[:8]=[33, 66, 132, 159, 233, 264, 318, 383]
