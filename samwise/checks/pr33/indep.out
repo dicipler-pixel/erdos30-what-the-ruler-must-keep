@@ -1,0 +1,2 @@
+CENSUS {'rulers': 16381, 'cells': 221, 'nonempty': 156004, 'better': 5686, 'improvedCells': 45, 'oldExact': 156000, 'newExact': 156004, 'oldExactCells': 219, 'newExactCells': 221, 'noconflict_direct_ok': 142587}
+MISSES [(18, 19, [0, 1, 4, 10, 15, 17], 3, 2, 3), (18, 19, [0, 2, 7, 13, 16, 17], 3, 2, 3), (19, 19, [0, 1, 4, 10, 15, 17], 3, 2, 3), (19, 19, [0, 2, 7, 13, 16, 17], 3, 2, 3)]

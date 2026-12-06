@@ -314,3 +314,13 @@ Status of the CI holes: **W37 closed** (#17: checkers read from `main`). **W42 c
 A `## Negative control` section reading "Both controls refused; none of the 37 starts passes them." FAILs: `DENY_AFTER` matches `controls?[^.]{0,40}\bnone\b` across the semicolon. Synthetic only (`scratch/pr31-probe.py`); no merged README trips it.
 
 **Rule:** treat "none" after "control" as a denial only when it is the control's own predicate: `controls?\s*(:|—|-|were|was|is|are)?\s*(none|not run|not included)\b`, and stop the window at `;` and `,` as well as `.`. Add the sentence above to `test_rule_control_section.py` as a must-pass case.
+
+## W63: the Grades line covers some sections and skips others (PR #33, seen 6 Dec 12:35 CST)
+#33's README grades the pair cut, the mod-19 witness, the census and the stress run. Its "Routes and search" section ("equals d! times the number of minimum repairs", "adds no pruning at depth two") and the boundary sentence "At M≥2N−1 no line ruler … wraps into a collision" carry no grade, so CONTRIBUTING rule 5 is met only in part. The numbers were right; the gap is the label.
+
+**Rule:** in a result README, every `##` section that states a claim names its grade, either inside the section or in the Grades line by section title. Check (replayer, and an R15 extension): for each `##` heading other than Replay / Not checked / Negative control, the section text or the `**Grades:**` line must contain a grade word from the rule-5 list next to that heading's title; otherwise WARN "section <title> ungraded". The replayer records CHANGES NEEDED until each claim sentence is graded or removed.
+
+## W64: a result PR opened without running the layout checker locally (PR #33, seen 6 Dec 12:35 CST)
+#33 went red on CI R3 within 6 s of opening: `replay.js` had no `SCRIPT:` line. A local `python3 tools/checks/check_branch_layout.py origin/main HEAD` would have caught it before the PR existed.
+
+**Rule:** the PR template asks for the pasted last line of `check_branch_layout.py origin/main HEAD` (`PASS` or the failures) under a "Layout" heading; the replayer records CHANGES NEEDED for any PR whose CI layout is red at the head, before looking at the mathematics. Check: `gh pr checks N` shows `layout pass` at the recorded head.
