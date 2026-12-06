@@ -19,11 +19,19 @@ Rules (each failure is printed as FAIL <rule>: <detail>; exit 1 if any):
   R9 manifest-resolves: every added or modified SHA256SUMS lists only paths that exist relative to
                         its own folder at <head> and match their hash (REVIEW.md W26). A modified
                         SHA256SUMS is then a WARN under R1, not a FAIL (a manifest fix, PR #9).
+                        A manifest is any file named SHA256SUMS or SHA256SUMS.<suffix> (W27, PR #10:
+                        a sidecar SHA256SUMS.relative beside an archived original that must not be
+                        overwritten). An added manifest outside submissions/ is a WARN under R2 when
+                        R9 passes for it, not a FAIL.
   Whole-repo sweep of every manifest at one ref: check_manifests.py <ref>.
 """
 import hashlib, re, subprocess, sys
 
 base, head = sys.argv[1], sys.argv[2]
+
+def is_manifest(path):
+    b = path.split("/")[-1]
+    return b == "SHA256SUMS" or b.startswith("SHA256SUMS.")
 
 def git(*a, text=True):
     return subprocess.run(["git", *a], check=True, capture_output=True, text=text).stdout
@@ -41,14 +49,16 @@ LIVING = {"OPEN_PROBLEMS.md"}
 for s, p in changes:
     if s == "M" and p in LIVING:
         print(f"WARN R1 living-file: {s} {p} (allowed; check only the matching item changed)")
-    elif s == "M" and p.split("/")[-1] == "SHA256SUMS":
+    elif s == "M" and is_manifest(p):
         print(f"WARN R1 manifest-update: {s} {p} (allowed when R9 passes for it)")
     elif s != "A":
         fail("R1 no-overwrite", f"{s} {p}")
 folders = set()
 for p in added:
     m = re.match(r"submissions/([^/]+)/", p)
-    if not m:
+    if not m and is_manifest(p):
+        print(f"WARN R2 manifest-addition: A {p} (allowed when R9 passes for it; W27)")
+    elif not m:
         fail("R2 folder-scope", p)
     else:
         folders.add(m.group(1))
@@ -116,9 +126,9 @@ for s_, p in changes:
 
 # R9: a changed manifest must resolve from its own folder and match (W26, PR #9).
 for s_, p in changes:
-    if s_ == "D" or p.split("/")[-1] != "SHA256SUMS":
+    if s_ == "D" or not is_manifest(p):
         continue
-    d = p[: -len("SHA256SUMS")]
+    d = p[: len(p) - len(p.split("/")[-1])]
     for line in blob(p).decode("utf8", "replace").splitlines():
         if not line.strip():
             continue
