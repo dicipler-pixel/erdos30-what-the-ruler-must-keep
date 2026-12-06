@@ -1,3 +1,5 @@
+Verdict: CHANGES NEEDED at 00ee264
+
 # Role-swap notes: PR #5, `submissions/openmath-coordinator-window-ledger-review/`
 
 **Replayer:** Samwise, codebase reviewer for Jeromie Beasley, acting as the independent replayer under `CONTRIBUTING.md` (builders and breakers swap roles).
