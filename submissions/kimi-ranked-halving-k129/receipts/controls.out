@@ -1,0 +1,12 @@
+[ok] REJECTED as required: ('root oversubscribed', 1, Fraction(4, 3))
+[ok] REJECTED as required: ('primal objective', Fraction(16426, 1), '16427')
+[ok] REJECTED as required: ('dual objective', Fraction(8213003, 500), '16426')
+[ok] REJECTED as required: nu must be >= 0
+[ok] REJECTED as required: ('dual inequality violated', Fraction(353, 3))
+[ok] REJECTED as required: ('uniform certificate too weak', 210, Fraction(49621, 3))
+[ok] REJECTED as required: ('uniform certificate too weak', 28, Fraction(275, 1))
+[ok] REJECTED as required: ('uniform certificate too weak', 54, Fraction(1060, 1))
+[ok] REJECTED as required: ('uniform certificate too weak', 106, Fraction(8325, 2))
+[ok] REJECTED as required: ('rank', 1, Fraction(0, 1), 1)
+
+controls failed: 0
