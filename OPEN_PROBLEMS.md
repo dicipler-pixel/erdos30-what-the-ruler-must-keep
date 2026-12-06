@@ -39,9 +39,11 @@ The full list, with context, is in the paper (Section 13 of v5, `archive/private
 
 9. **The smoothing barrier as a lower bound.** The certified record on the $N^{1/4}$
    constant is now the barrier itself: $C_{5a} \le 2\sqrt2/3$ (closed form, Lean-proved
-   end-to-end, [Uma26], 5 Dec 2026) — the finite-certificate race is over. Akwei's
+   end-to-end, [Uma26], 5 Dec 2026) — the finite-certificate race, inside the recorded
+   framework, has reached the barrier. That is an attained upper bound, not a proof
+   that no better certificate is possible: Akwei's
    claim that *every* Hou–Zhao-framework certificate has $\gamma \ge 2\sqrt2/3$ is
-   deposited but unrefereed; the recorded lower bound on $C_{5a}$ is still $0$.
+   deposited but unrefereed, and the recorded lower bound on $C_{5a}$ is still $0$.
    **Open:** referee the barrier proof; find a non-smoothing method under it — this is
    the exponent question of item 1 from the other side.
    (`submissions/openmath-coordinator-window-ledger-review/`)

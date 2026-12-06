@@ -317,8 +317,10 @@ family's infimum is not attained by any finite certificate).
 \centering
 \includegraphics[width=0.86\textwidth]{figures/constants_ladder.png}
 \caption{The coefficient ladder, exact.  Green: the family barrier $2\sqrt2/3$; blue: the
-campaign's proved coefficient and its decimal ceiling; red: the record
-($c_{\rm tgt}=0.9430339$, COT26's exact triple) and the published best 0.94304.  All
+campaign's proved coefficient and its decimal ceiling; red: the pre-barrier record
+($c_{\rm tgt}=0.9430339$, COT26's exact triple) and the then-published best 0.94304 ---
+the reported record is now the barrier coefficient $2\sqrt2/3$ itself [Uma26],
+Lean-proved end-to-end.  All
 comparisons are performed in squares to avoid float error.}
 \label{fig:ladder}
 \end{figure}
@@ -640,9 +642,10 @@ $k=8$ and \textbf{64} at $k=9$.  The second correction (the referee swarm
 \texttt{smx9dqfi0}, lanes m3/m6, re-executed by the referee with \emph{both} programs —
 m3's census DFS and m6's per-span enumerator, the latter run per span to the arithmetic
 limit): the $k=10$ count was \emph{still} truncated (18 at span cap 66, 56 at cap 78);
-the true counts are \textbf{54/64/68} for $k=8,9,10$ and \textbf{10} at $k=11$, with
+the counts as then recorded were \textbf{54/64/68} for $k=8,9,10$ and \textbf{10} at
+$k=11$, with
 binding spans reaching 86 ($k=10$) and 90 ($k=11$, four sets \emph{at} the earlier box
-edge).  \textbf{The minima are unchanged} through every widening, so the survivor
+edge) --- interim subtotals; the widening recorded next revises them.  \textbf{The minima are unchanged} through every widening, so the survivor
 margin $\rho\ge2.0733$ on binding data stands at $k\le11$.  The $k=12$ extension
 (18 sets, min $\rho=4743/2048=2.3159$ at span 92) has been widened (spans 101--252
 exhaustive): it finds \textbf{42 further binding sets} (spans 106--153), every one
@@ -739,7 +742,8 @@ fraction is infeasible: the sliding-count bound $L\le(3+2\sqrt2)\,m^{5/3}-2m+2$ 
 external wiki claim, now checked end-to-end; every step re-derived) gives
 $L_{\max}(q)/\binom q2=O(q^{-1/3})\to0$, infeasible for $q\gtrsim3335$, with Leech's
 difference-basis ceiling (ratio $\le0.8216$) dominating only in the finite range.  For
-$q\ge12$ the exact values are open (compute-bound), with certified lower bounds
+$q\ge13$ the exact values are open ($L_{\max}(12)=47$ is certified and merged on main;
+the rest is compute-bound), with certified lower bounds
 throughout and the measured $q^{3/2}$ efficiencies stable at $0.87$--$1.19$ (18 rows
 $\ge1.06$): the design's real requirement is the $q^{3/2}$ one, and it is met with
 margin.  Counting alone cannot decide the large-$q$ case (Tur\'an + window clique gives

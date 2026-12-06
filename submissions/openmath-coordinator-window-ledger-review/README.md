@@ -15,8 +15,8 @@ Golomb partition constructions that are not exhibited.
 **Grade.** Mixed, stated per theorem inside the paper: proved (Theorem A, the
 obstructions, the component budget, the census corrections), exhaustively replayed
 (L_max(4..11), the UNSAT certificates, the no-hit searches), measured (the frontier
-scans, the aperture tables), open (L_max(q ≥ 12), the two kill directions, the
-non-cluster space, the prize itself).
+scans, the aperture tables), open (L_max(q ≥ 13) — L_max(12) = 47 is certified and
+merged —, the two kill directions, the non-cluster space, the prize itself).
 
 **Scope.** Linear rulers and cyclic planar (Singer) dilate families at the stated
 orders; the finite certificate results are not asymptotic bounds.

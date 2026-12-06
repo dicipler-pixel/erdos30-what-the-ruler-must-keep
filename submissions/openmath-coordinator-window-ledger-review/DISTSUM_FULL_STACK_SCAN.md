@@ -69,17 +69,25 @@ mechanisms. All three results accepted into the record (m2, m8 of smx9dqfi0).
 
 ## UPDATE 3 (4 Dec, night): the binding census corrected (m3/m6/m1 of smx9dqfi0, accepted)
 
-The accepted k=10 binding count (18) was span-cap-truncated at 66; the true census is
+The accepted k=10 binding count (18) was span-cap-truncated at 66; the census as then
+recorded was
 **54/64/68/10 binding sets for k = 8/9/10/11** (moving-window convention, N = span+1),
-with binding spans reaching 86 (k=10) and 90 (k=11). Verified by three paths: m3's
+with binding spans reaching 86 (k=10) and 90 (k=11) — **interim subtotals**: the later
+widening (the paper's census section and OPEN_PROBLEMS.md item 8) revises the per-k
+totals to **54/64/68/76/60 binding sets for k = 8..12**, complete by the staircase caps,
+with binding spans max 50/60/86/117/153. Verified by three paths: m3's
 census2 (k=8/9 exact reproductions; NOTE — the binary segfaults mid-enumeration at
 k=10/L=115, five partial sets recovered from its output file, all verifying), m6's
 bindsearch run per-span over the full range (68/10 reproduced exactly, exit 0), and the
 coordinator's independent Python (validated on the k=8 census = 54). Minima unchanged;
 **the margin ρ ≥ 2.0733 stands at k ≤ 11**. m6's k=12 extension (18 sets, min
-ρ = 4743/2048 = 2.3159) is boxed at span ≤ 100 and MUST be widened to the k=12 L1 range
-(~140) before the k=12 floor is trusted — the k=10/11 pattern puts binding sets near the
-top of the range. That widening is the top follow-up. The swarm's other accepted results:
+ρ = 4743/2048 = 2.3159) was boxed at span ≤ 100 and needed widening to the k=12 L1 range
+(~140) before the k=12 floor could be trusted — the k=10/11 pattern puts binding sets near the
+top of the range. That widening is **done**: spans 101–162 exhaustive, 42 further binding
+sets (spans 106–153), every one re-verified Sidon and binding, none below the margin
+(minimum over the widened population ρ = 3.5435; the k=12 minimum remains the boxed
+2.3159 at span 92). The completed k=12 census is 60 sets at spans 85–153, capped at 162
+by the staircase. The swarm's other accepted results:
 the component budget (8/9 targets killed), the refined distance-sum filter (8,156/8,308),
 the c=5 live region (85 candidate designs, ρ down to 0.2313, bit-exact verified), the
 jammed-end envelope corrected to first-kill-capable at k=26, and the method-closure
