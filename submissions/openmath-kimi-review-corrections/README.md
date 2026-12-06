@@ -25,7 +25,7 @@ The original text stays untouched. These are the grades here:
 2. The gap-uniqueness claim also fails for an empty interior. Its repair is a genuine gap with at least two interior integers. Do not state the repair for an arbitrary abstract integer interval.
 3. `sum(g^2)/v` is a length-biased mean of the gap following an address. The strict-interior uniform-address choices instead use `sum(g(g-1))/v`, or conditional on nonmarks divide by `v-k`, not `v`. The existing numerical ratio is measured, not a proved limiting theorem.
 4. Kimi's staircase table at `(Lam(h),h)=(3,2),(9,4),(13,5)` has `2,4,4` covers, not `1,2,2`. Its representatives, boundary exclusions and cap sequence are unchanged.
-5. The displayed `|W| <= |S||S+S|` argument alone proves `c(W) >= |W|^(1/3)`, not `c(W) >= (2|W|)^(1/3)`. At the three printed windows the weaker integer lower bounds are `4,5,6`, not `5,6,8`. This is a proof-gap finding, not a counterexample to the stronger inequality or to the greedy upper bounds.
+5. The displayed `|W| <= |S||S+S|` argument gives the integer condition `c(W)^2(c(W)+1) >= 2|W|`, hence the sharp integer lower bounds **5, 6, 7** at the three printed windows, not `4,5,6`. Equivalently it proves `c(W) >= (2|W|)^(1/3) - 1/3`, because `(s+1/3)^3 >= s^2(s+1)`. It still does not prove `c(W) >= (2|W|)^(1/3)`: only the original `q=64` value `8` loses support, to `7`. This is a proof-gap finding at that row, not a counterexample to the stronger inequality or to the greedy upper bounds. An independent review of this correction caught the need to use the integer condition rather than weakening the first two rows too much.
 
 None alters `Lam(h)`, a largest-gap floor, a planar exact minimum, or a ranked-halving threshold. Therefore this correction note does not change `OPEN_PROBLEMS.md`.
 
@@ -49,6 +49,6 @@ The replay writes only ignored `_build/` products, compiles the independent C++ 
 - No new second replay is claimed of the exact `L=48` exclusion, the second `q=8192` scan, the expensive `k=65` upper-bound DP or Claude's separate `independent.cpp` path.
 - All-planar orbit-union enumeration is complete only within the stated source model and external multiplier completeness theorem. There is no all-planar census here at `q>=81`, no claim at `q=32768`, and no asymptotic proof.
 - No Lean formalization is supplied. The scripts perform exact integer enumeration and literal checks, not formal theorem proving.
-- The stronger addressed-counting factor is not rescued here. It must be proved separately or the weaker proved bound must be used.
+- Only the claimed `8` at `q=64` remains unproved by the displayed counting argument; the source `5` and `6` are justified by exact integer algebra. If the full `(2|W|)^(1/3)` lower bound is wanted, another step is still necessary. No optimum of `c(W)` is decided by the integer bound.
 
 See `CORRECTIONS.md` for the exact counterexamples and algebra, and `SOURCE.json` for the pinned comparison source.

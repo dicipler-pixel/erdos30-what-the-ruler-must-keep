@@ -216,6 +216,18 @@ def main():
         w=brute_single_run(L,H)
         assert len(w)==want,(L,H,len(w),want)
         print(f'unpruned gap-product enumeration L={L},H={H}: covers={len(w)}')
+    print('== exact integer addressed-counting inequalities ==')
+    for W,want in [(61,5),(90,6),(184,7)]:
+        s=next(s for s in range(1,1000) if s*s*(s+1)>=2*W)
+        assert s==want and (s-1)*(s-1)*s<2*W<=s*s*(s+1)
+        print(f'SOURCE counting condition forces integer c(W)>={s}: '
+              f'{(s-1)*(s-1)*s}<2*{W}<={s*s*(s+1)}')
+    for s in range(1,1000):
+        assert (3*s+1)**3==27*s*s*(s+1)+9*s+1>=27*s*s*(s+1)
+    print('cubic-sharpener PASS for every integer 1<=s<1000: '
+          '(s+1/3)^3 >= s^2(s+1) >= 2|W|')
+    print('q=64 row: 7 is justified by the displayed condition; its claimed 8 is NOT implied. '
+          'This is a proof-gap check, not a counterexample to a possible c(W)>=8.')
     print('ALL IMPLEMENTED INDEPENDENT CHECKS PASS')
 
 

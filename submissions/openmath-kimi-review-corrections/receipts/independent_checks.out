@@ -26,4 +26,10 @@ unpruned gap-product enumeration L=9,H=4: covers=4
 unpruned gap-product enumeration L=10,H=4: covers=0
 unpruned gap-product enumeration L=13,H=5: covers=4
 unpruned gap-product enumeration L=14,H=5: covers=0
+== exact integer addressed-counting inequalities ==
+SOURCE counting condition forces integer c(W)>=5: 80<2*61<=150
+SOURCE counting condition forces integer c(W)>=6: 150<2*90<=252
+SOURCE counting condition forces integer c(W)>=7: 252<2*184<=392
+cubic-sharpener PASS for every integer 1<=s<1000: (s+1/3)^3 >= s^2(s+1) >= 2|W|
+q=64 row: 7 is justified by the displayed condition; its claimed 8 is NOT implied. This is a proof-gap check, not a counterexample to a possible c(W)>=8.
 ALL IMPLEMENTED INDEPENDENT CHECKS PASS

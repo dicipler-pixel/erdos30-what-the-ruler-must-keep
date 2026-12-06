@@ -49,12 +49,26 @@ At `(3,2)`, the two vectors are `(1,2)` and `(2,1)`. The underlying `labcover` s
 For a set `S` of size `s>=1`, the displayed argument gives
 
 ```
-|W| <= |S+S-S| <= |S| |S+S| <= s^2(s+1)/2 <= s^3.
+|W| <= |S+S-S| <= |S| |S+S| <= s^2(s+1)/2,
 ```
 
-Consequently a minimum covering-cardinality `c(W)` satisfies `c(W) >= |W|^(1/3)`. It assigns a value to `s^2(s+1)/2`, not to `s^3/2`; it does not by itself give the desired implication `2|W| <= s^3` or `c(W) >= (2|W|)^(1/3)`. The `s>=1` comparison used for the weaker bound is explicitly checked in the text, not silently treated as a proof of the stronger one.
+so the integer condition `s^2(s+1) >= 2|W|`. If `s=c(W)` is the minimum covering-cardinality, the best integer lower bound is the smallest `s` satisfying that inequality. Direct exact arithmetic gives
 
-This is a gap in a lower-bound proof, not a counterexample to the stronger inequality or to the displayed greedy witnesses. It doesn't affect the greedy upper bounds, exclusion identities, Singer extrema or planarity checks. At window sizes 61, 90 and 184, the weaker integral lower bounds round up to 4, 5 and 6. Any stronger retained statement must name its additional mathematical input.
+```
+4^2 * 5 =  80 < 122 <= 5^2 * 6 = 150,
+5^2 * 6 = 150 < 180 <= 6^2 * 7 = 252,
+6^2 * 7 = 252 < 368 <= 7^2 * 8 = 392.
+```
+
+Thus the three table rows force `c(W) >= 5,6,7`, not `4,5,6`. A stronger real-valued form is explicit:
+
+```
+(s + 1/3)^3 = s^2(s+1) + s/3 + 1/27 >= s^2(s+1) >= 2|W|,
+```
+
+so `c(W) >= (2|W|)^(1/3) - 1/3`. It still does not prove `c(W) >= (2|W|)^(1/3)`: the first two source values 5 and 6 remain proved, but the original `q=64` value 8 only reduces to 7, not to 6. The independent review of the correction required this integer row rather than weakening all three bounds automatically.
+
+This is a gap in a lower-bound proof only at the last row, not a counterexample to the stronger inequality or to the displayed greedy witnesses. It does not affect the greedy upper bounds, exclusion identities, Singer extrema or planarity checks. The integral calculation is now replayed in `independent_checks.py`, together with the exact cubic comparison for every `1 <= s < 1000`; the polynomial identity proves the inequality for all positive `s`.
 
 ## What is unchanged
 
