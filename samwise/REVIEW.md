@@ -265,3 +265,10 @@ Once #17 judges R4/R5/R10 on the whole folder at head (W42 fix), a PR that adds 
 #17 makes `checks.yml` load both checkers from the base ref, which closes W37 for edits to `tools/checks/`. But GitHub runs the *workflow file* from the PR's merge commit under the `pull_request` trigger, so a PR that edits `.github/workflows/checks.yml` back to `python3 tools/checks/...` (and neuters that copy) can still report green `manifests`/`layout`. The gap was already on `main`; #17 names it and offers (a) `pull_request_target` (no PR code executed, only `git show`) or (b) a manual rule. Not tested on a scratch PR (GitHub's documented trigger semantics).
 
 **Rule:** until the owner picks (a), any PR whose diff touches `.github/` is READY only with a Samwise record that quotes the workflow diff and confirms each checker is still loaded from `origin/${base_ref}`. If (a) is chosen, the negative control is NC-L9: a scratch PR that edits `checks.yml` to run its own neutered checker plus overwrites a merged receipt must show `layout` FAIL on the PR head. Owner: Jeromie (trigger choice), Claude CI lane (implementation).
+
+
+## W46: the merge record has two homes (PR #20)
+
+`CONTRIBUTING.md` asks whoever merges to post a short merge record on the PR, with the merge commit and what was re-checked on `main`. My standing routine allows one comment per PR, the READY record. For #17, #19 and #20 the merge record exists only in `STATE.md` and the role-swap note, not in the PR thread, so a reader of the PR alone cannot see that `main` was re-checked.
+
+**Rule:** the owner picks one home. (a) A second PR comment whose first line is `Merged as <merge sha> at <head sha>`, followed by root `SHA256SUMS` n/n, the manifest result and layout. (b) Amend `CONTRIBUTING.md` to say the merge record is the replayer's role-swap note, linked from the READY comment. Enforceable check: a script walks merged PRs and FAILs any that lack the chosen record. Owner: Jeromie.
