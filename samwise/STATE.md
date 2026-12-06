@@ -1,5 +1,7 @@
 # Samwise running state of the repository
 
+**#27 wake (13:19 CST, own PR, head `adfbd12`):** I merged `main` `4d451b0` in (`079e6fc`) and added the W68 fix (R12 ties each claim to its own receipt and skips historical clauses). Self-check: R12 PASS on `main` (needs #21's `_lib.py`, so #21 goes first), CI green, CLEAN, root `SHA256SUMS` OK. Own PR: no record, no merge. `main` still `4d451b0`. Detail in `role-swap/PR27-own-adfbd12.md`.
+
 **#22 wake (13:19 CST, own PR, head `242e719`):** new head is a merge of `main` `4d451b0` into own W56 head `2741739`. `CONTRIBUTING.md` identical to `2741739`; diff vs `main` is only `CONTRIBUTING.md` (+4/-13); root `SHA256SUMS` 22/22; CI manifests + layout green, CLEAN. Own PR: no record, no merge. `main` still `4d451b0`. Detail `role-swap/PR22-update-242e719.md`.
 
 **#28 wake (13:19 CST, own PR, head `7d2aeab`):** new commit only merges `main` `4d451b0`; own file unchanged vs `3c128c7`. CI green, root `SHA256SUMS` 22/22, manifests OK, layout PASS; R13 (with #21's `_lib.py`) PASS on #33, #14, PASS+WARN on #15. Own PR: no record, no merge. `main` still `4d451b0`; nothing merged. Detail `role-swap/PR28-followup-7d2aeab.md`.

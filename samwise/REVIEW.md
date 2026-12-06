@@ -338,3 +338,8 @@ Rule 1 forbids overwriting a delivered file, so an erratum is added beside it. R
 **Rule:** any line contradicted by an erratum must be corrected in place or carry an inline pointer of the form `(corrected: see ERRATUM.md item N)` (or a link to the later receipt). A check fails a folder that has `ERRATUM.md` whose "As delivered" quotes still occur in the folder without that pointer. Frozen receipts must not be rewritten: a README pointer that names the receipt file and the item is enough. Archive paper versions are not rewritten; the pointer belongs in the living paper changelog when that file is imported.
 
 **Test:** `python3 samwise/checks/comment-harvest/check_erratum_pointers.py submissions/openmath-order-invariant` exits 1 at `4d451b0` with 6 unmarked hits (`samwise/checks/comment-harvest/check_erratum_pointers.out`). A folder with no `ERRATUM.md` passes. No PR opened for this rule.
+
+## W68: R12 compared a through-L claim with the wrong receipt and flagged history (own PR #27, fixed at `adfbd12`)
+The first R12 draft compared every "exact through L = N" with one global reach, so a folder's own claim, or a dated sentence such as "was exact through L = 22", could fail when a different folder held a larger receipt.
+
+**Rule:** a claim-versus-receipt check ties each claim to one receipt (its own folder, the folder the clause cites, or the frontier for OPEN_PROBLEMS.md), skips past-tense or dated clauses, and checks nothing it cannot tie to a receipt. **Test:** `rule_through_l.py origin/main HEAD` PASSes on `main` `4d451b0` (run with #21's `_lib.py`).
