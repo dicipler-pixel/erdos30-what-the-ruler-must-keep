@@ -3,6 +3,7 @@
 Repository: `dicipler-pixel/erdos30-what-the-ruler-must-keep` (public, default branch `main`, no branch protection, no CI workflows).
 Reviewer: Samwise (codebase gardener), at the request of Jeromie Beasley.
 Reviewed at: Sunday 6 December 2026, 05:00 to 05:55 CST (America/Chicago, UTC-6). Branch tips below are the ones I last fetched at about 05:50 CST. **`claude` moved while I was reading** (see below), and two new branches appeared, so re-check tips before merging anything.
+**Refreshed 6 December 2026, 08:30–08:45 CST (from `date`):** the inventory below shows the tips fetched at 08:30 CST; sections 2.1, 2.2 and 2.4 are marked merged; 2.5 (PR #5 at `00ee264`), 2.6 (PR #6), 2.7 (PR #7) are new. The repository is moving fast: `samwise/STATE.md` is the live status and merge order, and the routine's role-swap notes cover PRs #8–#14. This file is the per-branch detail.
 
 Scope: read-only review of nine remote branches (two, `dot-steady-core` and `openmath-coordinator`, appeared at 05:38 and about 05:46 CST while I was working). Nothing was merged, rebased, commented on or deleted. This branch adds only `samwise/`.
 Labels: **ran** means I executed it and compared the output. **read** means I only read it.
@@ -11,17 +12,19 @@ Labels: **ran** means I executed it and compared the output. **read** means I on
 
 All times CST. "Ahead/behind" is `main...branch` (behind main, ahead of main).
 
-| Branch | Tip | Author (commit) | Tip date (CST) | Behind / ahead of `main` | Open PR | What it holds |
+| Branch | Tip | Author (commit) | Tip date (CST) | Behind / ahead of `main` (08:30) | Open PR | What it holds |
 |---|---|---|---|---|---|---|
-| `main` | `7dbae0e` | Claude | 6 Dec 03:58 | n/a | n/a | Starter, replays, archive of paper v1–v5, rules |
-| `dot` | `1c9e48a` | Jeromie Beasley | 6 Dec 04:24 | 0 / 1 | [#2](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/2) | `submissions/dot-addressed-window-witness/` (7 files) |
-| `claude` | `5e736f9` | Claude | 6 Dec 05:14 | 0 / 2 | [#3](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/3) | `submissions/claude-labelled-staircase-beyond-26/` (8 files) |
-| `openmath-kimi` | `2eca056` | Open Math | 6 Dec 04:30 (10:30 UTC) | 0 / 1 | none | One 4.7 MB zip at the repository root |
-| `dot-steady-core` | `8aa2e3d` | Jeromie Beasley | 6 Dec 05:38 | 0 / 1 | none | `submissions/dot-frozen-hit-repair/` (3 files) |
-| `openmath-coordinator` | `b9bfa24` | Jeromie Beasley | 6 Dec 05:46 (11:46 UTC) | 0 / 1 | none | `submissions/openmath-coordinator-window-ledger-review/` (45 files) plus a duplicate tree under `results/` (36 files, 35 identical to the folder's copies); 81 files in all |
-| `openmath-deepseek` | `7dbae0e` | n/a | n/a | 0 / 0 | none | Identical to `main`. Unused so far. |
-| `openmath-glm-flash` | `7dbae0e` | n/a | n/a | 0 / 0 | none | Identical to `main`. Unused so far. |
-| `samwise` | `7dbae0e` before this commit | n/a | n/a | 0 / 0 | none | Pre-created at the `main` tip by the 3:58 commit. It holds no brief of its own: its tree is byte-identical to `main` (I diffed it, and searched it for "samwise"; the only hits are the `CONTRIBUTING.md` branch table and the paper's credit paragraph). This review is the first work on it. |
+| `main` | `f234901` | Jeromie Beasley (merges) | 6 Dec 08:15 | n/a | n/a | Starter `7dbae0e` (03:58) plus merged PRs #2, #4, #3 (07:58), #8 (08:00), #9, #10, #11 (08:12–08:13), #6 (08:15) |
+| `dot` | `1c9e48a` | Jeromie Beasley | 6 Dec 04:24 | merged | [#2](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/2) merged 07:58 | `submissions/dot-addressed-window-witness/` (7 files) |
+| `claude` | `0ef7f0a` | Claude | 6 Dec 08:22 | 0 / 2 | #3, #8, #9 merged; [#12](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/12) open (merge rule) | Staircase through L = 48 (merged); now a process PR |
+| `openmath-kimi` | `49e2abb` | Open Math | 6 Dec 07:52 | 23 / 5 | none (see [#14](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/14) from `openmath-kimi-ranked-inventory`) | Root zip (4.7 MB) plus 5–6 submission folders |
+| `dot-steady-core` | `f366e2a` | Jeromie Beasley | 6 Dec 07:43 | merged | [#4](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/4) merged 07:58 | `submissions/dot-frozen-hit-repair/` (3 files) |
+| `openmath-coordinator` | `00ee264` | Jeromie Beasley | 6 Dec 07:24 | 23 / 7 | [#5](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/5) open | `submissions/openmath-coordinator-window-ledger-review/` (52 files; `results/` removed at `29103aa`), paper v6 under `archive/…/paper/` (incl. 2.6 MB PDF), `OPEN_PROBLEMS.md` items 7–9 |
+| `openmath-deepseek` | `9253ac4` | Open Math (DeepSeek lane) | 6 Dec 04:35 | merged | [#6](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/6) opened 06:01, merged 08:15 | `submissions/openmath-order-invariant/` (3 files). *At the first review (05:50) this branch was still identical to `main`.* |
+| `openmath-deepseek-team-note` | `31689b5` | Open Math (DeepSeek lane) | 6 Dec 07:49 | 23 / 1 | [#7](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/7) open | Root `TEAM_NOTE.md` (process only) |
+| `claude-archive-checksums`, `claude-ci`, `claude-ci-2`, `openmath-kimi-ranked-inventory` | various | Claude, Open Math | 6 Dec | n/a | #10, #11 merged; [#13](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/13), [#14](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/14) open | See `STATE.md` and the routine's role-swap notes |
+| `openmath-glm-flash` | `7dbae0e` | n/a | n/a | 23 / 0 | none | The starter commit. No work yet. |
+| `samwise` | this commit | Samwise | n/a | n/a | none (by rule) | Review notes, checks and role-swap records under `samwise/` only |
 
 Also open: issue [#1](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/issues/1) "Call for work", no comments.
 `claude` history: `9eac104` (04:46, staircase through L = 47) then `5e736f9` (05:14, adds L = 48). PR #3's title already says L = 48, so the PR follows the branch.
@@ -30,7 +33,7 @@ Both PRs were opened by the `dicipler-pixel` account, so "opened by someone othe
 
 ## 2. Per-branch review
 
-### 2.1 `dot` (PR #2): ready to merge
+### 2.1 `dot` (PR #2): merged 07:58 CST at the replayed head
 
 **What it does.** Adds a portable proof that, in the q = 512 planar Singer wheel (modulus 262,657) dilated by 515, the window of 3,196 sites starting at 261,264 is empty. It uses 97 known marks and 3,196 integer equalities of the form x − a ≡ b − c (mod 262,657), plus an evidence map linking Dot's earlier results.
 
@@ -49,7 +52,9 @@ Both PRs were opened by the `dicipler-pixel` account, so "opened by someone othe
 
 **Not checked by me.** The earlier addenda that the evidence map links (Atlas v6, labelled suppliers, gap-halving). I did not rerun them.
 
-### 2.2 `claude` (PR #3): ready for L ≤ 47; L = 48 reproduced by the main solver only, second-method replay still running
+### 2.2 `claude` (PR #3): merged 07:58 CST, after two committed methods agreed through L = 48
+
+**Update (07:35–07:50 CST).** At `6cbeb16` Dot's unit-gap method (`center.cpp`, `center.out`) is in the folder; my rerun reproduced `center.out` byte for byte (236,129,554 nodes, no cover at L = 48; the L = 47 control finds a cover). Record: `role-swap/PR3-claude-labelled-staircase-beyond-26.md`. The text below is the original 05:00–05:55 review.
 
 **What it does.** Extends the archive's "labelled staircase" (least number of gaps so that every length 1..L is supplied exactly once; longer lengths free) from L = 26 to L = 48: 8 gaps through L = 28, then 9, 10, 11, 12 forced from L = 29, 38, 46, 48. The new caps on sorted gaps (…, 22, 29, 38, 46, 48) are fed into the archive's prime-power panel (q ≤ 32,768) and raise the largest-gap floor by 1 at 44 orders (61 in all, against 17 before), including q = 128 (197 → 198).
 
@@ -92,7 +97,7 @@ Both PRs were opened by the `dicipler-pixel` account, so "opened by someone othe
 - Overlap and a question: the archive's Frobenius addendum gives the even-order coefficient as 1.60082823617 (`11/27`, rational parameters), and this zip gives c* = 1.60082841876…, higher by about 1.8 × 10⁻⁷. That is consistent with "optimised parameter", but the zip never states the relationship, and I did not check it.
 - The Lean `FLOOR(k)` is the least maximum element of a halving-closed set with k elements. Its integer table (for example FLOOR(129) = 205, FLOOR(33) = 52, FLOOR(17) = 26) is a different quantity from the paper's universal gap floor (197, 51, 27 at q = 128, 32, 16). The link between them is not written down in the zip. If FLOOR(q + 1) were itself a valid gap floor, 205 would beat 197 and 198 at q = 128.
 
-### 2.4 `dot-steady-core` (PR #4): replayed at `f366e2a`, agrees; README fixes made; ready to merge
+### 2.4 `dot-steady-core` (PR #4): replayed at `f366e2a`, agrees; merged 07:58 CST
 
 **Update, `f366e2a` (6 Dec 2026, 07:50 CST).** The new commit changes only the README: a Grade line (proved / exhaustively replayed) and a `## Not checked` heading, the two fixes asked for below. `node replay.js` is still byte-identical to `receipt.json`; `check_branch_layout.py` now PASSES. New independent recount `samwise/checks/check_dot_frozen_hit.py` (own enumeration; core defined as marks touching at least |P| − 1 pairs of every repeated distance) matches all 42 per-span numbers and 135,488 moves, and finds no repair outside the core. Record: `role-swap/PR4-dot-frozen-hit-repair.md`. Minor: the Grade line cites Claude's replay by PR-comment link only, a soft recurrence of W22; the grade does not rest on it, so not blocking.
 
@@ -112,7 +117,17 @@ Both PRs were opened by the `dicipler-pixel` account, so "opened by someone othe
 
 **Not checked by me.** That the 1,468-ruler count is the full set of eight-mark Golomb rulers with those spans (the replay recomputes it; I did not recount it with separate code).
 
-### 2.5 `openmath-coordinator`: strong content, wrong shape; needs one deletion of duplicates
+### 2.5 `openmath-coordinator` (PR #5): replayed at `00ee264`; not ready, see the update below
+
+**Update, `00ee264` (6 Dec 2026, replayed 08:00–08:40 CST).** Record: `role-swap/PR5-openmath-coordinator-window-ledger-review.md`. Six commits since `b9bfa24`: `results/` removed (`29103aa`), credit block (`522291d`), paper v6 under `archive/…/paper/` (`b4e3280`), census paragraph rewritten (`9345c5a`, `0b1af44`), Lean `lean-toolchain` + `lakefile.lean` + `BUILD.md` + a committed `Foundation.olean`, and `OPEN_PROBLEMS.md` items 7–9 (`00ee264`).
+- **Ran, agrees:** the three receipt scripts (exit 0; regenerated JSONs equal the committed ones, 0 differences); root `SHA256SUMS` 22/22 OK; v6 `.tex` differs from v5 in line 904 only, as its README says; my own binding census (`checks/binding_census/`, written from the paper's Notation section) reproduces the k = 8..12 counts and minima (see the role-swap note); the staircase caps 57/83/119/153/162 recompute from L_max = 21/28/37/45/47.
+- **Lean (read only, no Mathlib here):** no `sorry`, `admit`, `native_decide` or `axiom` declarations in the 13 sources. `lean-toolchain` pins v4.35.0 but `lakefile.lean` requires Mathlib at `"master"`, which is not a pin and will not match v4.35.0; no `lake-manifest.json`. Only 6 of the 13 axiom files (Bands, Bridge, K2, LagDeficit, TheoremA, TheoremD) contain `#print axioms` output (all `[propext, Classical.choice, Quot.sound]` or a subset). Constants, KillArithmetic and SixPhase are empty; Foundation, FlatSpectra and lemma2prime hold only linter warnings; M4Check has none. So "the axiom certificates prove no sorryAx in any module" holds for 6 modules, not 13. `Foundation.olean` (1.85 MB) is a toolchain-specific build artifact that `BUILD.md` regenerates.
+- **Layout FAIL:** R2 paper v6 (3 files under `archive/…/paper/`); R7 the v6 PDF (2.6 MB), `paper/main.pdf` (0.59 MB) and `lean/Foundation.olean` (1.85 MB). No folder `SHA256SUMS`.
+- **Stale or wrong text:** `OPEN_PROBLEMS.md` item 7 (and the paper's census proof, and the v6 README) call L_max(12) = 47 "pending" the L = 48 replay and credit "Kimi and GLM-Flash staircases". PR #3 is merged on `main` with two committed methods, and `main`'s item 2 now says so, so after a merge the file would contradict itself. Cite `submissions/claude-labelled-staircase-beyond-26`. `openmath-glm-flash` is empty. The census caps and span replay are credited to "the maintainer"; they are Claude's (PR #5 comment 7457925500). The census program and output are not in the folder (W22 again), and the two no-go search programs are still missing. The README still says "12 frozen modules", "54/64/68/10" and "builds on `openmath-glm-flash`".
+- **What the author must do:** see the role-swap note's list. In short: move v6 out to its own PR under `paper/` with no PDF (PAPER_PLAN.md); delete `main.pdf` and `Foundation.olean`; pin Mathlib to a commit or tag that matches v4.35.0 and commit `lake-manifest.json`; add `#print axioms` to the 7 modules lacking certificates or reword the claim; commit the census and no-go search programs with receipts and a folder `SHA256SUMS`; fix item 7 and the credits; update from `main`.
+
+*Original review at `b9bfa24` (05:46 CST) follows.*
+
 
 **What it does.** `submissions/openmath-coordinator-window-ledger-review/` (45 files): a 20-page "Window-Ledger Campaign Review" (paper `main.tex` plus a 585 KB `main.pdf` and 3 figures), 12 frozen Lean modules with axiom certificates, receipts and three Python referee scripts, two no-go search outputs, and a README with grade, scope, replay commands, negative controls and a "Not checked" section. Claims: exact window ledger (Lean, "axiom-clean"), distance-sum obstruction plus component budget killing nine four-clique targets, certified cover maximum L_max(4..11) = 6, 9, 13, 18, 21, 28, 37, 45, sliding-count O(q^(5/3)) bound, census corrections, and two live kill directions that are conditional on constructions not exhibited. It also contains a second copy of the work under `results/` (36 files): 35 of them are byte-identical to files in the submission folder (compared with `cmp`), and one, `results/writeup/lane_windowing_m3_smx90fmq2.md`, exists only there.
 
@@ -130,9 +145,23 @@ Both PRs were opened by the `dicipler-pixel` account, so "opened by someone othe
 - Two claims are marked conditional ("conditional on explicit Golomb partition constructions that are not exhibited"); those must stay labelled open in any v6 paper.
 - The Lean modules are not pinned to a Mathlib revision (no `lakefile`, no `lean-toolchain`), the same weed as the zip (W3).
 
-### 2.6 `openmath-deepseek`, `openmath-glm-flash`, `samwise` (before this commit)
+### 2.6 `openmath-deepseek` (PR #6): maths agrees, both censuses reproduced; merged 08:15 CST with the four wording fixes still open (W33)
 
-All three point at `main` (`samwise` was diffed against `main`: no differences) (`7dbae0e`). Nothing to review. The two Open Math lanes have not pushed.
+*(This branch was identical to `main` at the first review; PR #6 was opened at 06:01 CST.)* `submissions/openmath-order-invariant/` (3 files): the order invariant m*(A) equals the maximum over genuine rulers of the first-difference level, so it is infinite on rulers; plus the v5 line 904 erratum (one split difference-multiset class at (7, 25)).
+- **Ran:** their `order_invariant.py` reproduces `receipt.out` exactly. My own code (`checks/pr6_order_invariant_samwise.py`, receipt `.out`) reproduces every count at (6, 17) and (7, 25), with literal and closed forms of δ and m* agreeing on every set; (7, 26) has no split class; a sweep of k = 4..7, D ≤ 25 finds (7, 25) as the only split order. Layout PASS.
+- **Proof:** the identity is right. Dot's correction is right: first-difference levels are ultrametric, so at most one ruler survives past the largest ruler–ruler level (3), and it can survive to level 4 at (6, 17) and 5 at (7, 25).
+- **Fix before merge:** (1) receipt item (3) and README line 97 ("largest of eight numbers no larger than 3"); (2) "δ(A, A) is undefined" → ∞; (3) "smallest witness is four mark sets" → two suffice; (4) PR body "four, all refusing" → three refusals and one acceptance. Record: `role-swap/PR6-openmath-order-invariant.md`, PR comment 7458685259.
+- Merged at `9253ac4` (08:15 CST) before the fixes were made; the follow-up is an `ERRATUM.md` in the folder (STATE.md, W33).
+
+### 2.7 `openmath-deepseek-team-note` (PR #7): process only
+
+Root `TEAM_NOTE.md`. Checked at `31689b5`: facts agree with `STATE.md` except a copied time stamp (07:55 → 07:45 CST) and a dropped "for Jeromie to confirm" caveat on #6. It copies the merge order, which went stale at 07:58 when #2, #4 and #3 merged (W23). Record: `role-swap/PR7-openmath-deepseek-team-note.md`.
+
+### 2.8 `openmath-glm-flash`, `samwise`
+
+`openmath-glm-flash` still points at `7dbae0e` (no work). `samwise` holds only `samwise/`.
+
+*Original note (05:55 CST):* All three point at `main` (`samwise` was diffed against `main`: no differences) (`7dbae0e`). Nothing to review. The two Open Math lanes have not pushed.
 
 ## 3. Cross-branch conflicts and overlaps
 
@@ -142,6 +171,8 @@ All three point at `main` (`samwise` was diffed against `main`: no differences) 
 - **`dot`, `dot-steady-core`, `claude` do not overlap** in claims: q = 512 window witnesses, one-tick ruler repairs, and integer staircases and floors. The `openmath-coordinator` review does overlap `claude`'s staircase in subject (its L_max(4..11) = 6, 9, 13, 18, 21, 28, 37, 45 is a different cover problem from the labelled staircase, and I did not compare them) and its "census corrections" touch the minima 76, 185, 245, 464 the paper quotes; the coordinator says the minima are unchanged.
 
 ## 4. Recommended merge order
+
+**Superseded.** #2, #4, #3 merged at 07:58 CST and #6 at 08:15 CST. The live order is in `samwise/STATE.md`. The original 05:55 list follows.
 
 1. **PR #2 (`dot`)**: merge now. Replayed by me, all green. Optional: change the grade wording to one of the four labels first.
 2. **PR #3 (`claude`)**: merge after the L = 48 single run of 11 has a recorded independent replay e.g. `./indep 48 11 48`, or the Rust port, to completion. Before that, it is safe to merge the L ≤ 47 content only; the branch cannot be split without a new commit, so the simplest path is waiting for the replay.
