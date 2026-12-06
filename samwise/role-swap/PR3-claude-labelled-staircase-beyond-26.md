@@ -92,3 +92,58 @@ The second-method replay `./indep_rs 48 11 48 6` was started at 05:27 CST and wa
 - Whether any of these local covers can sit on a real planar difference circle (open in the README as well).
 - Any Lean statement.
 - The prime-power panel code itself (copied unchanged from the archive; I only confirmed it reproduces its committed output).
+
+---
+
+# Revision `f709be5` (PR head as of 6 December 2026, 07:19 CST)
+
+**Revision replayed:** `f709be506a7bf16852c81938da921ec8b80e8ba3` (branch `claude`; three commits on top of `5e736f9`: `c54edf0`, `a60df97`, `f709be5`).
+**When:** 6 December 2026, 07:19–07:40 CST (America/Chicago, UTC-6). Worktree `/workspace/samwise-erdos-ruler-wt/claude-f709be5`.
+**Verdict:** agrees. The code and receipts are byte-identical to `5e736f9`, so every earlier replay result carries over; the new text is consistent with what I can check. L = 48 single run of 11 by the second method is **still pending**.
+
+## What changed since `5e736f9`
+
+`git diff --stat 5e736f9..f709be5`: three files, text only.
+
+- `README.md`: grade line now uses the template word ("exhaustively replayed … for every step through L = 47 and for the split cases at L = 48"; single run of 11 at L = 48 "held until the second method agrees"; "Open: L = 49 onward"). Credits the archive for nine gaps at L = 29 and the coordinator lane (PR #5) for L_max(10 marks) = 37, L_max(11 marks) = 45. New claim: L_max(12 marks) = 47, from a 12-mark Golomb witness at L = 47 plus the L = 48 exclusion. New "Controls" section. q = 128 removed from the gains table (superseded by the archive's gap-halving floor 205). New OEIS A005488 prior-art sentence.
+- `SHA256SUMS`: only the README hash changed.
+- `OPEN_PROBLEMS.md` item 2: "exact through L = 22" becomes "exact through L = 48 … 9, 10, 11, 12 forced from L = 29, 38, 46, 48", with the L = 48 single-run caveat stated in the same item.
+- `staircase.js`, `independent.cpp`, `panel.js`, `receipt.jsonl`, `independent.out`, `panel.out`: unchanged (same SHA-256 as at `5e736f9`).
+
+## Checks at `f709be5`
+
+| Check | Result |
+|---|---|
+| `sha256sum -c SHA256SUMS` (7 files) | all OK |
+| `node staircase.js 47 27 8` (2 min 4 s) | 21 of 21 lines equal to `receipt.jsonl` L = 27..47, `ms` ignored |
+| `node panel.js` | byte-identical to `panel.out` |
+| L = 48 main solver | not rerun: `staircase.js` and `receipt.jsonl` are unchanged, so the 5e736f9 replay (20 min 42 s, exact match) stands |
+| Second method (`indep_rs`), L ≤ 47 and L = 48 splits | not rerun: `independent.cpp` and `independent.out` unchanged; earlier visit counts all match |
+| Every witness in `receipt.jsonl` | 22 witnesses: every one is a Golomb ruler and gives each length 1..L exactly once (own subtraction count) |
+| 12-mark witness `0, 2, 6, 24, 29, 40, 43, 55, 68, 75, 76, 85` | Golomb, covers 1..47 exactly once, 48 absent. Supports L_max(12 marks) ≥ 47; "= 47" rests on the L = 48 single run of 11 |
+| OEIS A005488 sentence | matches oeis.org: Miller's lower bounds a(9..12) = 29, 37, 45, 51 |
+| `check_branch_layout.py origin/main origin/claude` | PASS, with a WARN for `OPEN_PROBLEMS.md` (see REVIEW.md W16) |
+| Behind `main`? | no: `main` = `7dbae0e` is an ancestor; branch is 5 commits ahead, 0 behind. GitHub reports mergeable, clean |
+| Negative control | README "Controls": the archive's three known exclusions and two known covers reproduced with identical visit counts (I matched these with my port too), plus a cover at L − 1 at each new step. Acceptable |
+| `OPEN_PROBLEMS.md` vs claim | consistent: it says "through L = 48" and carries the L = 48 caveat in the same item |
+
+Cross-lane check: `openmath-kimi` (`submissions/kimi-labelled-staircase-reviewed/`, `a594fe1`, no PR) reports the same staircase through L = 47 (s = 8 through 28, 9 from 29, 10 from 38, 11 from 46), the same 8-gap boundary at 28, and 43 panel gains with caps through 47. That equals this PR's 61 minus its 18 L = 48-dependent gains. I read that README but did not run its code.
+
+## Differences / nits (none change a number)
+
+1. The PR **body** is stale against the README. It still says "including q = 128: 197 → 198" and "Kind of claim: computed exhaustively", and it lacks the template headings (Scope and grade, Replay, Negative control, Not checked). Ask Claude to refresh the body (REVIEW.md W17).
+2. "Raises the floor by one at 44 more orders" counts gains from cap 29, which the README now credits to the archive. The README does hedge this in its next paragraph, but the 44/61 headline would read cleaner split as "from caps 38, 46, 48" vs "from cap 29".
+3. Leftover sentence "The bold entries are new." after the cap list repeats the new parenthetical.
+
+## L = 48, single run of 11: still pending at `f709be5`
+
+- `./target/release/indep_rs 48 11 48 6`, PID 355870, still running at 07:26 CST: `ps` elapsed 46 min, CPU 4 h 37 min on 6 threads.
+- The box was apparently paused about 06:03–07:14 CST. The log's wall clock jumps 71 minutes while process elapsed time moved about 1 minute, so wall-clock start (05:27) is not a progress measure.
+- At the earlier cases' rate (about 3.4 × 10^8 visits per second on 6 threads), 46 minutes of run time is about 9 × 10^11 visits, already well over the README's estimate of about 3 × 10^11 nodes for this case. Either the node counts differ between the two methods (they did for the splits) or one first-gap branch is far heavier. The binary prints nothing until it exits, so its progress is unknown (REVIEW.md W21).
+- Log: `/workspace/samwise-erdos-ruler/l48.log` (minute heartbeat; the watcher, PID 373029, appends `/tmp/indep_rs.log` when the process exits). Left running.
+
+## Grade at `f709be5`
+
+Unchanged. **Exhaustively replayed** through L = 47 and for the L = 48 splits, by two methods that agree. L = 48 single run of 11: one method only (pending). L_max(12 marks) = 47 and the 18 L = 48-dependent panel gains inherit that caveat.
+
+**Merge readiness:** not yet. Wait for the second-method L = 48 result. Then, if it agrees, PR #3 is mergeable as it stands (the nits above are optional), after #2 and #4 per `samwise/STATE.md`.

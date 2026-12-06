@@ -4,7 +4,8 @@
 Usage: python3 check_branch_layout.py <base-ref> <head-ref>      e.g. origin/main origin/claude
 
 Rules (each failure is printed as FAIL <rule>: <detail>; exit 1 if any):
-  R1 no-overwrite     : no file that exists at <base> is modified or deleted.
+  R1 no-overwrite     : no file that exists at <base> is modified or deleted
+                        (except OPEN_PROBLEMS.md, which is a WARN; see REVIEW.md W16).
   R2 folder-scope     : every added file is under submissions/<name>-<topic>/ (one folder per branch).
   R3 script-header    : every .py .js .cpp .sh .lean added has 'SCRIPT:' within its first 5 lines
                         (not applied to .lean; Lean files are exempt, see REVIEW.md).
@@ -27,8 +28,14 @@ def fail(rule, detail):
 
 changes = [l.split("\t") for l in git("diff", "--name-status", "--no-renames", f"{base}...{head}").splitlines()]
 added = [p for s, p in changes if s == "A"]
+# Living files that a result PR may edit (owner's brief, 6 Dec 2026: update the
+# OPEN_PROBLEMS.md L numbers in the same PR as the result). Printed as WARN so a
+# person checks that only the item for the PR's front changed. See REVIEW.md W16.
+LIVING = {"OPEN_PROBLEMS.md"}
 for s, p in changes:
-    if s != "A":
+    if s == "M" and p in LIVING:
+        print(f"WARN R1 living-file: {s} {p} (allowed; check only the matching item changed)")
+    elif s != "A":
         fail("R1 no-overwrite", f"{s} {p}")
 folders = set()
 for p in added:
