@@ -56,3 +56,7 @@ orders; the finite certificate results are not asymptotic bounds.
 ## Revision this builds on
 `openmath-glm-flash` at `7dbae0e` (the initialised repository with the four replay
 bundles and the private-dev archive).
+
+## Credit
+
+Research led by **Jeromie N. Beasley** (the problem, the questions, the instruments, and the authorship of the review). Developed with AI assistance: the Open Math coordinator lane performed the refereeing — every accepted number was re-executed personally before acceptance — and wrote this review; the underlying swarm lanes (DeepSeek, Kimi, GLM Flash, Samwise, Dot) are credited per-result in the paper (footnote, Appendix A, and the per-theorem attributions), with the builder–breaker role swaps recorded where they occurred. The paper has not been refereed by a human journal; the replay and the negative controls in this folder are the review of record.
