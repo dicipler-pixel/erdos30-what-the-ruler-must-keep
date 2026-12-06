@@ -644,9 +644,18 @@ the true counts are \textbf{54/64/68} for $k=8,9,10$ and \textbf{10} at $k=11$, 
 binding spans reaching 86 ($k=10$) and 90 ($k=11$, four sets \emph{at} the earlier box
 edge).  \textbf{The minima are unchanged} through every widening, so the survivor
 margin $\rho\ge2.0733$ on binding data stands at $k\le11$.  The $k=12$ extension
-(18 sets, min $\rho=4743/2048=2.3159$ at span 92) is boxed at span $\le100$ and is
-subject to the same widening before its floor is trusted --- the $k=10/11$ pattern puts
-binding sets near the top of the admissible range.  Also corrected: $\abar$ is not
+(18 sets, min $\rho=4743/2048=2.3159$ at span 92) has now been widened to the full
+arithmetic range (spans 101--252, exhaustive): it finds \textbf{42 further binding
+sets} (spans 106--153), every one re-verified Sidon and binding, and \textbf{none
+with $\rho$ below the margin} --- the minimum over the widened population is
+$\rho=3.5435$, and the minimum over the complete $k\le12$ binding census remains the
+$k=9$ value $2.0733$.  The same completion was run for $k=9,10,11$ (spans to
+126/165/215): the $k=9$ and $k=10$ boxes find \emph{zero} further sets (the recorded
+max binding spans 83 and 86 were real, not truncation artifacts), while the $k=11$ box
+finds the population the first widening missed (20 sets at span 91 alone; 100 distinct
+sets across $k=9..12$ in total, every one re-verified).  \textbf{The margin
+$\rho\ge2.0733$ therefore survives the complete, cap-free binding census at
+$k\le12$.}  Also corrected: $\abar$ is not
 $\approx1$ at the prize window --- $\abar=ku/T\approx1.06\sqrt k$ ranges over
 $[2.07,2.54]$ at $k=8$ up to $[13.45,38.37]$ at $k=1000$ --- and ``the binding regime is
 empty above $k=194$'' is a corpus fact about span-optimal rulers, not a Sidon bound.

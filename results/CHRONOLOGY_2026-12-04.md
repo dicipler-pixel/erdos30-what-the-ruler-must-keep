@@ -190,3 +190,14 @@ the paper), `results/sage_dt/gate*_*.py`, top-level `results/figures/*`
 (`writeup/figures/` — the paper's figures — are committed), `dt_paper.pdf`,
 `sharp_rows.json`, `euler_gap_*`. Nothing was ever pushed; the loss never touched
 the committed branch.
+
+## The widened-box census completed (6 December)
+
+The four-way parallel sweep finished: the complete, cap-free binding census at
+k = 9..12 (spans to the arithmetic limits 126/165/215/252). **100 distinct binding
+sets**, every one re-verified Sidon and binding; **0 below the margin ρ = 2.0733,
+0 below 1**. Minimum over the widened population: ρ = 3.5435 (k = 12, span 110).
+The k = 9 and k = 10 boxes found zero further sets — the recorded maxima (83, 86)
+were real. The k = 11 and k = 12 censuses were genuinely truncated and are now
+complete (populations through spans 215 and 153). **The margin stands at k ≤ 12**;
+the paper's census caveat is resolved and the rebuilt PDF is pushed to the PR branch.
