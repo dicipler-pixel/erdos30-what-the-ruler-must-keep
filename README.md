@@ -1,6 +1,6 @@
 # Erdős #30 · What the Ruler Must Keep
 
-**Research led by Jeromie N. Beasley.** Exact checks, counterexamples, and replayable experiments on Sidon sets and Golomb rulers. Developed with AI assistance; archival and independent-review credits are recorded with the work. No solution or prize claim is made here.
+**Research led by Jeromie Beasley.** Exact checks, counterexamples, and replayable experiments on Sidon sets and Golomb rulers. Developed with AI assistance; archival and independent-review credits are recorded with the work. No solution or prize claim is made here.
 
 Erdős #30 asks whether the largest Sidon subset of an interval of length N has size √N plus an error that is smaller than every positive power of N (in the Oε(Nε) sense). A finite certificate is not an asymptotic bound. This repository keeps **linear rulers** and **cyclic planar difference sets** separate.
 
