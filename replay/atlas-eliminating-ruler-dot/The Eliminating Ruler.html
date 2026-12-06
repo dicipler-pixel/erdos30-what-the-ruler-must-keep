@@ -1,0 +1,144 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Eliminating Ruler · Compound Sieve</title>
+<style>
+:root{color-scheme:dark;--bg:#080d16;--slate:#a7b8ca;--text:#eef3f7;--gold:#f2cb85;--aqua:#6fe0d8;--pink:#fe8496;--line:#26384b}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 25% -20%,#233849 0%,#0a111d 43%,var(--bg) 85%);color:var(--text);font:14px system-ui,sans-serif}
+main{max-width:1400px;padding:24px 32px 36px;margin:auto}header{display:grid;grid-template-columns:1fr auto;align-items:end;gap:15px;border-bottom:1px solid var(--line);padding:0 0 20px}
+.eyebrow{color:var(--gold);letter-spacing:.23em;font-size:11px;font-weight:750;text-transform:uppercase}h1{font:clamp(32px,5.8vw,72px)/.98 Georgia,serif;letter-spacing:-.06em;margin:12px 0 9px}
+header p{margin:0;color:var(--slate);max-width:50ch} .tabs,.controls{display:flex;gap:7px;flex-wrap:wrap}button,select,label.pill{padding:8px 11px;border:1px solid var(--line);background:#0f1b28;color:var(--text);border-radius:6px;font:inherit;cursor:pointer}
+button:hover,button:focus-visible,select:focus-visible{border-color:var(--aqua)}button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#29271f}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(330px,1fr);gap:16px;margin-top:16px}section{background:#0b1320;border:1px solid var(--line);border-radius:10px;min-width:0}.well{padding:14px}.controlstrip{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:7px}
+canvas{display:block;width:100%;height:clamp(305px,44vw,560px);background:radial-gradient(ellipse at 50% 42%,#142535,#080e17 80%);border:1px solid #1c2c3c;border-radius:8px;margin:12px 0}
+.fixture{font:13px/1.5 ui-monospace,monospace;color:#d4e0e7;min-height:64px;padding:3px 0 10px}.fixture strong{color:var(--gold)}.marks{display:block;color:var(--slate);white-space:normal;overflow-wrap:anywhere;font-size:11px;margin-top:6px}
+h2{font:25px Georgia,serif;margin:0 0 3px}.count{font:28px Georgia,serif;color:var(--aqua)}.dim{color:var(--slate);line-height:1.45}#stack{display:grid;gap:5px;margin:14px 0}
+.gate{display:grid;grid-template-columns:auto 33px minmax(0,1fr) auto;gap:6px;align-items:center;border:1px solid #233446;border-radius:6px;background:#101b28}
+.gate .pick{background:none;border:0;text-align:left;padding:8px 4px;min-width:0;line-height:1.2}.gate.current{border-color:var(--aqua)}.gate input{margin-left:8px;accent-color:var(--aqua)}.gate output{font:12px ui-monospace,monospace;color:var(--gold);padding:0 8px 0 1px}.gate .tag{font-size:10px;color:var(--slate)}.gate small{display:block;color:var(--slate);font-size:10px;margin-top:2px}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--slate);font-size:12px}.legend b{color:var(--aqua)}.legend i{color:var(--pink);font-style:normal;font-weight:bold}
+details{margin-top:15px;color:var(--slate);font-size:12px}summary{cursor:pointer;color:var(--text)} footer{margin-top:16px;color:var(--slate);font-size:12px} a{color:var(--aqua)}
+@media(max-width:840px){main{padding:16px}.layout,header{grid-template-columns:1fr}.grid{grid-template-columns:1fr}canvas{height:360px}}
+</style>
+<main>
+<header><div><div class="eyebrow">Erdős #30 · Exact supplier instrument</div><h1>The Eliminating Ruler</h1><p>One candidate. Stacked eyes. Every rejection keeps its two suppliers.</p></div><div class="tabs"><button id="wheel">Cyclic wheel · q = 64</button><button id="linear">Linear ruler · 8 marks</button></div></header>
+<div class="layout">
+<section class="well"><div class="controlstrip"><div class="controls"><button id="run">Play sieve</button><button id="step">Next eye</button><select id="samples" aria-label="Choose a raw candidate"></select></div><label class="pill"><input id="boundary" type="checkbox"> Include boundary</label></div>
+<canvas id="field" aria-label="Animated ruler with two distance suppliers drawn over the marks"></canvas><div class="fixture" id="signal"></div><div class="legend"><span><b>●</b> exact mark</span><span><i>━━</i> highlighted suppliers</span><span>Layer numbers match the switches</span></div></section>
+<section class="well"><div class="eyebrow">Live intersection</div><h2>Survivor ledger</h2><span class="count" id="number" aria-live="polite"></span><div class="dim" id="domain"></div><div id="stack"></div><div class="controls"><button id="preset">Small certificate</button><button id="audit">All eyes</button><button id="clear">Clear</button></div><hr><div class="dim" id="delta"></div></section>
+</div>
+<details><summary>What is proof here?</summary><p>Exact finite counts come from replayed histograms of failed eyes. The animated rows are views of the same raw marks, not new measurements. Change the active eyes and the counts recompute as an intersection, without double-counting. A wheel must be centered and closed under doubling before these wheel counts apply. The linear ruler uses no multiplier assumption. The attached mixer prompted the stacked design; its prime filters and assets are not reused.</p></details>
+<footer>Erdős #30 research instrument · Figures from the centered q = 64 census and exhaustive eight-mark ruler census · Neither settles the unrestricted Erdős problem.</footer>
+</main>
+<script>
+'use strict';
+const DATA={"wheel":{"preset":5,"below":"q = 64 · 65 marks · centered orbit candidates with largest gap < 185","inc":"q = 64 · centered orbit candidates with largest gap ≤ 185","eyes":["Repeated neighboring gap","Repeated two-gap span","One gap collides with two","Full supplier at 71","Full supplier at 135","Full suppliers at 1, 3, 5","Six-mark window below 17","Full directed-difference verifier"],"rows":[[0,133,2],[0,135,2912],[0,140,2],[0,141,4],[0,142,10],[0,143,4264],[0,150,6],[0,151,4344],[0,157,6],[0,158,8],[0,159,6836],[0,163,2],[0,165,12],[0,167,80686],[0,171,2],[0,173,20],[0,174,16],[0,175,129968],[0,181,26],[0,182,20],[0,183,126614],[0,187,2],[0,189,24],[0,190,12],[0,191,216656],[0,231,56],[0,239,102],[0,245,2],[0,247,86],[0,255,118],[1,0,2],[1,133,2],[1,135,210],[1,143,282],[1,150,2],[1,151,324],[1,158,4],[1,159,444],[1,167,3732],[1,174,2],[1,175,5496],[1,181,2],[1,182,4],[1,183,5682],[1,189,4],[1,190,2],[1,191,8526],[1,231,2],[1,239,4],[1,247,6],[1,255,8]],"fixtures":[{"name":"Cross-layer miss · neighboring gaps distinct","a":[47,57,69,94,114,138,188,228,255,263,276,376,456,510,526,552,553,673,731,752,912,1013,1020,1052,1104,1106,1223,1346,1387,1462,1504,1569,1687,1824,1855,2026,2040,2104,2109,2115,2208,2212,2357,2417,2446,2587,2692,2774,2865,2924,3008,3135,3138,3259,3289,3374,3513,3648,3710,3725,3837,3943,3999,4052,4080],"failed":140},{"name":"The six-candidate residue · cross eye passes","a":[1,2,4,8,16,32,64,128,256,281,335,467,512,562,627,635,670,761,855,919,934,1024,1124,1157,1197,1199,1254,1270,1340,1387,1522,1705,1710,1838,1868,1927,2048,2081,2221,2248,2314,2394,2398,2461,2508,2540,2659,2679,2680,2774,2933,3044,3121,3191,3311,3410,3420,3547,3641,3676,3736,3854,3901,4031,4096],"failed":163},{"name":"Verified boundary witness · G = 185","a":[27,54,108,216,371,432,617,627,651,742,775,851,855,864,1047,1133,1197,1203,1234,1253,1254,1302,1341,1387,1484,1505,1550,1702,1710,1717,1728,1775,1859,2039,2094,2266,2389,2394,2406,2468,2506,2508,2604,2647,2679,2682,2707,2751,2774,2833,2939,2968,3010,3100,3275,3404,3420,3434,3456,3497,3550,3718,3829,3995,4078],"failed":0}]},"linear":{"preset":143,"below":"Linear · 8 marks, first at 0 · diameter ≤ 33","inc":"Linear · 8 marks, first at 0 · diameter ≤ 34","eyes":["Repeated neighboring gap","Repeated two-gap span","One gap collides with two","Distance touching an end collides","Six-mark window below 17","Balanced seam · full certificate","Full pair-distance verifier","Repeated distance 15"],"rows":[[0,97,760],[0,98,20],[0,99,4956],[0,100,246],[0,101,2856],[0,102,130],[0,103,4450],[0,104,132],[0,105,62500],[0,106,2422],[0,107,437443],[0,108,23150],[0,109,536408],[0,110,35912],[0,111,1005782],[0,113,42],[0,115,2024],[0,116,20],[0,117,420],[0,118,12],[0,119,2398],[0,121,12074],[0,122,44],[0,123,219795],[0,124,3690],[0,125,249604],[0,126,5894],[0,127,696383],[0,224,4],[0,225,66],[0,226,4],[0,227,1286],[0,228,70],[0,229,434],[0,230,24],[0,231,1144],[0,232,66],[0,233,16652],[0,234,768],[0,235,128129],[0,236,6954],[0,237,140682],[0,238,10594],[0,239,294868],[0,241,4],[0,243,100],[0,244,2],[0,245,36],[0,247,124],[0,249,6094],[0,250,16],[0,251,67892],[0,252,1986],[0,253,81584],[0,254,3600],[0,255,199298],[1,0,2],[1,96,6],[1,97,592],[1,98,26],[1,99,2622],[1,100,282],[1,101,1680],[1,102,100],[1,103,1800],[1,104,274],[1,105,33542],[1,106,2058],[1,107,145516],[1,108,16544],[1,109,191220],[1,110,20644],[1,111,288903],[1,113,16],[1,115,764],[1,116,18],[1,117,206],[1,118,6],[1,119,698],[1,121,3628],[1,122,58],[1,123,37072],[1,124,1542],[1,125,44268],[1,126,2000],[1,127,80796],[1,224,4],[1,225,24],[1,226,8],[1,227,348],[1,228,20],[1,229,148],[1,230,12],[1,231,252],[1,232,136],[1,233,8880],[1,234,622],[1,235,42639],[1,236,4654],[1,237,49712],[1,238,5104],[1,239,83170],[1,241,6],[1,243,14],[1,245,10],[1,247,16],[1,249,1218],[1,250,6],[1,251,7382],[1,252,526],[1,253,9922],[1,254,788],[1,255,15064]],"fixtures":[{"name":"Final linear blocker · span 33","a":[0,1,4,11,16,25,31,33],"failed":224},{"name":"Verified linear optimum · span 34","a":[0,1,4,9,15,22,32,34],"failed":0}]}};
+const $=s=>document.getElementById(s);
+const colors=['#f2cb85','#ae98f5','#72e6d9','#ff8997','#83aaf2','#f8b879','#a8dfaa','#e7a7d1'];
+let mode='wheel',mask=5,focus=2,sample=0,timer=0,phase=0,report,animation=0;
+const fmt=n=>n.toLocaleString('en-US');
+const field=$('field'),cx=field.getContext('2d');
+function hits(rows,b,m){return rows.reduce((s,[band,f,n])=>s+((band===0||b)&&!(f&m)?n:0),0);}
+function exact(a,mod){
+ const map=new Map();
+ for(let i=0;i<a.length;i++)for(let j=0;j<a.length;j++){
+  if(i===j||(!mod&&i>j))continue;
+  const d=(a[j]-a[i]+(mod||0))%(mod||1e9);
+  if(!map.has(d))map.set(d,[]);
+  map.get(d).push({i,j,d,h:(j-i+a.length)%a.length});
+ }
+ return map;
+}
+function read(f,i,m){
+ const a=f.a,mod=m==='wheel'?4161:0,k=a.length,all=exact(a,mod);
+ const arc=(j,h)=>{const z=(j+h)%k;return {i:j,j:z,d:(a[z]-a[j]+(mod||0))%(mod||1e9),h};};
+ const spans=h=>Array.from({length:mod?k:k-h},(_,j)=>arc(j,h));
+ const one=spans(1),two=spans(2);
+ const inside=(left,right,same)=>{for(let j=0;j<left.length;j++)for(let z=same?j+1:0;z<right.length;z++)if(left[j].d===right[z].d)return [left[j],right[z]];return [];};
+ const out=(arcs,note)=>({arcs,note});
+ if(i<3){
+  const arcs=i===0?inside(one,one,true):i===1?inside(two,two,true):inside(one,two,false);
+  return out(arcs,arcs.length?'Two suppliers for distance '+arcs[0].d+'.':'No collision of this type.');
+ }
+ const isWindow=m==='wheel'?i===6:i===4;
+ if(isWindow){const v=spans(5).find(x=>x.d<17);return out(v?[v]:[],v?'Six consecutive marks fit in '+v.d+' ticks; they need at least 17.':'No six-mark block falls below 17.');}
+ if((m==='wheel'&&i>=3&&i<=5)||(m==='linear'&&i===7)){
+  const ds=m==='wheel'?[[71],[135],[1,3,5]][i-3]:[15];
+  for(const d of ds){const L=all.get(d)||[];if(m==='wheel'?L.length!==1:L.length>1)return out(L.slice(0,2),'Distance '+d+' has '+L.length+' suppliers; '+(mod?'expected exactly one.':'at most one is allowed.'));}
+  return out([],ds.map(d=>d+' has '+(all.get(d)||[]).length).join(' · ')+' suppliers. Pass.');
+ }
+ for(const [d,list] of all)if(list.length>1){
+  const special=m==='linear'&&i===3?list.find(x=>x.i===0||x.j===k-1):m==='linear'&&i===5?list.find(x=>(x.i<4)===(x.j<4)):list[0];
+  if(special){const other=list.find(x=>x!==special);return out([special,other],'Two suppliers for distance '+d+'.');}
+ }
+ return out([],'No repeated supplier detected by this eye.');
+}
+function stop(){clearInterval(timer);timer=0;$('run').textContent='Play sieve';}
+function choose(m){
+ stop();mode=m;focus=m==='wheel'?2:7;sample=0;mask=DATA[m].preset;$('boundary').checked=false;
+ $('samples').innerHTML='';DATA[m].fixtures.forEach((x,i)=>$('samples').add(new Option(x.name,i)));
+ update();
+}
+function update(){
+ const d=DATA[mode],f=d.fixtures[sample],b=$('boundary').checked,n=hits(d.rows,b,mask),starting=hits(d.rows,b,0);
+ $('wheel').setAttribute('aria-pressed',mode==='wheel');$('linear').setAttribute('aria-pressed',mode==='linear');
+ $('number').textContent=fmt(n)+' / '+fmt(starting);
+ $('domain').textContent=b?d.inc:d.below;
+ const st=$('stack');st.textContent='';let seen=0;
+ d.eyes.forEach((title,i)=>{
+  const bit=1<<i,on=Boolean(mask&bit),prev=hits(d.rows,b,seen);
+  if(on)seen|=bit;
+  const next=hits(d.rows,b,seen);
+  const row=document.createElement('div');row.className='gate'+(focus===i?' current':'');
+  const chk=document.createElement('input');chk.type='checkbox';chk.checked=on;chk.setAttribute('aria-label','Enable '+title);
+  chk.onchange=()=>{mask^=bit;focus=i;update();};
+  const id=document.createElement('span');id.className='tag';id.textContent='E'+(i+1);id.style.color=colors[i];
+  const pick=document.createElement('button');pick.className='pick';pick.textContent=title;pick.onclick=()=>{focus=i;phase=0;update();};
+  const sub=document.createElement('small');sub.textContent=on?'removes '+fmt(prev-next)+' on this stack':'off · '+fmt(starting-hits(d.rows,b,bit))+' rejected alone';pick.append(sub);
+  const val=document.createElement('output');val.textContent=on?fmt(next):'·';
+  row.append(chk,id,pick,val);st.append(row);
+ });
+ const alone=hits(d.rows,b,1<<focus),without=hits(d.rows,b,mask&~(1<<focus));
+ $('delta').textContent=d.eyes[focus]+' leaves '+fmt(alone)+' by itself. '+(mask&(1<<focus)?'Lift this sheet and '+fmt(without-n)+' candidates return to the current intersection.':'The sheet is off; enable it to measure its contribution.');
+ const r=read(f,focus,mode);report={r,f};
+ const supplier=r.arcs.map(x=>f.a[x.i]+(x.h===2?' → '+f.a[(x.i+1)%f.a.length]:'')+' → '+f.a[x.j]+' (span '+x.d+')').join('   |   ');
+ const s=$('signal');s.textContent='';
+ const h=document.createElement('strong');h.textContent='E'+(focus+1)+' · '+r.note;s.append(h);
+ if(supplier){const p=document.createElement('div');p.textContent=supplier;s.append(p);}
+ const a=document.createElement('span');a.className='marks';a.textContent='Raw marks · '+f.a.join(' · ');s.append(a);
+}
+function draw(t){
+ animation=requestAnimationFrame(draw);if(!report)return;
+ const {r,f}=report,d=DATA[mode],box=field.getBoundingClientRect(),DPR=Math.min(2,devicePixelRatio||1),w=box.width,h=box.height;
+ if(field.width!==Math.round(w*DPR)||field.height!==Math.round(h*DPR)){field.width=Math.round(w*DPR);field.height=Math.round(h*DPR);}
+ cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,w,h);
+ const mod=mode==='wheel'?4161:34,ring=mode==='wheel',k=f.a.length;
+ const rX=Math.min(w*.32,290),rY=Math.min(h*.115,71),rot=-.7+.022*Math.sin(t*.00038);
+ function pt(x,y){const angle=x/mod*Math.PI*2+rot;return ring?[w*.52+rX*Math.sin(angle),y+rY*Math.cos(angle)]:[w*.12+w*.76*x/mod,y+12*(x/mod-.5)];}
+ function stroke(path,col,alpha,width){
+  cx.save();cx.globalAlpha=alpha;cx.strokeStyle=col;cx.lineWidth=width;cx.lineJoin='round';cx.lineCap='round';cx.beginPath();
+  path.forEach(([x,y],j)=>j?cx.lineTo(x,y):cx.moveTo(x,y));cx.stroke();cx.restore();
+ }
+ const start=h*.19,pitch=h*.073,frame=(t*.0014)%1;
+ for(let i=d.eyes.length-1;i>=0;i--){
+  const y=start+i*pitch,on=mask&(1<<i),sel=i===focus;
+  stroke(Array.from({length:100},(_,j)=>pt(mod*j/99,y)),colors[i],sel?.87:on?.46:.11,sel?1.8:1);
+  const q=pt(0,y);cx.fillStyle=colors[i];cx.globalAlpha=sel?1:on?.74:.3;cx.font='12px system-ui';cx.fillText('E'+(i+1),w*.05,y+4);cx.globalAlpha=1;
+ }
+ const y=start+focus*pitch;
+ f.a.forEach((a,i)=>{const p=pt(a,y);cx.beginPath();cx.arc(p[0],p[1],ring?2.35:4.4,0,Math.PI*2);cx.fillStyle='#72ded8';cx.fill();});
+ r.arcs.forEach((a,j)=>{
+  const col=j?'#f5cf85':'#ff829b',z=y-11-14*j; const f0=f.a[a.i],d0=a.d;
+  const P=pt(f0,y),Q=pt(f0+d0,y);
+  stroke([P,pt(f0,z)],col,.9,1.5);stroke([Q,pt(f0+d0,z)],col,.9,1.5);
+  stroke(Array.from({length:33},(_,i)=>pt(f0+d0*i/32,z)),col,1,4);
+  const head=pt(f0+d0*frame,z);cx.beginPath();cx.arc(...head,4.5,0,Math.PI*2);cx.fillStyle=col;cx.fill();
+ });
+ cx.fillStyle='#e4edf5';cx.font='13px system-ui';cx.fillText(f.name,w*.05,h*.9);const failed=d.fixtures[sample].failed??0;const status=(failed&(1<<focus))?(mask&(1<<focus)?'✕ Caught by this eye':'✕ Would be caught (eye off)'):'✓ Passes this eye';cx.fillStyle=(failed&(1<<focus))?'#ff8997':'#6fe0d8';cx.fillText(status,w*.05,h*.06);
+ if(r.arcs.length){cx.fillStyle='#f2cb85';cx.font='12px ui-monospace';cx.fillText(r.arcs.map(x=>x.d).join(' = ')+' ticks',w*.05,h*.95);}
+}
+$('wheel').onclick=()=>choose('wheel');$('linear').onclick=()=>choose('linear');
+$('boundary').onchange=update;$('samples').onchange=()=>{sample=+$('samples').value;update();};
+$('preset').onclick=()=>{mask=DATA[mode].preset;update();};$('audit').onclick=()=>{mask=255;update();};$('clear').onclick=()=>{mask=0;update();};
+$('step').onclick=()=>{focus=(focus+1)%8;update();};
+$('run').onclick=()=>{if(timer){stop();return;}focus=-1;$('run').textContent='Pause sieve';const move=()=>{if(focus===7){stop();return;}focus++;update();};move();timer=setInterval(move,1150);};
+window.sieve={state:()=>({mode,mask,focus,sample,remaining:hits(DATA[mode].rows,$('boundary').checked,mask),proof:report?.r}),data:DATA};
+choose('wheel');draw(0);
+</script></html>
