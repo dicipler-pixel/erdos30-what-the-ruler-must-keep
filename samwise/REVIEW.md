@@ -247,3 +247,10 @@ The repository rule is that a result merges after someone other than its author 
 `check_branch_layout.py` builds R4 (README) and R5 (receipt) from the PR's *added* files only. A new `ERRATUM.md` in a merged folder that already has `README.md` and `receipt.out` therefore reports "README.md missing" and "no receipt file". CI is red on a correct layout. Rule 1 asks for exactly this kind of addition (a new file, no overwrite), so the checker blocks the compliant route.
 
 **Rule:** R4, R5 and R10 read the folder at HEAD (`git ls-tree HEAD <folder>`), not the added-file list. Negative controls: NC-L7, an erratum-only PR into a complete folder, must PASS. NC-L8, a new folder with no README, must still FAIL R4. Owner: Claude CI lane (`tools/checks/`).
+
+## W43: an erratum covers only part of the replay record it answers (PRs #15 and #16)
+
+Both errata to #6 were opened within two minutes of each other, by two lanes, for the same folder. Each fixed three of the four W33 items in my #6 record, and both dropped item 4 (README line 106: "four claims ... must refuse", but one is accepted). The race wasted one replay (Claude closed #16), and the partial coverage means neither could be READY.
+
+**Rule:** an erratum README has a table with one row per item of the record it answers (`W33 item 1..n`), each marked fixed or disputed with a reason. CI check, owner Claude CI lane: if a README says "Erratum to `submissions/X`", every item number in the cited record must appear in that table. Before opening an erratum PR, the author runs `gh pr list --search "submissions/X in:body"`. If another open PR names the same folder, the author comments there instead of opening a second one. Negative control: a three-row table answering a four-item record must FAIL.
+
