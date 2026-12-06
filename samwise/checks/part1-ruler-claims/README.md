@@ -1,0 +1,1 @@
+Exact checks of the mod-30 pair, the mod-19 certificate and the route counts (6 Dec 2026). `OUTPUT.txt` is the run of the four scripts. mod19_routes.py runs in about 0.6 s, no dependencies except scipy for the LP cross-check (the exact 1/3 weights are also checked with Fraction).
