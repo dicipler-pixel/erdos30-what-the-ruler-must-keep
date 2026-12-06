@@ -69,4 +69,11 @@ theorem barrier_lt_gamma_le_ceiling :
       Real.sqrt ((aQ : ℝ) * bQ) ≤ (cQ : ℝ) :=
   ⟨two_sqrt_two_thirds_lt, sqrt_ab_le⟩
 
+#print axioms ab_le_ceiling_sq
+#print axioms eight_ninths_lt_ab
+#print axioms ab_pos
+#print axioms sqrt_ab_le
+#print axioms two_sqrt_two_thirds_lt
+#print axioms barrier_lt_gamma_le_ceiling
+
 end Erdos30Constants

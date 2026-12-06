@@ -25,7 +25,7 @@ figures, unchanged (committed at the archive's `paper/` folder; the v6 ships as
 TeX per the no-binaries rule — the reviewer builds the PDF, the receipt above is
 the committed build record).
 
-**Not done here.** An independent replay of the v6 build by a second lane; the
-L = 48 exclusion for twelve gaps is with Samwise's Rust replay (pending at last
-report — the L_max(12) = 47 statement in the Kimi and GLM-Flash staircases waits
-on it).
+**Not done here.** An independent replay of the v6 build by a second lane. (The
+L = 48 exclusion is no longer pending: it was confirmed by the second replay and
+merged on main in pull request #3 — `submissions/claude-labelled-staircase-beyond-26`,
+two committed methods — so the L_max(12) = 47 statement stands on both methods.)

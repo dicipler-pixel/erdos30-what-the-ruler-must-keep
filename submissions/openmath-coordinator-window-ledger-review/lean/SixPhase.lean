@@ -129,4 +129,16 @@ theorem five_phase_criterion_fails : ¬ (-(2 / (3 * Real.pi)) < -(1 / 4)) := by
   rw [div_lt_div_iff₀ (by norm_num : (0:ℝ) < 4) hp] at hq
   nlinarith [Real.pi_gt_three]
 
+#print axioms phaseGram_rowSum
+#print axioms phaseGram_mulVec_one
+#print axioms phaseGram_form_one
+#print axioms phase_posSemidef_nonneg
+#print axioms no_phases_of_negative
+#print axioms pi_lt_ten_thirds
+#print axioms one_fifth_lt_two_over_three_pi
+#print axioms six_phase_criterion
+#print axioms six_phase_form_negative
+#print axioms six_phase_not_posSemidef
+#print axioms five_phase_criterion_fails
+
 end Erdos30.SixPhase

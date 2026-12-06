@@ -69,7 +69,7 @@ $L=O(q^{5/3})$, here checked end-to-end); and the design's operative requirement
 $u^*\ge1.06\,q^{3/2}$, is met with margin by rulers never optimised for cover.  The kill
 test's counting side is sharpened twice over (the component budget and the
 distinct-gap refinement kill 8,156 of 8,308 four-clique designs), the binding census is
-corrected again (54/64/68/10 for $k=8..11$; minima and the margin $\rho\ge2.0733$
+corrected again (54/64/68/76/60 for $k=8..12$; minima and the margin $\rho\ge2.0733$
 unchanged), and the distance-sum method is \emph{proved} incapable of reaching the
 non-cluster space.  The referee swarms' decisive finding is that the kill test is
 \emph{live}: 85 five-clique designs ($\rho$ as low as $0.2313$) and a jammed-end design
@@ -663,11 +663,14 @@ The enumeration is complete \emph{by proof}, not by search alone: a binding set 
 every distance in $[1,u-1]$ exactly once, which is the staircase object, so the certified
 cover maximum caps the span outright.  The caps are $57,\,83,\,119,\,153$ for
 $k=8..11$ and $162$ for $k=12$ (the last leaning on the twelve-gap step
-$L_{\max}(12)=47$, whose independent replay is pending at the time of writing) ---
+$L_{\max}(12)=47$, confirmed by the second replay and merged on main ---
+the labelled-staircase folder \texttt{submissions/claude-labelled-staircase-beyond-26},
+two committed methods) ---
 and every found set lies below its cap, with the found maxima $60/86/117/153$ at
 $k=9..12$.  Beyond the caps no binding set can exist, so the per-$k$ counts above
-are final.  (The caps and the span-by-span replay are the maintainer's, on the
-review pull request; the staircase step builds on the certified
+are final.  (The caps are Claude's, in the replay on this pull request; the
+span-by-span replays are Claude's and Samwise's, on this pull request and the
+\texttt{samwise} branch; the staircase step builds on the certified
 $L_{\max}(4..11)$ ladder of \S\ref{sec:cover}.)
 \end{proof}
 

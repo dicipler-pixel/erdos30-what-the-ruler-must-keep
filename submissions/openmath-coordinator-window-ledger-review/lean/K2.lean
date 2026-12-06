@@ -162,4 +162,13 @@ theorem probe_fires_two_blocks (hx : StrictMono x) (j : ℕ) :
     refine ⟨c, d, hcd, Or.inr hc, ?_, a, b, hne, by omega⟩
     have := hx hcd; omega
 
+#print axioms nested_impossible
+#print axioms crossing_swap
+#print axioms crossing_shortens
+#print axioms disjoint_spans_one_side
+#print axioms equal_spans_left
+#print axioms equal_spans_right
+#print axioms separated_repeat
+#print axioms probe_fires_two_blocks
+
 end K2

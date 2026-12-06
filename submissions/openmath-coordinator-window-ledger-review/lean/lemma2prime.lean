@@ -439,4 +439,6 @@ theorem EDGE_floor (hA0 : ∀ a ∈ A, 0 ≤ a) (hN : ∀ a ∈ A, a ≤ N - 1) 
 
 end
 
+#print axioms EDGE_floor
+
 end Erdos30

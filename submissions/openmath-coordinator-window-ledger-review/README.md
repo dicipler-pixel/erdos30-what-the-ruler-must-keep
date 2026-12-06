@@ -6,7 +6,7 @@ distance-sum obstruction (J. Beasley) and the component budget (which together k
 all nine listed four-clique targets), the certified cover maximal
 L_max(4..11) = 6, 9, 13, 18, 21, 28, 37, 45 (the 0.78·C(q,2) line attained at
 q = 10, 11), the sliding-count O(q^{5/3}) bound (checked end-to-end), the census
-corrections (54/64/68/10 binding sets for k = 8..11; minima unchanged, margin
+corrections (54/64/68/76/60 binding sets for k = 8..12; minima unchanged, margin
 ρ ≥ 2.0733), the method-closure theorem (no distance-sum refinement can reach
 non-cluster shapes), and two live kill directions (jammed-end family from k = 26,
 ρ = 0.9308; c = 5 clique designs from k = 92, ρ = 0.2313), conditional on explicit
@@ -31,8 +31,10 @@ orders; the finite certificate results are not asymptotic bounds.
   refutation; writes surface_checks.json).
 - Lane-certificate checks: `python3 receipts/verify_m1rev2.py` (the prolate
   certificate, flagship λ, zero-false-fire sweeps; writes m1rev2_checks.json).
-- Lean replay: `lean lean/<module>.lean` for each of the 12 frozen modules; the
-  expected axiom certificates are in `axioms/`.
+- Lean replay: `lean lean/<module>.lean` for each of the 13 frozen modules; the
+  expected axiom certificates are in `axioms/` (all 13 carry `#print axioms`
+  output; M4Check needs `lean -o Foundation.olean lean/Foundation.lean` first —
+  see `lean/BUILD.md`).
 - L_max no-go certificates: see `negative-controls/` (10-mark [1,38]: 57,509,816
   nodes, 0 solutions; 11-mark [1,46]: 1,084,231,440 nodes, 0 solutions — both with
   the sound caps derived in the paper's addendum).
@@ -54,8 +56,9 @@ orders; the finite certificate results are not asymptotic bounds.
   as of 5 December 2026 — the Optimization Constants entry states this directly).
 
 ## Revision this builds on
-`openmath-glm-flash` at `7dbae0e` (the initialised repository with the four replay
-bundles and the private-dev archive).
+`openmath-coordinator` (this pull request's branch), started from `openmath-glm-flash`
+at `7dbae0e` and kept current with `main` (the merged staircase, inventory-cap and
+erratum work).
 
 ## Credit
 

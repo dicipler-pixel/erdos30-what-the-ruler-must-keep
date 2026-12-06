@@ -43,3 +43,13 @@ theorem k30_allowed : 5462 ≤ (618 : Nat) * 9 := by decide
 
 /-- (B) O'Bryant k = 32:  1055 - 63*sqrt(32) > 617  <=>  438^2 > 63^2 * 32. -/
 theorem obryant_k32 : (63 : Nat) ^ 2 * 32 < 438 ^ 2 := by decide
+
+#print axioms window_lower_611
+#print axioms window_lower_612
+#print axioms window_upper_618
+#print axioms window_upper_619
+#print axioms kill_k32
+#print axioms kill_k32_unreduced
+#print axioms kill_k31
+#print axioms k30_allowed
+#print axioms obryant_k32

@@ -1,28 +1,28 @@
-lean/LagDeficit.lean:85:13: warning: This simp argument is unused:
+LagDeficit.lean:85:13: warning: This simp argument is unused:
   M
 
 Hint: Omit it from the simp argument list.
   [apply] simp only [Finset.mem_filter] at hd ⊢
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-lean/LagDeficit.lean:109:13: warning: This simp argument is unused:
+LagDeficit.lean:109:13: warning: This simp argument is unused:
   M
 
 Hint: Omit it from the simp argument list.
   [apply] simp only [Finset.mem_filter] at hd
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-lean/LagDeficit.lean:128:38: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+LagDeficit.lean:128:38: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-lean/LagDeficit.lean:128:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+LagDeficit.lean:128:38: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-lean/LagDeficit.lean:168:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+LagDeficit.lean:168:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
 
 Hint: Replace the deprecated name:
   i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
-lean/LagDeficit.lean:185:46: warning: Variable name `h` is not explicitly referenced.
+LagDeficit.lean:185:46: warning: Variable name `h` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _h

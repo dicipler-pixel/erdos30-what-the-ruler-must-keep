@@ -572,4 +572,14 @@ theorem erdos_turan {A : Finset ℤ} {N u : ℕ} (hN : 1 ≤ N) (hu : 1 ≤ u) (
   rw [hkey]
   linarith [hled, hE, hL, hI]
 
+#print axioms sum_bub
+#print axioms sum_bub_sq
+#print axioms Pw_add_Delta
+#print axioms V_eq
+#print axioms ledger_algebra
+#print axioms V_eq_sum
+#print axioms ledger
+#print axioms ledger_slack
+#print axioms erdos_turan
+
 end Erdos30

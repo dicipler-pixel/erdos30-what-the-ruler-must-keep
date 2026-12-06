@@ -1,22 +1,22 @@
-lean/Bands.lean:35:42: warning: Variable name `hν` is not explicitly referenced.
+Bands.lean:35:42: warning: Variable name `hν` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hν
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-lean/Bands.lean:59:31: warning: Variable name `ha` is not explicitly referenced.
+Bands.lean:59:31: warning: Variable name `ha` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _ha
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-lean/Bands.lean:66:34: warning: Variable name `ha` is not explicitly referenced.
+Bands.lean:66:34: warning: Variable name `ha` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _ha
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-lean/Bands.lean:275:43: warning: Variable name `hc` is not explicitly referenced.
+Bands.lean:275:43: warning: Variable name `hc` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hc

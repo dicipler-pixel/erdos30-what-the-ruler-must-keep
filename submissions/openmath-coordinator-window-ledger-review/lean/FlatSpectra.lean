@@ -76,4 +76,9 @@ theorem planar_dilate (u : (ZMod N)ˣ) (D : Finset (ZMod N))
     rw [← mul_assoc, Units.mul_inv, one_mul]
   rw [← h1, hc, mul_zero]
 
+#print axioms flat_spectra_core
+#print axioms flat_spectra_core_pow
+#print axioms diffCount_dilate
+#print axioms planar_dilate
+
 end DiffCount
