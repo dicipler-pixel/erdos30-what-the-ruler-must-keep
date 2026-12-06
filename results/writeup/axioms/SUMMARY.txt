@@ -1,0 +1,12 @@
+OK Foundation
+OK TheoremA
+OK TheoremD
+OK LagDeficit
+OK Bands
+OK lemma2prime
+OK Constants
+OK Bridge
+OK SixPhase
+OK FlatSpectra
+OK K2
+OK KillArithmetic

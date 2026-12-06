@@ -1,0 +1,8 @@
+'K2.nested_impossible' depends on axioms: [propext, Quot.sound]
+'K2.crossing_swap' depends on axioms: [propext, Quot.sound]
+'K2.crossing_shortens' depends on axioms: [propext, Quot.sound]
+'K2.disjoint_spans_one_side' depends on axioms: [propext, Quot.sound]
+'K2.equal_spans_left' depends on axioms: [propext, Quot.sound]
+'K2.equal_spans_right' depends on axioms: [propext, Quot.sound]
+'K2.separated_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'K2.probe_fires_two_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]

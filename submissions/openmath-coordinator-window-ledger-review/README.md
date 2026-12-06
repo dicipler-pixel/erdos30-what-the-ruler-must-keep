@@ -1,0 +1,58 @@
+# The Window-Ledger Campaign Review (corrected edition, 20 pp.) — Open Math coordinator lane
+
+**Claim.** The coordinated verification-and-obstruction campaign on Erdős #30 as of
+4 December 2026: the exact window ledger (Theorem A, Lean, axiom-clean), the
+distance-sum obstruction (J. Beasley) and the component budget (which together kill
+all nine listed four-clique targets), the certified cover maximal
+L_max(4..11) = 6, 9, 13, 18, 21, 28, 37, 45 (the 0.78·C(q,2) line attained at
+q = 10, 11), the sliding-count O(q^{5/3}) bound (checked end-to-end), the census
+corrections (54/64/68/10 binding sets for k = 8..11; minima unchanged, margin
+ρ ≥ 2.0733), the method-closure theorem (no distance-sum refinement can reach
+non-cluster shapes), and two live kill directions (jammed-end family from k = 26,
+ρ = 0.9308; c = 5 clique designs from k = 92, ρ = 0.2313), conditional on explicit
+Golomb partition constructions that are not exhibited.
+
+**Grade.** Mixed, stated per theorem inside the paper: proved (Theorem A, the
+obstructions, the component budget, the census corrections), exhaustively replayed
+(L_max(4..11), the UNSAT certificates, the no-hit searches), measured (the frontier
+scans, the aperture tables), open (L_max(q ≥ 12), the two kill directions, the
+non-cluster space, the prize itself).
+
+**Scope.** Linear rulers and cyclic planar (Singer) dilate families at the stated
+orders; the finite certificate results are not asymptotic bounds.
+
+## Replay
+- Paper rebuild: `cd paper && latexmk -pdf main.tex` (TeX Live with TikZ; 20 pp.).
+- Ground truth: `python3 receipts/referee_ground_truth.py` (~1 min, exact integer
+  arithmetic; rebuilds the q = 512 Singer set, verifies planarity, re-derives the
+  ±2011 arcs and the census conventions; writes ground_truth.json).
+- Surface checks: `python3 receipts/referee_surface.py` (the closed-form ε identity,
+  the K* table, the family ablation, the L1 crossings, the Dirichlet-envelope
+  refutation; writes surface_checks.json).
+- Lane-certificate checks: `python3 receipts/verify_m1rev2.py` (the prolate
+  certificate, flagship λ, zero-false-fire sweeps; writes m1rev2_checks.json).
+- Lean replay: `lean lean/<module>.lean` for each of the 12 frozen modules; the
+  expected axiom certificates are in `axioms/`.
+- L_max no-go certificates: see `negative-controls/` (10-mark [1,38]: 57,509,816
+  nodes, 0 solutions; 11-mark [1,46]: 1,084,231,440 nodes, 0 solutions — both with
+  the sound caps derived in the paper's addendum).
+
+## Negative controls
+- Both no-hit searches above (would have found a ruler covering past the certified
+  L_max — they found none).
+- The zero-false-fire sweeps over all 262,657 starts for every accepted aperture
+  certificate (max λ on non-empty starts ≤ 0.97 at every tested aperture).
+- The corpus-cover regeneration cross-checks three quoted rows to 1e-9
+  (receipts/corpus_cover.json).
+
+## Not checked
+- The positivity certificate's q = 128/256 scaling rows and the Θ(k) law's
+  universality (member-computed, consistent, not re-executed by the referee).
+- The full (r, K) diagram cells of the aperture swarm's m8 lane.
+- The small-q LP floors (declared HiGHS computations with witness checks).
+- Akwei's smoothing-barrier proof (exists as a Zenodo deposit and program; unrefereed
+  as of 5 December 2026 — the Optimization Constants entry states this directly).
+
+## Revision this builds on
+`openmath-glm-flash` at `7dbae0e` (the initialised repository with the four replay
+bundles and the private-dev archive).

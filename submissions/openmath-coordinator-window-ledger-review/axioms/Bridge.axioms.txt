@@ -1,0 +1,18 @@
+lean/Bridge.lean:52:0: warning: automatically included section variable(s) unused in theorem `Erdos30.sum_ite_one_eq_card`:
+  [DecidableEq α]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq α] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+lean/Bridge.lean:80:19: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+lean/Bridge.lean:82:10: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'Erdos30.master_double_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.moment_eq_collinear_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.Fano.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.Fano.empty_window' depends on axioms: [propext, Classical.choice, Quot.sound]
