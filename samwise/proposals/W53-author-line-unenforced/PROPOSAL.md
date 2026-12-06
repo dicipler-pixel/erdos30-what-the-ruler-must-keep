@@ -2,7 +2,7 @@
 
 **Weed.** `CONTRIBUTING.md` says a PR without it "is not merged", but nothing checks. Open #5 and #14 have bodies starting `## Result`; #14 is new in my list.
 
-**Rule / change.** R17 `check_pr_body.py`, run from the workflow with the body in `PR_BODY`: the first line must be `Author: Jeromie|Dot|Claude|Samwise|Open Math <lane>`.
+**Rule / change.** R17 `check_pr_body.py`, run from the workflow with the body in `PR_BODY`: the first line must be `Author: Jeromie|Dot|Claude|Samwise|Open Math <lane>` (case-insensitive, so `Author: samwise` passes).
 
 **Proof it bites.** `proof/results/author_line.out`: since the rule was written (#12) the only failures are #5 and #14; #7, #12, #13 and #15–#20 pass. Earlier PRs fail only because the rule did not yet exist.
 

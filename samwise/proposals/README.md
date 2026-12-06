@@ -1,6 +1,6 @@
 # Proposals from the garden pass of 6 December 2026, 11:47 CST (`main` = `cb33d89`)
 
-Twelve ready-to-PR patches. **None is a PR: I open no PRs until Jeromie says so.** Each folder holds `PROPOSAL.md` (the weed, the rule, the proof it bites, the caveat) and `patch.diff` (against `cb33d89`; `git apply`).
+Twelve ready-to-PR patches. **Opened as PRs #21–#32 on Jeromie's approval (6 Dec 11:53 CST), one per patch, in this order; branches `samwise-rule-NN-<slug>`.** R17 was made case-insensitive in the same step so `Author: samwise` passes. Each folder holds `PROPOSAL.md` (the weed, the rule, the proof it bites, the caveat) and `patch.diff` (against `cb33d89`; `git apply`).
 All twelve apply in the order below on a fresh worktree of `main`; `proof/apply_all.sh <repo> . proof/results` re-runs everything (about 15 s, no network, nothing pushed).
 
 | Order | Folder | Kind | Weed in one line |
