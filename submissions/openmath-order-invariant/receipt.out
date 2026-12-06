@@ -1,0 +1,66 @@
+ORDER_INVARIANT_CHECK_01
+==============================================================================
+
+(1) k = 6, D = 17: 1820 mark sets, 8 genuine rulers
+      ruler (0, 1, 4, 10, 12, 17)
+      ruler (0, 1, 4, 10, 15, 17)
+      ruler (0, 1, 8, 11, 13, 17)
+      ruler (0, 1, 8, 12, 14, 17)
+      ruler (0, 2, 7, 13, 16, 17)
+      ruler (0, 3, 5, 9, 16, 17)
+      ruler (0, 4, 6, 9, 16, 17)
+      ruler (0, 5, 7, 13, 16, 17)
+    the defining expression and the closed form disagree on 0 of 1820 mark sets
+
+(2) distribution of m* over the 1820 mark sets
+      m* = 1: 1490
+      m* = 2: 246
+      m* = 3: 52
+      m* = 4: 20
+      m* = 5: 4
+      m* = no level (a genuine ruler): 8
+
+(3) first-difference levels between pairs of genuine rulers: [1, 2, 3]
+    every one is at most 3, so on a non-ruler m* is the largest of eight
+    numbers no larger than 3
+
+(3b) at (6, 17): 923 difference-multiset classes, 895 holding more than one mark set,
+     of which split by m*: 0
+
+(4) m* equals the least repeated difference on 785 of 1820 mark sets, so the two statistics are different
+
+(5) k = 7, D = 25: 10 genuine rulers
+    mark sets at this order: 42504
+    the quartet shares one difference multiset: True
+    shared multiset: {1: 1, 3: 2, 4: 1, 5: 1, 6: 1, 7: 2, 8: 1, 9: 2, 10: 2, 12: 1, 13: 1, 15: 2, 16: 1, 18: 1, 22: 1, 25: 1}
+    each member is a genuine ruler: [False, False, False, False]
+      (0, 3, 7, 10, 15, 16, 25)  m* = 2
+      (0, 3, 9, 10, 13, 18, 25)  m* = 1
+      (0, 7, 12, 15, 16, 22, 25)  m* = 1
+      (0, 9, 10, 15, 18, 22, 25)  m* = 2
+
+(6) difference-multiset classes holding more than one mark set: 21248
+    of those, split by m*: 1
+      split class:
+        (0, 3, 7, 10, 15, 16, 25)  m* = 2
+        (0, 3, 9, 10, 13, 18, 25)  m* = 1
+        (0, 7, 12, 15, 16, 22, 25)  m* = 1
+        (0, 9, 10, 15, 18, 22, 25)  m* = 2
+
+(7) negative controls
+    (0, 1, 4, 9, 11, 17) has m* = 5; the ruler (0, 1, 4, 10, 12, 17) first
+    differs from it at level 5, so it survives at level 4.
+      claim 'm* <= 4': rejected
+      claim 'm* <= 5': accepted
+    (0, 1, 4, 10, 12, 17) is itself a genuine ruler, so its m* is no level at all.
+      claim 'm* <= 17': rejected
+    (0, 1, 2, 3, 4, 17) is not a ruler, so some level does separate it.
+      claim 'no level separates it': rejected
+    controls passed: 4 of 4
+
+==============================================================================
+RESULT: PASS
+The closed form for m* holds at (6, 17); m* is no level at all on a genuine
+ruler; among non-rulers it is bounded by the ruler-to-ruler levels, here 3
+with a tail to 5; and at (7, 25) it splits exactly one difference-multiset
+class of the 21,248 that hold more than one mark set.

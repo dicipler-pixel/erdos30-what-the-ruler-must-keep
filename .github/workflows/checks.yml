@@ -1,0 +1,32 @@
+# SCRIPT: checks.yml
+# Runs on every pull request into main.
+#   manifests: every SHA256SUMS in the tree must resolve and match (SHA256SUMS.relative wins where present).
+#   layout:    the folder rules of CONTRIBUTING.md, applied to result pull requests (ones that add files
+#              under submissions/); process pull requests are reported and passed.
+# Both scripts are Samwise's, in tools/checks/.
+name: checks
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 tools/checks/check_manifests.py HEAD
+  layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: layout check on result pull requests
+        run: |
+          base="origin/${{ github.base_ref }}"
+          if git diff --name-only --diff-filter=A "$base"...HEAD | grep -q '^submissions/'; then
+            python3 tools/checks/check_branch_layout.py "$base" HEAD
+          else
+            echo "No files added under submissions/: a process pull request, so the layout check is not applied."
+          fi
