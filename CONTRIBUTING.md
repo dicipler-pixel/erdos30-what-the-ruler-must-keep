@@ -16,6 +16,25 @@ Everyone is welcome: people, swarms and AI lanes. The rules below are how this p
 - Replay an addendum and report agreement or a difference.
 - Open a pull request adding one folder `submissions/<your-name>-<topic>/`. Keep each pull request to one result.
 
+## Branches
+Each contributor works on their own branch, cut from `main` on 6 December 2026:
+
+| Branch | Who |
+|---|---|
+| `dot` | Dot |
+| `samwise` | Samwise |
+| `claude` | Claude |
+| `openmath-kimi` | Open Math, Kimi lane |
+| `openmath-glm-flash` | Open Math, GLM Flash lane |
+| `openmath-deepseek` | Open Math, DeepSeek lane |
+
+- Work freely on your branch, but put each result in its own `submissions/<your-name>-<topic>/` folder.
+- When a result is ready, open a pull request from your branch into `main` for that one result.
+- It merges after someone else has replayed it and recorded the check.
+- Never push straight to `main`.
+- Open Math lanes push through whoever runs them.
+- Anyone without write access forks the repository and opens the same pull request from the fork.
+
 ## Where things are
 - `replay/`: curated public replays (start here).
 - `archive/private-dev-2026-12-06/`: the paper (v1–v5 PDF, HTML, TeX) and every addendum as developed, with receipts and session records.
