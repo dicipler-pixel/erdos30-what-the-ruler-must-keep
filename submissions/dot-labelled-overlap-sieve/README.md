@@ -11,7 +11,7 @@ For mark i let I_i be the set of conflicts hit by deleting it. A pair (i,j)
 hits |I_i|+|I_j|−|I_i∩I_j| events. If the maximum is below the total, two
 deletions cannot suffice. This is exact for rejection at budget two and a
 lower bound at larger budgets. The fallback branches on every endpoint of
-an unhit event. No fractional allocation supplies the integer conclusion.
+an unhit event. In the mod-19 fixture below the LP optimum is 2; the bound of 3 comes from the integer pair cut.
 
 Mod 12: five labelled events, four distinct supports. Lengths 3+9 and 4+8
 have the same four endpoints. Three supports suffice for the 2-deletion
@@ -31,10 +31,12 @@ into a collision. All cases with conflicts were independently scored by
 direct modular differences over retained subsets, not the conflict code.
 The no-conflict cases were also directly checked.
 
-The original triple gain reproduces (5,686 cases and 45 cells). The two-mark
+The earlier overlap-triangle bound is defined in the `packing` function of `replay.js`: a triple with pairwise overlap but no shared mark costs at least two deletions; disjoint supports add. Against disjoint single-event packing it improves 5,686 cases and 45 cells. The two-mark
 cut raises the combined result from 156,000/156,004 exact to 156,004/156,004.
 The four improvements are two reflected rulers counted in two cells.
 No asymptotic claim follows.
+
+The mod-30 histogram comparison includes the antipodal distance-15 event. Omitting that event spoils the match.
 
 ## Routes and search
 The directed state matrix T deletes one mark on each step and stops moving
@@ -51,9 +53,19 @@ Seeded larger stress: 10,000 attempts, 6,677 complete greedy-generated rulers,
 146 needing at least three deletions. The greedy pair fails twice, so it
 can order branches but must never discard the alternatives.
 
-**Grades:** Proved: the integer pair rejection rule and the finite mod-19
-witness. Exhaustively replayed: the stated census and controls. Measured:
-prefix comparisons and deterministic stress sample.
+**Proved:** The integer pair rejection rule and the finite mod-19 witness.
+The modulus boundary follows because every positive line difference is at
+most N−1, so their sum (allowing an antipode) cannot reach M≥2N−1.
+At the first successful depth d, every order of a minimum deletion set
+is counted: an earlier valid prefix would contradict minimality. At depth
+two, a route succeeds exactly when the union of the two marks' incidence
+sets covers all events; the matrix therefore adds no pruning at that budget.
+
+**Computed exhaustively:** The stated census, the mod-12 repair count and
+the other named finite controls, including equality of direct ordered
+deletion and layer propagation on the listed fixtures.
+
+**Measured:** Prefix comparisons and the deterministic stress sample.
 
 **Replay:** Run `node replay.js | diff -u replay.out -` (Node.js; no dependencies).
 Plant a positive control at budget 2 and a refusal at budget 2 with the
