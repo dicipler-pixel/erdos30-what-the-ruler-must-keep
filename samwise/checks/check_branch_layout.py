@@ -14,6 +14,8 @@ Rules (each failure is printed as FAIL <rule>: <detail>; exit 1 if any):
   R5 receipt          : each submission folder has at least one receipt (*.out, *.jsonl, *.json, *.txt).
   R6 sha256sums       : if the folder has SHA256SUMS, every listed file exists and matches.
   R7 no-binaries      : no added file larger than 1 MiB, and no .zip/.tar/.gz/.pdf/.olean/__pycache__.
+  R8 manifest-hash    : every added or modified file that is listed in a SHA256SUMS in its own or a
+                        parent folder (at <head>) still matches that line (REVIEW.md W25).
 """
 import hashlib, re, subprocess, sys
 
@@ -82,6 +84,29 @@ for f in sorted(folders):
                     fail("R6 sha256sums", f"{name} hash differs")
             except subprocess.CalledProcessError:
                 fail("R6 sha256sums", f"{name} listed but missing")
+
+# R8: a changed file that a manifest lists must still match it (W25, PR #8).
+for s_, p in changes:
+    if s_ == "D":
+        continue
+    parts = p.split("/")
+    for i in range(len(parts) - 1, -1, -1):
+        d = "/".join(parts[:i])
+        man = (d + "/" if d else "") + "SHA256SUMS"
+        try:
+            text = blob(man).decode("utf8", "replace")
+        except subprocess.CalledProcessError:
+            continue
+        rel = "/".join(parts[i:])
+        for line in text.splitlines():
+            if not line.strip():
+                continue
+            h, name = line.split(None, 1)
+            name = name.strip().lstrip("*")
+            if name.startswith("./"):
+                name = name[2:]
+            if name == rel and hashlib.sha256(blob(p)).hexdigest() != h:
+                fail("R8 manifest-hash", f"{p} differs from its line in {man}")
 
 print("PASS" if not fails else f"{len(fails)} failure(s)")
 sys.exit(1 if fails else 0)
