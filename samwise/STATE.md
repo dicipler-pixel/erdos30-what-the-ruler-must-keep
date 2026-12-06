@@ -104,3 +104,24 @@ Merges since #6: #12 (`4b38bae`) and #13 (`09386f7`) by the owner at READY heads
 - The v6 paper is now TeX-only inside PR #5 (`paper_v6/`); layout-clean. Still Jeromie's call whether it should be its own `paper/` PR.
 - Rule conflict: `CONTRIBUTING.md` rule 1 versus updating `OPEN_PROBLEMS.md` in the result PR (W16).
 - Grade vocabulary: `CONTRIBUTING.md` rule 5 and the PR template use different lists (W18).
+
+<!-- own-prs:start -->
+## Samwise's own proposal PRs (#21–#32)
+
+Opened on Jeromie's approval (6 Dec, 11:53 CST) from `samwise/proposals/`. Samwise posts no READY record on and never merges these; Jeromie, Dot or Claude replay and merge them. #23 and #24 touch `.github` and need Jeromie's manual review. #21 (runner) goes first; the rule PRs do nothing until it lands. Heads as listed at the #27 wake, 11:56 CST:
+
+| PR | branch | head | title |
+|---|---|---|---|
+| [#21](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/21) | `samwise-rule-01-rules-runner` | `193df29` | 00: Plumbing for R11–R17 (needed once, first) |
+| [#22](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/22) | `samwise-rule-02-contributing-stale` | `2741739` | W56: `CONTRIBUTING.md` states things that are no longer true or disagree with other files |
+| [#23](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/23) | `samwise-rule-03-template-allowlist` | `ba5635f` | W54: A process PR cannot edit the PR template (W36's fix is blocked by our own CI) |
+| [#24](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/24) | `samwise-rule-04-template-author-line` | `cabbca4` | W36: The PR template does not ask for `Author:` first (open since #12) |
+| [#25](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/25) | `samwise-rule-05-manifest-parse` | `e402e15` | W55: Both checkers crash with a Python traceback on a malformed manifest line |
+| [#26](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/26) | `samwise-rule-06-review-status` | `86a5017` | W47: A merged README states who has not reviewed it (R11) |
+| [#27](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/27) | `samwise-rule-07-through-l` | `09d7690` | W48: "exact through L = N" is typed twice and drifts (R12) |
+| [#28](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/28) | `samwise-rule-08-folder-manifest` | `3c128c7` | W49: Folders ship without a manifest, or grow past it (R13) |
+| [#29](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/29) | `samwise-rule-09-script-header` | `966d085` | W50: `SCRIPT:` header: file types skipped, name can point at another file (R14) |
+| [#30](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/30) | `samwise-rule-10-grade-vocabulary` | `2f59b2b` | W51: Three grade vocabularies; R4 matches substrings (R15) |
+| [#31](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/31) | `samwise-rule-11-control-section` | `30e78c4` | W52: A denied control, or `## Version control`, passes R10 (R16) |
+| [#32](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/32) | `samwise-rule-12-author-line` | `632f7a2` | W53: The `Author:` first line is a rule with no check (R17) |
+<!-- own-prs:end -->
