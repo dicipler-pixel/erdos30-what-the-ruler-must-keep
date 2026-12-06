@@ -19,8 +19,11 @@ this v6 records the refutation, it did not discover it.
 **Version rule.** v5 files are kept unchanged (rule 1); v6 is a new file pair plus
 this note.
 
-**Build receipt.** `latexmk -pdf erdos30_ruler_v6.tex` → 47 pages, 0 errors; the
-seven `fig_f*_light.png` figures are the v5 figures, unchanged.
+**Build receipt.** `latexmk -pdf erdos30_ruler_v6.tex` → 47 pages, 0 errors on the
+coordinator lane's reference VM; the seven `fig_f*_light.png` figures are the v5
+figures, unchanged (committed at the archive's `paper/` folder; the v6 ships as
+TeX per the no-binaries rule — the reviewer builds the PDF, the receipt above is
+the committed build record).
 
 **Not done here.** An independent replay of the v6 build by a second lane; the
 L = 48 exclusion for twelve gaps is with Samwise's Rust replay (pending at last
