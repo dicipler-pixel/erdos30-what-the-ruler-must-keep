@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# SCRIPT: test_run_rules.sh
+# Control for run_rules.sh: builds throwaway repositories whose base branch holds good, failing, broken and silent
+# rules, and checks the runner's exit code and its logged SKIP. Run from the repository root:
+#   bash tools/checks/test_run_rules.sh        (also run by the 'runner-control' job of .github/workflows/checks.yml)
+set -uo pipefail
+here=$(cd "$(dirname "$0")" && pwd)
+runner="$here/run_rules.sh"; lib="$here/rules/_lib.py"
+[ -f "$runner" ] && [ -f "$lib" ] || { echo "FAIL: run_rules.sh or rules/_lib.py missing next to this script"; exit 1; }
+work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
+bad=0
+newrepo() {  # newrepo <dir> : empty repo with one commit on main
+  rm -rf "$1"; git init -q "$1"; git -C "$1" config user.email t@t; git -C "$1" config user.name t
+  echo x > "$1/f"; git -C "$1" add -A; git -C "$1" commit -qm base; git -C "$1" branch -M main
+}
+withrule() {  # withrule <dir> <name> <python body>: add tools/checks/rules/<name> (+ _lib.py) and commit on main
+  mkdir -p "$1/tools/checks/rules"; cp "$lib" "$1/tools/checks/rules/_lib.py"
+  printf '%s\n' "$3" > "$1/tools/checks/rules/$2"; git -C "$1" add -A; git -C "$1" commit -qm "rule $2"
+}
+expect() {  # expect <label> <want: 0|nonzero> <pattern or ''> <dir> <base-ref>
+  local out rc=0
+  out=$(cd "$4" && RUNNER_TEMP="$work/rt" PR_BODY="Author: samwise" bash "$runner" "$5" HEAD 2>&1) || rc=$?
+  local ok=1
+  if [ "$2" = 0 ] && [ "$rc" -ne 0 ]; then ok=0; fi
+  if [ "$2" = nonzero ] && [ "$rc" -eq 0 ]; then ok=0; fi
+  if [ -n "$3" ] && ! printf '%s' "$out" | grep -q -- "$3"; then ok=0; fi
+  if [ "$ok" = 1 ]; then echo "ok   $1 (exit $rc)"; else echo "FAIL $1 (exit $rc, wanted $2, pattern '$3')"; printf '%s\n' "$out" | tail -n 6; bad=1; fi
+}
+GOOD='import sys
+from _lib import run
+def rule(c):
+    return []
+run("RT good-rule", rule)'
+FAILING='from _lib import run
+def rule(c):
+    yield "FAIL", "planted failure"
+run("RT failing-rule", rule)'
+SYNTAX='from _lib import run
+def rule(c:
+    return []'
+BADIMPORT='import module_that_does_not_exist
+print("RT never PASS")'
+SILENT='import sys
+sys.exit(0)'
+
+d="$work/a"; newrepo "$d"
+expect "base has no rules directory: logged SKIP, exit 0" 0 "SKIP: no tools/checks/rules/" "$d" main
+withrule "$d" rule_ok.py "$GOOD"
+expect "good rule runs and passes" 0 "RT good-rule PASS" "$d" main
+d="$work/b"; newrepo "$d"; withrule "$d" rule_fail.py "$FAILING"
+expect "rule that reports FAIL fails the job" nonzero "RT failing-rule" "$d" main
+d="$work/c"; newrepo "$d"; withrule "$d" rule_syntax.py "$SYNTAX"
+expect "broken rule (syntax error) fails the job" nonzero "rule_syntax.py exited" "$d" main
+d="$work/e"; newrepo "$d"; withrule "$d" rule_import.py "$BADIMPORT"
+expect "rule that cannot load (missing import) fails the job" nonzero "rule_import.py exited" "$d" main
+d="$work/f"; newrepo "$d"; withrule "$d" rule_silent.py "$SILENT"
+expect "rule that exits 0 without a PASS line fails the job" nonzero "printed no final" "$d" main
+d="$work/g"; newrepo "$d"; withrule "$d" rule_ok.py "$GOOD"; withrule "$d" rule_syntax.py "$SYNTAX"
+expect "one broken rule among good ones still fails" nonzero "RT good-rule PASS" "$d" main
+d="$work/h"; newrepo "$d"; withrule "$d" rule_ok.py "$GOOD"
+expect "extraction error (unknown base ref) fails the job" nonzero "" "$d" no-such-ref
+d="$work/i"; newrepo "$d"; mkdir -p "$d/tools/checks/rules"; cp "$lib" "$d/tools/checks/rules/_lib.py"; git -C "$d" add -A; git -C "$d" commit -qm lib
+expect "rules directory with no rule_*.py: logged SKIP, exit 0" 0 "has no rule_\*.py yet" "$d" main
+[ "$bad" = 0 ] && echo "PASS run_rules.sh control" || { echo "run_rules.sh control: failures above"; exit 1; }
