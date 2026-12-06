@@ -1,0 +1,8 @@
+16 translation=12 reflection=6 all canonical hashes distinct; all small-gap bounds pass; seconds=7.6255e-05
+32 translation=60 reflection=30 all canonical hashes distinct; all small-gap bounds pass; seconds=0.000150626
+64 translation=144 reflection=72 all canonical hashes distinct; all small-gap bounds pass; seconds=0.000588292
+128 translation=672 reflection=336 all canonical hashes distinct; all small-gap bounds pass; seconds=0.00565076
+256 translation=1440 reflection=720 all canonical hashes distinct; all small-gap bounds pass; seconds=0.0249409
+512 translation=9728 reflection=4864 all canonical hashes distinct; all small-gap bounds pass; seconds=0.337501
+1024 translation=19800 reflection=9900 all canonical hashes distinct; all small-gap bounds pass; seconds=1.56318
+2048 translation=108996 reflection=54498 all canonical hashes distinct; all small-gap bounds pass; seconds=17.6504

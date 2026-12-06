@@ -1,0 +1,143 @@
+%======================================================================
+\section{Locks, detours and the next wall: what a legal move can reach}\label{sec:locks}
+
+The sections above measure rulers where they stand. This section measures what happens when a ruler moves: which wall it meets first, whether any legal move is open at all, and whether a ruler that looks locked can still be shortened if it is first allowed to rearrange. The instruments are the author's Face Lab pages (\emph{Five marks, one shape}; \emph{The Next Wall}; \emph{The Grid and the Wall}; the Reciprocal Atlas; \emph{Four methods for the Sidon ruler}). Every number below was recomputed for this paper with separate code, the builder and breaker roles swapped (Appendix~\ref{app:repro}).
+
+\subsection{The wall solid}\label{sec:wallsolid}
+Write a $k$-mark ruler of diameter $D$ by its gaps $g=(g_1,\dots,g_m)$, $m=k-1$, $\sum g_i=D$. At fixed $D$ the gap vectors fill an open simplex of dimension $k-2$. A ruler stops being Sidon exactly when two of its interval sums become equal, or when a gap closes. Each such event is a hyperplane in gap space, a \emph{wall}.
+
+\begin{theorem}[the wall count]\label{thm:walls}
+\grade{proved} The $k$-mark gap space at fixed diameter has exactly $\binom{k+1}{4}+(k-1)$ distinct walls. After projection onto the fixed-diameter plane they point in exactly $\binom{k+1}{4}+(k-3)$ distinct directions: the only parallel walls are the pair ``first gap $=0$'' and ``first gap $=$ the rest'', and the pair ``last gap $=0$'' and ``last gap $=$ the rest''.
+\end{theorem}
+\begin{proof}
+An interval sum is $\sum_{a\le j<b}g_j$, a run of consecutive gaps. Two distinct runs give the same wall as the two runs left after their common part cancels; nested runs never become equal for positive gaps, and two overlapping runs cancel to two disjoint (possibly touching) runs. So the equality walls are in bijection with pairs of disjoint runs $[a,b)$, $[c,d)$ with $0\le a<b\le c<d\le m$, and there are $\binom{m+2}{4}=\binom{k+1}{4}$ of them. The $m$ collapse walls $g_i=0$ are the rest. Two walls with normals $n,n'$ are parallel in the fixed-diameter plane exactly when $n'=\lambda n+\mu\mathbf 1$ for some $\lambda\ne0$ and $\mu$, with $\mathbf 1=(1,\dots,1)$; $\mu=0$ only returns the same wall. Every normal has entries in $\{-1,0,1\}$ and is not constant (here $m\ge3$). If $\mu\ne0$, the affine map $v\mapsto\lambda v+\mu$ must send the values taken by $n$ injectively into $\{-1,0,1\}$, so $n$ cannot take all three values; each of $n,n'$ takes exactly two. Two collapse normals $e_i,e_j$ ($i\ne j$) differ by no multiple of $\mathbf 1$ since $m\ge3$. Two equality normals with values $\{\pm1\}$ would need $\pm\lambda+\mu\in\{\pm1\}$ with $\mu\ne0$, which forces $\lambda=0$. So one normal is a collapse normal $e_i$ and the other is $\pm(2e_i-\mathbf 1)$: an equality wall whose two runs are the single gap $i$ and all the other gaps. All the other gaps form one run only when $i=1$ or $i=m$, which gives exactly the two end pairs.
+\end{proof}
+
+\noindent\grade{computed} The count was checked by direct enumeration for $k=4,\dots,12$ (FACE\_LAB\_\allowbreak NEXT\_\allowbreak WALL\_\allowbreak CHECK\_01):
+
+\begin{table}[H]\centering\small
+\begin{tabular}{rrrr}
+\toprule
+marks $k$ & walls & directions & faces of the direction solid\\
+\midrule
+4 & 8 & 6 & 12\\
+5 & 19 & 17 & 34\\
+6 & 40 & 38 & 76\\
+7 & 76 & 74 & 148\\
+8 & 133 & 131 & 262\\
+11 & 505 & 503 & 1006\\
+12 & 726 & 724 & 1448\\
+\bottomrule
+\end{tabular}
+\caption{Walls and wall directions of the $k$-mark gap space at fixed diameter (Theorem~\ref{thm:walls}).}\label{tab:walls}
+\end{table}
+
+For five marks the solid whose faces point along the 17 directions, two opposite faces each, has 34 faces, 90 edges and 58 vertices ($58-90+34=2$). This is the ruler-aligned solid of the Face Lab. Measured from a ruler, the distance to the nearest wall along its own normal is exact by construction; the regular solids, sampling fixed directions, overestimate it by medians of $5$--$41\%$ and at worst by $73\%$ (Face Lab table, \grade{recorded}). The arrangement itself is the one Beck, Bogart and Pham use to count Golomb rulers as lattice points of an inside-out polytope, with its regions as the combinatorial types \cite{BBP12,BC24}; the direction solid, which turns ``how far from failing'' into an exact distance, is the addition here.
+
+\subsection{The next wall}\label{sec:nextwall}
+Clearance alone does not fix which obstruction comes next. \grade{computed} The two optimal 11-mark rulers
+\[
+A=(0,1,4,13,28,33,47,54,64,70,72),\qquad B=(0,1,9,19,24,31,52,56,58,69,72)
+\]
+have the same diameter and the same squared clearance $10/69$ in the fixed-diameter plane, with different nearest walls (span $2\to6=6\to9$ for $A$, span $1\to4=7\to11$ for $B$). Move one mark by one tick and record, for every wall, the time at which its signed residual changes sign. Every one-tick move tested on $A$ meets its walls only on landing ($t=1$); moving mark $3$ of $B$ by $+1$ crosses span $1\to3=3\to4$ in the middle of the tick, at $t=\tfrac12$ (from $9$ against $10$ to $10$ against $9$). The walls near $A$ pass through lattice points; one wall near $B$ passes between them.
+
+\subsection{The FFT hands}\label{sec:ffthands}
+\begin{proposition}[one transform for every landing site]\label{prop:landing}
+\grade{proved} Let $T$ be a set of integer marks with indicator $a$, autocorrelation $r(d)=\#\{(u,v)\in T^2:v-u=d\}$, and $c=r$ with $c(0)=0$. For an integer $x\notin T$ the number of repeated-distance pairs created by adding $x$ to $T$ is
+\[
+\Delta(x)=E(T\cup\{x\})-E(T)=(a*c)(x)+\tfrac12(a*a)(2x),
+\]
+where $E=\sum_{d>0}\binom{r(d)}{2}$. Both terms are convolutions, so one zero-padded FFT gives $\Delta$ at every $x$ at once.
+\end{proposition}
+\begin{proof}
+A new pair of equal distances either matches a new distance $|x-s|$ ($s\in T$) with an old one, or matches two new ones. The first kind: for fixed $s$, $|x-s|=v-u$ with $u<v$ in $T$ means $x-s=\pm(v-u)$, and $\sum_{s}c(x-s)=(a*c)(x)$ counts each such (new, old) coincidence once, the two signs of $c$ covering the two sides of $s$. The second kind: $|x-u|=|x-v|$ with $u\ne v$ happens exactly when $u+v=2x$; $(a*a)(2x)$ counts ordered pairs, and $u=v=x$ is excluded because $x\notin T$, hence the factor $\tfrac12$.
+\end{proof}
+
+\noindent\grade{computed} Take each interior mark of an optimal ruler out, and read $\Delta$ at every site of $[0,D]$ (SIDON\_FFT\_\allowbreak NEXT\_\allowbreak OBSTRUCTION\_01; all $9\,372$ FFT values agree with direct counts):
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lp{1.6cm}p{3.2cm}p{2.2cm}p{1.8cm}}
+\toprule
+marks & interior marks & marks with a legal new home in $[0,D]$ & cheapest one-tick nudge & mean nudge cost\\
+\midrule
+4 & 2 & 0 & 1 & 2.33\\
+5 & 3 & 1 & 1 & 2.60\\
+6 & 4 & 1 & 2 & 4.00\\
+7 & 5 & 0 & 2 & 4.11\\
+8 & 6 & 0 & 3 & 4.36\\
+9 & 7 & 0 & 3 & 5.08\\
+10 & 8 & 0 & 4 & 6.20\\
+11 ($A$ / $B$) & 9 & 0 & 5 / 4 & 6.35 / 6.59\\
+12 & 10 & 0 & 6 & 7.83\\
+13 & 11 & 0 & 4 & 8.05\\
+14 & 12 & 0 & 6 & 9.18\\
+15 & 13 & 0 & 6 & 8.58\\
+16 & 14 & 0 & 6 & 9.44\\
+\bottomrule
+\end{tabular}
+\caption{Single-mark relocation of optimal rulers. From $7$ marks to $16$ no interior mark of any optimal ruler tested has a legal new site in its own span. At $5$ and $6$ marks the one legal move lands on another optimal ruler ($0,3,4,9,11$, the reverse of $0,2,7,8,11$; and $0,1,4,10,15,17$).}\label{tab:fftlock}
+\end{table}
+
+\subsection{Twins, ladders and noise cancelling}\label{sec:twinladder}
+\grade{measured} Three probes on the same optimal rulers: a single mark; a \emph{twin}, two marks moved by the same tick (their own distance kept); a \emph{ladder}, a run of consecutive marks slid together (every rung kept). Two cancellations: subtract the chance background (a move changing $n$ distances on a ruler using $u$ of its $D$ possible distances would hit about $nu/D$ old ones), and compare $+1$ against $-1$ (antiphase). The twin finds a link the single probe cannot see: at $7$ marks, marks $2$ and $4$ together by $+2$ give $0,3,4,12,18,23,25$, another optimum; at $6$ marks twin and ladder reach $0,1,8,12,14,17$. From $8$ to $16$ marks no probe of any kind finds a legal slide in the span. After the background is removed (Figure~\ref{fig:locks}b), single nudges sit near chance ($-0.1$ to $-1.5$), twins below it ($-2$ to $-4.7$) and ladders far below it, the gap widening with size ($-5.2$ at $8$ marks, $-14.8$ at $16$). Antiphase cancellations are rare (for example $4$ of $28$ ladder moves for $A$, $8$ of $28$ for $B$). The background model is a heuristic; the ordering of the three probes and its growth with $k$ is the reading.
+
+\subsection{The whole-tick grid}\label{sec:grid}
+\grade{computed, replayed} The complete census of eight-mark rulers at spans $34$--$40$, mirrors counted separately, each interior mark staying or moving by at most one tick (edges unordered):
+
+\begin{table}[H]\centering\small
+\begin{tabular}{rrp{1.4cm}p{1.4cm}p{1.5cm}p{2.3cm}p{1.2cm}}
+\toprule
+$D$ & rulers & one-mark edges & two-mark edges & three-mark edges & triples with no usable corner & clear triples\\
+\midrule
+34 & 2 & 0 & 0 & 0 & 0 & 0\\
+35 & 18 & 0 & 0 & 0 & 0 & 0\\
+36 & 28 & 0 & 0 & 4 & 4 & 0\\
+37 & 96 & 2 & 2 & 2 & 2 & 0\\
+38 & 182 & 6 & 28 & 22 & 20 & 0\\
+39 & 384 & 10 & 42 & 50 & 44 & 0\\
+40 & 758 & 46 & 86 & 188 & 172 & 2\\
+\bottomrule
+\end{tabular}
+\caption{The eight-mark move census (from \emph{The Grid and the Wall}; every row re-enumerated here by separate code, GRID\_AND\_WALL\_\allowbreak ROLE\_SWAP\_01).}\label{tab:grid}
+\end{table}
+
+Along a straight segment between two rulers every difference of two indexed distances is affine in time, so a sign change between the ends forces a collision on every continuous route, and no sign change means the straight segment is clear. At span $40$ the triple from $(0,2,11,12,18,32,37,40)$ to $(0,2,12,13,18,33,37,40)$ changes no sign, yet all six intermediate corners are illegal (two close a gap, four repeat a distance); on the doubled grid the half-tick schedule moving marks $3,4,3,6,4,6$ is clear at every step and lands on the doubled finish. At span $36$ the triple from $(0,1,3,14,21,26,30,36)$ to $(0,2,3,14,21,27,31,36)$ changes four signs, so no schedule avoids those four walls. A whole-tick obstruction need not be a continuous one, and a legal landing need not be a clear route.
+
+\subsection{Rearrange before shortening}\label{sec:rearrange}
+\grade{computed} With single moves and two-mark moves (each of two interior marks moving one tick in either direction) at fixed span $40$, the connected piece of the start $(0,2,11,12,18,32,37,40)$ among all $758$ rulers is three rulers, itself and $(0,2,11,12,17,33,37,40)$, $(0,2,11,12,17,33,36,40)$; the finish $(0,2,12,13,18,33,37,40)$ has no such move at all. If two-mark moves must go the same way, or every mark including the first may move with the ruler translated back, the start has no legal move even with spans up to $42$ (REARRANGE\_THEN\_\allowbreak SHORTEN\_\allowbreak ROLE\_SWAP\_01--03). So no whole-tick detour of this kind exists; the one triple, or the six half-ticks, connect the two.
+
+To ask whether the start can be shortened, let $M$ be the legal-move matrix (up to three marks, the end mark included, each moving one tick, every landing Sidon). The coefficient of $t^j$ in
+\[
+(I-tM)^{-1}=\sum_{j\ge0}t^jM^j
+\]
+counts the $j$-step routes between rulers, and the row of the start, read at the rulers of span below $40$, counts the routes that shorten it. This is the addressed form of a resolvent: the trace would discard exactly the addresses that are wanted. The row gives no one-step route and exactly three two-step routes:
+\begin{align*}
+(0,2,11,12,18,32,37,40)&\to(0,1,10,12,18,33,37,40)\to(0,1,10,13,18,33,37,39),\\
+(0,2,11,12,18,32,37,40)&\to(0,1,11,13,17,32,37,40)\to(0,1,10,13,17,31,37,39),\\
+(0,2,11,12,18,32,37,40)&\to(0,1,11,13,17,32,37,40)\to(0,1,11,13,17,31,36,39).
+\end{align*}
+Every landing has $28$ distinct distances. The first step keeps the span and rearranges; only the second shortens (Figure~\ref{fig:locks}c). This is one verified shortening of one locked ruler, not a speed-up and not a bound.
+
+\paragraph{Does it shorten in general?} \grade{measured} An equal-budget race (SIDON\_DESCENT\_\allowbreak RACE\_01--02): the same eight starting rulers per size, three above the optimum, $30\,000$ cost evaluations per start, each strategy repairing collisions after the span is reduced by one (squeezing all marks, or pulling only the end mark in), plain randomized enumeration as the baseline.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{llr}
+\toprule
+marks & strategy & starts reaching the optimum (of 8)\\
+\midrule
+8 & plain enumeration & 6\\
+8 & end mark first, single moves & 4\\
+8 & squeeze; single, twin, ladder or triple & 2 each\\
+8 & two-mark moves & 0\\
+9 & plain enumeration & 0 (no step on any start)\\
+9 & end mark first, two- or three-mark moves & 0 (one step on 3 starts each)\\
+9 & single moves & 0 (one step on 1 start)\\
+\bottomrule
+\end{tabular}
+\caption{The descent race. At $8$ marks enumeration wins; at $9$ it stalls, and only multi-mark moves make progress. Twins and ladders read the structure better than they shorten.}\label{tab:race}
+\end{table}
+
+\noindent The comparison this section points to scores the verified final span and lets the search rearrange at the same span, or briefly go longer, before asking it to shorten; it should be run at $10$--$12$ marks with budgets about a hundred times larger, both $11$-mark optima separately (open problem~\ref{op:rearrange}).
+
+\subsection{Structural comparisons}\label{sec:knotcomp}
+\emph{Structural comparison; used in no proof.} The warning of this section has a counterpart in knot theory. A minimal crossing diagram need not realize the unknotting number: the standard diagram of $10_8$ needs three crossing changes while $u(10_8)=2$ (Nakanishi, Bleiler). Lee shows $u(13\mathrm n3370)=2$ while its strong Bernhard--Jablan number, one plus the least unknotting number over one crossing change in a minimal diagram, is $3$ \cite[Thm.~5.1]{Lee26}: the shortest description of the object is not where the shortest route begins. Brittenham and Hermiller show that unknotting number is not additive, $u(7_1\#\overline{7_1})\le5<6$ \cite{BH25}, and that $4_1$ and $9_{10}$, with unknotting numbers $1$ and $3$, can be unknotted together in $3$ changes; they call such pairs symbionts \cite{BH26}. Solving the joined object is not solving its pieces. The ruler analogue measured here is that runs and pairs of marks, moved as one, reach what single marks cannot, and that a locked ruler opens after one step that does not shorten it. The author's Dunford--Riesz practice, a contour that pulls out a whole spectral block without tracking its eigenvectors one at a time, is the source of the addressed-resolvent readout above, with the trace replaced by the entries that keep their addresses.

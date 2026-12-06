@@ -1,0 +1,224 @@
+%======================================================================
+\section{Labels, seams and hidden layers: what keeping the address buys}\label{sec:labels}
+
+The sections above found the same trap on both sides: a reading that keeps a true count and drops the address loses what decides the next step. This section collects the results that came after version~4 by keeping labels. They were found in the follow-up lanes credited in Section~\ref{sec:credit}; each was re-run here with separate code, builder and breaker roles swapped, and the scripts are listed in Appendix~\ref{app:repro}.
+
+\subsection{The wall ledger: rank plus slack}\label{sec:ledger}
+Let $x_0<x_1<\dots<x_m$ be an integer Sidon ruler with adjacent gaps $g_i=x_i-x_{i-1}$ and diameter $D=\sum g_i$. Its $\binom{m+1}{2}$ positive distances are distinct; let $\rho_i$ be the ordinal position of $g_i$ when they are sorted (here ``rank'' means this ordinal position, not the number of gaps a span crosses as in Section~\ref{sec:upper}). Put
+\[
+R=\sum_i\rho_i,\qquad S=\sum_i(g_i-\rho_i).
+\]
+
+\begin{proposition}[rank plus slack]\label{prop:ledger}
+\grade{proved} $S\ge0$ and $D=R+S$; the summand $g_i-\rho_i$ is the number of positive lengths below $g_i$ that the ruler does not realise. For two rulers with the same number of marks and the same labels, let $n_+$ ($n_-$) count the pairs (adjacent gap, non-adjacent distance) whose order is reversed with the gap rising above (dropping below) the distance. Then
+\[
+D'-D=n_+-n_-+S'-S .
+\]
+\end{proposition}
+\begin{proof}
+The distances are distinct positive integers, so $\rho_i$ is the number of realised lengths at most $g_i$, which is $g_i$ minus the number of missing lengths below $g_i$. Summing gives $D=R+S$ with $S\ge0$. For the change, $\rho_i$ is one plus the number of labelled distances below $g_i$. A reversed comparison between two adjacent gaps raises one rank by one and lowers the other by one, so these cancel. A reversed comparison between an adjacent gap and a non-adjacent distance changes that gap's rank by $+1$ or $-1$. So $R'-R=n_+-n_-$, and $D'-D=(R'-R)+(S'-S)$.
+\end{proof}
+
+\begin{proposition}[a largest-gap cut has no slack]\label{prop:cutslack}
+\grade{proved} Cut a planar difference set at a largest cyclic gap $G$. The resulting ruler has $S=0$. So shortening it by $s$ ticks, to any ruler with the same labels, needs $n_--n_+\ge s$, with equality when the endpoint is again a largest-gap cut.
+\end{proposition}
+\begin{proof}
+Every $d<G$ is a difference of exactly one ordered pair on the circle, and the forward arc between them consists of gaps of length at most $d<G$, so it avoids the removed gap and $d$ is an ordinary distance of the cut ruler. The retained gaps are all shorter than $G$, since the gaps are distinct. So every length below a retained gap is realised, and $\rho_i=g_i$ for every $i$. The rest is Proposition~\ref{prop:ledger} with $S'\ge0$.
+\end{proof}
+This prefix observation is also the basis of the chamber result of Notik, Ma and Zhang quoted in Section~\ref{sec:wallsolid}.
+
+\grade{computed} The ledger identity held on $1200$ random pairs of rulers with $5$ to $8$ marks, with no failure, and the $q=4$ Singer cut $(0,2,7,8,11)$ has $R=11$, $S=0$. At $q=16$ the cut of unit $29$ (diameter $229$) and the cut of unit $11$ (diameter $201$) differ by $28$ ticks; $1237$ labelled comparisons reverse, of which $90$ downward and $62$ upward count in the ledger \grade{recorded}. Along the three-step detour of the ruler $A=(0,1,9,20,26,33,36,38)$ through span $39$ (Section~\ref{sec:hidden}):
+
+\begin{table}[H]\centering\small
+\begin{tabular}{llrrr}
+\toprule
+move & landing & $R$ & $S$ & span\\
+\midrule
+start & $(0,1,9,20,26,33,36,38)$ & 34 & 4 & 38\\
+up & $(0,1,9,21,26,32,36,39)$ & 33 & 6 & 39\\
+across & $(0,1,9,21,25,31,36,38)$ & 33 & 5 & 38\\
+down & $(0,1,9,21,24,31,35,37)$ & 34 & 3 & 37\\
+\bottomrule
+\end{tabular}
+\caption{Rank and slack along the shortening detour \grade{computed}; it matches the follow-up review's ledger. The last move shortens while $R$ rises: the slack pays for it.}\label{tab:ledger}
+\end{table}
+$R$ is a function of the ruler, so its changes add to zero around any closed loop of moves; the unsigned number of reversals is the quantity that depends on the path. Ranking moves by the signed wall count alone fails, as the last row shows; the slack term has to be kept.
+
+\subsection{Address probes: half the pairs are enough}\label{sec:seam}
+A \emph{probe} at a labelled pair of marks asks whether that pair's distance occurs exactly once among all pairs. A fixed selection of pairs is \emph{complete} if every non-Sidon integer ruler with $k$ marks fails some selected probe.
+
+\begin{theorem}[the seam selection]\label{thm:seam}
+\grade{proved} Split the ordered marks into a left block of $\lfloor k/2\rfloor$ marks and a right block of $\lceil k/2\rceil$, and select every pair inside either block. This selection of $\binom k2-\lfloor k^2/4\rfloor$ pairs is complete, and no complete selection is smaller.
+\end{theorem}
+\begin{proof}
+\emph{Completeness.} Take a repeated distance. If one of its two suppliers lies inside a block, that probe fails. Otherwise both cross the seam: $a\to c$ and $b\to d$ with $a,b$ left and $c,d$ right, $c-a=d-b$, and the two pairs share no mark. Say $a<b$; then $d=c+(b-a)>c$, and $b-a=d-c$. The pairs $(a,b)$ and $(c,d)$ lie inside the blocks and repeat a distance, so their probes fail. The collision that was not looked at forces one that was.
+
+\emph{Minimality.} Draw an arrow $i\to j$ ($i<j$) for every unselected pair. If two arrows $i\to j\to\ell$ existed, place the marks in increasing order with $x_i+x_\ell=2x_j$ and every other distance distinct: the hyperplane $x_i+x_\ell=2x_j$ meets the open cone of increasing coordinates, no other equality between two distances defines the same hyperplane, so removing the finitely many other walls leaves a relatively open set containing a rational point, and clearing denominators gives an integer ruler. Its only repeated distance has both suppliers unselected, so no probe fails. Hence the unselected arrows contain no directed path of length two, every vertex is a source, a sink or isolated, and there are at most $|\text{sources}|\cdot|\text{sinks}|\le\lfloor k^2/4\rfloor$ unselected pairs. The balanced split attains this.
+\end{proof}
+\grade{computed} All fixed probe masks were enumerated for $k=3,\dots,6$ (minimum $1,2,4,6$), the split was checked against a full distance census on $3472$ rulers of span $15$ in the follow-up run, and here on $20\,000$ random rulers with $3$ to $12$ marks and spans up to $3k^2$, with no mismatch. At $14$ marks it takes $42$ probes instead of $91$; at $16$ marks $56$ instead of $120$. This counts probes in this model; it is not a claim that building the distance counts takes half the time, and it says nothing at a fixed diameter. In a mixture with one common nonnegative weight per candidate, the diagonal row of a selected pair has coefficient $\mathrm{mult}(d)-1\ge0$ on its own length, so if all selected rows hold, every candidate with positive weight is itself Sidon: a complete diagonal row bank leaves nothing for a midpoint condition to add. The matched-midpoint control $A=(0,2,6,8)$, $B=(0,1,5,8)$ (shared middle gap $4$; their half-weight mixture passes every pooled capacity, and the doubled meeting places $8$ and $6$ separate them) still has its job against an incomplete bank.
+
+\subsection{The hidden layer}\label{sec:hidden}
+Take every eight-mark ruler of span $34$ to $40$ ($2,18,28,96,182,384,758$ of them, $1468$ in all), first mark at $0$. A move shifts one, two or three of the other marks by one tick each, in either direction, and must land on a Sidon ruler; intermediate clearance is not required. Ask which span-$38$ rulers reach span $37$ or less without exceeding a cap.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{rr}
+\toprule
+cap on span & starts reaching span $\le37$ (of $182$)\\
+\midrule
+38 & 22\\
+39 & 26\\
+40 & 26\\
+\bottomrule
+\end{tabular}
+\caption{The cap matters once \grade{computed}. Of the $102$ span-$38$ rulers with no move at span $\le38$, exactly two gain a route at cap $39$, and none more at cap $40$.}\label{tab:hidden}
+\end{table}
+
+\grade{computed} Eighteen span-$38$ rulers give the same immediate reading: no move at span $\le38$ and exactly one move up to $39$. Two of them, $A=(0,1,9,20,26,33,36,38)$ and $(0,1,9,22,26,33,36,38)$, reach span $37$ in three moves, inside a reachable piece of seven rulers. The other sixteen never reach it under cap $39$; their reachable pieces have two to four rulers. For $A$ and the control $B=(0,1,4,14,22,31,33,38)$ the numbers of walks to a ruler of span $\le37$ at lengths $1$ to $5$ are $0,0,1,2,8$ and $0,0,0,0,0$. Same first reading, different futures; a count of uphill moves cannot tell them apart.
+
+\begin{proposition}[the hidden layer is a Schur complement]\label{prop:schur}
+\grade{proved} Let $V$ be the rulers of span $\le38$, $H$ those of span $39$, and $M$ the adjacency matrix at cap $39$, in blocks $M_{VV},M_{VH},M_{HV},M_{HH}$. Over formal power series in $z$,
+\[
+\big[(I-zM)^{-1}\big]_{VV}=\Big[I-zM_{VV}-z^2M_{VH}(I-zM_{HH})^{-1}M_{HV}\Big]^{-1}.
+\]
+\end{proposition}
+\begin{proof}
+Block inversion: $I-zM_{HH}$ is invertible as a formal series, and the $VV$ block of the inverse of $\left[\begin{smallmatrix}I-zM_{VV}&-zM_{VH}\\-zM_{HV}&I-zM_{HH}\end{smallmatrix}\right]$ is the inverse of its Schur complement.
+\end{proof}
+Expanding the middle term counts walks that enter $H$, move any number of times there, and return to $V$ at a named ruler. Dropping it is the cap-$38$ model; replacing it by a scalar uphill degree gives $A$ and $B$ the same reading. The move graph is undirected, so $M$ is symmetric and its self-commutator is zero: non-normality of $M$ cannot explain the rescued rulers, and direction enters only through the cap and the target.
+
+\subsection{Donor joins}\label{sec:donor}
+\begin{proposition}[forbidden translations]\label{prop:join}
+\grade{proved} Let $L$ and $R$ be ordered blocks starting at $0$, and $H$ the positive distances internal to either. If a distance repeats in $H$, no translation gives a Sidon ruler. Otherwise, for an integer $t>\max L$, the join $L\cup(t+R)$ is Sidon if and only if $t\notin H+L-R$.
+\end{proposition}
+\begin{proof}
+Every cross distance is $t+r-l$; it equals an internal distance $h$ exactly when $t=h+l-r$. Two cross distances cannot coincide: $t+r-l=t+r'-l'$ for different pairs gives $r-r'=l-l'\ne0$, a shared internal difference, already excluded.
+\end{proof}
+\grade{computed} The left donor $(0,1,4,9\,|\,16,26,37,39)$ and the right donor $(0,5,6,9\,|\,20,27,37,39)$ cannot go below span $39$ by sliding their own right halves. The left block of the first with the right block of the second, $(0,7,17,19)$ shifted by $15$, gives $(0,1,4,9,15,22,32,34)$, with $28$ distinct distances; an exhaustive search finds no eight-mark ruler of span $\le33$, so this is the known optimum, not a record. At span $38$ no pair of donors both unable to shorten alone does this. The forbidden-translation rule agreed with literal distance counts on $162\,146$ decisions in the follow-up run and on $117\,000$ random tests here. Choosing a new partner for the seam, not dragging the old seam, made the difference.
+
+\subsection{A two-scale floor for planar gaps}\label{sec:twoscale}
+\begin{theorem}[one and two windows]\label{thm:twoscale}
+\grade{proved in the follow-up run; proof read and constants recomputed here} For every cyclic planar difference set of order $q$,
+\[
+G\ \ge\ \tfrac32q+c\sqrt q-O(q^{1/4}),
+\]
+with $c=1/(2\sqrt2)\approx0.3536$ from one window and $c=(5-2\sqrt2)/6\approx0.3619$ from two windows.
+\end{theorem}
+\begin{proof}[Proof outline]
+Fix $L$ with $2L<v$ and call a gap short if it is at most $L$. If some gap is longer, cut there; the short gaps fall into maximal runs of $t_1,t_2,\dots$ gaps, $s=\sum t_i$. Every $d\le L$ has exactly one directed supplier, whose arc lies in one run, so the runs carry exactly $L$ pairs of marks at distance $\le L$ (\emph{supplier edges}). Let $H$ bound $h(L+1)-1$ and $K$ bound $h(2L+1)-1$, so $H=\sqrt L+O(L^{1/4})$ and $K=\sqrt{2L}+O(L^{1/4})$ by the elementary rank-span count. A mark has at most $H$ edge neighbours on each side, and both sides share one window of length $2L$, so at most $K$ in all; at index $i$ of a run of $t$ gaps the degree is at most $\min(K,\min(i,H)+\min(t-i,H))$. With $x=t/\sqrt L$ the normalised edge capacity of a run is
+\[
+f(x)=\begin{cases}x^2/2,&0\le x\le1,\\ x-\tfrac12,&1\le x\le\sqrt2,\\ x/\sqrt2-(\sqrt2-1)^2/2,&x\ge\sqrt2,\end{cases}
+\]
+and $f(x)/x$ is nondecreasing, so broken-up runs are no better than one run: $L\le Lf(s/\sqrt L)+O(sL^{1/4})$. The solution of $f(\lambda)=1$ lies on the third piece, $\lambda=5/\sqrt2-2$, so $s\ge\lambda\sqrt L-O(L^{1/4})$, and inverting, $g_{(j)}\le j^2/\lambda^2+O(j^{3/2})$ for $j=O(\sqrt q)$. Sum the smallest $t\sqrt q$ gaps with this bound and the rest as distinct integers at most $G$; all gaps sum to $q^2+q+1$. The coefficient of $\sqrt q$ is $t/2-t^3/(3\lambda^2)$, largest at $t=\lambda/\sqrt2$, where it equals $\lambda/(3\sqrt2)=(5-2\sqrt2)/6$. With one window only ($K$ dropped) the same recipe gives $\lambda=3/2$ and $1/(2\sqrt2)$.
+\end{proof}
+\grade{computed} The follow-up scripts rerun byte for byte ($25\,596$ exact checks of the capacity formula and its envelope; $10\,463$ checks of the supplier count on real Singer sets at $q=16$--$256$). An exact search over every way of splitting $s$ gaps into runs never beat the envelope ($H\le8$, $s\le29$). The error terms carry no explicit constants, and the gain is too small to move an integer floor at any tested size:
+
+\begin{table}[H]\centering\small
+\begin{tabular}{rrrrrrrrrrrr}
+\toprule
+$q$ & 16 & 64 & 256 & 1024 & 2048 & 4096 & 8192 & 16384 & 32768\\
+\midrule
+Theorem~\ref{thm:shortgaps} & 27 & 100 & 391 & 1548 & 3088 & 6167 & 12320 & 24620 & 49214\\
+one window & 27 & 100 & 391 & 1548 & 3089 & 6167 & 12320 & 24621 & 49216\\
+two windows & 27 & 100 & 391 & 1548 & 3089 & 6167 & 12320 & 24621 & 49216\\
+\bottomrule
+\end{tabular}
+\caption{Integer floors on the largest gap \grade{computed}. The real smallest largest gaps sit $1.6$ to $3.2$ times above them (Table~\ref{tab:floor}), and that ratio grows with $q$.}\label{tab:twoscale}
+\end{table}
+
+\subsection{Several centres, and labelled suppliers}\label{sec:labelled}
+\paragraph{Span-only.} Relax a run of $t$ short gaps to marks $x_0<\dots<x_t$, all gaps at most $L$, with every block of $j$ consecutive marks spanning at least the least diameter of a $j$-mark ruler. This imposes the Sidon cap at every centre and over any number of chained windows at once. The quantity is the number $E$ of pairs at distance $\le L$.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{rrrrl}
+\toprule
+$L$ & $t$ & cap of Theorem~\ref{thm:twoscale} & exact maximum of $E$ & a maximiser\\
+\midrule
+6 & 5 & 11 & 9 & $(0,1,5,6,11,17)$\\
+6 & 8 & 17 & 8 & $(0,2,8,14,20,26,32,38,44)$\\
+11 & 6 & 16 & 15 & $(0,6,7,9,14,17,25)$\\
+11 & 7 & 19 & 16 & $(0,5,15,16,23,24,26,34)$\\
+12 & 7 & 19 & 16 & $(0,1,10,11,13,22,25,34)$\\
+12 & 8 & 21 & 18 & $(0,1,11,12,22,23,32,34,44)$\\
+14 & 8 & 24 & 21 & $(0,6,11,12,14,20,25,34,44)$\\
+16 & 8 & 24 & 22 & $(0,1,13,14,16,28,29,34,44)$\\
+\bottomrule
+\end{tabular}
+\caption{The several-centres condition cuts below the two-window cap from $t=4$ on \grade{computed}, in two independent searches. Marks bunched at the start of the run are not the maximiser.}\label{tab:spanonly}
+\end{table}
+
+\begin{proposition}[the span-only ceiling]\label{prop:ceiling}
+\grade{proved in the follow-up run; checked here} Any inference $s\ge\lambda\sqrt L$ that uses only these span bounds and the unlabelled pair count has $\lambda\le2$, so its coefficient is at most $\lambda/(3\sqrt2)\le\sqrt2/3\approx0.4714$.
+\end{proposition}
+\begin{proof}
+Let $a(n)$ be the least diameter of an $n$-mark ruler, so $a(n)\sim n^2$ (Carter--O'Bryant--Tao below, Singer cuts above \cite{COT,Singer1938}). For large $n$ put $L=a(n+8)$. Take two copies of an optimal $n$-mark ruler and, if needed, an optimal $r$-mark ruler, $r$ least with $\binom r2\ge\max(0,L-n(n-1))$, so $r=o(n)$. Join successive clusters by five gaps of length exactly $L$, adding four filler marks per join, so no gap exceeds $L$ and the whole is one short run. A block inside one cluster inherits that cluster's span bounds. A block touching at most one cluster but not contained in it spans at least $L$ and has at most $n+8$ marks, which need at most $a(n+8)=L$. A block touching two clusters spans at least $5L$ and has at most $2n+r+8$ marks, which need $(4+o(1))L$. So every span bound holds, there are at least $n(n-1)+\binom r2\ge L$ pairs at distance $\le L$, and only $(2+o(1))\sqrt L$ short gaps.
+\end{proof}
+The construction repeats short lengths across the copies, so it limits only counts that forget labels.
+
+\paragraph{Labelled.} On a planar circle every $d\le L$ has exactly one directed supplier, so the runs of short gaps must supply each length $1,\dots,L$ \emph{exactly once}. Keeping that condition, the least number of short gaps is found by an exact cover of $\{1,\dots,L\}$ by the length masks of runs with no repeated short length.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrrrrrrrrrrrrr}
+\toprule
+$L$ & 1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16\\
+\midrule
+labelled minimum & 1&2&2&3&3&3&4&4&4&5&5&5&5&\textbf{6}&6&6\\
+span-only minimum & 1&2&2&3&3&3&4&4&4&5&5&5&5&\textbf{5}&6&6\\
+\bottomrule
+\end{tabular}
+\caption{Least number of short gaps \grade{computed}: $L\le16$ in the follow-up run, $L\le15$ here by a separate search. The two first separate at $L=14$.}\label{tab:staircase}
+\end{table}
+
+\grade{computed} At $L=14$ the span-only condition admits five short gaps: the marks $(0,3,4,6,11,17)$ meet every block span bound and give $14$ pairs at distance $\le14$, but $3,6,11$ repeat and $9,10,12$ are missing. Five gaps split into several runs give at most $\binom52+\binom22=11$ pairs, and all $14^5=537\,824$ ordered single runs of five gaps fail to supply $1,\dots,14$ exactly once. Six suffice: the gaps $(1,3,6,2,5,14)$ supply each length through $14$ once.
+
+\begin{corollary}[a sharper staircase]\label{cor:staircase}
+\grade{proved by exhaustive computation} In every planar difference set whose largest gap exceeds $14$, the gaps in increasing order satisfy $g_{(5)}\le10$ and $g_{(6)}\le14$, against $11$ and $16$ from Theorem~\ref{thm:shortgaps}.
+\end{corollary}
+\begin{proof}
+If $g_{(6)}>14$, at most five gaps are at most $14$, and Table~\ref{tab:staircase} says six are needed. The case $g_{(5)}\le10$ is the same at $L=10$.
+\end{proof}
+Real Singer sets are far inside: over all dilates at $q=16$--$256$ the fifth and sixth smallest gaps are at most $8$ and $9$ \grade{computed}. This tightens the short-gap staircase at $L=14$; it does not yet move an integer floor on the largest gap, and whether the labelled minimum outgrows $2\sqrt L$ is open.
+
+\paragraph{The eye on real data.} \grade{computed} Let $s(L)$ be the fewest cyclic gaps of length at most $L$ over all dilates. At $L=q$ the ratio $s(L)/\sqrt L$ is $2.50,3.18,4.38,6.54,9.31$ for $q=16,\dots,256$, roughly $0.6\sqrt q$, while every bound of the kind above is a fixed $\lambda\le2$. The looseness of the floor comes from the $\sqrt L$ shape of the supplier argument; a gain at finite $q$ needs a condition that ties different $L$ together, or one that uses the whole circle.
+
+\subsection{Larger Singer sizes, and the address $0$}\label{sec:bigq}
+\begin{table}[H]\centering\footnotesize
+\begin{tabular}{rrrrrrrp{3.1cm}}
+\toprule
+$q$ & $G$ & unit & $G/((v/k)\ln k)$ & $G/$random & $k-\sqrt N$ & least $G$ & scope\\
+\midrule
+4096 & 112\,664 & 477\,079 & 3.307 & 1.326 & 14.274 & 23\,553 & full search; all $72$ maximisers through $0$\\
+8192 & 260\,834 & 751\,797 & 3.533 & 1.379 & 16.434 & & full maximum; all $78$ through $0$\\
+16384 & 571\,140 & 9\,824\,945 & 3.592 & 1.412 & 17.939 & & full search; all $84$ through $0$; best gap avoiding $0$: $398\,076$\\
+32768 & 1\,200\,222 & 19\,613\,435 & 3.523 & 1.344 & 18.819 & & gaps through $0$ only; $90$ maximisers\\
+\bottomrule
+\end{tabular}
+\caption{Record gaps beyond Table~\ref{tab:gaps}, from the follow-up runs \grade{recorded}; derived columns computed here. At $q=32\,768$ the witness file was checked here: $32\,769$ marks, all $1\,073\,774\,592$ nonzero differences distinct, doubling-fixed, gap through $0$ from $-74\,499$ to $+1\,125\,723$. Whether a gap avoiding $0$ beats it there is open.}\label{tab:bigq}
+\end{table}
+
+\begin{proposition}[where the record's sister sits]\label{prop:sister}
+\grade{proved} Let $2D=D$ and let the gap through $0$ run from $-b$ to $a$. Then $a$ and $b$ are odd, $a+b$ is even, and $((v-b)/2,(v+a)/2)$ is a gap of length $(a+b)/2$.
+\end{proposition}
+\begin{proof}
+If $a$ were even, $a/2$ would be a mark ($2D=D$) inside the gap; likewise for $b$. Multiplying by $h=(v+1)/2$, the inverse of $2$, maps marks to marks; an odd point $y\in(-b,a)$ goes to $(y+v)/2$, so every point of $((v-b)/2,(v+a)/2)$ doubles into $(-b,a)$, which holds no mark. Its ends are the images of $-b$ and $a$, which are marks.
+\end{proof}
+At $q=32\,768$ the predicted sister $(536\,850\,047,\,537\,450\,158)$, of length $600\,111$, is exactly the largest gap of the winning dial not through $0$ \grade{computed}. This places the companion of Lemma~\ref{lem:halving}; it does not prove that a long gap through $0$ exists.
+
+\paragraph{Why the address $0$ wins.} \grade{measured} If an even mark lay in the gap through $0$, half of it would be a mark closer to $0$; so only odd addresses must be empty, and the gap through $0$ behaves like a gap at half the density. Model the dilate classes as independent: the gap through a fixed point at half density, maximised over the $M$ classes, solves $(1+x)e^{-x}=1/M$ with gap $2x\,v/k$; an ordinary gap, maximised over $Mk$ gaps, is $\ln(Mk)\,v/k$.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$q$ & through $0$ & model & ratio & avoiding $0$ & model & ratio\\
+\midrule
+4096 & 112\,664 & 119\,572 & 0.942 & & 82\,605 & \\
+8192 & 260\,834 & 267\,912 & 0.974 & & 184\,397 & \\
+16384 & 571\,140 & 567\,631 & 1.006 & 398\,076 & 395\,161 & 1.007\\
+32768 & 1\,200\,222 & 1\,264\,144 & 0.949 & open & 874\,134 & \\
+\bottomrule
+\end{tabular}
+\caption{The records against the doubling model (a heuristic; classes are not independent). With the doubling rule built in, the records look like extremes of independent dials. At $q=32\,768$ a gap avoiding $0$ would have to be about $1.37$ times the model's extreme to win.}\label{tab:doublingmodel}
+\end{table}
+The staged search at $q=16\,384$ keeps both thresholds: before full coverage an off-zero gap can come from splitting either kind of sample gap, so it is bounded by $\max(A,B)$, not by $B$ alone, and a dial is dropped only when both readings are strictly below their incumbents ($48.9\%$ fewer projections; $258$ dials sorted in full) \grade{recorded}.
+
+\subsection{Structural comparisons}\label{sec:labelscomp}
+\emph{Structural comparison; used in no proof.} Several results of this section sit on cards of the author's operator-first Atlas \cite{AtlasZ}. The hidden layer is card B48 (the seam is a Schur complement) with its entry ``Schur memory as one channel measure'', applied literally, since the move graph is a matrix; it is the discrete form of eliminating a hidden sector in the author's neutrino paper \cite{NeutrinoZ}, with the matched controls of \emph{The Weight Between}. The eighteen rulers with one reading and two futures are cards B108 and B161. The wall ledger is card B203: the step sizes give the route, the signs give the endpoint, and at $q=16$ the route crosses $1237$ reversals for a net of $28$. In the language of \emph{Light Keeps the Ledger} \cite{LightZ}, the reversals that only add are the count rail and the signed net is the phase rail. In the gravity paper's language \cite{GravityZ}, the unit-separated chamber sits inside the open chamber as the licence wall sits inside the metric wall, and the ledger $D=R+S$ keeps adding up after the order inside a chamber breaks; the signed count can take either sign while $S\ge0$, and the route count of Section~\ref{sec:rearrange} needs no sign at all, as the contour layer needs no definiteness. The path ledger of card B159 is the unsigned reversal count, not $R$.

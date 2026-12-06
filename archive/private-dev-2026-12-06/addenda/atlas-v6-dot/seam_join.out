@@ -1,0 +1,6 @@
+median-split holdout at span 38 profiles 182 exact join threshold comparisons 162146
+no both-locked donors at span 38
+trying span 39 profiles 384
+left donor (0, 1, 4, 9, 16, 26, 37, 39) self best (0, 1, 4, 9, 16, 26, 37, 39)
+right donor (0, 5, 6, 9, 20, 27, 37, 39) self best (0, 5, 6, 9, 20, 27, 37, 39)
+new (0, 1, 4, 9, 15, 22, 32, 34) translation 15 seam 6

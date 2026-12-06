@@ -1,0 +1,7 @@
+q=16 poly=0x1053 classes=12 maxG=72 u=11 maxJ=6 seconds=0.000305709
+q=32 poly=0x8003 classes=60 maxG=198 u=85 maxJ=9 seconds=0.000588903
+q=64 poly=0x40081 classes=144 maxG=568 u=221 maxJ=13 seconds=0.00168059
+q=128 poly=0x200005 classes=672 maxG=1438 u=845 maxJ=16 seconds=0.011099
+q=256 poly=0x1000087 classes=1440 maxG=3454 u=1165 maxJ=21 seconds=0.0513689
+q=512 poly=0x8000027 classes=9728 maxG=9968 u=2753 maxJ=25 seconds=0.692766
+q=1024 poly=0x40000053 classes=19800 maxG=22134 u=18079 maxJ=31 seconds=2.39579

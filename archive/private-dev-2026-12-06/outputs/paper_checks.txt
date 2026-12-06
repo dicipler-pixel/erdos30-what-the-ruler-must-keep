@@ -1,0 +1,30 @@
+{"q": 16, "v": 273, "v_prime": false, "poly": "0x1053", "planar": true, "twoD_equals_D": true, "zero_in_D": false, "classes": 12, "orbit_sizes": [12], "r": 46, "G": 72, "G_units": [11, 97], "Gmin": 44, "N0": 1632, "windows": 39312, "G_over_window": 1.5825, "random_model": 83.5, "G_over_random": 0.862, "excess": 2.787, "small_gap_census_holds": true, "theta4_counts": {"0": 10, "1": 2}, "halving_holds": true, "zero_in_record_gap": [true, true], "diameter_cap_1p88607": null, "shakan": null}
+q=16 u=29: G=44, N0 at r=46: 0
+q=16 u=11: G=72, N0 at r=46: 26
+{"q": 32, "v": 1057, "v_prime": false, "poly": "0x8003", "planar": true, "twoD_equals_D": true, "zero_in_D": false, "classes": 60, "orbit_sizes": [15], "r": 112, "G": 198, "G_units": [85, 243], "Gmin": 76, "N0": 32580, "windows": 951300, "G_over_window": 1.7679, "random_model": 239.4, "G_over_random": 0.827, "excess": 3.674, "small_gap_census_holds": true, "theta4_counts": {"0": 56, "1": 4}, "halving_holds": true, "zero_in_record_gap": [true, true], "diameter_cap_1p88607": null, "shakan": null}
+{"q": 64, "v": 4161, "v_prime": false, "poly": "0x40081", "planar": true, "twoD_equals_D": true, "zero_in_D": false, "classes": 144, "orbit_sizes": [18], "r": 268, "G": 568, "G_units": [221, 625], "Gmin": 185, "N0": 129996, "windows": 10785312, "G_over_window": 2.1255, "random_model": 577.9, "G_over_random": 0.983, "excess": 5.05, "small_gap_census_holds": true, "theta4_counts": {"0": 140, "1": 4}, "halving_holds": true, "zero_in_record_gap": [true, true], "diameter_cap_1p88607": null, "shakan": null}
+{"q": 128, "v": 16513, "v_prime": false, "poly": "0x200005", "planar": true, "twoD_equals_D": true, "zero_in_D": false, "classes": 672, "orbit_sizes": [21], "r": 623, "G": 1438, "G_units": [845, 2993], "Gmin": 464, "N0": 2127216, "windows": 233031456, "G_over_window": 2.3115, "random_model": 1440.6, "G_over_random": 0.998, "excess": 6.216, "small_gap_census_holds": true, "theta4_counts": {"0": 662, "1": 10}, "halving_holds": true, "zero_in_record_gap": [true, true], "diameter_cap_1p88607": null, "shakan": null}
+{"q": 256, "v": 65793, "v_prime": false, "poly": "0x1000087", "planar": true, "twoD_equals_D": true, "zero_in_D": false, "classes": 1440, "orbit_sizes": [24], "r": 1421, "G": 3454, "G_units": [1165, 6673], "Gmin": 990, "N0": 8798016, "windows": 2273806080, "G_over_window": 2.4314, "random_model": 3252.7, "G_over_random": 1.062, "excess": 7.32, "small_gap_census_holds": true, "theta4_counts": {"0": 1428, "1": 12}, "halving_holds": true, "zero_in_record_gap": [true, true], "diameter_cap_1p88607": null, "shakan": null}
+{"q": 512, "v": 262657, "v_prime": true, "poly": "0x8000027", "planar": true, "twoD_equals_D": true, "zero_in_D": false, "classes": 9728, "orbit_sizes": [27], "r": 3196, "G": 9968, "G_units": [2753, 4061], "Gmin": 2202, "N0": 154949544, "windows": 68988436992, "G_over_window": 3.1198, "random_model": 7837.3, "G_over_random": 1.272, "excess": 10.317, "small_gap_census_holds": true, "theta4_counts": {"0": 9690, "1": 38}, "halving_holds": true, "zero_in_record_gap": [true, true], "diameter_cap_1p88607": 21402.6, "shakan": 1022.0}
+q=512 pair u=1229: G=2229 (stated 2229), N0 at r=3196 = 0 (stated 0), adjacent pair starts 228956
+q=512 pair u=515: G=3612 (stated 3612), N0 at r=3196 = 416 (stated 416), adjacent pair starts 228558
+  empty starts for u=515: 261057 to 261472 (stated 261057-261472)
+  u=1229: marks within +-2012 of the adjacent pair start 228956: [0, 1, 2012]
+  u=515: marks within +-2012 of the adjacent pair start 228558: [0, 1]
+  u=1229: occupancy of the window at 261662 = 13 (stated 13)
+  u=515: occupancy of the window at 261264 = 0 (stated 0)
+{"q": 1024, "v": 1049601, "v_prime": false, "poly": "0x40000053", "planar": true, "twoD_equals_D": true, "zero_in_D": false, "classes": 19800, "orbit_sizes": [30], "r": 7099, "G": 22134, "G_units": [18079, 174185], "Gmin": 4895, "N0": 652225200, "windows": 623462994000, "G_over_window": 3.118, "random_model": 17111.0, "G_over_random": 1.294, "excess": 11.359, "small_gap_census_holds": true, "theta4_counts": {"0": 19760, "1": 40}, "halving_holds": true, "zero_in_record_gap": [true, true], "diameter_cap_1p88607": 60869.3, "shakan": null}
+q=1024 u=18079: G=22134, next gaps [11067, 7046, 6975], N0 at r=7099: 19003, contributions [3968, 15035]
+q=1024 u=13609: G=4895, next gaps [4742, 4732, 4716], N0 at r=7099: 0, contributions []
+== 73-site pair ==
+moduli 73 73 distinct directed differences 56 56
+  length 1: equal=True
+  length 2: equal=True
+  length 3: equal=True
+  length 4: equal=False  A [15, 29, 30, 33, 40, 43, 44, 58]  B [18, 28, 29, 30, 43, 44, 45, 55]
+  length 5: equal=True
+  length 6: equal=True
+  length 7: equal=True
+  length 8: equal=True
+B is a rotation of A: False  B is a rotation of the mirror of A: False
+h(7) = 4  C(7) = 3  B(7) = 3

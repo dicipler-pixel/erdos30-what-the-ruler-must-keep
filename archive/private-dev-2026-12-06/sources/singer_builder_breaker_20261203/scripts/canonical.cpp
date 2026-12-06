@@ -1,0 +1,8 @@
+// SCRIPT: ALL_CLASS_CANONICAL_GAP_VERIFIER_01
+// Distinct hashes imply distinct canonical words deterministically; a collision is a hard stop, not a probabilistic acceptance.
+#define main earlier_replay_main
+#include "replay.cpp"
+#undef main
+U key(const vector<int>&g){int k=g.size(),a=find(g.begin(),g.end(),1)-g.begin();if(a==k||count(g.begin(),g.end(),1)!=1)throw runtime_error("unique gap 1");U h=1469598103934665603ULL;for(int j=0;j<k;j++){h^=(U)g[(a+j)%k];h*=1099511628211ULL;}return h;}
+int main(int argc,char**argv){for(int z=1;z<argc;z++){auto t=chrono::steady_clock::now();int m=stoi(argv[z]),q=1<<m,v=q*q+q+1,k=q+1;auto D=base(m,choosepoly(m));vector<uint8_t>seen(v);unordered_set<U>codes,mirrorcodes;int nc=0,nr=0,lim=ceil(sqrt(q));for(int u=1;u<v;u++){if(seen[u]||gcd(u,v)!=1)continue;int a=u;do{seen[a]=1;a=2*a%v;}while(a!=u);vector<int>A;for(int x:D)A.push_back((I)x*u%v);sort(A.begin(),A.end());auto g=gaps(A,v);U h=key(g);if(!codes.insert(h).second)throw runtime_error("canonical duplicate or hash collision");reverse(g.begin(),g.end());U h2=key(g);if(h==h2)throw runtime_error("self-reflection or hash collision");if(mirrorcodes.insert(min(h,h2)).second)nr++;nc++;sort(g.begin(),g.end());for(int j=0;j<k;j++){if(g[j]>1+(I)j*(j+1)/2)throw runtime_error("small gap inequality");if(j&&g[j]==g[j-1])throw runtime_error("duplicate gap");}}
+ if(2*nr!=nc)throw runtime_error("reflection count");cerr<<q<<" translation="<<nc<<" reflection="<<nr<<" all canonical hashes distinct; all small-gap bounds pass; seconds="<<chrono::duration<double>(chrono::steady_clock::now()-t).count()<<endl;}}

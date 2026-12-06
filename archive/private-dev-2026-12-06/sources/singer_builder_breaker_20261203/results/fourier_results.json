@@ -1,0 +1,318 @@
+{
+  "16": {
+    "q": 16,
+    "v": 273,
+    "full_row": 271,
+    "compressed_entries": 26,
+    "compression_ratio": 10.423076923076923,
+    "checks": [
+      {
+        "prime": 547,
+        "root": 4,
+        "classes": 12,
+        "all_tree_recovered": true,
+        "all_full_recovered": true,
+        "prefix_controls": {
+          "1": {
+            "bits": 10,
+            "phase_groups": 12,
+            "phase_mixed": 0,
+            "raw_groups": 5,
+            "raw_mixed": 1,
+            "raw_halfwidth": 4
+          },
+          "4": {
+            "bits": 40,
+            "phase_groups": 12,
+            "phase_mixed": 0,
+            "raw_groups": 11,
+            "raw_mixed": 0,
+            "raw_halfwidth": 19
+          },
+          "16": {
+            "bits": 160,
+            "phase_groups": 12,
+            "phase_mixed": 0,
+            "raw_groups": 12,
+            "raw_mixed": 0,
+            "raw_halfwidth": 79
+          },
+          "26": {
+            "bits": 260,
+            "phase_groups": 12,
+            "phase_mixed": 0,
+            "raw_groups": 12,
+            "raw_mixed": 0,
+            "raw_halfwidth": 129
+          }
+        }
+      },
+      {
+        "prime": 1093,
+        "root": 625,
+        "classes": 12,
+        "all_tree_recovered": true,
+        "all_full_recovered": true,
+        "prefix_controls": {
+          "1": {
+            "bits": 11,
+            "phase_groups": 12,
+            "phase_mixed": 0,
+            "raw_groups": 5,
+            "raw_mixed": 1,
+            "raw_halfwidth": 5
+          },
+          "4": {
+            "bits": 44,
+            "phase_groups": 12,
+            "phase_mixed": 0,
+            "raw_groups": 12,
+            "raw_mixed": 0,
+            "raw_halfwidth": 21
+          },
+          "16": {
+            "bits": 176,
+            "phase_groups": 12,
+            "phase_mixed": 0,
+            "raw_groups": 12,
+            "raw_mixed": 0,
+            "raw_halfwidth": 87
+          },
+          "26": {
+            "bits": 286,
+            "phase_groups": 12,
+            "phase_mixed": 0,
+            "raw_groups": 12,
+            "raw_mixed": 0,
+            "raw_halfwidth": 136
+          }
+        }
+      }
+    ],
+    "seconds": 0.024994323999976586
+  },
+  "32": {
+    "q": 32,
+    "v": 1057,
+    "full_row": 1055,
+    "compressed_entries": 72,
+    "compression_ratio": 14.652777777777779,
+    "checks": [
+      {
+        "prime": 4229,
+        "root": 16,
+        "classes": 60,
+        "all_tree_recovered": true,
+        "all_full_recovered": true,
+        "prefix_controls": {
+          "1": {
+            "bits": 13,
+            "phase_groups": 60,
+            "phase_mixed": 0,
+            "raw_groups": 6,
+            "raw_mixed": 1,
+            "raw_halfwidth": 6
+          },
+          "4": {
+            "bits": 52,
+            "phase_groups": 60,
+            "phase_mixed": 0,
+            "raw_groups": 47,
+            "raw_mixed": 1,
+            "raw_halfwidth": 25
+          },
+          "16": {
+            "bits": 208,
+            "phase_groups": 60,
+            "phase_mixed": 0,
+            "raw_groups": 60,
+            "raw_mixed": 0,
+            "raw_halfwidth": 103
+          },
+          "72": {
+            "bits": 936,
+            "phase_groups": 60,
+            "phase_mixed": 0,
+            "raw_groups": 60,
+            "raw_mixed": 0,
+            "raw_halfwidth": 467
+          }
+        }
+      },
+      {
+        "prime": 6343,
+        "root": 729,
+        "classes": 60,
+        "all_tree_recovered": true,
+        "all_full_recovered": true,
+        "prefix_controls": {
+          "1": {
+            "bits": 13,
+            "phase_groups": 60,
+            "phase_mixed": 0,
+            "raw_groups": 6,
+            "raw_mixed": 1,
+            "raw_halfwidth": 6
+          },
+          "4": {
+            "bits": 52,
+            "phase_groups": 60,
+            "phase_mixed": 0,
+            "raw_groups": 47,
+            "raw_mixed": 1,
+            "raw_halfwidth": 25
+          },
+          "16": {
+            "bits": 208,
+            "phase_groups": 60,
+            "phase_mixed": 0,
+            "raw_groups": 60,
+            "raw_mixed": 0,
+            "raw_halfwidth": 103
+          },
+          "72": {
+            "bits": 936,
+            "phase_groups": 60,
+            "phase_mixed": 0,
+            "raw_groups": 60,
+            "raw_mixed": 0,
+            "raw_halfwidth": 467
+          }
+        }
+      }
+    ],
+    "seconds": 0.8629110379999929
+  },
+  "64": {
+    "q": 64,
+    "v": 4161,
+    "full_row": 4159,
+    "compressed_entries": 236,
+    "compression_ratio": 17.622881355932204,
+    "checks": [
+      {
+        "prime": 24967,
+        "root": 729,
+        "classes": 144,
+        "all_tree_recovered": true,
+        "all_full_recovered": true,
+        "prefix_controls": {
+          "1": {
+            "bits": 15,
+            "phase_groups": 144,
+            "phase_mixed": 0,
+            "raw_groups": 9,
+            "raw_mixed": 5,
+            "raw_halfwidth": 7
+          },
+          "4": {
+            "bits": 60,
+            "phase_groups": 144,
+            "phase_mixed": 0,
+            "raw_groups": 47,
+            "raw_mixed": 13,
+            "raw_halfwidth": 29
+          },
+          "16": {
+            "bits": 240,
+            "phase_groups": 144,
+            "phase_mixed": 0,
+            "raw_groups": 141,
+            "raw_mixed": 0,
+            "raw_halfwidth": 119
+          },
+          "236": {
+            "bits": 3540,
+            "phase_groups": 144,
+            "phase_mixed": 0,
+            "raw_groups": 144,
+            "raw_mixed": 0,
+            "raw_halfwidth": 1769
+          }
+        }
+      },
+      {
+        "prime": 33289,
+        "root": 26719,
+        "classes": 144,
+        "all_tree_recovered": true,
+        "all_full_recovered": true,
+        "prefix_controls": {
+          "1": {
+            "bits": 16,
+            "phase_groups": 142,
+            "phase_mixed": 2,
+            "raw_groups": 9,
+            "raw_mixed": 5,
+            "raw_halfwidth": 7
+          },
+          "4": {
+            "bits": 64,
+            "phase_groups": 144,
+            "phase_mixed": 0,
+            "raw_groups": 53,
+            "raw_mixed": 15,
+            "raw_halfwidth": 31
+          },
+          "16": {
+            "bits": 256,
+            "phase_groups": 144,
+            "phase_mixed": 0,
+            "raw_groups": 143,
+            "raw_mixed": 0,
+            "raw_halfwidth": 127
+          },
+          "236": {
+            "bits": 3776,
+            "phase_groups": 144,
+            "phase_mixed": 0,
+            "raw_groups": 144,
+            "raw_mixed": 0,
+            "raw_halfwidth": 1887
+          }
+        }
+      }
+    ],
+    "seconds": 7.199200555999994
+  },
+  "128": {
+    "q": 128,
+    "v": 16513,
+    "full_row": 16511,
+    "compressed_entries": 788,
+    "compression_ratio": 20.95304568527919,
+    "seconds": 0.00044410600003175205
+  },
+  "256": {
+    "q": 256,
+    "v": 65793,
+    "full_row": 65791,
+    "compressed_entries": 2756,
+    "compression_ratio": 23.871915820029027,
+    "seconds": 0.0002395600000113518
+  },
+  "512": {
+    "q": 512,
+    "v": 262657,
+    "full_row": 262655,
+    "compressed_entries": 9728,
+    "compression_ratio": 26.99989720394737,
+    "seconds": 0.00019871799997872586
+  },
+  "1024": {
+    "q": 1024,
+    "v": 1049601,
+    "full_row": 1049599,
+    "compressed_entries": 35026,
+    "compression_ratio": 29.966282190372866,
+    "seconds": 0.00036983500001497305
+  },
+  "2048": {
+    "q": 2048,
+    "v": 4196353,
+    "full_row": 4196351,
+    "compressed_entries": 127164,
+    "compression_ratio": 32.99952030448869,
+    "seconds": 0.000429253999982393
+  }
+}

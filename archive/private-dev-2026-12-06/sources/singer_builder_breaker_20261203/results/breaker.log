@@ -1,0 +1,8 @@
+16 6 S3 ties/mixed 0 0 S3S4 ties 0 cubic False thresholds None None s 0.0
+32 30 S3 ties/mixed 0 0 S3S4 ties 0 cubic False thresholds None None s 0.001
+64 72 S3 ties/mixed 1 0 S3S4 ties 0 cubic False thresholds None None s 0.001
+128 336 S3 ties/mixed 2 0 S3S4 ties 0 cubic False thresholds None None s 0.004
+256 720 S3 ties/mixed 2 2 S3S4 ties 0 cubic False thresholds None None s 0.015
+512 4864 S3 ties/mixed 15 8 S3S4 ties 0 cubic False thresholds 2012 2020 s 14.742
+1024 9900 S3 ties/mixed 16 5 S3S4 ties 0 cubic False thresholds None None s 19.48
+2048 54498 S3 ties/mixed 203 88 S3S4 ties 0 cubic False thresholds None None s 1.335

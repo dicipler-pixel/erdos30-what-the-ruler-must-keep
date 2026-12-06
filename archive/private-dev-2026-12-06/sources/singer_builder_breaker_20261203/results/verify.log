@@ -1,0 +1,9 @@
+16 certified r 46 gap lower bound 27 observed min 44 cut N 202 excess 2.787329596448105 seconds 0.009581342999922526
+32 certified r 112 gap lower bound 51 observed min 76 cut N 860 excess 3.6742434027696405 seconds 0.07100435300003483
+64 certified r 268 gap lower bound 100 observed min 185 cut N 3594 excess 5.050020850712549 seconds 0.06946773799995754
+128 certified r 623 gap lower bound 197 observed min 464 cut N 15076 excess 6.215636174633374 seconds 0.021318468999993456
+256 certified r 1421 gap lower bound 391 observed min 990 cut N 62340 excess 7.320205062564185 seconds 0.051651080999931764
+512 certified r 3196 gap lower bound 777 observed min 2202 cut N 252690 excess 10.317197429631562 seconds 0.19984971300004872
+1024 certified r 7099 gap lower bound 1548 observed min 4895 cut N 1027468 excess 11.359037923190499 seconds 0.7030792990000236
+2048 certified r 15617 gap lower bound 3088 observed min 10749 cut N 4136630 excess 15.129305978376578 seconds 2.8177833600000213
+raw decoder repeated/missing controls passed

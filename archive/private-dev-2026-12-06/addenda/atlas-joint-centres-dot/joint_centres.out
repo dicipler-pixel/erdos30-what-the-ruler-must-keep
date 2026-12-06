@@ -1,0 +1,4 @@
+DFS with/without pruning controls: 156
+joint cap witness: {"t":21,"H":14,"K":19,"prior":194,"best":185,"witness":[14,15,16,17,18,19,19,19,19,19,19,19,19,19,19,20,21,21,21,21,21,21],"nodes":43755}
+binary-search monotonicity controls: 655360
+first possible joint-cap effect: {"L":104074,"H":339,"K":476,"capAtK":104073}

@@ -1,0 +1,117 @@
+{
+ "A_q2048": {
+  "poly": "(33, 13, 0)",
+  "planar": true,
+  "classes": 108996,
+  "r": 15617,
+  "G": 59724,
+  "record_unit": 119433,
+  "least_G": 10749,
+  "N0": 8363043744,
+  "workbench_N0": 8363043744,
+  "workbench_total": 15093727822404,
+  "workbench_classes": 108996,
+  "workbench_G": 59724,
+  "windows": 15093727822404,
+  "seconds": 22.8
+ },
+ "B_short_gap": {
+  "16": {
+   "short_gap_inequality_all_classes": true,
+   "universal_bound": 27,
+   "least_G": 44,
+   "ratio_least_to_bound": 1.63
+  },
+  "32": {
+   "short_gap_inequality_all_classes": true,
+   "universal_bound": 51,
+   "least_G": 76,
+   "ratio_least_to_bound": 1.49
+  },
+  "64": {
+   "short_gap_inequality_all_classes": true,
+   "universal_bound": 100,
+   "least_G": 185,
+   "ratio_least_to_bound": 1.85
+  },
+  "128": {
+   "short_gap_inequality_all_classes": true,
+   "universal_bound": 197,
+   "least_G": 464,
+   "ratio_least_to_bound": 2.355
+  },
+  "256": {
+   "short_gap_inequality_all_classes": true,
+   "universal_bound": 391,
+   "least_G": 990,
+   "ratio_least_to_bound": 2.532
+  },
+  "512": {
+   "short_gap_inequality_all_classes": true,
+   "universal_bound": 777,
+   "least_G": 2202,
+   "ratio_least_to_bound": 2.834
+  },
+  "1024": {
+   "short_gap_inequality_all_classes": true,
+   "universal_bound": 1548,
+   "least_G": 4895,
+   "ratio_least_to_bound": 3.162
+  }
+ },
+ "C_indexed_exclusion": {
+  "16": {
+   "known_marks": 17,
+   "violations": 0,
+   "mean_excluded": 256,
+   "nonmarks": 256
+  },
+  "32": {
+   "known_marks": 30,
+   "violations": 0,
+   "mean_excluded": 1024,
+   "nonmarks": 1024
+  },
+  "64": {
+   "known_marks": 48,
+   "violations": 0,
+   "mean_excluded": 4096,
+   "nonmarks": 4096
+  },
+  "128": {
+   "known_marks": 76,
+   "violations": 0,
+   "mean_excluded": 16384,
+   "nonmarks": 16384
+  },
+  "256": {
+   "known_marks": 121,
+   "violations": 0,
+   "mean_excluded": 65536,
+   "nonmarks": 65536
+  },
+  "512": {
+   "known_marks": 192,
+   "violations": 0,
+   "mean_excluded": 262144,
+   "nonmarks": 262144
+  },
+  "1024": {
+   "known_marks": 304,
+   "violations": 0,
+   "mean_excluded": 1048576,
+   "nonmarks": 1048576
+  }
+ },
+ "D_certificate": {
+  "total_matches": true,
+  "empty_matches": true,
+  "moments_match": true,
+  "dual_feasible_full_support": true,
+  "objective_equals_stated": true,
+  "bound": "845988880067027/24880255669373639535",
+  "bound_float": 3.400241907917358e-05,
+  "true_p0": 0.0005540741056418498,
+  "bound_over_true": 0.0614
+ }
+}

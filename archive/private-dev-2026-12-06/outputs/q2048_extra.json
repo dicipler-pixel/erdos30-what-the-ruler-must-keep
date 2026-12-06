@@ -1,0 +1,19 @@
+{
+ "classes": 108996,
+ "census_holds": true,
+ "theta4_one_classes": 108,
+ "halving_holds": true,
+ "G": 59724,
+ "record_units": [
+  119433,
+  294123
+ ],
+ "zero_in_record_gap": [
+  true,
+  true
+ ],
+ "G_over_window": 3.8245,
+ "random_model": 39133.7,
+ "G_over_random": 1.526,
+ "excess": 15.1293
+}

@@ -1,0 +1,195 @@
+% Running LaTeX record of "Erdős Problem 30: What the Ruler Must Keep", final paper v4 (5 December 2026).
+% Build order: cat part1_v4.tex part2_v4.tex part_locks_v4.tex part3_v4.tex > erdos30_ruler_v4.tex
+% Build: pdflatex erdos30_ruler_v4.tex (three times). Type 1 fonts via lmodern + T1.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{openproblem}{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\GF}{\mathrm{GF}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\grade}[1]{\textup{\textsc{[#1]}}}
+
+\title{Erd\H{o}s Problem 30: What the Ruler Must Keep\\[4pt]
+\large Upper certificates and their walls, Singer gaps read through the projective plane,\\ and the doubling fixed point}
+\author{Jeromie Beasley}
+\date{5 December 2026 \\ \small final paper, version 4}
+
+\emergencystretch=3em
+\begin{document}
+\maketitle
+
+\noindent\textit{AI-assisted work. The research direction, the questions and the instruments are the author's. Computation, literature search and drafting were done with Claude (Anthropic), with Open Math swarms, Codex (GPT), Dot, the light-ledger branch, an independent builder--breaker run and other named agents, whose separate contributions are credited in Section~\ref{sec:credit}. Every Singer-side number in Sections~\ref{sec:singer}--\ref{sec:construction} was recomputed for this paper by the scripts in Appendix~\ref{app:repro}; where a result comes from another lane and was re-checked here, the role was swapped and our own code was used. The paper has not been refereed.}
+
+\begin{abstract}
+Erd\H{o}s Problem~30 asks whether the largest Sidon set $h(N)$ in $\{1,\dots,N\}$ satisfies $h(N)=\sqrt N+O_\varepsilon(N^\varepsilon)$. The work reported here attacks it from both sides: shorten a ruler without repeating a distance, and prove that no shorter ruler exists. Both sides expose the same trap. A measurement can keep a true constraint and still lose the exact arrangement that decides whether the constraint can be met.
+
+On the upper side, averaged distance budgets admit mixtures in which no component is a legal ruler. Restoring position and collision labels closes finite cases. Exact certificates force the true optimum at every size from $6$ to $12$ marks that was tried, including $G(11)=72$ by three independent routes, and exclude every diameter from $72$ to $84$ at $12$ marks. A fixed rank-band rule (equal spans forbidden when their ranks differ by at most three) recovers every known minimum from $6$ to $14$ marks, ending at $127$. The certificates also map a set of walls. The fixed-kernel smoothing class is floored at $2\sqrt2/3$ (proved for up to four kernel entries); five- and six-piece kernels cannot go below $0.9466$ and $0.9487$ (the six-piece certificate replayed here). A diameter certificate gives $a(k)\ge k^2-1.885843\,k^{3/2}$ for every $k\ge85$, replayed here in exact arithmetic; on the $N^{1/4}$ scale that is $0.94292$, below Carter--O'Bryant--Tao's $0.94304$. On 5 December 2026 Umaru registered a Lean-verified closed-form bound $h(N)\le\sqrt N+\tfrac{2\sqrt2}{3}N^{1/4}+\tfrac49$ for every $N\ge10^7$, which reaches the smoothing floor itself. Our certificate is therefore not a record; what it adds is the best explicit coefficient on the finite stretch $112\le k\le3216$, below Umaru's range and above the size where Carter--O'Bryant--Tao's pointwise statement is stronger. No improvement of the exponent $1/4$ is claimed, and none was found.
+
+On the construction side we work with the trace-zero Singer sets $D\subset\Z_v$, $v=q^2+q+1$, for $q=2^m$, $m=4,\dots,11$. All unit dilates have the same flat Fourier magnitudes, yet their largest cyclic gaps differ. We prove that the binomial moments of window occupancy count collinear subsets of an orbit segment in $\mathrm{PG}(2,q)$, so orders $0$--$2$ (and every pooled two-window second moment) are the same for every dilate and order three is the first that differs. Every dilate has exactly one gap of length $1$ and one of length $2$, and $k-3+\Theta_u(4)$ gaps of length at least $4$ with $\Theta_u(4)\in\{0,1\}$; more generally the $j$-th smallest gap is at most $1+\binom j2$, which forces $G\ge\tfrac32q+\tfrac13\sqrt q-O(1)$ in every dilate. One row of the bispectrum fixes a dilate up to translation, and for $2D=D$ one coefficient per doubling orbit suffices ($236$ instead of $4159$ at $q=64$). If $2D=D$, every even gap $G$ forces a second gap $G/2$. Known marks exclude positions: $D\cap((M+M-M)\setminus M)=\varnothing$, and some $O(k^{2/3}(\log k)^{1/3})$ marks determine the whole set. Recomputed from scratch, the record gaps over all dilates are $72,198,568,1438,3454,9968,22134,59724$ for $q=16,\dots,2048$; the last was confirmed in two different fields. The residue $0$, which doubling fixes, lies inside every record gap through $q=1024$. The record sits $27$--$29\%$ above a random model of the maximum at $q=512,1024$ and $53\%$ above it at $q=2048$. Exact moment certificates for an empty window need orders $5,5,7,9,11,13,15,15$; the climb stops at $q=2048$, and no positive certificate of degree three exists for any tested single dilate. A third part measures rulers in motion (Section~\ref{sec:locks}). The $k$-mark gap space at fixed diameter has exactly $\binom{k+1}{4}+k-1$ collision walls in $\binom{k+1}{4}+k-3$ directions, so the five-mark direction solid has $34$ faces. One FFT reads the cost of moving a mark to every site at once: from $7$ to $16$ marks no interior mark of any optimal ruler tested has a legal new site in its span, while runs of marks slide far quieter than chance. A whole-tick lock need not be a continuous one, and a locked eight-mark ruler at span $40$ reaches span $39$ in two steps, the first of which only rearranges it; the routes are read off the start's row of the resolvent of its move matrix. None of this settles Erd\H{o}s~30; the open problems are listed in Section~\ref{sec:open}.
+\end{abstract}
+
+\paragraph{Grades.} Every result carries one grade.
+\grade{proved}: a proof is given in this paper.
+\grade{compiled}: a Lean~4 theorem recorded as building with only the standard axioms (not recompiled for this paper).
+\grade{exact}: an exact certificate or finite computation in integers or rationals, from the source record.
+\grade{computed}: an exact finite computation re-run for this paper.
+\grade{measured}: a statistic on finite data; a pattern, not a law.
+\grade{recognised}: a result from the literature.
+\grade{recorded}: stated in the source record with its own grade, not re-derived here.
+\grade{open}: not proved.
+Statements marked \emph{structural comparison} relate the work to the author's framework and are used in no proof.
+
+\paragraph{Reading map.} Section~\ref{sec:problem} states the problem with its quantities kept apart. Section~\ref{sec:upper} is the upper side: certificates, walls and constants. Sections~\ref{sec:singer}--\ref{sec:construction} are the construction side: Singer sets, window moments, phase, certificates and the doubling fixed point. Section~\ref{sec:locks} measures rulers in motion: walls, locks and detours. Section~\ref{sec:instruments} is the author's instruments and the structural comparison. Section~\ref{sec:finite} gives finite values; Section~\ref{sec:open} the open problems; Section~\ref{sec:credit} credit and what would count as progress. Proofs of imported facts, reproduction details and evidence tables are in the appendices. The full source ledgers (Open Math Parts 1--88, the light-ledger branch, the Drive workbench, and the private repository) are kept beside this paper in the master record file \texttt{Erdos\_30\_What\_the\_Ruler\_Must\_Keep\_Master\_Paper.md}.
+
+\tableofcontents
+
+%======================================================================
+\section{The problem, with the quantities kept separate}\label{sec:problem}
+
+A set of integers is a \emph{Sidon set}, or Golomb ruler, if its positive differences are all distinct; equivalently, its pairwise sums $a+b$ with $a\le b$ are all distinct. Let $h(N)$ be the largest size of a Sidon subset of $\{1,\dots,N\}$. Let $a(k)$ be the least diameter of a $k$-mark ruler. Then
+\[
+h(N)\ge k\iff a(k)\le N-1,
+\]
+because a set of diameter $D$ occupies $D+1$ consecutive integers. Let $C(v)$ be the largest cyclic Sidon set in $\Z_v$ (distinct ordered nonzero differences). Counting ordered differences gives $C(v)\le B(v)=\lfloor(1+\sqrt{4v-3})/2\rfloor$. This cyclic bound is not a bound on $h(v)$: $h(7)=4$ while $C(7)=B(7)=3$ \grade{computed}. Throughout, $S$ denotes a set, and the modulus, diameter or span is named every time they could be confused.
+
+\paragraph{The question.} Erd\H{o}s Problem~30 (\$1000) asks whether
+\begin{equation}\label{eq:erdos30}
+h(N)=\sqrt N+O_\varepsilon(N^\varepsilon)\qquad\text{for every }\varepsilon>0 .
+\end{equation}
+The problem page records the best upper bound $h(N)\le\sqrt N+0.98183\,N^{1/4}+O(1)$ \cite{EP30,CHO}, and the stronger hope $h(N)=\sqrt N+O(1)$, the question of Erd\H{o}s and Tur\'an whether $K(m)$ stays bounded \cite{Zhang1994}.
+
+\paragraph{The two halves, kept apart.} The upper half of~\eqref{eq:erdos30} is equivalent to a one-sided bound $a(k)\ge k^2-O_\varepsilon(k^{1+\varepsilon})$ for every $\varepsilon>0$ (rename the allowance on inversion). A smaller coefficient of $N^{1/4}$, or even an $o(N^{1/4})$ remainder, does not establish that half: a deficit of order $k^{3/2}/\log k$ is $o(k^{3/2})$ but not $O(k^{1+\varepsilon})$ for $\varepsilon<1/2$. Nor does the upper half give the lower half. The prime-gap interpolation recorded in the work gives $h(N)\ge\sqrt N-O(N^{21/80})$ (Section~\ref{sec:lowertransfer}); reaching every $\varepsilon$ needs another idea.
+
+\begin{proposition}[the bridge between deficit and exponent]\label{prop:bridge}
+\grade{proved} If $a(k)\ge k^2-Ck^{\alpha}$ for all large $k$, with $1\le\alpha<2$, then $h(N)\le\sqrt N+(C/2+o(1))N^{(\alpha-1)/2}$. In particular $\alpha=3/2$ corresponds to the $N^{1/4}$ term, and the upper half of~\eqref{eq:erdos30} needs a deficit $O(k^{1+\varepsilon})$ for every $\varepsilon$.
+\end{proposition}
+\begin{proof}
+Let $k=h(N)$. Then $N-1\ge a(k)\ge k^2-Ck^\alpha$, so $k^2\le N+Ck^\alpha$ and $k\le\sqrt{N+Ck^\alpha}\le\sqrt N+Ck^\alpha/(2\sqrt N)$. Since $k=(1+o(1))\sqrt N$, the last term is $(C/2+o(1))N^{(\alpha-1)/2}$.
+\end{proof}
+
+This is why the record keeps separate ledgers for finite values of $h$, cyclic examples, lower constructions after cutting, and upper bounds. The outside benchmarks are comparisons, not team results, and every decimal is stated with its kind: a numerical optimisation, a finite certificate, an explicit inequality with thresholds and additive terms, or an asymptotic theorem.
+
+\subsection{The literature, checked 5 December 2026}\label{sec:lit}
+\grade{recognised} Tao's table of optimisation constants, entry 5a \cite{TaoTable}, lists the upper constant $c$ in $h(N)\le\sqrt N+cN^{1/4}+O(1)$ as follows (a star marks an entry the table flags as unrefereed or unpublished).
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lp{9.2cm}l}
+\toprule
+$c$ & source & date\\
+\midrule
+$1$ & Erd\H{o}s--Tur\'an \cite{ErdosTuran1941}; Lindstr\"om & 1941; 1969\\
+$0.998$ & Balogh--F\"uredi--Roy & 2021\\
+$0.99703$ & O'Bryant & 2022\\
+$0.98183$ & Carter--Hunter--O'Bryant \cite{CHO} & 2025\\
+$0.97633$ & Carter, Georgiev, G\'omez-Serrano, Hunter, O'Bryant, Tao, Wagner (AlphaEvolve) & 2025\\
+$0.98173^{*}$ & [St26], forum announcement & Feb 2026\\
+$0.9435$ & Hou--Zhao \cite{HouZhao} & Jul--Sep 2026\\
+$0.94325^{*}$ & [Mad26], forum announcement & Aug 2026\\
+$0.9428095^{*}$ & Akwei [Akw26]; certificate released 11 Nov 2026 & Oct--Nov 2026\\
+$0.94304$ & Carter--O'Bryant--Tao \cite{COT} & 26 Oct 2026\\
+$0.942809048611^{*}$ & [Nutz26] & Nov 2026\\
+$2\sqrt2/3\approx0.9428090416$ & Umaru \cite{Uma26}: $h(N)\le\sqrt N+\tfrac{2\sqrt2}{3}N^{1/4}+\tfrac49$ for every $N\ge10^7$, proved end to end in Lean~4 / Mathlib, registered on Palomar & 5 Dec 2026\\
+\bottomrule
+\end{tabular}
+\caption{The upper constant on $N^{1/4}$ \grade{recognised}. Carter--O'Bryant--Tao's $0.94304$ needs $k\ge483$; their abstract rounds the all-$N$ statement to $0.945$. The problem page still shows $0.98183$. Tao's table now records $2\sqrt2/3$ as certified \cite{Uma26}; that $2\sqrt2/3$ is the best the smoothing family can do is argued informally and is not part of the Lean proof. The lower bound recorded for the constant is $0$. The exponent $1/4$ has not moved since 1941.}\label{tab:lit}
+\end{table}
+
+The table now ends at the smoothing floor $2\sqrt2/3=0.94280904158$ itself. Umaru's bound is a closed form (a continuous boxcar smoothing family with renewal weight $\lceil x/m\rceil$, $\delta=2/3$, $m=\lfloor(N/2)^{1/4}\rfloor$) and, unlike the finite certificates [Mad26], [Akw26], [Var26] and [Nutz26] of Tao's table, does not rest on Hou--Zhao's Lemma~2.1, which the table marks as unreviewed. The certificate of value $0.942809491151629$ that the team replayed (Section~\ref{sec:constants}) is the $n=512$ member of Akwei's family and is credited there, not to this work.
+
+On the lower side, Singer's 1938 sets give $h(N)\ge(1-o(1))\sqrt N$ \cite{Singer1938}, and turning that into $\sqrt N-O(N^\varepsilon)$ is a question about prime powers in short intervals. Carter, O'Bryant and Tao bound the largest gap inside a near-optimal ruler by $O(k^{3/2})$ and note that no superlinear lower bound is known \cite[Conj.~7.4]{COT}. Shakan proved that for a prime modulus $p$ some dilate of any $A\subset\mathbb F_p$ has a gap at least $2p/|A|-2$ \cite{Shakan}. The light-ledger lane identified Banakh's MathOverflow question 265085 as the literature form of the Singer-gap question, with a recorded lower bound $q+\sqrt q-1$ on the largest gap of some image of a Singer set; the source page could not be opened from this machine, so the bound is \grade{recorded}, not checked at source. The large ruler searches of Shearer, Dimitromanolakis, and Rokicki--Dogon take every unit dilate of Singer, Bose and Ruzsa sets and cut at the best place \cite{Dimitromanolakis,RokickiDogon}; Dimitromanolakis worked with Singer and Bose constructions.
+
+%======================================================================
+\section{The upper side: what finite refutations teach}\label{sec:upper}
+
+\subsection{The trap: an average that no ruler realises}
+For a finite set $S$ and $d>0$ let $R_d(S)=\#\{x: x,x+d\in S\}$, a labelled integer observable. Legality is $R_d\le1$ \emph{for each} $d$. If a search replaces all these requirements by an averaged budget $\mathbb E R_d\le1$, it may certify an average that no constituent ruler realises. The small cases showed this directly \grade{exact}:
+\begin{itemize}[leftmargin=1.5em]
+\item the triangle lift is feasible at $(k,D)=(8,33)$, where the true minimum is $34$ (there are $0$ rulers at $(8,33)$);
+\item one reported mixture of $399$ atoms consisted entirely of non-Sidon configurations;
+\item the averaged-distinctness relaxation (E-INTEGER) admits diameter $k-1+\sqrt{(k-1)/2}$, a deficit of order $k^2$;
+\item the mean-assignment relaxation admits $D=k^2-(2/\sqrt3)k^{3/2}+O(k)$ \grade{proved, Codex}.
+\end{itemize}
+
+\paragraph{Two collision counts.} In the repeated-positive-difference ledger, $\sum_d\binom{R_d}{2}$ counts three-term progressions once and four-mark matched sums twice. Order four marks $a<b<c<d$ with $a+d=b+c$: this gives both $b-a=d-c$ and $c-a=d-b$, while a three-term progression gives one equality. So the repeated-distance tally and a count of geometric collision types differ by a factor on the quartic part \grade{proved}.
+
+\subsection{Restoring position: finite certificates}
+Conditioning on one mark, on an interior mark, or on the ends gives conditional inequalities with different supplier sets. The certificates that resulted are all \grade{exact} finite statements, replayed by two or three independent routes in the source record:
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Rule R} forces the true optimum at $k=6,\dots,10$: infeasible at $(9,43)$ over $26\,978\,328$ configurations and at $(10,54)$ over $886\,322\,710$. It first fails at $(11,71)$.
+\item \textbf{The composition M4} forces the true optimum $G(11)=72$: infeasible for $D=67,\dots,71$ (clean minima $839$, $552$, $396$, $244$, $112$), witness $0,1,4,13,28,33,47,54,64,70,72$. Three routes agree (M4 certificates fully re-streamed after a verifier bug was caught and fixed; CP-SAT; a member chain).
+\item At $k=12$, M4 is infeasible for every $D=72,\dots,84$ (minima $44$, $72$, $49$, $44$, $48$, $37$, $28$, $77$, $117$, $21$, $61$, $22$, $15$) and feasible at $85$.
+\item The endpoint and tail controls give a finite $13$-mark certificate at diameter $106$; the analogue fails at $14$ marks.
+\item The prime-parity ladder kills every one-below-optimum distance list at $k=7,8,9,10$ ($4\,431\,613\,550$ lists at $k=10$, of which $11\,033$ survive positivity; deepest prime $13$). A separate exact $k=10$, $D=54$ prime-parity exclusion is recorded.
+\item Codex's relaxation ladder: the original $14$-mark relaxation excludes $D\le118$ and the minimum lies in $[119,121]$; at $15$ marks, $150$ is excluded and $151$ feasible; the $16$-mark floor is $160$ and the $17$-mark floor at least $181$. Two fixed rules recover the optimal rulers for $k=6,\dots,14$, as does rank band three, or band two plus U.
+\item \textbf{Rank bands} (Codex, Cycle 17). A span's rank is the number of gaps it crosses. With every global subset floor enforced (the first $n$ sorted distances sum to at least $n(n+1)/2$), forbidding equal spans whose ranks differ by at most $1$, $2$ or $3$ gives exact $14$-mark minima $121$, $125$ and $127$; band two plus the end rule U (every distance touching an end occurs once) also gives $127$, the true optimum. Bands two and three match every true minimum from $6$ to $13$ marks. The decisive holdout $0,1,14,30,51,63,74,82,89,99,117,121,123,126$ passes all $91$ subset floors and every band-two check, with seven repeated lengths, each at rank separation exactly three; the cheapest band-two false profile $(0,2,14,22,23,39,54,65,84,89,112,118,122,125)$ repeats only $23$ and $89$, both touching an end. At $125$ and $126$ all $48$ congruence partitions of the band-three model are empty. The $15$-mark band-three holdout has started. \grade{exact, recorded}
+\item \textbf{The all-slope family} (Cycle 17). For profiles built from $p$ cyclic gaps $1+2[ai+c]_p$ with $s$ gaps replaced arbitrarily, passing the global tent budget at $T=48p$ forces $V+4s+8\ge c_0\,p$, where $V$ counts lengths common to ranks one and three; the proof file establishes $c_0=1/5000$ (the report states $1/1200$; a further file proves $1/100\,000$). So $o(p)$ edits leave $\Omega(p)$ repeated lengths at ranks $(1,3)$. Conversely, for any $0<b<2/\sqrt3$ there are false profiles of diameter $p^2-(b+o(1))p^{3/2}$ passing all subset floors and each adjacent check $(1,2)$ through $(6,7)$. Neither statement reaches arbitrary Sidon rulers. \grade{proved there, recorded}
+\item \textbf{The $14$-mark full-budget problem at $119$} (Cycle 17). Necessary restrictions shrink the possible support from $1\,011\,676\,152$ canonical placements to $35\,137\,395$; every feasible law must give $\Pr(x_8-x_5\ge27)\ge4750/10\,974\,927$. Feasibility is undecided. At $120$, partitions of fourth-mark positions into three bins all admit laws; at least four bins are needed and $33$ suffice. \grade{exact, recorded}
+\item Gap-conditioned capacity rows: all $17$ measured $15$-mark fibres empty within $4$ to $8$ pairs; the eight $16$-mark fibres ($46$M to $306$M candidates) empty in $6$ to $13$ pairs; the control optimum alone from pair $12$ ($212\,484\,296$ candidates). The nine $15$-mark fibres first skipped had index-base discrepancies; the corrected first-zero pairs are $6,7,6,6,7,7,6,8,6$.
+\end{itemize}
+A tested interval is not extended by citing the witness at its upper end, and a rule that identifies a winner at one size is not a portable proof rule: no certificate family has a proved positive margin uniform in $k$ \grade{recorded, Part 27}.
+
+\subsection{The walls}\label{sec:walls}
+The most useful output of the upper side is a list of method classes that provably cannot reach a better exponent, or cannot pass a given constant. Each is \grade{proved} in the source record unless marked.
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{The smoothing floor.} For fixed-kernel smoothing in the Hou--Zhao framework, $ab\ge8/9$, i.e.\ $\sqrt{ab}\ge2\sqrt2/3$, proved on the light-ledger branch for systems with at most four kernel entries; $b>0$ for every admissible system, and $ab$ does not increase with $L$. The floor is equivalent to $9(m+2S-2N)P\ge8$. The barrier needs nonnegative autocorrelation: signed kernels pass every covering inequality with $ab\approx0.1$. The Open Math ledger grades Akwei's barrier as proved for any finite number of symmetric probability kernels; the light-ledger branch calls the general case open. The two classes may differ, and this paper takes the narrower statement. Umaru's Lean proof attains the floor with a continuous family and no finite certificate \cite{Uma26}, as the infimum analysis of the light-ledger branch predicted (the family's infimum is $2\sqrt2/3$ and no finite member reaches it). If the floor is a true barrier for the whole framework, the race on this constant inside smoothing is over; a different argument could still go under it.
+\item \textbf{Five and six pieces.} \grade{exact, Open Math, accepted by review swarm} Whole-class lower bounds $ab\ge1119963/1250000=0.8959704$ at $m=5$ and $ab\ge9/10$ at $m=6$ hold for every $L$ and every finite $R$. Earlier certificates give $\inf ab(5)\le0.8962964637$ and $\inf ab(6)\le0.9074074399$. Both lower bounds exceed $8/9$ and exceed $0.889313$, the value of $ab$ for Carter--O'Bryant--Tao's witness; so five- or six-piece kernels cannot reach the record ($\sqrt{ab}\ge0.9466$ and $0.9487$). This is a limit of the method. The $m=6$ certificate ($23$ rational multiplier sequences, $46$ exact endpoint minima, exact cover of $[0,1000]$ and a tail) was replayed here from the light-ledger delivery: all records pass, least endpoint margin $6.07\times10^{-7}$.
+\item \textbf{Sherali--Adams.} The pairwise position hierarchy admits $D=k^2-(2/\sqrt3)k^{3/2}+O(k)$ and is obstructed up to depth $\lfloor\sqrt{k/32}\rfloor-4$; strengthened subsets admit $(2/\sqrt3)\sqrt{1-2c}$; the global span-subset limit is $\lim(k^2-A(k))/k^{3/2}=4\sqrt2/3$; every genuine ruler has $D\ge(k-\sqrt{8(k-1)/9})^2-O(1/k)$; the palette bound is $D\ge(25/24-o(1))k^2$ (Codex).
+\item \textbf{Cubic arity.} No common occupancy polynomial of degree at most $3$ separates Sidon sets from the parallelogram class; the quartic $\hat P$ together with $U$ and $T_{AP}$ is necessary and sufficient. Any additive collision uses at most four new marks, so local supplier hierarchies close at quartic order ($\alpha_4=C_R$); the unqualified $\alpha_3$ scaling is false.
+\item \textbf{Position-blind rules} need growing row counts (Dot's growing-rows theorem).
+\item \textbf{Product rows add nothing.} A product of two repeated-distance rows forces a positive constituent row, so quadratic rows lie in the linear cone at any cutoff, event set or price; signed prices are valid only if nonnegative (Farkas); a cutoff at $D/2$ is complete (the half-distance theorem: every non-Sidon set repeats a distance below $D/2$), and the band $(D/3,D/2]$ clears the rest.
+\item \textbf{Label-driven smoothing.} Mark-dependent label assignment between two kernels gives no certifiable gain over the fixed kernel (the S9 majority adversary); the S8 bucket association cannot show a gain because joint shuffles preserve every bucket cell.
+\item \textbf{Other fences.} Unweighted higher moments, mass-augmented projection and $p>2$ norms cannot improve the smoothing constant; charging-rule families are floored at $\sqrt{2+\sqrt3}/2\approx0.9659$; bounded-support price families score zero on all scalings of a fixed non-Sidon ruler; continuous geometry (Face Lab) gives collision-free real rulers at every real $D$ and so no integer floor; order-free representations cannot see Sidon.
+\end{enumerate}
+The one door the ledgers name for the constant is location-sensitive arithmetic input of order $N^{3/4}$: an inequality $V+S\Delta\ge\eta N^{3/4}$ would lower $\gamma$ by $\eta/2$ \grade{recorded}. No instrument in the record produced such an input.
+
+\subsection{Constants}\label{sec:constants}
+\paragraph{The $N^{1/4}$ constant.}
+\begin{itemize}[leftmargin=1.5em]
+\item \grade{exact, replayed on the light-ledger branch} Akwei's $n=512$ certificate gives $\gamma=\sqrt{ab}=0.942809491151628931$ ($12\,289$ inequalities). It is the $n=512$ member of the family $a=(4n^2-1)/(3n^2)$, $b=2/3+1/(3n^2)$, whose limit is exactly $2\sqrt2/3$. It is not the team's result and is not an optimality statement.
+\item \grade{recorded, resting on Hou--Zhao's chain of inequalities} The effective bound $h(N)\le\sqrt N+0.9428094912\,N^{1/4}+0.4483$ for $N\ge1\,500\,625$. The sharp additive constant at the threshold is $0.4481964$; it falls to $0.4455$ for $N\ge10^8$ and to $0.4446$ for $N\ge10^{12}$.
+\item \grade{exact} A self-built certificate gives $\gamma\le0.9432684124591$ ($16$ kernels, $129$ inequalities); Tao's table lists the team's earlier jointly optimised certificate as $0.94325^*$.
+\end{itemize}
+
+\paragraph{Window ledger.} \grade{compiled, campaign} For every Sidon set and every window, $k^2-N=\mathrm{BOUND}-\mathrm{EDGE}-\mathrm{LAG}-\mathrm{INTERIOR}$ exactly (Theorem~A). Conjecture~2$''$ \grade{open}, $\mathrm{EDGE}+\mathrm{LAG}\ge\theta_0u$ at one window, would give $c\le\sqrt{1-\theta_0}$; $\theta_0=1/9$ gives $2\sqrt2/3$. Its wide-band form is refuted.
+
+\paragraph{The diameter constant.} Bounds of the form $a(k)\ge k^2-\gamma k^{3/2}$ (Table~\ref{tab:diam}). By Proposition~\ref{prop:bridge} a diameter constant $\gamma$ corresponds to $\gamma/2$ on $N^{1/4}$.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{p{3.7cm}p{2.9cm}p{5.2cm}l}
+\toprule
+$\gamma$ & range & source & grade\\
+\midrule
+$1.88606965=37721393/20000000$ & $k\ge483$ & exact un-rounding of Carter--O'Bryant--Tao's $1.88607$ & recognised\\
+$1.8860636456$ & $k\ge483$ & light-ledger triple & exact\\
+$1.885868$ & $k\ge1000$, with additive $-44$ & swarm member m1 & exact\\
+$1.8859$ & $k\ge20\,000$, no additive term & m1 & exact\\
+$1.885843$ & every $k\ge85$ & light-ledger certificate \texttt{af8be4bd} ($257$ inequalities), exact inversion, $k=85$--$6000$ checked and a proved tail; replayed here & exact\\
+$1.8856190$ & no threshold & the $n=512$ certificate doubled & exact\\
+\bottomrule
+\end{tabular}
+\caption{Diameter constants. Thresholds and additive terms are part of each statement; dropping the $-44$ or moving the threshold changes it.}\label{tab:diam}
+\end{table}
+\grade{exact, replayed here} The certificate's own data give $a=1.3133550945$, $b=0.6769692039$, $ab=0.8891009527$ and the rational enclosure $1.885842<2\sqrt{ab}<1.885843$. The inversion is exact: with $F(H)=k^2H/(H+a(k-1))-bH$, $F''<0$ and $F(H^*)=(k-\sqrt{ab(k-1)})^2$ at the stationary point. On the $N^{1/4}$ scale this is $0.9429215$, below Carter--O'Bryant--Tao's $0.9430348$ (their witness $ab=0.889314680826$) and above Akwei's unrefereed $0.9428095$ and Umaru's certified $2\sqrt2/3$. Carter--O'Bryant--Tao's pointwise statement is stronger below $k=112$, and Umaru's theorem covers $N\ge10^7$, which every ruler of $3217$ or more marks needs (ERDOS30\_UMA\_WINDOW\_01). So on $112\le k\le3216$ this is the best explicit diameter coefficient in the record; outside that stretch it is superseded. The old additive $-44$ belongs to a different chain (a discrete rounding term) and is not part of this bound.
+
+\paragraph{What the upper work leaves.} An exact finite certificate is a laboratory for measuring what erasing a position costs. A useful next theorem must have a quantifier that survives increasing $k$, not a higher score after a change of model. The failed all-ones residual, the reversed-$Q$ comparison, the control rows and both sides of every stopping decision are kept in the record so that no new team starts from a version of a rule that has already been set aside.
