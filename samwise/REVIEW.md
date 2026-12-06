@@ -358,3 +358,7 @@ It rejected merged #33 (bold `**Proved:**` paragraphs, no Grade line) and banned
 
 ## W72: a rule shipped with controls from old heads only
 W68, W70 and W71 passed my history table because it held no head of #14, #15 or #33. **Rule: a rule ships with a fresh good control and a bad control built on current `main`, and the whole stack is run as a stack (`proposals/proof/integration.sh`: every folder on main through the real runner, real historical heads, 23 synthetic good/bad controls, live PR bodies).** Re-run it whenever `main` moves and before any rule is turned on. Also: never `git add -A` in a worktree where tests ran (a `.pyc` was committed once on #31's branch, removed before pushing; use `PYTHONDONTWRITEBYTECODE=1`).
+
+## W73: a correction that weakens a bound rounds through a looser closed form (PR #34, seen 6 Dec 13:55 CST, head `db8594c`)
+#34's A1 rightly says `|W| <= s^2(s+1)/2` does not give `(2|W|)^(1/3)` exactly. It then switched to `|W|^(1/3)` and printed integer floors 4,5,6. Solving the displayed inequality itself gives 5,6,7, so two values that are proved were marked unproved.
+**Rule:** when a review weakens a bound, its integer table must come from solving the displayed inequality directly (a minimal-s loop committed in the replay with its receipt), not from a rounded closed-form relaxation. The README must name the sharpest closed form the inequality supports, here `(2|W|)^(1/3) - 1/3`.
