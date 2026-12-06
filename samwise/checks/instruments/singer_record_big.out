@@ -1,0 +1,9 @@
+q=2048 classes=108996 (phi/3m=108996) record G=59724 unit 281459 model=39134 ratio=1.526
+
+real	0m10.169s
+user	0m10.384s
+sys	0m0.228s
+q=1024 classes=19800 (phi/3m=19800) record G=22134 unit 18079 model=17111 ratio=1.294
+real	0m1.987s
+q=4096 classes=279936 (phi/3m=279936) record G=112664 unit 99445 model=84969 ratio=1.326
+real	0m46.766s

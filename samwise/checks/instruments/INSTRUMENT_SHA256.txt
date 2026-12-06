@@ -1,0 +1,4 @@
+fd90ff98ed3a3bac85291dfb06e1dfd53cf2cb55c7933b7619b73cd39510b3b8  /workspace/samwise-erdos-ruler/instruments/atlas.html
+2d43ebbbac4a886ab468033fb0fbf5a85cef4abc4476ae25ff763180dba01f82  /workspace/samwise-erdos-ruler/instruments/sieve.html
+c91ae61aa33b5d0c9aca35a5400723086485b1011292c283d12c695a31bf7dda  /workspace/samwise-erdos-ruler/instruments/facelab.html
+8126ec32dab7ccd6bf49eb7b6c17b44a9d3ec73b726a702d999d0c807e5f0465  /workspace/samwise-erdos-ruler/instruments/hotel.html

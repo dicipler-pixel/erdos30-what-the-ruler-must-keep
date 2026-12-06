@@ -1,0 +1,16 @@
+  cover: 16 1 11 8 6 4 3 2 22 
+L=37 h=9 single-run exists=1 nodes=45142952
+L=38 h=9 single-run exists=0 nodes=57991169
+  cover: 18 1 3 9 11 6 8 2 5 28 
+L=45 h=10 single-run exists=1 nodes=802105437
+L=46 h=10 single-run exists=0 nodes=1109416055
+L=47 h=11 and L=48 h=11: not completed (killed after ~9 CPU-min each; not needed, repo has main solver + center.cpp for L=48)
+L=19 h=6 single-run exists=0 nodes=13244
+  cover: 5 2 6 3 1 14 
+L=18 h=6 single-run exists=1 nodes=6950
+L=22 h=7 single-run exists=0 nodes=497325
+  cover: 1 6 2 3 10 4 16 18 
+L=22 h=8 single-run exists=1 nodes=308852
+  cover: 7 3 6 2 12 1 4 22 
+L=28 h=8 single-run exists=1 nodes=2660011
+L=29 h=8 single-run exists=0 nodes=6693176

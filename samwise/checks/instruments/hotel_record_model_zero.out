@@ -1,0 +1,6 @@
+q=16 order2(v)=12 (3m=12) classes=12 record G=72 model=83.5 ratio=0.862 | 0 in largest gap of record class(es): True ; share 0-in-largest-gap=0.8333, mean G/v=0.2082, enrichment=4.00
+q=32 order2(v)=15 (3m=15) classes=60 record G=198 model=239.4 ratio=0.827 | 0 in largest gap of record class(es): True ; share 0-in-largest-gap=0.6000, mean G/v=0.1353, enrichment=4.44
+q=64 order2(v)=18 (3m=18) classes=144 record G=568 model=577.9 ratio=0.983 | 0 in largest gap of record class(es): True ; share 0-in-largest-gap=0.4306, mean G/v=0.0733, enrichment=5.88
+q=128 order2(v)=21 (3m=21) classes=672 record G=1438 model=1440.6 ratio=0.998 | 0 in largest gap of record class(es): True ; share 0-in-largest-gap=0.3452, mean G/v=0.0447, enrichment=7.72
+q=256 order2(v)=24 (3m=24) classes=1440 record G=3454 model=3252.7 ratio=1.062 | 0 in largest gap of record class(es): True ; share 0-in-largest-gap=0.2514, mean G/v=0.0241, enrichment=10.45
+q=512 order2(v)=27 (3m=27) classes=9728 record G=9968 model=7837.3 ratio=1.272 | 0 in largest gap of record class(es): True ; share 0-in-largest-gap=0.1793, mean G/v=0.0136, enrichment=13.18

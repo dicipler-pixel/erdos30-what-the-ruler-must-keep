@@ -1,0 +1,4 @@
+A ruler after pull [0, 1, 4, 13, 28, 33, 47, 54, 64, 70, 71] ties 6 distinct normals up to sign 3 eigs {4: 2, 0: 6, 8: 1} P^2=P True PG=G True P22 1/2 (mark-2 entry)
+   P entry for physical mark 2 (matrix idx 1): 3/8  mark1 idx0: 1/2
+B ruler after pull [0, 1, 9, 19, 24, 31, 52, 56, 58, 69, 71] ties 6 distinct normals up to sign 3 eigs {0: 6, 8: 1, 4: 2} P^2=P True PG=G True P22 0 (mark-2 entry)
+   P entry for physical mark 2 (matrix idx 1): 3/8  mark1 idx0: 0

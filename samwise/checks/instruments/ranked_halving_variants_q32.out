@@ -1,0 +1,6 @@
+q=32 triangular ranks, no halving: least cap with exact-sum inventory = 51
+q=32 triangular ranks + halving: least cap with exact-sum inventory = 54
+q=32 old staircase (L<=26, 8 ranks), no halving: least cap with exact-sum inventory = 52
+q=32 old staircase + halving: least cap with exact-sum inventory = 55
+q=32 staircase to 48 (12 ranks), no halving: least cap with exact-sum inventory = 52
+q=32 staircase to 48 + halving: least cap with exact-sum inventory = 55

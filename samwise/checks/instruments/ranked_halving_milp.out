@@ -1,0 +1,3 @@
+q=32: least cap M with an exact-sum ranked-halving inventory = 55  (cap 54 infeasible: True)
+q=128: least cap M with an exact-sum ranked-halving inventory = 211  (cap 210 infeasible: True)
+q=256: least cap M with an exact-sum ranked-halving inventory = 418  (cap 417 infeasible: True)

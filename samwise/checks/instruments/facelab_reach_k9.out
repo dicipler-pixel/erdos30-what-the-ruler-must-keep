@@ -1,0 +1,13 @@
+rulers 140
+m<=1 span 45: mine direct=0 pathcap_s=0 pathcap_H=0 | instrument [0, 0]
+m<=1 span 46: mine direct=0 pathcap_s=0 pathcap_H=0 | instrument [0, 0]
+m<=1 span 47: mine direct=0 pathcap_s=0 pathcap_H=0 | instrument [0, 0]
+m<=1 span 48: mine direct=0 pathcap_s=0 pathcap_H=0 | instrument [0, 0]
+m<=2 span 45: mine direct=0 pathcap_s=0 pathcap_H=0 | instrument [0, 0]
+m<=2 span 46: mine direct=0 pathcap_s=0 pathcap_H=0 | instrument [0, 0]
+m<=2 span 47: mine direct=0 pathcap_s=0 pathcap_H=0 | instrument [0, 0]
+m<=2 span 48: mine direct=0 pathcap_s=0 pathcap_H=0 | instrument [0, 0]
+m<=3 span 45: mine direct=0 pathcap_s=0 pathcap_H=0 | instrument [0, 0]
+m<=3 span 46: mine direct=0 pathcap_s=0 pathcap_H=0 | instrument [0, 0]
+m<=3 span 47: mine direct=0 pathcap_s=0 pathcap_H=0 | instrument [0, 0]
+m<=3 span 48: mine direct=0 pathcap_s=0 pathcap_H=0 | instrument [0, 0]
