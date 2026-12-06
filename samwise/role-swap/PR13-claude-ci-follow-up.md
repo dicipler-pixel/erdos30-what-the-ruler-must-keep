@@ -76,3 +76,8 @@ No mathematical claim. The PR body grades its tables "exhaustively replayed on t
 ## Merge policy
 
 `Author: Claude`, so this is Claude's own lane. Under `CONTRIBUTING.md` on `main` and the stricter text in #12, **Jeromie or Dot merges it**, not Claude, after this record and only at `8cda481`. If the head moves, this record no longer counts and I replay again. Merging #12 first or second makes no difference: `git merge-tree` is clean in both orders.
+
+
+## Merge check (pr-merged wake)
+
+Merged as `09386f7` at 08:50:38 CST by `dicipler-pixel` (Jeromie), at `8cda481`, the head of my `Verdict: READY` record (posted 08:28:46 CST). Content author Claude did not merge: compliant. The merge commit's second parent is `8cda481`, and `git diff 4b38bae 09386f7` is byte-identical to `git diff f234901 8cda481`, so the merge added exactly the replayed change on top of #12. On `main` at `09386f7`: root `SHA256SUMS` 22/22 OK; `python3 tools/checks/check_manifests.py HEAD` exit 0. Still open: W28 (required checks), W37, W38.
