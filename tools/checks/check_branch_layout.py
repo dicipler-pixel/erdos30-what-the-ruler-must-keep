@@ -86,6 +86,23 @@ if len(folders) > 1:
 def blob(path):
     return subprocess.run(["git", "show", f"{head}:{path}"], check=True, capture_output=True).stdout
 
+bad_lines = set()
+def manifest_entries(man, text):
+    """(hash, name) pairs of one manifest; a line that is not '<sha256>  <name>' is a FAIL naming the fix, not a traceback."""
+    out = []
+    for line in text.splitlines():
+        if not line.strip():
+            continue
+        parts = line.split(None, 1)
+        if len(parts) < 2:
+            if (man, line) in bad_lines:
+                continue
+            bad_lines.add((man, line))
+            fail("R6/R8/R9 manifest-line", f"{man}: {line.strip()[:40]!r} is not '<sha256>  <name>'. Fix: regenerate the manifest with sha256sum.")
+            continue
+        out.append((parts[0], parts[1].strip().lstrip("*").removeprefix("./")))
+    return out
+
 for p in added:
     size = int(git("cat-file", "-s", f"{head}:{p}"))
     if size > 1 << 20 or re.search(r"\.(zip|tar|gz|pdf|olean)$|__pycache__", p):
@@ -118,9 +135,7 @@ for f in sorted(folders):
     if not any(re.search(r"\.(out|jsonl|json|txt)$", r) and r != "SHA256SUMS" for r in rel):
         fail("R5 receipt", f"{root} has no receipt file")
     if "SHA256SUMS" in rel:
-        for line in blob(root + "SHA256SUMS").decode().splitlines():
-            h, name = line.split(None, 1)
-            name = name.strip().lstrip("*")
+        for h, name in manifest_entries(root + "SHA256SUMS", blob(root + "SHA256SUMS").decode()):
             try:
                 if hashlib.sha256(blob(root + name)).hexdigest() != h:
                     fail("R6 sha256sums", f"{name} hash differs")
@@ -140,13 +155,7 @@ for s_, p in changes:
         except subprocess.CalledProcessError:
             continue
         rel = "/".join(parts[i:])
-        for line in text.splitlines():
-            if not line.strip():
-                continue
-            h, name = line.split(None, 1)
-            name = name.strip().lstrip("*")
-            if name.startswith("./"):
-                name = name[2:]
+        for h, name in manifest_entries(man, text):
             if name == rel and hashlib.sha256(blob(p)).hexdigest() != h:
                 fail("R8 manifest-hash", f"{p} differs from its line in {man}")
 
@@ -155,13 +164,7 @@ for s_, p in changes:
     if s_ == "D" or not is_manifest(p):
         continue
     d = p[: len(p) - len(p.split("/")[-1])]
-    for line in blob(p).decode("utf8", "replace").splitlines():
-        if not line.strip():
-            continue
-        h, name = line.split(None, 1)
-        name = name.strip().lstrip("*")
-        if name.startswith("./"):
-            name = name[2:]
+    for h, name in manifest_entries(p, blob(p).decode("utf8", "replace")):
         try:
             if hashlib.sha256(blob(d + name)).hexdigest() != h:
                 fail("R9 manifest-resolves", f"{p}: {name} hash differs")
