@@ -1,6 +1,6 @@
-
+-- SCRIPT: RankedInventory.lean -- literal M=210 integer witness checks.
 -- Exact replay of the literal M=210 integer witness.
--- The LP optimality and integer-maximality proofs are in the exact C++/Python package,
+-- The LP optimality and integer-maximality proofs are in the exact Python package,
 -- not in this Lean file; no broader theorem is asserted by this witness check.
 set_option maxRecDepth 65536
 

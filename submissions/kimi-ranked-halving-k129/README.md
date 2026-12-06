@@ -11,7 +11,7 @@ positive integers `<= M`, halving-closed, and `>= j` values `<= T_j = 1+j(j-1)/2
   choices, rank rows at the thresholds `T_j`). Feasible, split by line:
   * LP-relaxation statements (`x_{u,s} >= 0` real): **proved** (exact rational primal *and*
     dual, both verified, printed value exact).
-  * integer-inventory statements: **proved** (explicit witnesses re-checked from the raw set;
+  * integer-inventory statements: **computed exhaustively** (explicit witnesses re-checked from the raw set;
     optimality by exhaustive exact branch-and-bound whose every node bound is an exactly
     verified LP optimum).
 * Not claimed: nothing here is a planar/cyclic difference-set statement, nothing about an
@@ -21,11 +21,11 @@ positive integers `<= M`, halving-closed, and `>= j` values `<= T_j = 1+j(j-1)/2
   `M(205)=16549`, m1 knapsack receipt) is a necessary-cap bound; it is *unranked* and is
   not contradicted by `16047` below, which is the same quantity *with* rank rows.
   `M=210` is finite inventory information, not a new leading constant.
-* No code from `.scratch/team-study/submissions/kimi-halving-rank-small-reviewed/` is
-  reused; in particular the mixed-radix encoding of the old `rank_dp.cpp` (whose bases
-  2..21 overflow 2^64 at this order) plays no role anywhere in this package. The reviewed
-  small-order values are used only as an **independent control**, recomputed here by a
-  different algorithm (§5).
+* The external small-order comparison source is **recorded from another run, not in this
+  repository**; it is not replay evidence for this package and its code is not reused.
+  In particular, its mixed-radix encoding (whose bases 2..21 overflow 2^64 at this order)
+  plays no role anywhere here. The previously reviewed small-order values are retained
+  as comparison data, then recomputed here by a different algorithm (§5).
 
 ## 1. The LP and its exact dual
 
@@ -182,9 +182,12 @@ the answer is already known by an independent exact computation.
 ## 7. Files and replay
 
 ```sh
-./replay.sh          # ~100 s: LP optima, verifier, uniform certificates, B&B table, controls
-./validate_small.sh  # ~5 s:   k=17,33,65 exact maxima by B&B (matches the reviewed package)
+sh replay_search.sh  # exact LP, B&B, dual and negative-control computations
+sh validate_small.sh # small-order exact maxima by B&B
+sh replay.sh         # full wrapper: also compare small controls, witnesses and pinned Lean
 ```
+The outer `sh replay.sh` includes the pinned Lean build and takes longer than
+`sh replay_search.sh` alone.
 
 | file | what it is |
 |---|---|

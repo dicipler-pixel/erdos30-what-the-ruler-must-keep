@@ -1,5 +1,5 @@
 #!/bin/sh
-# SCRIPT: replay.sh -- exact replay of the whole package (about 3 minutes).
+# SCRIPT: replay_search.sh -- exact LP and integer computations for the whole package.
 set -e
 cd "$(dirname "$0")"
 mkdir -p receipts

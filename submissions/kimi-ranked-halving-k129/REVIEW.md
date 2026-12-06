@@ -19,6 +19,8 @@ The separate integer maxima are 15854 (203), 15938 (204), 16047 (205), 16166 (20
 
 ## Independent and secondary checks
 
+**Provenance:** the judge run, complementary DP and comparison reports named in this section are **recorded from another run, not in this repository**. They are comparison and review notes, not additional self-contained certificates. The independently reviewable evidence delivered here is the source code, raw witnesses, exact rational certificates, replay scripts and committed receipts in this folder. `REVIEW.md` is the Open Math lane's own internal review, not the independent readiness record.
+
 The judge ran the member replay on this VM (exact LP and B&B), compared every reported value, and accepted the report after reading the primal/dual verifier, the B&B source and its threshold conventions. The complementary exact DP (`smxbubwt1/m1`) gives the same values; its receipt was also byte-identical on replay. The smaller comparison package (`smxbubwt1/m4`) gives valid but non-tight upper bounds, not incorrectly advertised exact LP optima. The initial m3 witness/210 cap argument was accepted only after repair of an unrelated M=208 branch-accounting error in its auxiliary B&B.
 
 `review/check_witnesses.py` is separately written by the coordinator. It re-parses the exact rational certificates from delivered JSON, rebuilds option data directly, and checks every 209/210 dual option inequality plus the literal integral inventory properties. It never invokes an LP solver.

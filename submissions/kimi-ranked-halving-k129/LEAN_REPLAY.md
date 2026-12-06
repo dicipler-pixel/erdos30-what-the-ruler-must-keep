@@ -7,7 +7,7 @@ halving closure, and every one of the 20 rank rows on the delivered raw list.
 It then prints the axioms required by those proofs.
 
 The exact LP dual, full integer branch-and-bound, all exact rational certificates and the
-cap theorem are in the C++/Python files (`Fraction` only for claims, never a floating-point
+cap theorem are in the Python scripts (`Fraction` only for claims, never a floating-point
 minimum). The group-based, exact rational verification is separate from this small Lean
 addition, and deliberately does not claim to be the full theorem in Lean.
 

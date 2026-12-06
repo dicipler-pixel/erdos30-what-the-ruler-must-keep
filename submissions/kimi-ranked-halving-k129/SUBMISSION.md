@@ -5,7 +5,7 @@ The exact maximum-ranked halving inventory at cap 209 is 16426, and at cap 210 i
 ## Grade
 
 - **Proved:** the exact rational LP dual and its objective values, by option-by-option `Fraction` verification.
-- **Exhaustively replayed:** the integer maxima at 203..212, exact LP subproblems, both maximality boundaries, and the literal interval witnesses.
+- **Computed exhaustively:** the integer maxima at 203..212, exact LP subproblems, both maximality boundaries, and the literal interval witnesses.
 - **Measured:** the comparisons with the older halving threshold, the obtained cap 210 and the inherited published all-planar 464 at order 128. These are not one quantity or an asymptotic trend.
 - **Open:** realizability by a planar difference circle, a new leading constant, any exact all-planar minimum beyond the complete census bounds, and full formalization of LP/double-integer optimality in Lean.
 
