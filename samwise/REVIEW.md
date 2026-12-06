@@ -343,3 +343,8 @@ Rule 1 forbids overwriting a delivered file, so an erratum is added beside it. R
 The first R12 draft compared every "exact through L = N" with one global reach, so a folder's own claim, or a dated sentence such as "was exact through L = 22", could fail when a different folder held a larger receipt.
 
 **Rule:** a claim-versus-receipt check ties each claim to one receipt (its own folder, the folder the clause cites, or the frontier for OPEN_PROBLEMS.md), skips past-tense or dated clauses, and checks nothing it cannot tie to a receipt. **Test:** `rule_through_l.py origin/main HEAD` PASSes on `main` `4d451b0` (run with #21's `_lib.py`).
+
+## W69: R16 (own PR #31) knows a closed list of denials; paraphrases pass (seen 6 Dec 13:21 CST, head `9a9e944`)
+"We did not run a negative control for this result at all, sadly so.", a `## Negative control` section whose body is "Skipped." plus one more line, and "N/A for this result, see below." all give `stated=True`. No real README does this (all 8 on `main` `4d451b0` state a real control), so synthetic only.
+
+**Rule:** R16's denial set also matches `did not|didn't|was not|were not` + (`run|perform|include`) within the same sentence before `control`, and a section body line starting with `skipped|omitted|n/a|none\b(?! of)`; each new pattern lands with one failing and one passing regression case in `test_rule_control_section.py`, and the `--ref origin/main` sweep must stay all-pass.
