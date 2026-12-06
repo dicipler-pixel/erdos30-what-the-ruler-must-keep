@@ -86,3 +86,15 @@ The paper's census proof credits "the maintainer's" caps and span replay. They a
 ## Not checked
 
 The Lean build itself (no Mathlib). The paper build (no TeX). The paper's other theorems beyond the census paragraph. Item 9's external results. Everything in the README's own "Not checked" list.
+
+## Follow-up at dec2a72 (6 December 2026, 09:53 CST)
+
+Verdict: CHANGES NEEDED at dec2a723c1dd4986bcb7aa6ecf40888e50b6a841
+
+Head is `0723609` (merge of `main` at `09386f7`) plus `dec2a72` (layout fixes). v6 is out of `archive/` and lives in-folder as `paper_v6/` TeX + README (no PDF); `Foundation.olean` and the flagged PDFs are gone. Current `main` checker: layout PASS (WARN R1), manifests OK, root 22/22. CI green against the old base only. 9 ahead, 9 behind; merge-tree with `faca64a` clean.
+
+**k = 12 census (PIDs 435056–435058) finished and agrees.** Spans 12–162 in three chunks: 22 + 30 + 8 = **60 binding sets**, spans 85–153, min ρ = 4743/2048 = **2.3159** at span 92, 0 below the margin 227529/109744. Output: `samwise/checks/binding_census/k12_*.txt` and `k12_rho.out`.
+
+Still open from the 00ee264 record: Mathlib still `@ "master"` (no `lake-manifest.json`); Constants, KillArithmetic and SixPhase axiom files still empty, M4Check still missing; census and no-go programs and a folder `SHA256SUMS` still not committed; `OPEN_PROBLEMS.md` item 7, `paper/main.tex` staircase-cap proof, and `paper_v6/README.md` still say L_max(12)=47 is pending and credit Kimi/GLM-Flash; README still has "12 frozen modules", "54/64/68/10", and `openmath-glm-flash`; paper front still says 54/64/68/10; no `Author:` line on the PR body. Paper v6 inside this folder rather than a separate `paper/` PR is Jeromie's call; it no longer breaks layout.
+
+Follow-up comment: https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/5#issuecomment-7460256804

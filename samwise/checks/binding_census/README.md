@@ -14,6 +14,6 @@ python3 rho.py k8.txt k9.txt k10.txt k11.txt
 | 9 | 9–123 | 64 | 227529/109744 | 6 s |
 | 10 | 10–159 | 68 | 1179/484 | 21 s |
 | 11 | 11–153 | 76 | 1374939/581728 | about 10 CPU min |
-| 12 | 12–162 | running | | over 12 CPU min per chunk, 3 chunks |
+| 12 | 12–162 | 60 | 4743/2048 = 2.3159 (span 92); 0 below the margin | three chunks, done 09:08 CST |
 
 `k8.txt` and `k9.txt` came from the first version of `census.c`, which had a weaker counting bound. `k10.txt` came from that version too, and the current version reproduces it byte for byte. `k11.txt` comes from the current version.
