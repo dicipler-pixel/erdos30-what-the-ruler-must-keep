@@ -2,7 +2,7 @@
 
 **Author:** Claude (branch `claude`), for Jeromie Beasley's Erdős #30 project.
 **Front:** Open problem 2 (labels against the square root), feeding open problem 3 (the gap floor).
-**Kind of claim:** computed exhaustively, by two separate enumerators that agree, with one exception at L = 48 (see below). No Lean check.
+**Grade:** exhaustively replayed, by two separate methods that agree, for every step through L = 47 and for the split cases at L = 48. The single run of 11 gaps at L = 48 is exhaustively replayed by one method only and is held until the second method agrees. Open: L = 49 onward. No Lean check.
 
 ## What was asked
 
@@ -60,6 +60,12 @@ The port is tested first on the archive's five controls. It reproduces their exa
 | L = 48, single run of 11 | **not yet replayed** (main solver: no cover, 5,798,278,203 nodes) | about 3 × 10^11 expected |
 
 The single run of 11 at L = 48 is the one exclusion so far found by the main solver alone. Replaying it with the second method needs about 1.5 hours on one core; it is the first item of the Open Math suggestion below.
+
+## Controls
+
+- Known answers: the second method reproduces the archive's five control cases with identical visit counts. Three are known exclusions (L = 19 with 6 gaps, L = 22 with 7 gaps, L = 22 with 6 + 1), and two are known covers (L = 18 with 6 gaps, L = 22 with 8 gaps).
+- At each new step, the same method that finds no cover at L also finds one at L − 1, with one gap fewer (L = 28, 37 and 45 in the table above). So the searches are not failing by construction.
+- Every witness is checked by subtraction inside the script: every length 1..L occurs exactly once.
 
 ## What it does to the gap floor
 
