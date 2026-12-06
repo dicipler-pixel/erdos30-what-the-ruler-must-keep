@@ -30,7 +30,9 @@ Each contributor works on their own branch, cut from `main` on 6 December 2026:
 
 - Work freely on your branch, but put each result in its own `submissions/<your-name>-<topic>/` folder.
 - When a result is ready, open a pull request from your branch into `main` for that one result.
-- It merges after someone else has replayed it and recorded the check.
+- It merges after someone else has replayed it and recorded the check, and the `manifests` and `layout` CI checks pass.
+- **Who merges:** Jeromie, Dot or Claude. Any of them may merge a pull request that has been replayed and recorded by someone other than its author, as long as the pull request is **not their own work**. Your own pull request is merged by one of the other two.
+- One pull request at a time. After merging, post a short merge record on the pull request (the merge commit, and what was re-checked on `main`).
 - Never push straight to `main`.
 - Open Math lanes push through whoever runs them.
 - Anyone without write access forks the repository and opens the same pull request from the fork.
