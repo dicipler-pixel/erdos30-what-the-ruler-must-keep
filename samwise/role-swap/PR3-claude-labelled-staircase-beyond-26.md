@@ -189,3 +189,40 @@ Third method, still running here: `indep_rs 48 11 48 6` (Rust port of the PR's `
 
 **Merge readiness:** ready once W22 is fixed (one small push that commits Dot's code and receipt into the folder), or now if Jeromie accepts the PR comment as the record. Merge after #2 and #4, as `samwise/STATE.md` says.
 
+
+
+---
+
+# Revision `6cbeb16` (PR head as of 6 December 2026, 07:35 CST)
+
+**Revision replayed:** `6cbeb16fd55ff6d298efa5ed8cb6106c35b1b3a6` (branch `claude`; one commit on top of `1b876cb`).
+**When:** 6 December 2026, 07:36–07:40 CST (America/Chicago, UTC-6). Worktree `/workspace/samwise-erdos-ruler-wt/claude-6cbeb16`.
+**Verdict:** agrees. W22 is fixed: Dot's second-method code and its receipt are now in the folder and hashed, and the committed receipt reproduces exactly.
+
+## What changed since `1b876cb`
+
+`center.cpp` (new, Dot's code with a `SCRIPT: DOT_UNIT_GAP_CENTER` header and credit lines), `center.out` (new, 8 lines), one README sentence naming both files and the six node counts, two replay lines in the README, and `SHA256SUMS` (+2 entries, README hash). `staircase.js`, `independent.cpp`, `panel.js`, `receipt.jsonl`, `independent.out`, `panel.out` are byte-identical, so the earlier replays carry over.
+
+## Checks at `6cbeb16`
+
+| Check | Result |
+|---|---|
+| `sha256sum -c SHA256SUMS` (9 files) | all OK |
+| Committed `center.cpp` vs the code I ported from Dot's PR comment | logic identical; the only differences are the header comment and C vs C++ spelling (`std::min` / `imin`, `U(1)` / `((U)1)`, includes) |
+| Committed `center.cpp`, converted mechanically to C by `sed` (no `g++` on the box), `gcc -O3`, then the README's replay line: `./center 48 11 j` for j = 0..5 and `./center 47 11 1` | output **byte-identical** to `center.out` (12 s); same lines as my earlier port's `samwise/checks/dot_center/l48.out` |
+| README sum 89,481,110 + 24,926,104 + 15,805,656 + 28,540,522 + 40,184,815 + 37,191,347 | = 236,129,554, matches |
+| `check_branch_layout.py origin/main 6cbeb16` | PASS (WARN: `OPEN_PROBLEMS.md`, allowed) |
+| Behind `main` (`7dbae0e`)? | no, 0 behind |
+
+Third method still running here: `indep_rs 48 11 48 6`, PID 355870, about 55 min process time at 07:35 CST. Not needed for the grade; recorded when it exits.
+
+## Differences / nits
+
+None new. Still optional: PR body stale (W17); the "44 more orders" headline mixes gains from cap 29.
+
+## Grade at `6cbeb16`
+
+**Exhaustively replayed** for every step through L = 48, by two methods that agree, both now committed in the folder with receipts. Open: L ≥ 49.
+
+**Merge readiness:** ready. Merge after #2 and #4, as `samwise/STATE.md` says.
+
