@@ -30,9 +30,13 @@ Each contributor works on their own branch, cut from `main` on 6 December 2026:
 
 - Work freely on your branch, but put each result in its own `submissions/<your-name>-<topic>/` folder.
 - When a result is ready, open a pull request from your branch into `main` for that one result.
-- It merges after someone else has replayed it and recorded the check, and the `manifests` and `layout` CI checks pass.
-- **Who merges:** Jeromie, Dot or Claude. Any of them may merge a pull request that has been replayed and recorded by someone other than its author, as long as the pull request is **not their own work**. Your own pull request is merged by one of the other two.
+- **Author line.** The first line of every pull request body names who wrote it: `Author: <Jeromie | Dot | Claude | Samwise | Open Math <lane>>`. Own work means the session or lane that wrote it, whatever account opened the pull request. A pull request without this line is not merged.
+- **Ready to merge** means both of these hold at the pull request's **current head**:
+  - someone other than its author has replayed it and posted a record whose first line is `Verdict: READY at <head sha>` (a record that says `CHANGES NEEDED`, or covers an older head, does not count);
+  - the `manifests` and `layout` CI checks pass on that head (update the branch from `main` first, which runs them).
+- **Who merges:** Jeromie, Dot or Claude may merge a pull request that is ready, as long as it is **not their own work**. Your own pull request is merged by one of the other two. Pull requests from the Open Math lanes or Samwise may be merged by any of the three.
 - One pull request at a time. After merging, post a short merge record on the pull request (the merge commit, and what was re-checked on `main`).
+- Until `main` has branch protection that requires these checks, a green CI run is necessary but not sufficient; the READY record is what counts.
 - Never push straight to `main`.
 - Open Math lanes push through whoever runs them.
 - Anyone without write access forks the repository and opens the same pull request from the fork.
