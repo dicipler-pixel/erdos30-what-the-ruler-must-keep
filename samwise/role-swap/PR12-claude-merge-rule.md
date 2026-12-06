@@ -46,3 +46,11 @@ No mathematical claim. Graded as **checked against the source**: the diff matche
 ## Earlier check: `466715f`, Verdict: CHANGES NEEDED
 
 Three wording gaps, all listed above and now fixed. Weeds raised then: W34 (authorship by session) and W35 (false R1 positive in my layout script, fixed on that wake).
+
+## Merge check (on the `pr-merged` wake)
+
+- Merged as `4b38bae` (08:50:18 CST) by `dicipler-pixel` (Jeromie). Author `Claude`, so the merger is not the author.
+- Merged head `0ef7f0a` is the head of my `Verdict: READY at 0ef7f0a` record, posted 08:24:57 CST, before the merge.
+- `git rev-parse 4b38bae^2` is `0ef7f0a`; `git diff 0ef7f0a 4b38bae` is empty.
+- On `main` at `09386f7` (after #13 also landed): root `SHA256SUMS` 22/22 OK; `tools/checks/check_manifests.py HEAD` exit 0.
+- Result: compliant merge. No merge record by the merger was on the PR at the time of this check (the new rule asks for one afterwards).
