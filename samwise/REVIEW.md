@@ -299,9 +299,11 @@ Method: deterministic only (no model evals, no blinded ablations). Everything be
 
 Status of the CI holes: **W37 closed** (#17: checkers read from `main`). **W42 closed** (NC-L7 and S13 pass). **W38 open** (R16 proposed). **W44 open** (R13 proposed). **W45 open** (needs a scratch PR to test; manual review of any `.github/` change meanwhile). **W28 closed** (ruleset). **W18, W16, W36 open** (W56, W51, W54 + W36 patches).
 
-## W60: R16 (own PR #31) rejects a real control that uses the word "none" (6 Dec 11:58 CST)
+## W60: R16 (own PR #31) rejects a real control that uses the word "none" — fixed 6 Dec, head `54fac46`
 
-`rule_control_section.py` at `30e78c4` treats a bare `\bnone\b` or "not run" anywhere in a control section's body as a denial. A proper `## Negative control` section saying "We planted a wrong cap; none of the 37 starts passes it." FAILS R16 (synthetic S6, `scratch/pr31-selftest`). No merged README trips it today. **Rule:** a denial counts only when it is the whole line (`^\s*(none|n/a)\.?\s*$`) or sits within 40 characters after "control" in the same sentence (`controls?[^.]{0,40}\b(none|not run|not included)\b`); every rule PR's proof set must include one true-positive sentence that contains the rule's own trigger words in an innocent sense.
+`rule_control_section.py` at `30e78c4` treated a bare `\bnone\b` or "not run" anywhere in a control section's body as a denial. A proper `## Negative control` section saying "We planted a wrong cap; none of the 37 starts passes it." FAILed R16 (synthetic S6, `scratch/pr31-selftest`). No merged README tripped it.
+
+**Fixed on #31 at `54fac46` (not merged, no verdict).** A denial is only: a whole line that is just `none`/`n/a`; `none` / `not run` / `not included` within 40 characters after `control` in the same sentence; or an explicit `no`/`without (negative|failing) control` form (so "No negative control was run." still fails). Regression cases in `tools/checks/rules/test_rule_control_section.py` on the #31 branch: the #20 README phrasing and the W60 "none of the 37 starts" sentence pass; S1 and `## Version control` still fail; all six submission READMEs on `main` `cb33d89` pass.
 
 ## W61: a PR branch is rebuilt onto another PR's branch and loses its own change (PR #7, seen 6 Dec 11:56 CST)
 
