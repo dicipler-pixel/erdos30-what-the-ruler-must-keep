@@ -13,3 +13,6 @@ PR5-coord@dec2a72	origin/main	pr/5	open
 PR14-kimi@89d72a3	origin/main	pr/14	open
 PR15-deepseek@f8418b2	origin/main	pr/15	open
 PR7-note@84c5761	origin/main	pr/7	open
+PR14-kimi@merged	448770d^1	448770d^2	merged #14 (README with 'computed exhaustively' next to 'proved')
+PR15-deepseek@merged	cfd7b05^1	cfd7b05^2	merged #15 (erratum)
+PR33-dot@merged	4d451b0^1	4d451b0^2	merged #33 (bold **Proved:** paragraphs, no Grade line)

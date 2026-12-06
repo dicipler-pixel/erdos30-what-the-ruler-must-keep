@@ -1,21 +1,47 @@
 diff --git a/tools/checks/rules/rule_through_l.py b/tools/checks/rules/rule_through_l.py
 new file mode 100644
-index 0000000..06b4122
+index 0000000..44afa67
 --- /dev/null
 +++ b/tools/checks/rules/rule_through_l.py
-@@ -0,0 +1,46 @@
+@@ -0,0 +1,88 @@
 +# SCRIPT: rule_through_l.py
-+"""R12 claim-matches-receipt (REVIEW.md W8, W22): every 'exact through L = N' sentence in a tracked .md outside
-+archive/ and samwise/ must equal the largest L in a submissions/*/receipt.jsonl that carries 'min' rows, and no
-+folder README may grade a higher L ('for every step through L = M') than its own receipt reaches.
-+The number is derived from the receipt instead of being typed twice."""
++"""R12 claim-matches-receipt (REVIEW.md W8, W22, W67): a 'through L = N' sentence is compared with the receipt it is
++about, never with some other folder's receipt. The number is derived from receipt.jsonl instead of typed twice.
++
++Receipt reach of a folder = the largest L in rows of submissions/<folder>/receipt.jsonl that carry 'min'.
++Which receipt a claim is about (first match wins):
++  1. OPEN_PROBLEMS.md is the living statement of the frontier, so a claim there ('exact through L = N') is compared
++     with the largest reach over all submissions.
++  2. A claim inside submissions/<folder>/ is compared with that folder's own receipt.
++  3. Any other tracked .md (outside archive/, samwise/): compared with the receipt of the folder the same clause
++     cites as submissions/<folder>.
++  If no receipt is found by 1-3 the claim is not checked (nothing is guessed from an unrelated folder).
++Historical clauses are skipped. The clause is the text around the claim between '(' ')' ';' ':' or '. ' and it is
++historical if it holds a marker phrase (at the time, as of, at that point, back then, earlier, previously, formerly,
++superseded, no longer, used to) or a past-tense verb (was, were, had been, stopped, settled, ended): a sentence that
++says 'was exact through L = 22' is a statement about the past, one that says 'is exact through L = 22' is a claim.
++Only the clause is looked at, so '(earlier record: ..., through L = 26)' elsewhere in the sentence does not hide a
++current claim. A dated or PR-cited note is written the same way: 'in PR #3 the staircase was exact through L = 22'.
++Also: a folder README may not grade a higher L ('for every step through L = M') than its own receipt reaches."""
 +import json, re
 +from _lib import run
 +
 +CLAIM = re.compile(r"exact through L = (\d+)", re.I)
 +GRADE = re.compile(r"every step through L = (\d+)", re.I)
++CITE = re.compile(r"submissions/([A-Za-z0-9._-]+)")
++MARK = re.compile(r"\b(at the time|as of|at that point|back then|earlier|previously|formerly|superseded|no longer|used to)\b", re.I)
++PAST = re.compile(r"\b(was|were|had been|stopped|settled|ended)\b", re.I)
++SPLIT = re.compile(r"[();:]|\.(?:\s|$)")
 +
-+def rule(c):
++def clause(line, start, end):
++    a = max([m.end() for m in SPLIT.finditer(line, 0, start)] or [0])
++    m = SPLIT.search(line, end)
++    return line[a:(m.start() if m else len(line))]
++
++def historical(text):
++    return bool(MARK.search(text) or PAST.search(text))
++
++def reaches(c):
 +    reach = {}
 +    for p in c.tree("submissions"):
 +        if p.endswith("/receipt.jsonl"):
@@ -25,27 +51,43 @@ index 0000000..06b4122
 +                    d = json.loads(line)
 +                except ValueError:
 +                    continue
-+                if "L" in d and "min" in d:
++                if isinstance(d, dict) and "L" in d and "min" in d:
 +                    ls.append(d["L"])
 +            if ls:
 +                reach[p.rsplit("/", 1)[0]] = max(ls)
++    return reach
++
++def rule(c):
++    reach = reaches(c)
 +    if not reach:
 +        return
 +    top = max(reach.values())
 +    for p in c.tree():
 +        if not p.endswith(".md") or p.startswith(("archive/", "samwise/")):
 +            continue
++        folder = "/".join(p.split("/")[:2]) if p.startswith("submissions/") and p.count("/") >= 2 else ""
 +        t = c.text(p) or ""
 +        for n, line in enumerate(t.splitlines(), 1):
 +            for m in CLAIM.finditer(line):
-+                if int(m.group(1)) != top:
-+                    yield "FAIL", (f"{p}:{n} says exact through L = {m.group(1)} but the receipts reach L = {top}. "
-+                                   f"Fix: write L = {top}, or lower the receipt claim until a receipt backs it.")
-+        folder = p.rsplit("/", 1)[0]
++                cl = clause(line, m.start(), m.end())
++                if historical(cl):
++                    continue
++                if p == "OPEN_PROBLEMS.md":
++                    want, whose = top, "the largest receipt"
++                elif folder in reach:
++                    want, whose = reach[folder], f"{folder}/receipt.jsonl"
++                else:
++                    cited = [f"submissions/{x}" for x in CITE.findall(cl) if f"submissions/{x}" in reach]
++                    if len(cited) != 1:
++                        continue
++                    want, whose = reach[cited[0]], f"{cited[0]}/receipt.jsonl"
++                if int(m.group(1)) != want:
++                    yield "FAIL", (f"{p}:{n} says exact through L = {m.group(1)} but {whose} reaches L = {want}. "
++                                   f"Fix: write L = {want}, or mark the sentence as history ('at the time', 'as of <date>').")
 +        if p.endswith("/README.md") and folder in reach:
 +            for n, line in enumerate(t.splitlines(), 1):
 +                for m in GRADE.finditer(line):
-+                    if int(m.group(1)) > reach[folder]:
++                    if int(m.group(1)) > reach[folder] and not historical(clause(line, m.start(), m.end())):
 +                        yield "FAIL", (f"{p}:{n} grades every step through L = {m.group(1)} but {folder}/receipt.jsonl "
 +                                       f"reaches L = {reach[folder]}. Fix: commit the receipt row, or grade only what it shows.")
 +

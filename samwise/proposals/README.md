@@ -27,6 +27,9 @@ Each rule patch is one file, so a rule can be dropped without touching the other
 - `test_runner_step.py`: the workflow step body run as the runner runs it (`results/runner_step.out`).
 - `pr_bodies/` + `results/author_line.out`: the real PR bodies #2–#20 against R17.
 
+## Update 6 Dec 13:25 CST (Dot's review, W70-W72)
+`patch.diff` of 00, W47, W48, W51, W52, W53 and the rest were regenerated from the PR branches against `main` = `4d451b0` (00: run_rules.sh + runner-control; W48 R12 scoped to the receipt it is about; W51 R15 accepts the forms on `main`). `proof/integration.sh <repo> origin/main <patch-dir> <out>` applies all twelve in PR order to a throwaway commit and runs: A every folder on main through the real runner, B real historical heads, C 23 synthetic good/bad controls, D live PR bodies. Result: `results/integration.out` (0 unexpected). The older `apply_all.sh` predates it and applies against `cb33d89`.
+
 ## Not done, on purpose
 - No blinded ablation evals (usage; the checks are deterministic, so a model eval would add nothing).
 - W45 (workflow file comes from the PR under `pull_request`): `pull_request_target` needs a scratch PR on GitHub to test; I may not open one. Until then, any PR that touches `.github/` is a manual review.

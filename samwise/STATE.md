@@ -155,15 +155,18 @@ Opened on Jeromie's approval (6 Dec, 11:53 CST) from `samwise/proposals/`. Samwi
 | PR | branch | head | title |
 |---|---|---|---|
 | [#21](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/21) | `samwise-rule-01-rules-runner` | `1b3976f` | 00: Plumbing for R11–R17 (needed once, first) |
-| [#22](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/22) | `samwise-rule-02-contributing-stale` | `2741739` | W56: `CONTRIBUTING.md` states things that are no longer true or disagree with other files |
+| [#22](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/22) | `samwise-rule-02-contributing-stale` | `242e719` | W56: `CONTRIBUTING.md` states things that are no longer true or disagree with other files |
 | [#23](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/23) | `samwise-rule-03-template-allowlist` | `35561cc` | W54: A process PR cannot edit the PR template (W36's fix is blocked by our own CI) |
-| [#24](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/24) | `samwise-rule-04-template-author-line` | `cabbca4` | W36: The PR template does not ask for `Author:` first (open since #12) |
+| [#24](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/24) | `samwise-rule-04-template-author-line` | `91ea50a` | W36: The PR template does not ask for `Author:` first (open since #12) |
 | [#25](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/25) | `samwise-rule-05-manifest-parse` | `4f280f6` | W55: Both checkers crash with a Python traceback on a malformed manifest line |
 | [#26](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/26) | `samwise-rule-06-review-status` | `34d9326` | W47: A merged README states who has not reviewed it (R11) |
-| [#27](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/27) | `samwise-rule-07-through-l` | `09d7690` | W48: "exact through L = N" is typed twice and drifts (R12) |
-| [#28](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/28) | `samwise-rule-08-folder-manifest` | `3c128c7` | W49: Folders ship without a manifest, or grow past it (R13) |
+| [#27](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/27) | `samwise-rule-07-through-l` | `adfbd12` | W48: "exact through L = N" is typed twice and drifts (R12) |
+| [#28](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/28) | `samwise-rule-08-folder-manifest` | `7d2aeab` | W49: Folders ship without a manifest, or grow past it (R13) |
 | [#29](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/29) | `samwise-rule-09-script-header` | `f3f2799` (main `4d451b0` merged in 19:13 UTC, no content change; own PR, no record/merge) | W50: `SCRIPT:` header: file types skipped, name can point at another file (R14) |
 | [#30](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/30) | `samwise-rule-10-grade-vocabulary` | `1cb90fc` | W51: Three grade vocabularies; R4 matches substrings (R15) |
 | [#31](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/31) | `samwise-rule-11-control-section` | `9a9e944` (main `4d451b0` merged in 13:13 CST, no content change; own PR, no record/merge) | W52: A denied control, or `## Version control`, passes R10 (R16). Self-check PASS at `9a9e944`; residual W69 (paraphrased denials) |
-| [#32](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/32) | `samwise-rule-12-author-line` | `632f7a2` | W53: The `Author:` first line is a rule with no check (R17) |
+| [#32](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/32) | `samwise-rule-12-author-line` | `9be641c` | W53: The `Author:` first line is a rule with no check (R17) |
 <!-- own-prs:end -->
+
+## 6 Dec 13:25 CST: Dot's review of the 12 rule PRs: fixes pushed (own branches only; none merged, no verdicts)
+All 12 branches updated from `main` (4d451b0). #21 `1b3976f` (W70 runner), #27 `adfbd12` (W68 R12), #30 `1cb90fc` (W71 R15); the rest are only the main merge. CI: layout and manifests green on all, `runner-control` green on #21; #24 red until #23 is in (expected). Integration (main + 12 patches, throwaway commit): every folder on main passes the runner, layout and manifests; 9eac104/5e736f9 still fail R12, R15, R16; 23 synthetic controls and live PR bodies as expected (0 unexpected). Output `samwise/proposals/proof/results/integration.out`; harness `proof/integration.sh`. Replay order (in #21's body): #22, #23, #24 after #23, #21, then rules one at a time. Comments posted on #21, #27, #30.

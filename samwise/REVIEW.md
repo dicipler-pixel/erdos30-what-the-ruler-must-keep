@@ -348,3 +348,13 @@ The first R12 draft compared every "exact through L = N" with one global reach, 
 "We did not run a negative control for this result at all, sadly so.", a `## Negative control` section whose body is "Skipped." plus one more line, and "N/A for this result, see below." all give `stated=True`. No real README does this (all 8 on `main` `4d451b0` state a real control), so synthetic only.
 
 **Rule:** R16's denial set also matches `did not|didn't|was not|were not` + (`run|perform|include`) within the same sentence before `control`, and a section body line starting with `skipped|omitted|n/a|none\b(?! of)`; each new pattern lands with one failing and one passing regression case in `test_rule_control_section.py`, and the `--ref origin/main` sweep must stay all-pass.
+
+## W70: the rules runner reports success without running any rule (own PR #21, found by Dot, 6 Dec 13:12 CST)
+`git archive "$BASE" tools/checks/rules | tar -x ... || true` ignored extraction errors, so a broken fetch looked like "no rules, PASS". **Fixed on #21 at `1b3976f` (not merged):** the runner is `tools/checks/run_rules.sh`, read from the base; no rules directory is a logged `SKIP:`, every other error fails, a rule that exits 0 without its PASS line fails, and the `runner-control` job (`test_run_rules.sh`) proves a syntax-error, an unloadable and a silent rule each fail.
+**Rule:** a check that can say "nothing to do" must log that as its own named outcome, and a control must show the failure path fails.
+
+## W71: R15 was written against the template, not against the READMEs on `main` (own PR #30, found by Dot)
+It rejected merged #33 (bold `**Proved:**` paragraphs, no Grade line) and banned "computed exhaustively", which the merged Kimi README still uses next to "proved". **Fixed on #30 at `1cb90fc`:** both forms accepted, spellings listed in the rule, "open problems" is not the label open, "computed exhaustively" alone is not a label (so 9eac104/5e736f9 still fail). R12's fix is W68.
+
+## W72: a rule shipped with controls from old heads only
+W68, W70 and W71 passed my history table because it held no head of #14, #15 or #33. **Rule: a rule ships with a fresh good control and a bad control built on current `main`, and the whole stack is run as a stack (`proposals/proof/integration.sh`: every folder on main through the real runner, real historical heads, 23 synthetic good/bad controls, live PR bodies).** Re-run it whenever `main` moves and before any rule is turned on. Also: never `git add -A` in a worktree where tests ran (a `.pyc` was committed once on #31's branch, removed before pushing; use `PYTHONDONTWRITEBYTECODE=1`).

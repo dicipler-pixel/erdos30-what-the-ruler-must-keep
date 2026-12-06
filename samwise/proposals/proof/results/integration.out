@@ -1,0 +1,70 @@
+# main 4d451b0 + 12 patches = 608233d
+## A: every folder on main (base = patched main minus the folder, head = patched main)
+A  submissions/claude-labelled-staircase-beyond-26                layout=PASS manifests=PASS rules=PASS
+A  submissions/dot-addressed-window-witness                       layout=PASS manifests=PASS rules=PASS
+A  submissions/dot-frozen-hit-repair                              layout=PASS manifests=PASS rules=PASS
+A  submissions/dot-half-a-dot-roof                                layout=PASS manifests=PASS rules=PASS
+A  submissions/dot-labelled-overlap-sieve                         layout=PASS manifests=PASS rules=PASS
+A  submissions/dot-ranked-gap-halving                             layout=PASS manifests=PASS rules=PASS
+A  submissions/kimi-ranked-halving-k129                           layout=PASS manifests=PASS rules=PASS
+A  submissions/openmath-order-invariant                           layout=PASS manifests=PASS rules=PASS
+A  ERRATUM.md of openmath-order-invariant                         layout=PASS manifests=PASS rules=PASS
+group A unexpected: 0
+D  live body of merged #14                                        R17=PASS
+D  live body of merged #15                                        R17=PASS
+D  live body of merged #33                                        R17=PASS
+D  synthetic good 'Author: Dot'                                   R17=PASS
+D  synthetic good 'author: samwise'                               R17=PASS
+D  synthetic bad '## Result' first                                R17=FAIL
+D  synthetic bad 'Authored by Dot'                                R17=FAIL
+D  synthetic bad empty body                                       R17=FAIL
+group D unexpected: 0
+## B: historical heads, each rule
+== rule_control_section.py
+  FAIL  PR3-claude@9eac104       FAIL R16 control-is-stated: submissions/claude-labelled-staircase-beyond-26/README.md states no negative control. Fix: add a '## Negative control' section naming the wrong claim that was planted and what the replay prints when it refuses it; a line saying none
+  FAIL  PR3-claude@5e736f9       FAIL R16 control-is-stated: submissions/claude-labelled-staircase-beyond-26/README.md states no negative control. Fix: add a '## Negative control' section naming the wrong claim that was planted and what the replay prints when it refuses it; a line saying none
+  pass: PR2-dot@1c9e48a, PR3-claude@f709be5, PR3-claude@1b876cb, PR3-claude@6cbeb16, PR4-dot@f366e2a, PR6-deepseek@9253ac4, PR19-dot@08610e2, PR20-dot@e48be44, PR5-coord@dec2a72, PR14-kimi@89d72a3, PR15-deepseek@f8418b2, PR7-note@84c5761, PR14-kimi@merged, PR15-deepseek@merged, PR33-dot@merged
+== rule_folder_manifest.py
+  FAIL  PR2-dot@1c9e48a          FAIL R13 folder-manifest: submissions/dot-addressed-window-witness/ has no SHA256SUMS. Fix: from inside the folder run `sha256sum $(ls | grep -v '^SHA256SUMS$') > SHA256SUMS` (add subfolder files by path) and commit it.
+  FAIL  PR4-dot@f366e2a          FAIL R13 folder-manifest: submissions/dot-frozen-hit-repair/ has no SHA256SUMS. Fix: from inside the folder run `sha256sum $(ls | grep -v '^SHA256SUMS$') > SHA256SUMS` (add subfolder files by path) and commit it.
+  FAIL  PR6-deepseek@9253ac4     FAIL R13 folder-manifest: submissions/openmath-order-invariant/ has no SHA256SUMS. Fix: from inside the folder run `sha256sum $(ls | grep -v '^SHA256SUMS$') > SHA256SUMS` (add subfolder files by path) and commit it.
+  FAIL  PR5-coord@dec2a72        FAIL R13 folder-manifest: submissions/openmath-coordinator-window-ledger-review/ has no SHA256SUMS. Fix: from inside the folder run `sha256sum $(ls | grep -v '^SHA256SUMS$') > SHA256SUMS` (add subfolder files by path) and commit it.
+  pass: PR3-claude@9eac104, PR3-claude@5e736f9, PR3-claude@f709be5, PR3-claude@1b876cb, PR3-claude@6cbeb16, PR19-dot@08610e2, PR20-dot@e48be44, PR14-kimi@89d72a3, PR15-deepseek@f8418b2, PR7-note@84c5761, PR14-kimi@merged, PR15-deepseek@merged, PR33-dot@merged
+== rule_grade_line.py
+  FAIL  PR3-claude@9eac104       FAIL R15 one-grade-vocabulary: submissions/claude-labelled-staircase-beyond-26/README.md: the grade uses none of: proved, exhaustively replayed, measured, open. Fix: use those words ('computed exhaustively' alone is the old wording; write 'exhaustively replaye
+  FAIL  PR3-claude@5e736f9       FAIL R15 one-grade-vocabulary: submissions/claude-labelled-staircase-beyond-26/README.md: the grade uses none of: proved, exhaustively replayed, measured, open. Fix: use those words ('computed exhaustively' alone is the old wording; write 'exhaustively replaye
+  pass: PR2-dot@1c9e48a, PR3-claude@f709be5, PR3-claude@1b876cb, PR3-claude@6cbeb16, PR4-dot@f366e2a, PR6-deepseek@9253ac4, PR19-dot@08610e2, PR20-dot@e48be44, PR5-coord@dec2a72, PR14-kimi@89d72a3, PR15-deepseek@f8418b2, PR7-note@84c5761, PR14-kimi@merged, PR15-deepseek@merged, PR33-dot@merged
+== rule_no_review_status.py
+  FAIL  PR6-deepseek@9253ac4     FAIL R11 no-review-status: submissions/openmath-order-invariant/README.md:123 states review status ('not accepted until'). Fix: delete the sentence; the reviewer's `Verdict:` comment on the pull request is the only record of review. List what was not checked, 
+  pass: PR2-dot@1c9e48a, PR3-claude@9eac104, PR3-claude@5e736f9, PR3-claude@f709be5, PR3-claude@1b876cb, PR3-claude@6cbeb16, PR4-dot@f366e2a, PR19-dot@08610e2, PR20-dot@e48be44, PR5-coord@dec2a72, PR14-kimi@89d72a3, PR15-deepseek@f8418b2, PR7-note@84c5761, PR14-kimi@merged, PR15-deepseek@merged, PR33-dot@merged
+== rule_script_header.py
+  pass: PR2-dot@1c9e48a, PR3-claude@9eac104, PR3-claude@5e736f9, PR3-claude@f709be5, PR3-claude@1b876cb, PR3-claude@6cbeb16, PR4-dot@f366e2a, PR6-deepseek@9253ac4, PR19-dot@08610e2, PR20-dot@e48be44, PR5-coord@dec2a72, PR14-kimi@89d72a3, PR15-deepseek@f8418b2, PR7-note@84c5761, PR14-kimi@merged, PR15-deepseek@merged, PR33-dot@merged
+== rule_through_l.py
+  FAIL  PR3-claude@9eac104       FAIL R12 claim-matches-receipt: OPEN_PROBLEMS.md:6 says exact through L = 22 but the largest receipt reaches L = 47. Fix: write L = 47, or mark the sentence as history ('at the time', 'as of <date>').
+  FAIL  PR3-claude@5e736f9       FAIL R12 claim-matches-receipt: OPEN_PROBLEMS.md:6 says exact through L = 22 but the largest receipt reaches L = 48. Fix: write L = 48, or mark the sentence as history ('at the time', 'as of <date>').
+  pass: PR2-dot@1c9e48a, PR3-claude@f709be5, PR3-claude@1b876cb, PR3-claude@6cbeb16, PR4-dot@f366e2a, PR6-deepseek@9253ac4, PR19-dot@08610e2, PR20-dot@e48be44, PR5-coord@dec2a72, PR14-kimi@89d72a3, PR15-deepseek@f8418b2, PR7-note@84c5761, PR14-kimi@merged, PR15-deepseek@merged, PR33-dot@merged
+## C: synthetic controls on main
+S0 clean copy of #19               layout=PASS control_section=PASS folder_manifest=PASS grade_line=PASS no_review_status=PASS script_header=PASS through_l=PASS
+S1 'No negative control was run.'  layout=PASS control_section=FAIL folder_manifest=PASS grade_line=PASS no_review_status=PASS script_header=PASS through_l=PASS
+S2 '## Version control' only       layout=PASS control_section=FAIL folder_manifest=PASS grade_line=PASS no_review_status=PASS script_header=PASS through_l=PASS
+S3 unlisted file in new folder     layout=PASS control_section=PASS folder_manifest=FAIL grade_line=PASS no_review_status=PASS script_header=PASS through_l=PASS
+S4 new folder, no SHA256SUMS       layout=PASS control_section=PASS folder_manifest=FAIL grade_line=PASS no_review_status=PASS script_header=PASS through_l=PASS
+S5 erratum beside manifest, unlisted layout=PASS control_section=PASS folder_manifest=FAIL grade_line=PASS no_review_status=PASS script_header=PASS through_l=PASS
+S6 erratum listed in manifest      layout=PASS control_section=PASS folder_manifest=PASS grade_line=PASS no_review_status=PASS script_header=PASS through_l=PASS
+S7 SCRIPT names another file       layout=PASS control_section=PASS folder_manifest=FAIL grade_line=PASS no_review_status=PASS script_header=FAIL through_l=PASS
+S8 .c file with no header          layout=PASS control_section=PASS folder_manifest=FAIL grade_line=PASS no_review_status=PASS script_header=FAIL through_l=PASS
+S8b .rs file with no header        layout=PASS control_section=PASS folder_manifest=FAIL grade_line=PASS no_review_status=PASS script_header=FAIL through_l=PASS
+S9 off-vocabulary grade            layout=PASS control_section=PASS folder_manifest=PASS grade_line=FAIL no_review_status=PASS script_header=PASS through_l=PASS
+S10 'awaiting independent review'  layout=PASS control_section=PASS folder_manifest=PASS grade_line=PASS no_review_status=FAIL script_header=PASS through_l=PASS
+S11 OPEN_PROBLEMS L=49 > receipts  layout=PASS control_section=PASS folder_manifest=PASS grade_line=PASS no_review_status=PASS script_header=PASS through_l=FAIL
+S12 process PR edits PR template   layout=PASS control_section=PASS folder_manifest=PASS grade_line=PASS no_review_status=PASS script_header=PASS through_l=PASS
+S13 edit of ERRATUM.md already on main layout=FAIL R1 no-overwrite: M submissions/openmath-order-invariant control_section=PASS folder_manifest=PASS grade_line=PASS no_review_status=PASS script_header=PASS through_l=PASS
+S14 malformed SHA256SUMS           layout=FAIL R6/R8/R9 manifest-line: submissions/x-clean/SHA256SUMS: control_section=PASS folder_manifest=FAIL grade_line=PASS no_review_status=PASS script_header=PASS through_l=PASS
+S15 R12 good: dated historical note layout=PASS control_section=PASS folder_manifest=PASS grade_line=PASS no_review_status=PASS script_header=PASS through_l=PASS
+S16 R12 good: history line in OPEN_PROBLEMS layout=PASS control_section=PASS folder_manifest=PASS grade_line=PASS no_review_status=PASS script_header=PASS through_l=PASS
+S17 R12 good: own receipt reaches 22 layout=PASS control_section=PASS folder_manifest=PASS grade_line=PASS no_review_status=PASS script_header=PASS through_l=PASS
+S18 R12 bad: own receipt reaches 22, says 48 layout=PASS control_section=PASS folder_manifest=PASS grade_line=PASS no_review_status=PASS script_header=PASS through_l=FAIL
+S19 R12 bad: OPEN_PROBLEMS stale 22 layout=PASS control_section=PASS folder_manifest=PASS grade_line=PASS no_review_status=PASS script_header=PASS through_l=FAIL
+S20 R15 good: bold paragraphs, no Grade line layout=PASS control_section=PASS folder_manifest=PASS grade_line=PASS no_review_status=PASS script_header=PASS through_l=PASS
+S21 R15 bad: only 'computed exhaustively' layout=PASS control_section=PASS folder_manifest=PASS grade_line=FAIL no_review_status=PASS script_header=PASS through_l=PASS
+S22 R11 good: 'recorded, not replayed' layout=PASS control_section=PASS folder_manifest=PASS grade_line=PASS no_review_status=PASS script_header=PASS through_l=PASS

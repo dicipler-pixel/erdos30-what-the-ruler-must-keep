@@ -97,9 +97,40 @@ case("S12 process PR edits PR template", s12, R(**{"layout": os.environ.get("S12
 # W42 / NC-L7 on main
 def s13():
     w("submissions/openmath-order-invariant/ERRATUM.md", "# Erratum\n\nA note.\n")
-case("S13 erratum into manifest-less folder", s13, R(**{"layout": "PASS", "folder_manifest": "PASS"}))
+case("S13 edit of ERRATUM.md already on main", s13, R(**{"layout": "FAIL"}))
 # malformed manifest line: crash vs message
 def s14():
     d = newfolder(); w(d + "/SHA256SUMS", "garbage\n")
 case("S14 malformed SHA256SUMS", s14, R())
+# --- W67-W69 (Dot's review): fresh good controls from current main, one good and one bad per rule ---------------------
+ALL_OK = R(**{"layout": "PASS", "no_review_status": "PASS", "through_l": "PASS", "folder_manifest": "PASS", "script_header": "PASS", "grade_line": "PASS", "control_section": "PASS"})
+def add_receipt(d, top):
+    w(d + "/receipt.jsonl", "".join('{"L": %d, "min": 9}\n' % l for l in range(20, top + 1)))
+    names = [n for n in ("README.md", "replay.py", "receipt.out", "receipt.jsonl")]
+    lines = [f"{subprocess.run(['sha256sum', f'{W}/{d}/{n}'], capture_output=True, text=True).stdout.split()[0]}  {n}" for n in names]
+    w(d + "/SHA256SUMS", "\n".join(lines) + "\n")
+def s15():
+    newfolder(readme=lambda t: t.replace("## Not checked", "## Not checked\n\nAn earlier note was exact through L = 22 at the time (PR #3).\n"))
+case("S15 R12 good: dated historical note", s15, ALL_OK)
+def s16():
+    w("OPEN_PROBLEMS.md", rd("OPEN_PROBLEMS.md") + "\nHistory: the staircase was exact through L = 22 (`submissions/claude-labelled-staircase-beyond-26`), as of 6 Dec 2026.\n")
+case("S16 R12 good: history line in OPEN_PROBLEMS", s16, R(**{"through_l": "PASS", "layout": "PASS"}))
+def s17():
+    d = newfolder(readme=lambda t: t.replace("## Not checked", "## Not checked\n\nThe staircase of this folder is exact through L = 22.\n")); add_receipt(d, 22)
+case("S17 R12 good: own receipt reaches 22", s17, ALL_OK)
+def s18():
+    d = newfolder(readme=lambda t: t.replace("## Not checked", "## Not checked\n\nThe staircase of this folder is exact through L = 48.\n")); add_receipt(d, 22)
+case("S18 R12 bad: own receipt reaches 22, says 48", s18, R(**{"through_l": "FAIL"}))
+def s19():
+    w("OPEN_PROBLEMS.md", rd("OPEN_PROBLEMS.md").replace("exact through L = 48", "exact through L = 22"))
+case("S19 R12 bad: OPEN_PROBLEMS stale 22", s19, R(**{"through_l": "FAIL"}))
+def s20():
+    newfolder(readme=lambda t: re.sub(r"\*\*Grade:\*\*[^\n]*", "**Proved:** the exclusion rule.\n\n**Computed exhaustively:** the census.\n\n**Measured:** the sample.", t))
+case("S20 R15 good: bold paragraphs, no Grade line", s20, ALL_OK)
+def s21():
+    newfolder(readme=lambda t: re.sub(r"\*\*Grade:\*\*[^\n]*", "**Kind of claim:** computed exhaustively, by two enumerators.", t))
+case("S21 R15 bad: only 'computed exhaustively'", s21, R(**{"grade_line": "FAIL"}))
+def s22():
+    newfolder(readme=lambda t: t.replace("## Not checked", "## Not checked\n\nThe receipt is recorded, not replayed here.\n"))
+case("S22 R11 good: 'recorded, not replayed'", s22, ALL_OK)
 shutil.rmtree(tmp)

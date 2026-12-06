@@ -1,23 +1,48 @@
 diff --git a/tools/checks/rules/rule_control_section.py b/tools/checks/rules/rule_control_section.py
 new file mode 100644
-index 0000000..2162ac4
+index 0000000..9a6d7eb
 --- /dev/null
 +++ b/tools/checks/rules/rule_control_section.py
-@@ -0,0 +1,36 @@
+@@ -0,0 +1,65 @@
 +# SCRIPT: rule_control_section.py
-+"""R16 control-is-stated (REVIEW.md W38): a submission README states a negative control in a sentence or section
-+that does not deny it. R10 accepts the phrase 'negative control' anywhere, so 'No negative control was run.' and
-+'## Version control' both pass it. Accepted: a heading naming a control followed by two or more non-blank lines
-+with no denial, or a sentence of 60+ characters that names a negative/failing control and does not deny it."""
++"""R16 control-is-stated (REVIEW.md W38, W60, W62): a submission README states a negative control in a sentence or
++section that does not deny it. R10 accepts the phrase 'negative control' anywhere, so 'No negative control was
++run.' and '## Version control' both pass it. Accepted: a heading naming a control followed by two or more
++non-blank lines with no denial, or a sentence of 60+ characters that names a negative/failing control and does
++not deny it.
++
++A denial is only: a whole line that is just 'none' or 'n/a'; 'none' / 'not run' / 'not included' as the control's own
++predicate (at most three plain words after 'control', no ; or . between, and never 'none of'); or an explicit 'no/without (negative|failing) control' form
++(the denial sits *before* the word, e.g. 'No negative control was run.'). A bare 'none' elsewhere in a real
++control section ('none of the 37 starts passes it') is not a denial (W60)."""
 +import re
-+from _lib import run
 +
 +HEAD = re.compile(r"^#{1,6}\s+(.*\bcontrols?\b.*)$", re.I)
 +NAMES = re.compile(r"negative controls?|failing controls?|planted claims?", re.I)
-+NEG = re.compile(r"\bno (negative |failing )?controls?\b|\bwithout (a )?(negative |failing )?control|controls? (was|were|is|are) not (run|included|available)|\bnone\b|not run", re.I)
 +NOT_A_CONTROL = re.compile(r"version control|control flow|control plane|remote control|quality control", re.I)
++# Whole line is only a denial word (a section whose body is just "None.").
++DENY_LINE = re.compile(r"^\s*(none|n/a)\.?\s*$", re.I)
++# "none" / "not run" count only when they are the control's own predicate: "control: none", "controls were not run",
++# "the control is not included", "negative control, none". Up to three plain words may sit between; a ';' or '.' ends
++# the window, so "Both controls refused; none of the 37 starts passes them." is not a denial (W62), and 'none of' never is.
++DENY_AFTER = re.compile(
++    r"controls?(?:\s+[\w'-]+){0,3}\s*[:,\u2014\u2013-]?\s*(none(?!\s+of\b)|not[\s-]+run|not[\s-]+included|not[\s-]+available)\b",
++    re.I)
++# Denial before the word: "No negative control was run.", "without a failing control".
++DENY_NO = re.compile(
++    r"\bno (negative |failing )?controls?\b|\bwithout (a )?(negative |failing )?control", re.I)
++
++
++def denied(text):
++    """True if `text` (one line or several) is a control denial, not an innocent 'none'."""
++    for line in text.splitlines() or [text]:
++        if DENY_LINE.match(line) or DENY_NO.search(line) or DENY_AFTER.search(line):
++            return True
++    return False
++
 +
 +def stated(lines):
++    """True if `lines` (a README, already split) states a negative control that is not denied."""
 +    for i, l in enumerate(lines):
 +        m = HEAD.match(l)
 +        if m and not NOT_A_CONTROL.search(m.group(1)):
@@ -27,16 +52,210 @@ index 0000000..2162ac4
 +                    break
 +                if l2.strip():
 +                    body.append(l2)
-+            if len(body) >= 2 and not any(NEG.search(b) for b in body):
++            if len(body) >= 2 and not any(denied(b) for b in body):
 +                return True
-+        elif not l.startswith("#") and len(l) >= 60 and NAMES.search(l) and not NEG.search(l):
++        elif not l.startswith("#") and len(l) >= 60 and NAMES.search(l) and not denied(l):
 +            return True
 +    return False
 +
++
 +def rule(c):
 +    for p in c.touched():
-+        if re.fullmatch(r"submissions/[^/]+/README\.md", p) and not stated((c.text(p) or "").splitlines()):
++        if re.fullmatch(r"submissions/[^/]+/README.md", p) and not stated((c.text(p) or "").splitlines()):
 +            yield "FAIL", (f"{p} states no negative control. Fix: add a '## Negative control' section naming the wrong claim that was "
 +                           "planted and what the replay prints when it refuses it; a line saying none was run does not count.")
 +
-+run("R16 control-is-stated", rule)
++
++if __name__ == "__main__":
++    from _lib import run
++    run("R16 control-is-stated", rule)
+diff --git a/tools/checks/rules/test_rule_control_section.py b/tools/checks/rules/test_rule_control_section.py
+new file mode 100644
+index 0000000..4f84ec7
+--- /dev/null
++++ b/tools/checks/rules/test_rule_control_section.py
+@@ -0,0 +1,184 @@
++# SCRIPT: test_rule_control_section.py
++"""Regression cases for R16 (REVIEW.md W38, W60). No git required.
++
++Usage: python3 test_rule_control_section.py [--repo <git-repo>] [--ref <ref>]
++  --repo/--ref: also run stated() against every submissions/*/README.md at that ref
++               (default: origin/main in the current repo, if git is available).
++Exit 0 only if every case and every README on the ref passes as expected."""
++import os, subprocess, sys
++from rule_control_section import stated
++
++# #20 README phrasing (submissions/dot-half-a-dot-roof/README.md on main): a real
++# "## Error arithmetic and controls" section plus "**Negative controls:** ...".
++PR20 = """# Can't Be Half a Dot
++
++**Grade: proved** for the named empty window.
++
++On the entire 515 wheel at degree 466, exactly the 37 starts 261247 through 261283 pass; there are 416 exact empty starts in total.
++
++## Error arithmetic and controls
++
++No floating-point trigonometry is used. Fixed-point intervals hold integer endpoints in units of 10⁻²⁴.
++
++A separate complex-rotation evaluation checks all 416 exactly empty starts; the direct and rotation enclosures agree at the target. The other 379 empty starts have lower endpoint greater than one. Nonempty starts cannot have a valid upper bound below one.
++
++**Negative controls:** Degree 465 fails even on the known empty target. The occupied matched window gives a roof above its raw count of 13, not a false certificate. A boundary start that narrowly fails the Fourier cutoff still has raw count zero.
++
++## Replay
++
++node replay.js
++"""
++
++# W60: a proper control section that uses 'none' in an innocent sense.
++W60_INNOCENT = """# A result
++
++**Grade:** proved.
++
++## Negative control
++
++We planted a wrong cap; none of the 37 starts passes it.
++The replay prints the failing bound next to each start.
++
++## Not checked
++
++Nothing else.
++"""
++
++# W62: 'controls' then ';' then 'none of ...' in one sentence is not a denial.
++W62_INNOCENT = """# A result
++
++**Grade:** proved.
++
++## Negative control
++
++Both controls refused; none of the 37 starts passes them.
++The replay prints each failing start.
++
++## Not checked
++
++Nothing else.
++"""
++
++# Denial forms that sit after the word and must still fail.
++W62_DENIED = ["Negative control: none.", "The negative controls were not run.", "Negative control, none included.",
++              "The failing control is not included in this folder."]
++
++# Synthetic fails: denied control, and a heading that is not a control.
++S1_DENIED = """# A result
++
++**Grade:** proved.
++
++## Replay
++
++No negative control was run.
++
++The command is `python3 replay.py`.
++
++## Not checked
++
++Nothing else.
++"""
++
++S2_VERSION = """# A result
++
++**Grade:** proved.
++
++## Version control
++
++The receipt is pinned in SHA256SUMS.
++Hashes are sha256.
++
++## Not checked
++
++Nothing else.
++"""
++
++# Extra denial forms that must still fail.
++S_NONE_LINE = """# A result
++
++**Grade:** proved.
++
++## Negative control
++
++We considered a planted bound.
++None.
++
++## Not checked
++
++Nothing else.
++"""
++
++CASES = [
++    (f"W62 denial still fails: {d!r}",
++     "# A result\n\n## Negative control\n\n" + d + "\nThe replay was not otherwise described here at length.\n\n## Not checked\n\nNothing.\n", False)
++    for d in W62_DENIED
++] + [
++    ("PR20 README phrasing", PR20, True),
++    ("W60: 'none of the 37 starts passes it' in a real section", W60_INNOCENT, True),
++    ("W62: 'Both controls refused; none of the 37 starts passes them.'", W62_INNOCENT, True),
++    ("S1: 'No negative control was run.'", S1_DENIED, False),
++    ("S2: '## Version control' heading only", S2_VERSION, False),
++    ("section body is the whole line 'None.'", S_NONE_LINE, False),
++]
++
++
++def git_readmes(repo, ref):
++    out = subprocess.run(
++        ["git", "-C", repo, "ls-tree", "-r", "--name-only", ref, "--", "submissions"],
++        capture_output=True, text=True, check=True).stdout.splitlines()
++    for p in out:
++        if p.endswith("/README.md") and p.count("/") == 2:
++            text = subprocess.run(
++                ["git", "-C", repo, "show", f"{ref}:{p}"],
++                capture_output=True, text=True, check=True).stdout
++            yield p, text
++
++
++def main():
++    fails = 0
++    for name, text, want in CASES:
++        got = stated(text.splitlines())
++        if got != want:
++            print(f"FAIL {name}: stated={got}, want {want}")
++            fails += 1
++        else:
++            print(f"ok   {name}: stated={got}")
++
++    repo, ref = None, "origin/main"
++    argv = sys.argv[1:]
++    while argv:
++        if argv[0] == "--repo" and len(argv) > 1:
++            repo, argv = argv[1], argv[2:]
++        elif argv[0] == "--ref" and len(argv) > 1:
++            ref, argv = argv[1], argv[2:]
++        else:
++            print(f"unknown arg {argv[0]!r}"); return 2
++    if repo is None:
++        here = os.path.abspath(os.path.dirname(__file__))
++        # tools/checks/rules -> repo root, or a worktree of this PR
++        guess = os.path.abspath(os.path.join(here, "..", "..", ".."))
++        if os.path.isdir(os.path.join(guess, ".git")) or os.path.isfile(os.path.join(guess, ".git")):
++            repo = guess
++    if repo:
++        n = 0
++        for p, text in git_readmes(repo, ref):
++            n += 1
++            if not stated(text.splitlines()):
++                print(f"FAIL {ref}:{p} (must pass on main)")
++                fails += 1
++            else:
++                print(f"ok   {ref}:{p}")
++        if n == 0:
++            print(f"FAIL no submissions/*/README.md at {ref} in {repo}")
++            fails += 1
++        else:
++            print(f"checked {n} README(s) at {ref}")
++    else:
++        print("skip tree check (no --repo and no .git above this file)")
++
++    print("PASS" if not fails else f"{fails} failure(s)")
++    return 1 if fails else 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())

@@ -1,16 +1,19 @@
 diff --git a/.github/workflows/checks.yml b/.github/workflows/checks.yml
-index c248a90..1f59edd 100644
+index c248a90..03e7ecd 100644
 --- a/.github/workflows/checks.yml
 +++ b/.github/workflows/checks.yml
-@@ -1,4 +1,7 @@
+@@ -1,4 +1,10 @@
  # SCRIPT: checks.yml
-+# Extra rules (R11 onward): every tools/checks/rules/rule_*.py on the base branch runs in the layout job, and
-+# tools/checks/check_pr_body.py (if present on the base branch) checks the pull request body. Both are read from
-+# the base branch with git, never from the pull request; the PR body reaches the script only through an env var.
++# Extra rules (R11 onward): tools/checks/run_rules.sh, read from the base branch, runs every
++# tools/checks/rules/rule_*.py of the base branch in the layout job, plus tools/checks/check_pr_body.py. Nothing
++# is taken from the pull request; the PR body reaches the script only through an env var. "No rules on the base
++# yet" is a logged SKIP; any extraction or load error, or a rule that did not print PASS, fails the job.
++# runner-control runs tools/checks/test_run_rules.sh from the PR tree: it proves, on throwaway repositories,
++# that a broken rule file fails the runner and that a missing rules directory is the only silent-looking case.
  # Runs on every pull request into main.
  #   manifests: every SHA256SUMS in the tree must resolve and match (SHA256SUMS.relative wins where present).
  #   layout:    the folder rules of CONTRIBUTING.md, on every pull request. Process pull requests may edit
-@@ -10,6 +13,7 @@ name: checks
+@@ -10,6 +16,7 @@ name: checks
  on:
    pull_request:
      branches: [main]
@@ -18,28 +21,31 @@ index c248a90..1f59edd 100644
  jobs:
    manifests:
      runs-on: ubuntu-latest
-@@ -31,3 +35,21 @@ jobs:
+@@ -31,3 +38,24 @@ jobs:
          run: |
            git show "origin/${{ github.base_ref }}:tools/checks/check_branch_layout.py" > "$RUNNER_TEMP/check_branch_layout.py"
            python3 "$RUNNER_TEMP/check_branch_layout.py" "origin/${{ github.base_ref }}" HEAD
-+      - name: extra rules and PR-body check (from main)
++      - name: extra rules and PR-body check (runner and rules from main)
++        shell: bash
 +        env:
 +          PR_BODY: ${{ github.event.pull_request.body }}
 +          BASE: origin/${{ github.base_ref }}
 +        run: |
-+          set -eu
-+          rules="$RUNNER_TEMP/rules"; mkdir -p "$rules"
-+          git archive "$BASE" tools/checks/rules 2>/dev/null | tar -x -C "$rules" --strip-components=3 2>/dev/null || true
-+          status=0
-+          for r in "$rules"/rule_*.py; do
-+            [ -e "$r" ] || continue
-+            PYTHONPATH="$rules" python3 "$r" "$BASE" HEAD || status=1
-+          done
-+          if git cat-file -e "$BASE:tools/checks/check_pr_body.py" 2>/dev/null; then
-+            git show "$BASE:tools/checks/check_pr_body.py" > "$RUNNER_TEMP/check_pr_body.py"
-+            python3 "$RUNNER_TEMP/check_pr_body.py" || status=1
++          set -euo pipefail
++          if git cat-file -e "$BASE:tools/checks/run_rules.sh" 2>/dev/null; then
++            git show "$BASE:tools/checks/run_rules.sh" > "$RUNNER_TEMP/run_rules.sh"
++            bash "$RUNNER_TEMP/run_rules.sh" "$BASE" HEAD
++          else
++            echo "SKIP: no tools/checks/run_rules.sh on $BASE yet; extra rules and PR-body check not run"
 +          fi
-+          exit "$status"
++  runner-control:
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v4
++        with:
++          fetch-depth: 0
++      - name: control for the runner (a broken rule must fail, a missing directory must be a logged SKIP)
++        run: bash tools/checks/test_run_rules.sh
 diff --git a/tools/checks/rules/README.md b/tools/checks/rules/README.md
 new file mode 100644
 index 0000000..ebc34ba
@@ -110,3 +116,124 @@ index 0000000..18de550
 +        fails += level == "FAIL"
 +    print(f"{rule_id} " + ("PASS" if not fails else f"{fails} failure(s)"))
 +    sys.exit(1 if fails else 0)
+diff --git a/tools/checks/run_rules.sh b/tools/checks/run_rules.sh
+new file mode 100755
+index 0000000..80e8557
+--- /dev/null
++++ b/tools/checks/run_rules.sh
+@@ -0,0 +1,45 @@
++#!/usr/bin/env bash
++# SCRIPT: run_rules.sh
++# Run every tools/checks/rules/rule_*.py of the BASE branch against a pull request head, plus the PR-body check.
++# Usage: PR_BODY="<body>" bash run_rules.sh <base-ref> [<head-ref>]      (the workflow reads this file from the base too)
++# Exit 0 only if every rule that exists on the base ran and printed its PASS line. Three outcomes, all logged:
++#   SKIP  the base has no tools/checks/rules/ (or no rule_*.py in it) yet: printed as 'SKIP: ...', exit stays 0.
++#   FAIL  any rule exits non-zero, exits 0 without a final '... PASS' line (a rule that did not really run),
++#         cannot be loaded (syntax error, missing import), or the rules cannot be extracted from the base.
++#   Any git/tar error (bad base ref, broken archive) stops the script with that error: nothing is ignored.
++set -euo pipefail
++BASE=${1:?usage: run_rules.sh <base-ref> [<head-ref>]}
++HEAD=${2:-HEAD}
++tmp=${RUNNER_TEMP:-$(mktemp -d)}
++rules="$tmp/rules"
++rm -rf "$rules"; mkdir -p "$rules"
++status=0; ran=0
++
++# git exits non-zero for an unknown ref, so a bad base stops here (set -e); an empty listing means 'no directory yet'.
++listing=$(git ls-tree --name-only "$BASE" -- tools/checks/rules/)
++if [ -z "$listing" ]; then
++  echo "SKIP: no tools/checks/rules/ on $BASE yet; no extra rules to run"
++else
++  git archive "$BASE" tools/checks/rules | tar -x -C "$rules" --strip-components=3
++  shopt -s nullglob
++  for r in "$rules"/rule_*.py; do
++    ran=$((ran + 1))
++    rc=0
++    out=$(PYTHONPATH="$rules" python3 "$r" "$BASE" "$HEAD" 2>&1) || rc=$?
++    printf '%s\n' "$out"
++    if [ "$rc" -ne 0 ]; then
++      echo "::error::$(basename "$r") exited $rc"; status=1
++    elif ! printf '%s\n' "$out" | tail -n 1 | grep -q ' PASS$'; then
++      echo "::error::$(basename "$r") exited 0 but printed no final '... PASS' line, so it did not run its check"; status=1
++    fi
++  done
++  [ "$ran" -gt 0 ] || echo "SKIP: tools/checks/rules/ on $BASE has no rule_*.py yet"
++fi
++
++if git cat-file -e "$BASE:tools/checks/check_pr_body.py" 2>/dev/null; then
++  git show "$BASE:tools/checks/check_pr_body.py" > "$tmp/check_pr_body.py"
++  PR_BODY="${PR_BODY-}" python3 "$tmp/check_pr_body.py" || status=1
++else
++  echo "SKIP: no tools/checks/check_pr_body.py on $BASE yet; PR body not checked"
++fi
++exit "$status"
+diff --git a/tools/checks/test_run_rules.sh b/tools/checks/test_run_rules.sh
+new file mode 100755
+index 0000000..f34d3b2
+--- /dev/null
++++ b/tools/checks/test_run_rules.sh
+@@ -0,0 +1,64 @@
++#!/usr/bin/env bash
++# SCRIPT: test_run_rules.sh
++# Control for run_rules.sh: builds throwaway repositories whose base branch holds good, failing, broken and silent
++# rules, and checks the runner's exit code and its logged SKIP. Run from the repository root:
++#   bash tools/checks/test_run_rules.sh        (also run by the 'runner-control' job of .github/workflows/checks.yml)
++set -uo pipefail
++here=$(cd "$(dirname "$0")" && pwd)
++runner="$here/run_rules.sh"; lib="$here/rules/_lib.py"
++[ -f "$runner" ] && [ -f "$lib" ] || { echo "FAIL: run_rules.sh or rules/_lib.py missing next to this script"; exit 1; }
++work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
++bad=0
++newrepo() {  # newrepo <dir> : empty repo with one commit on main
++  rm -rf "$1"; git init -q "$1"; git -C "$1" config user.email t@t; git -C "$1" config user.name t
++  echo x > "$1/f"; git -C "$1" add -A; git -C "$1" commit -qm base; git -C "$1" branch -M main
++}
++withrule() {  # withrule <dir> <name> <python body>: add tools/checks/rules/<name> (+ _lib.py) and commit on main
++  mkdir -p "$1/tools/checks/rules"; cp "$lib" "$1/tools/checks/rules/_lib.py"
++  printf '%s\n' "$3" > "$1/tools/checks/rules/$2"; git -C "$1" add -A; git -C "$1" commit -qm "rule $2"
++}
++expect() {  # expect <label> <want: 0|nonzero> <pattern or ''> <dir> <base-ref>
++  local out rc=0
++  out=$(cd "$4" && RUNNER_TEMP="$work/rt" PR_BODY="Author: samwise" bash "$runner" "$5" HEAD 2>&1) || rc=$?
++  local ok=1
++  if [ "$2" = 0 ] && [ "$rc" -ne 0 ]; then ok=0; fi
++  if [ "$2" = nonzero ] && [ "$rc" -eq 0 ]; then ok=0; fi
++  if [ -n "$3" ] && ! printf '%s' "$out" | grep -q -- "$3"; then ok=0; fi
++  if [ "$ok" = 1 ]; then echo "ok   $1 (exit $rc)"; else echo "FAIL $1 (exit $rc, wanted $2, pattern '$3')"; printf '%s\n' "$out" | tail -n 6; bad=1; fi
++}
++GOOD='import sys
++from _lib import run
++def rule(c):
++    return []
++run("RT good-rule", rule)'
++FAILING='from _lib import run
++def rule(c):
++    yield "FAIL", "planted failure"
++run("RT failing-rule", rule)'
++SYNTAX='from _lib import run
++def rule(c:
++    return []'
++BADIMPORT='import module_that_does_not_exist
++print("RT never PASS")'
++SILENT='import sys
++sys.exit(0)'
++
++d="$work/a"; newrepo "$d"
++expect "base has no rules directory: logged SKIP, exit 0" 0 "SKIP: no tools/checks/rules/" "$d" main
++withrule "$d" rule_ok.py "$GOOD"
++expect "good rule runs and passes" 0 "RT good-rule PASS" "$d" main
++d="$work/b"; newrepo "$d"; withrule "$d" rule_fail.py "$FAILING"
++expect "rule that reports FAIL fails the job" nonzero "RT failing-rule" "$d" main
++d="$work/c"; newrepo "$d"; withrule "$d" rule_syntax.py "$SYNTAX"
++expect "broken rule (syntax error) fails the job" nonzero "rule_syntax.py exited" "$d" main
++d="$work/e"; newrepo "$d"; withrule "$d" rule_import.py "$BADIMPORT"
++expect "rule that cannot load (missing import) fails the job" nonzero "rule_import.py exited" "$d" main
++d="$work/f"; newrepo "$d"; withrule "$d" rule_silent.py "$SILENT"
++expect "rule that exits 0 without a PASS line fails the job" nonzero "printed no final" "$d" main
++d="$work/g"; newrepo "$d"; withrule "$d" rule_ok.py "$GOOD"; withrule "$d" rule_syntax.py "$SYNTAX"
++expect "one broken rule among good ones still fails" nonzero "RT good-rule PASS" "$d" main
++d="$work/h"; newrepo "$d"; withrule "$d" rule_ok.py "$GOOD"
++expect "extraction error (unknown base ref) fails the job" nonzero "" "$d" no-such-ref
++d="$work/i"; newrepo "$d"; mkdir -p "$d/tools/checks/rules"; cp "$lib" "$d/tools/checks/rules/_lib.py"; git -C "$d" add -A; git -C "$d" commit -qm lib
++expect "rules directory with no rule_*.py: logged SKIP, exit 0" 0 "has no rule_\*.py yet" "$d" main
++[ "$bad" = 0 ] && echo "PASS run_rules.sh control" || { echo "run_rules.sh control: failures above"; exit 1; }
