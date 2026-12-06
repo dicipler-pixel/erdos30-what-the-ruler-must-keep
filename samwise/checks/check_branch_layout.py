@@ -46,8 +46,15 @@ added = [p for s, p in changes if s == "A"]
 # OPEN_PROBLEMS.md L numbers in the same PR as the result). Printed as WARN so a
 # person checks that only the item for the PR's front changed. See REVIEW.md W16.
 LIVING = {"OPEN_PROBLEMS.md"}
+# Process documents (REVIEW.md W35, PR #12): a process-only PR (nothing added under
+# submissions/, the same test the CI workflow uses) may edit them; printed as WARN.
+# In a result PR an edit to them stays an R1 FAIL (one result per PR).
+PROCESS = {"CONTRIBUTING.md", "README.md"}
+process_only = not any(p.startswith("submissions/") for p in added)
 for s, p in changes:
-    if s == "M" and p in LIVING:
+    if s == "M" and p in PROCESS and process_only:
+        print(f"WARN R1 process-doc: {s} {p} (allowed in a process-only PR; a person reads the wording)")
+    elif s == "M" and p in LIVING:
         print(f"WARN R1 living-file: {s} {p} (allowed; check only the matching item changed)")
     elif s == "M" and is_manifest(p):
         print(f"WARN R1 manifest-update: {s} {p} (allowed when R9 passes for it)")
