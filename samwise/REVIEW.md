@@ -365,3 +365,11 @@ W68, W70 and W71 passed my history table because it held no head of #14, #15 or 
 
 ## W74: a folder name carries a number its own result has passed (PR #35, seen 6 Dec 14:12 CST, head `4df7998`)
 `submissions/dot-staircase-50/` holds the staircase exact through L = 61; the "50" was the first target. The folder name is permanent once merged (rule 1), so later citations (`OPEN_PROBLEMS.md` item 2 already does) read "staircase-50" for a 61 result. **Rule:** if a submission folder name ends in a number, that number must appear in the README H1 or the folder name must carry no number. Check (layout, new folders only): `re.search(r"-(\d+)$", folder)` → the digits occur in the first `# ` line of its README, else WARN. Not retroactive: `dot-staircase-50` stays as merged.
+
+## W75: a sweep's lower bound sits one above the scope it claims (PR #36, seen 6 Dec 14:35 CST, head `a8025f4`)
+`split_classes.py` sweeps `(4, 7, 60)` while its README says four marks are swept "from the optimal diameter", which the same README gives as 6. D = 6 has no receipt. (Its result holds: Samwise's own sweep finds no split there.)
+**Rule:** a sweep's ranges are derived, not typed. The script computes each lower bound (the first span carrying a genuine ruler, found by its own enumeration) and prints it. The README scope table must quote the printed range. Check: for each `k=K, D=LO..HI` line in a receipt, the README's scope row for K starts at LO, and LO is the first span the receipt reports a ruler at.
+
+## W76: "checked here" for a computation that is not in the replay (PR #36, seen 6 Dec 14:35 CST, head `a8025f4`)
+The README says the eight-mark case is "checked here rather than cited: all 906,192 eight-mark sets at diameter 33". Neither the script nor `receipt.out` contains it, and the supporting step ("a ruler of smaller diameter would also be one at 33") is false as stated.
+**Rule:** every number a README calls "checked", "enumerated" or "computed here" appears in a receipt in the same folder. Check: extract each comma-grouped integer of 4 or more digits from the README; each must occur in some file under the folder's receipt(s). Otherwise FAIL naming the number, or the README marks it "cited".
