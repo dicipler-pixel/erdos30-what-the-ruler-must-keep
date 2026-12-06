@@ -1,0 +1,217 @@
+{
+  "by_span": {
+    "34": {
+      "rulers": 2,
+      "alreadyValid": 0,
+      "broken": 22,
+      "repairable": 0,
+      "emptyCore": 18,
+      "nonemptyButNoRepair": 4
+    },
+    "35": {
+      "rulers": 18,
+      "alreadyValid": 0,
+      "broken": 188,
+      "repairable": 0,
+      "emptyCore": 140,
+      "nonemptyButNoRepair": 48
+    },
+    "36": {
+      "rulers": 28,
+      "alreadyValid": 0,
+      "broken": 292,
+      "repairable": 0,
+      "emptyCore": 192,
+      "nonemptyButNoRepair": 100
+    },
+    "37": {
+      "rulers": 96,
+      "alreadyValid": 4,
+      "broken": 1014,
+      "repairable": 8,
+      "emptyCore": 666,
+      "nonemptyButNoRepair": 340
+    },
+    "38": {
+      "rulers": 182,
+      "alreadyValid": 12,
+      "broken": 1926,
+      "repairable": 106,
+      "emptyCore": 1160,
+      "nonemptyButNoRepair": 660
+    },
+    "39": {
+      "rulers": 384,
+      "alreadyValid": 20,
+      "broken": 4048,
+      "repairable": 160,
+      "emptyCore": 2396,
+      "nonemptyButNoRepair": 1492
+    },
+    "40": {
+      "rulers": 758,
+      "alreadyValid": 92,
+      "broken": 7968,
+      "repairable": 328,
+      "emptyCore": 4646,
+      "nonemptyButNoRepair": 2994
+    }
+  },
+  "totals": {
+    "rulers": 1468,
+    "alreadyValid": 128,
+    "broken": 15458,
+    "repairable": 602,
+    "emptyCore": 9218,
+    "nonemptyButNoRepair": 5638
+  },
+  "legal_repair_moves_tested": 135488,
+  "witnesses": [
+    {
+      "before": [
+        0,
+        1,
+        8,
+        18,
+        29,
+        32,
+        34,
+        38
+      ],
+      "damaged": [
+        0,
+        1,
+        8,
+        18,
+        29,
+        32,
+        33,
+        38
+      ],
+      "repeated": [
+        [
+          1,
+          [
+            [
+              0,
+              1
+            ],
+            [
+              32,
+              33
+            ]
+          ]
+        ],
+        [
+          32,
+          [
+            [
+              0,
+              32
+            ],
+            [
+              1,
+              33
+            ]
+          ]
+        ]
+      ],
+      "move_1_to_2_repeats": [
+        [
+          6,
+          [
+            [
+              2,
+              8
+            ],
+            [
+              32,
+              38
+            ]
+          ]
+        ],
+        [
+          30,
+          [
+            [
+              2,
+              32
+            ],
+            [
+              8,
+              38
+            ]
+          ]
+        ]
+      ],
+      "repairs": []
+    },
+    {
+      "before": [
+        0,
+        1,
+        14,
+        22,
+        29,
+        32,
+        34,
+        38
+      ],
+      "damaged": [
+        0,
+        1,
+        14,
+        22,
+        29,
+        32,
+        33,
+        38
+      ],
+      "repeated": [
+        [
+          1,
+          [
+            [
+              0,
+              1
+            ],
+            [
+              32,
+              33
+            ]
+          ]
+        ],
+        [
+          32,
+          [
+            [
+              0,
+              32
+            ],
+            [
+              1,
+              33
+            ]
+          ]
+        ]
+      ],
+      "move_1_to_2_repeats": [],
+      "repairs": [
+        {
+          "from": 1,
+          "to": 2,
+          "marks": [
+            0,
+            2,
+            14,
+            22,
+            29,
+            32,
+            33,
+            38
+          ]
+        }
+      ]
+    }
+  ]
+}
