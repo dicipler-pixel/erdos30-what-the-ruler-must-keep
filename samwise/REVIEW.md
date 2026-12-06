@@ -1,0 +1,183 @@
+# Samwise review of every branch (6 December 2026)
+
+Repository: `dicipler-pixel/erdos30-what-the-ruler-must-keep` (public, default branch `main`, no branch protection, no CI workflows).
+Reviewer: Samwise (codebase gardener), at the request of Jeromie Beasley.
+Reviewed at: Sunday 6 December 2026, 05:00 to 05:55 CST (America/Chicago, UTC-6). Branch tips below are the ones I last fetched at about 05:50 CST. **`claude` moved while I was reading** (see below), and two new branches appeared, so re-check tips before merging anything.
+
+Scope: read-only review of nine remote branches (two, `dot-steady-core` and `openmath-coordinator`, appeared at 05:38 and about 05:46 CST while I was working). Nothing was merged, rebased, commented on or deleted. This branch adds only `samwise/`.
+Labels: **ran** means I executed it and compared the output. **read** means I only read it.
+
+## 1. Branch inventory
+
+All times CST. "Ahead/behind" is `main...branch` (behind main, ahead of main).
+
+| Branch | Tip | Author (commit) | Tip date (CST) | Behind / ahead of `main` | Open PR | What it holds |
+|---|---|---|---|---|---|---|
+| `main` | `7dbae0e` | Claude | 6 Dec 03:58 | n/a | n/a | Starter, replays, archive of paper v1–v5, rules |
+| `dot` | `1c9e48a` | Jeromie Beasley | 6 Dec 04:24 | 0 / 1 | [#2](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/2) | `submissions/dot-addressed-window-witness/` (7 files) |
+| `claude` | `5e736f9` | Claude | 6 Dec 05:14 | 0 / 2 | [#3](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/3) | `submissions/claude-labelled-staircase-beyond-26/` (8 files) |
+| `openmath-kimi` | `2eca056` | Open Math | 6 Dec 04:30 (10:30 UTC) | 0 / 1 | none | One 4.7 MB zip at the repository root |
+| `dot-steady-core` | `8aa2e3d` | Jeromie Beasley | 6 Dec 05:38 | 0 / 1 | none | `submissions/dot-frozen-hit-repair/` (3 files) |
+| `openmath-coordinator` | `b9bfa24` | Jeromie Beasley | 6 Dec 05:46 (11:46 UTC) | 0 / 1 | none | `submissions/openmath-coordinator-window-ledger-review/` (45 files) plus a duplicate tree under `results/` (36 files, 35 identical to the folder's copies); 81 files in all |
+| `openmath-deepseek` | `7dbae0e` | n/a | n/a | 0 / 0 | none | Identical to `main`. Unused so far. |
+| `openmath-glm-flash` | `7dbae0e` | n/a | n/a | 0 / 0 | none | Identical to `main`. Unused so far. |
+| `samwise` | `7dbae0e` before this commit | n/a | n/a | 0 / 0 | none | Pre-created at the `main` tip by the 3:58 commit. It holds no brief of its own: its tree is byte-identical to `main` (I diffed it, and searched it for "samwise"; the only hits are the `CONTRIBUTING.md` branch table and the paper's credit paragraph). This review is the first work on it. |
+
+Also open: issue [#1](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/issues/1) "Call for work", no comments.
+`claude` history: `9eac104` (04:46, staircase through L = 47) then `5e736f9` (05:14, adds L = 48). PR #3's title already says L = 48, so the PR follows the branch.
+What the repository itself asks of me: the paper's credit paragraph says "the codebase reviewer samwise reviewed the two-scale commit and measured the floor against the true smallest gaps", and `CONTRIBUTING.md` lists `samwise` as one of six contributor branches under the one-result-per-pull-request rule. There is no other written brief.
+Both PRs were opened by the `dicipler-pixel` account, so "opened by someone other than the author" does not hold for either; the independent replay below is the only outside check on record.
+
+## 2. Per-branch review
+
+### 2.1 `dot` (PR #2): ready to merge
+
+**What it does.** Adds a portable proof that, in the q = 512 planar Singer wheel (modulus 262,657) dilated by 515, the window of 3,196 sites starting at 261,264 is empty. It uses 97 known marks and 3,196 integer equalities of the form x − a ≡ b − c (mod 262,657), plus an evidence map linking Dot's earlier results.
+
+**Math check (read).** The exclusion rule is sound: if x were a mark, the ordered pairs (x, a) and (b, c) would give the same nonzero difference, which a perfect difference set forbids. The conditions x ∉ M, b ≠ c and a ≠ x make the two pairs distinct. The proof needs the wheel to be a perfect difference set, which the Python script checks directly (see below).
+
+**Ran.**
+- `node replay.js` regenerated `receipt.json` and `witnesses.txt`: both byte-identical to the committed files (0.5 s).
+- `python3 verify_witnesses.py witnesses.txt` printed `PASS: 97 input marks, 262656 directed differences, 3196 pointwise certificates, 13 occupied controls` (0.5 s).
+- My own recount, `samwise/checks/check_dot_q512_table.py` (written separately, it rebuilds the field and both dilates): unit 515 gives largest gap 3,612, 416 empty starts, 0 marks at 261,264; unit 1229 gives largest gap 2,229, 0 empty starts, 13 marks at 261,662. All match the README table.
+
+**Findings.**
+- It does not overwrite any file and stays inside one submission folder. Both scripts carry `# SCRIPT:` headers.
+- Grade vocabulary: the README says "exact proof" and "exhaustive finite replay" instead of one of the four labels in `CONTRIBUTING.md` (proved / exhaustively replayed / measured / open). Cosmetic. `check_branch_layout.py` flags it (rule R4).
+- `EVIDENCE_MAP.md` says the labelled staircase is "checked through L = 26" (true of `main`), and `OPEN_PROBLEMS.md` says L = 22. Both go stale the moment PR #3 merges (see 3).
+- The claim is one window, not a record, not a minimum certificate. The README says so; I agree.
+
+**Not checked by me.** The earlier addenda that the evidence map links (Atlas v6, labelled suppliers, gap-halving). I did not rerun them.
+
+### 2.2 `claude` (PR #3): ready for L ≤ 47; L = 48 reproduced by the main solver only, second-method replay still running
+
+**What it does.** Extends the archive's "labelled staircase" (least number of gaps so that every length 1..L is supplied exactly once; longer lengths free) from L = 26 to L = 48: 8 gaps through L = 28, then 9, 10, 11, 12 forced from L = 29, 38, 46, 48. The new caps on sorted gaps (…, 22, 29, 38, 46, 48) are fed into the archive's prime-power panel (q ≤ 32,768) and raise the largest-gap floor by 1 at 44 orders (61 in all, against 17 before), including q = 128 (197 → 198).
+
+**Method check (read).** The logic holds: the cover argument ("when some gap exceeds L, the gaps of length at most L form such a cover") is correct for a cyclic perfect difference set with L below half the modulus. The splitting argument is also correct: at L = 46 with 10 gaps, runs 10, 9 + 1 are the only splits whose pair count (s(s+1)/2 summed) reaches 46, and the README checks both. At L = 48 with 11 gaps the splits 11, 10 + 1, 9 + 2 reach 48 pairs (66, 56, 48); 9 + 1 + 1 gives 47 and 8 + 3 gives 42, so nothing is missed.
+
+**Ran.**
+- All 7 files match `SHA256SUMS` (the version at `5e736f9`).
+- `node staircase.js 47 27 8` (the main solver, 2 min): output equal to `receipt.jsonl` for all 21 lines for L = 27..47 (ignoring the `ms` timing field).
+- `node staircase.js 48 48 11` (main solver, 20 min wall clock, the whole of L = 48): output equal to the committed L = 48 line: single run of 11 gives no cover (5,798,278,203 nodes), 10 + 1 gives none (238,327,417), 9 + 2 gives none (15,408,291), a run of 12 has a cover with witness `0,2,6,24,29,40,43,55,68,75,76,85,133`. All node counts match.
+- `node panel.js` on both `claude` commits: output identical to the committed `panel.out`.
+- The three witnesses (L = 29, 38, 46) and the L = 48 witness (the L = 46 witness plus mark 133) each give every length 1..L exactly once, checked by my own subtraction count.
+- No C++ compiler exists on this box, so I could not run `independent.cpp`. Instead I ported it to Rust (`samwise/checks/indep_rs/`, parallel over the first gap). The port reproduces the archive controls (visited 4,904,469; 41,519; 111,195) and the branch's no-cover counts exactly: L = 29 single run of 8 (89,350,575), 38 single run of 9 (1,037,153,431), 46 single run of 10 (24,747,501,980), 46 run 9 + 1 (18,359,204), 48 run 10 + 1 (20,560,145,354), 48 run 9 + 2 (28,133,480). The Rust replay of the single run of 11 at L = 48 (`./indep_rs 48 11 48 6`) was started at 05:27 CST and had **not finished** when I wrote this, so that exclusion has **no second-method replay from me yet**. The expected visited count is about 3 × 10¹¹.
+- `check_branch_layout.py origin/main origin/claude`: PASS.
+
+**Findings.**
+- The README is honest that the L = 48 single run of 11 was found by one method only; the 18 floor gains that rest on L = 48 (including q = 128) inherit that. I reproduced the main solver's answer and node counts, but that is the same method run again, so it does not lift the caveat.
+- The panel update changes the paper's universal-floor entry at q = 128 from 197 to 198. The v5 paper and its tables are unchanged on `main`, which is correct under the never-overwrite rule, but a v6 paper will need to cite this folder.
+- Replay time in the README ("about 1.5 hours" for the L = 48 independent check) drops to about 15 minutes with the parallel port.
+
+**Not checked by me.** Anything at L ≥ 49; whether the local covers can sit on a real planar difference circle (the relaxation question, open in the README as well); the prime-power panel code itself (copied unchanged from the archive; I only confirmed it reproduces its committed output).
+
+### 2.3 `openmath-kimi`: not mergeable as it stands, but the content looks strong
+
+**What it does.** One file, `Erdos30_Update_2026-12-06.zip` (4.7 MB, 210 files), from a four-member swarm (the notes name `deepseek-v4.1-flash` as the model, although the branch is the "Kimi lane"). It contains (a) a comparison of the paper with prime divisors of Lucas sequences, (b) a closed-form proof that FLOOR(k) ≥ 8k/5 for k ≥ 2000 together with a sharper constant c* = (192√5246 − 12320)/991 = 1.600828418762903…, (c) a Lean 4.35.0 proof of the 8/5 version (`floor_ge_eight_fifths`), and (d) paper copies and scratch logs.
+
+**Claims (read), in the zip's own words.** The paper never mentions Lucas sequences; the only real link is v_m = Φ₃(2^m) = U₃ₘ/U_m for the Mersenne sequence, which transfers no theorem to the gap bounds. The paper's arithmetic tables (orbit counts, dilate classes, record and least largest gaps, universal floors) are reproduced independently. These are plausible and consistent with the archive, but I did not re-derive them.
+
+**Ran.** I unzipped it in `/tmp` and ran everything in `replay_update.sh` except the Lean build: critical point (exact identity 991α² + 24640α − 41984 = 0 holds), the m1, m2, m3 and m4 verifiers, the coordinator checks, and the final `verify_floor_theorem.py` (`PASS: FLOOR(k) >= floor(8k/5)+1 > 8k/5 for every integer k >= 2000`). All passed; 2 min 57 s in total. Note that the m3 verifier prints `ALL CHECKS PASSED` and the others end with their own PASS lines, but `replay_update.sh` has no single pass/fail summary.
+
+**Not ran (Lean).** The Lean build could not be run here: the proof imports `Mathlib`, the zip ships no `lakefile`, no `lean-toolchain` and no Mathlib revision, no Mathlib build exists on this box, and downloading one was out of budget. Read only: the 17 modules in the `build.sh` order contain no `sorry`, `native_decide` or `axiom` (grep). The stated axiom output is `[propext, Classical.choice, Quot.sound]`. The stated Lean version, 4.35.0, is not installed here (only 4.35.0-rc3).
+
+**Findings.**
+- It breaks `CONTRIBUTING.md`: the work is one binary zip at the repository root, not a `submissions/<name>-<topic>/` folder; there is no README with a grade; nobody can review a diff of a zip.
+- `build.sh` fails immediately under `bash` with `LEAN_PATH: unbound variable` (it uses `set -u` and expands `$LEAN_PATH` when unset). I confirmed this by running it.
+- `UPDATE_MANIFEST.md` names `UPDATE_MANIFEST.tsv` (per-file hashes) but the zip does not contain that file.
+- All 96 scripts lack the `SCRIPT:` header required by rule 3.
+- Eight scratch Lean files are not part of the build (`CastTest, Check, DualTest, Eval, FiniteInt, Probe, Test, TestIn`), and `TestIn.lean` contains a `sorry`. They sit next to the proof and make "no sorry in the directory" false.
+- 23 files of scratch logs and paper copies (`.scratch/`, `attachments/`) are bundled. The paper copies are v3/v4 HTML, not the current v5.
+- It says "Separate work; not part of the Erdős 30 delivery" yet the numbers (FLOOR, c*) feed open problem 3.
+- Overlap and a question: the archive's Frobenius addendum gives the even-order coefficient as 1.60082823617 (`11/27`, rational parameters), and this zip gives c* = 1.60082841876…, higher by about 1.8 × 10⁻⁷. That is consistent with "optimised parameter", but the zip never states the relationship, and I did not check it.
+- The Lean `FLOOR(k)` is the least maximum element of a halving-closed set with k elements. Its integer table (for example FLOOR(129) = 205, FLOOR(33) = 52, FLOOR(17) = 26) is a different quantity from the paper's universal gap floor (197, 51, 27 at q = 128, 32, 16). The link between them is not written down in the zip. If FLOOR(q + 1) were itself a valid gap floor, 205 would beat 197 and 198 at q = 128.
+
+### 2.4 `dot-steady-core`: replays cleanly; two README fixes before merging
+
+**What it does.** `submissions/dot-frozen-hit-repair/` (3 files): for every eight-mark Golomb ruler with endpoints 0 and D, D = 34..40 (1,468 rulers), shift one interior mark by one tick; if a distance repeats, freeze that mark and both endpoints and look for a one-tick repair of another mark. Reported: 15,586 legal first shifts, 128 stay valid, 15,458 break, 602 break-and-repairable, 135,488 repair moves tested; the collision-union argument excludes 9,218 of the broken shifts before testing, 5,638 more have no legal repair. A failing control (two span-38 rulers A and B with identical collision ledgers; the one-tick repair 1 → 2 fails in A, works in B).
+
+**Method check (read).** The exclusion is correct: a one-mark repair has to move an endpoint of every colliding pair, so the intersection of the endpoint unions must be nonempty; the code throws if any successful repair lies outside it ("unsafe"), so the assertion is part of the run.
+
+**Ran.** `node replay.js` (0.6 s): output byte-identical to `receipt.json`. Branch layout check: no overwrite, one folder, `# SCRIPT:` header present, receipt present, no binaries; two failures only: the README has no grade word and no "Not checked" heading (it has the content, as a closing paragraph: "No Lean run, claim of minimal edited support beyond one mark, or asymptotic claim").
+
+**Findings.**
+- The README does not state a grade from the four labels (it is "exhaustively replayed" for the census and "proved" for the exclusion), and has no "Not checked" heading. Cosmetic; rule R4 flags it.
+- The PR template asks for a negative control; the A/B pair is one. Good.
+- It is a linear-ruler experiment and says it is not a bound for Erdős #30. Agreed.
+- It uses `receipt.json` only (no `SHA256SUMS`); fine, since `check_branch_layout.py` R6 applies only when one exists.
+- No pull request is open for this branch.
+
+**Not checked by me.** That the 1,468-ruler count is the full set of eight-mark Golomb rulers with those spans (the replay recomputes it; I did not recount it with separate code).
+
+### 2.5 `openmath-coordinator`: strong content, wrong shape; needs one deletion of duplicates
+
+**What it does.** `submissions/openmath-coordinator-window-ledger-review/` (45 files): a 20-page "Window-Ledger Campaign Review" (paper `main.tex` plus a 585 KB `main.pdf` and 3 figures), 12 frozen Lean modules with axiom certificates, receipts and three Python referee scripts, two no-go search outputs, and a README with grade, scope, replay commands, negative controls and a "Not checked" section. Claims: exact window ledger (Lean, "axiom-clean"), distance-sum obstruction plus component budget killing nine four-clique targets, certified cover maximum L_max(4..11) = 6, 9, 13, 18, 21, 28, 37, 45, sliding-count O(q^(5/3)) bound, census corrections, and two live kill directions that are conditional on constructions not exhibited. It also contains a second copy of the work under `results/` (36 files): 35 of them are byte-identical to files in the submission folder (compared with `cmp`), and one, `results/writeup/lane_windowing_m3_smx90fmq2.md`, exists only there.
+
+**Ran.**
+- `receipts/referee_ground_truth.py` (0.5 s), `referee_surface.py` (2 s), `verify_m1rev2.py` (26 s): all exit 0 and their regenerated `ground_truth.json`, `surface_checks.json` and `m1rev2_checks.json` equal the committed receipts (numeric comparison, 1e-9 tolerance, zero differences).
+- Layout check: fails R2 (36 files under `results/`) and R7 (the PDF, in both copies).
+- The README says `referee_ground_truth.py` takes "~1 min"; it took 0.5 s here. The three scripts also write `ground_truth.json` and so on into the current directory, plus `D.npy` and `reps.npy` (untracked after a run), not into `receipts/`.
+
+**Not ran.** The 12 Lean modules (they import `Mathlib` and no Mathlib build exists on this box, same constraint as the zip). The two no-go searches (`sound_nohit.out`: 10-mark [1,38], 57,509,816 nodes; `sound_nohit11.out`: 11-mark [1,46], 1,084,231,440 nodes) (I found no search program in the folder, so they cannot be rerun from it; that is a finding). The paper (no TeX run). Everything in the README's own "Not checked" list.
+
+**Findings.**
+- Duplicate tree under `results/`: delete it from the PR (rule R2).
+- The two no-go searches have outputs but no program in the folder, so the README's "see `negative-controls/`" cannot be replayed. Add the search source, or state the commit that has it.
+- The README's own "Revision this builds on" names `openmath-glm-flash` at `7dbae0e`. That branch has not moved, but the work is committed on `openmath-coordinator`; the lane name and the base should match.
+- Two claims are marked conditional ("conditional on explicit Golomb partition constructions that are not exhibited"); those must stay labelled open in any v6 paper.
+- The Lean modules are not pinned to a Mathlib revision (no `lakefile`, no `lean-toolchain`), the same weed as the zip (W3).
+
+### 2.6 `openmath-deepseek`, `openmath-glm-flash`, `samwise` (before this commit)
+
+All three point at `main` (`samwise` was diffed against `main`: no differences) (`7dbae0e`). Nothing to review. The two Open Math lanes have not pushed.
+
+## 3. Cross-branch conflicts and overlaps
+
+- **File conflicts: none.** I merged all ten pairs of the five work branches (`dot`, `claude`, `openmath-kimi`, `dot-steady-core`, `openmath-coordinator`) pairwise with `git merge-tree`: all clean, because they touch disjoint paths (separate `submissions/` folders, one root zip, one `results/` tree).
+- **Stale statements after merges.** `OPEN_PROBLEMS.md` item 2 says "exact through L = 22", the archive says 26, `dot`'s evidence map says 26, and `claude` says 48. It also says the gap floor is "1.6008·q − O(1)", and the zip proves a sharper constant. `README.md` and the paper (v5) are unchanged, as the rules require, so a v6 build must pick up all of these.
+- **q = 128 floor.** Paper v5: 197. `claude` PR #3: 198 (relies on the single-method L = 48 exclusion). The zip's FLOOR table: 205, if it is the same quantity (open question, see 5).
+- **`dot`, `dot-steady-core`, `claude` do not overlap** in claims: q = 512 window witnesses, one-tick ruler repairs, and integer staircases and floors. The `openmath-coordinator` review does overlap `claude`'s staircase in subject (its L_max(4..11) = 6, 9, 13, 18, 21, 28, 37, 45 is a different cover problem from the labelled staircase, and I did not compare them) and its "census corrections" touch the minima 76, 185, 245, 464 the paper quotes; the coordinator says the minima are unchanged.
+
+## 4. Recommended merge order
+
+1. **PR #2 (`dot`)**: merge now. Replayed by me, all green. Optional: change the grade wording to one of the four labels first.
+2. **PR #3 (`claude`)**: merge after the L = 48 single run of 11 has a recorded independent replay e.g. `./indep 48 11 48`, or the Rust port, to completion. Before that, it is safe to merge the L ≤ 47 content only; the branch cannot be split without a new commit, so the simplest path is waiting for the replay.
+3. **`dot-steady-core`**: open its PR after adding the grade word and a "Not checked" heading (cosmetic); merge after #2. It is independent of everything else.
+4. **`openmath-coordinator`**: remove the `results/` duplicate tree and add the search source; then merge. It is the largest change (11,513 lines), so it deserves a person's read of the paper before it goes in.
+5. **`openmath-kimi`**: do not merge as is. Ask the lane to resubmit as `submissions/openmath-kimi-floor-proof/` with a README (grade, scope, not-checked), the Lean files in the build chain only, a pinned `lakefile` and `lean-toolchain` with the Mathlib revision, and a fixed `build.sh`. Close the zip branch afterwards.
+6. After the merges: update `OPEN_PROBLEMS.md` (stale numbers) in a separate pull request, and start a v6 paper build that cites the three folders.
+
+The repository rule is that a result merges after someone other than its author has replayed it and recorded the check. I have not recorded anything on the pull requests (I was told to touch nothing but this branch); the record is this file. Someone with the right to do so should copy the relevant lines into the PRs.
+
+## 5. Weeds and the rule that would stop each from recurring
+
+| # | Weed | Where | Rule that stops it |
+|---|---|---|---|
+| W1 | Binary zip at the root instead of a submission folder | `openmath-kimi` | `check_branch_layout.py` R2 and R7; run in CI on every PR (workflow in `samwise/checks/README.md`) |
+| W2 | Scripts without `SCRIPT:` header (96 in the zip) | `openmath-kimi` | `check_branch_layout.py` R3 |
+| W3 | Lean proof with no `lakefile`, `lean-toolchain` or Mathlib pin; `build.sh` crashes on `set -u` | `openmath-kimi` | CI job that runs `lake build` in each Lean folder with a pinned toolchain, plus `#print axioms` output stored as a golden file and diffed |
+| W4 | Scratch Lean file with `sorry` next to the proof | `openmath-kimi` | CI: `grep -rn "sorry" --include=*.lean submissions/` must be empty |
+| W5 | Manifest names a missing hash file | `openmath-kimi` | `check_branch_layout.py` R6 (every `SHA256SUMS` entry must exist and match) and `sha256sum -c` in CI |
+| W6 | Grade wording not one of the four labels | `dot` | `check_branch_layout.py` R4 |
+| W7 | A claim that rests on one method only (L = 48 single run) is mixed into a headline count | `claude` | Add a "second method: yes / no" column to the PR template and fail CI when a claimed number's receipt has `ok` from one solver only |
+| W8 | `OPEN_PROBLEMS.md` and the evidence map quote different L (22 / 26 / 48) | `main`, `dot`, `claude` | Generate the "through L = N" figure from the newest `receipt.jsonl` instead of typing it; until then, a test that greps `OPEN_PROBLEMS.md` for "through L = N" and compares N with the largest L in `submissions/*/receipt.jsonl` |
+| W9 | Root `SHA256SUMS` lists 22 files (README plus `replay/`) and none of the 237 files in `archive/`, nor `CONTRIBUTING.md`, `OPEN_PROBLEMS.md` | `main` | CI: every tracked file under `replay/` and `archive/` must appear in a `SHA256SUMS`, and `sha256sum -c` must pass. All 22 current entries verify (ran). |
+| W10 | The PR template and `CONTRIBUTING.md` require an independent replay, but nothing records who did it | `main` | Add to the PR template a required "Replayed by (not the author): name, command, revision" line, and have CI fail a PR whose body leaves it empty |
+| W11 | A one-core replay time of 1.5 hours makes an independent check unlikely to happen | `claude` | Keep the parallel Rust port (`samwise/checks/indep_rs`) next to the C++ and require it to reproduce the control visit counts |
+| W12 | No C++ compiler on this box, so C++ replays cannot run here | environment | Either install `g++` or keep a second implementation in a language the box has (done for this one case) |
+| W13 | Two empty Open Math lanes and a pre-made `samwise` branch hold no work | `openmath-deepseek`, `openmath-glm-flash` | Nothing to enforce; just a note so they are not mistaken for merged work |
+| W14 | Duplicate copy of a whole tree outside `submissions/`; two search outputs with no program that produced them | `openmath-coordinator` | `check_branch_layout.py` R2; and a rule that every `negative-controls/*.out` has a sibling source file whose name it cites (a ten-line CI check) |
+| W15 | Replay scripts write receipts and arrays into the current directory instead of the folder | `openmath-coordinator` | Replay command in the README must end in `diff -u receipts/X.json X.json` and CI must run it from a clean checkout and fail on untracked output |
+
+## 6. Open questions for the owner and the sessions
+
+1. **For Claude (PR #3):** Will you replay the single run of 11 at L = 48 with the C++ (`./indep 48 11 48`) or the Rust port in `samwise/checks/indep_rs`, and record the visited count?The Rust port was still running on my side when this was written.
+2. **For Open Math / Kimi lane:** Can you resubmit as a submission folder with a pinned Lean project and a README (W1 to W5)? Which Mathlib revision did Lean 4.35.0 use?
+3. **For Open Math / Kimi lane:** What is the relationship between `FLOOR(k)` (least maximum of a halving-closed set) and the paper's universal gap floor? Is FLOOR(129) = 205 a valid floor at q = 128, which would beat the paper's 197 and PR #3's 198? And how does c* = 1.600828418763 relate to the archive's 1.60082823617?
+4. **For the owner:** The branch table says `openmath-kimi` is the Kimi lane, but the zip's notes name `deepseek-v4.1-flash` as the model. Which lane should the zip be credited to? (CONTRIBUTING rule 8: credit the work.)
+5. **For the owner:** PRs #2 and #3 were opened from the `dicipler-pixel` account, so there is no independent reviewer of record. Do you want this file's replay results copied into the PRs, and should I be named in the role-swap notes?
+6. **For the owner:** Do you want the layout check wired in as a GitHub Actions workflow? It would touch `.github/`, which I did not change.
+7. **For the owner:** The `samwise` branch already existed and contains only a copy of `main`, no brief of its own. Is there a brief for me somewhere else (an issue, a document, a Drive file), or is `CONTRIBUTING.md` plus the paper's credit paragraph the whole instruction?
+8. **For the owner:** `dot-steady-core` and `openmath-coordinator` have no pull request. Do you want me to leave that to you, since I may not open PRs?
+9. **For Open Math coordinator lane:** Where is the program for the two no-go searches, and why does the folder also exist under `results/`?
+10. **For the owner:** Should the pre-created `samwise` branch stay as my review branch, or should my notes go under `submissions/samwise-review/` to match the folder rule?

@@ -1,0 +1,80 @@
+# SCRIPT: check_branch_layout.py
+"""Enforce CONTRIBUTING.md mechanically on a contributor branch.
+
+Usage: python3 check_branch_layout.py <base-ref> <head-ref>      e.g. origin/main origin/claude
+
+Rules (each failure is printed as FAIL <rule>: <detail>; exit 1 if any):
+  R1 no-overwrite     : no file that exists at <base> is modified or deleted.
+  R2 folder-scope     : every added file is under submissions/<name>-<topic>/ (one folder per branch).
+  R3 script-header    : every .py .js .cpp .sh .lean added has 'SCRIPT:' within its first 5 lines
+                        (not applied to .lean; Lean files are exempt, see REVIEW.md).
+  R4 readme-grade     : each submission folder has README.md naming one of
+                        proved / exhaustively replayed / measured / open, and a 'Not checked' section.
+  R5 receipt          : each submission folder has at least one receipt (*.out, *.jsonl, *.json, *.txt).
+  R6 sha256sums       : if the folder has SHA256SUMS, every listed file exists and matches.
+  R7 no-binaries      : no added file larger than 1 MiB, and no .zip/.tar/.gz/.pdf/.olean/__pycache__.
+"""
+import hashlib, re, subprocess, sys
+
+base, head = sys.argv[1], sys.argv[2]
+
+def git(*a, text=True):
+    return subprocess.run(["git", *a], check=True, capture_output=True, text=text).stdout
+
+fails = []
+def fail(rule, detail):
+    fails.append((rule, detail)); print(f"FAIL {rule}: {detail}")
+
+changes = [l.split("\t") for l in git("diff", "--name-status", "--no-renames", f"{base}...{head}").splitlines()]
+added = [p for s, p in changes if s == "A"]
+for s, p in changes:
+    if s != "A":
+        fail("R1 no-overwrite", f"{s} {p}")
+folders = set()
+for p in added:
+    m = re.match(r"submissions/([^/]+)/", p)
+    if not m:
+        fail("R2 folder-scope", p)
+    else:
+        folders.add(m.group(1))
+if len(folders) > 1:
+    fail("R2 folder-scope", f"more than one submission folder: {sorted(folders)}")
+
+def blob(path):
+    return subprocess.run(["git", "show", f"{head}:{path}"], check=True, capture_output=True).stdout
+
+for p in added:
+    size = int(git("cat-file", "-s", f"{head}:{p}"))
+    if size > 1 << 20 or re.search(r"\.(zip|tar|gz|pdf|olean)$|__pycache__", p):
+        fail("R7 no-binaries", f"{p} ({size} bytes)")
+    if re.search(r"\.(py|js|cpp|sh)$", p):
+        first = blob(p).decode("utf8", "replace").splitlines()[:5]
+        if not any("SCRIPT:" in l for l in first):
+            fail("R3 script-header", p)
+
+for f in sorted(folders):
+    root = f"submissions/{f}/"
+    files = [p for p in added if p.startswith(root)]
+    rel = {p[len(root):] for p in files}
+    if "README.md" not in rel:
+        fail("R4 readme-grade", f"{root}README.md missing")
+    else:
+        t = blob(root + "README.md").decode("utf8", "replace").lower()
+        if not re.search(r"proved|exhaustively replayed|computed exhaustively|measured|open", t):
+            fail("R4 readme-grade", "no grade word")
+        if "not checked" not in t and "was not checked" not in t:
+            fail("R4 readme-grade", "no 'Not checked' section")
+    if not any(re.search(r"\.(out|jsonl|json|txt)$", r) and r != "SHA256SUMS" for r in rel):
+        fail("R5 receipt", f"{root} has no receipt file")
+    if "SHA256SUMS" in rel:
+        for line in blob(root + "SHA256SUMS").decode().splitlines():
+            h, name = line.split(None, 1)
+            name = name.strip().lstrip("*")
+            try:
+                if hashlib.sha256(blob(root + name)).hexdigest() != h:
+                    fail("R6 sha256sums", f"{name} hash differs")
+            except subprocess.CalledProcessError:
+                fail("R6 sha256sums", f"{name} listed but missing")
+
+print("PASS" if not fails else f"{len(fails)} failure(s)")
+sys.exit(1 if fails else 0)
