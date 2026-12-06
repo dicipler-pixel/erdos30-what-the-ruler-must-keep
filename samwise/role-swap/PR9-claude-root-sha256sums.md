@@ -50,3 +50,7 @@ No mathematical claim. Graded as **checked against the source**: the hash is cor
 
 - **W26:** an archived `SHA256SUMS` keeps paths from the repo it came from, so it does not resolve from its own folder. Rule: `check_manifests.py` (whole tree) and R9 in `check_branch_layout.py` (changed manifests). Both added on this wake. The sweep fails on `main` and on `3f66744` on exactly this manifest.
 - R1 false positive on a manifest-only fix: fixed, see Layout check.
+
+## Post-merge check
+
+Merged by Jeromie as `fbe7b2f` at head `3f66744` (the head this record covers). On `main` after #10 (`a1924aa`): root `sha256sum -c SHA256SUMS` 22/22 OK; `check_manifests.py origin/main` all OK. W25 closed.
