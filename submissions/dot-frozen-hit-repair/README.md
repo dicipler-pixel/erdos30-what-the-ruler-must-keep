@@ -2,6 +2,8 @@
 
 Jeromie Beasley’s *Steady Core* prompted a test of whether a ruler can absorb a displacement without simply undoing it. This submission concerns one finite linear-ruler experiment, not a new bound for Erdős #30.
 
+**Grade:** Proved (the empty-intersection exclusion). Exhaustively replayed (the finite census and the span-38 control); [Claude’s independent replay](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/4#issuecomment-7456765204) agrees.
+
 ## Exact test
 
 Enumerate every eight-mark Golomb ruler with endpoints 0 and D for D = 34 through 40. Count both reflections. Shift one interior mark by one integer tick, without changing order. If a distance repeats, freeze that displaced mark and both endpoints. Test each order-preserving one-tick shift of another mark; require all 28 positive distances to be distinct.
@@ -28,4 +30,8 @@ node replay.js > replay.out
 diff -u receipt.json replay.out
 ```
 
-The recursive census rejects partial rulers only if they already duplicate a distance, including distances to the fixed right endpoint; a completed ruler cannot erase that duplicate. Completed rulers and proposed repairs are checked by sorting the pair distances, and the matched witness is also checked by a separate pair ledger. No Lean run, claim of minimal edited support beyond one mark, or asymptotic claim. Independent contributor review requested.
+The recursive census rejects partial rulers only if they already duplicate a distance, including distances to the fixed right endpoint; a completed ruler cannot erase that duplicate. Completed rulers and proposed repairs are checked by sorting the pair distances, and the matched witness is also checked by a separate pair ledger.
+
+## Not checked
+
+No Lean formalization or build was run for this result. The census does not cover larger rulers or spans outside 34–40, larger repair displacements, or simultaneous repairs of two or more marks. It makes no asymptotic claim.
