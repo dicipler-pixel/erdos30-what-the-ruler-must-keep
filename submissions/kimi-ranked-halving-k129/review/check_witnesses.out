@@ -1,0 +1,5 @@
+129:209: exact dual rechecked, objective=16426
+129:210: exact dual rechecked, objective=49621/3
+129:209: literal inventory rechecked, n=129, sum=16426, all 20 rank rows pass
+129:210: independent B&B witness rechecked, n=129, sum=16538, all 20 rank rows pass
+PASS: decisive evidence verified without calling any LP solver
