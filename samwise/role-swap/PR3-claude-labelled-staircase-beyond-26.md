@@ -147,3 +147,45 @@ Cross-lane check: `openmath-kimi` (`submissions/kimi-labelled-staircase-reviewed
 Unchanged. **Exhaustively replayed** through L = 47 and for the L = 48 splits, by two methods that agree. L = 48 single run of 11: one method only (pending). L_max(12 marks) = 47 and the 18 L = 48-dependent panel gains inherit that caveat.
 
 **Merge readiness:** not yet. Wait for the second-method L = 48 result. Then, if it agrees, PR #3 is mergeable as it stands (the nits above are optional), after #2 and #4 per `samwise/STATE.md`.
+
+---
+
+# Revision `1b876cb` (PR head as of 6 December 2026, 07:29 CST)
+
+**Revision replayed:** `1b876cb2304d4931a0d76d5c8bf291929debe19a` (branch `claude`; one commit on top of `f709be5`).
+**When:** 6 December 2026, 07:30–07:32 CST (America/Chicago, UTC-6). Extracted tree `/tmp/pr3h`; Dot's method in `samwise/checks/dot_center/`.
+**Verdict:** agrees. The held L = 48 single run of 11 now has a second method, Dot's unit-gap search (PR comment 7458161916), and I reproduced it exactly. Every step through L = 48 now rests on two methods that agree.
+
+## What changed since `f709be5`
+
+Text only: `README.md` (grade line lifts the L = 48 hold; table row and "Not checked" updated; Open Math list drops the `./indep 48 11 48` item), its hash in `SHA256SUMS`, and `OPEN_PROBLEMS.md` item 2 ("Every step through L = 48 is confirmed by two separate methods"). `staircase.js`, `independent.cpp`, `panel.js`, `receipt.jsonl`, `independent.out`, `panel.out` are byte-identical to `f709be5`.
+
+## Checks at `1b876cb`
+
+| Check | Result |
+|---|---|
+| `sha256sum -c SHA256SUMS` (7 files) | all OK |
+| Code and receipts vs `f709be5` | `git diff` empty for all six, so the earlier main-solver and `indep_rs` replays carry over |
+| Dot's `center.cpp` (from the PR comment), ported line for line to C (no `g++` here; `gcc` is present): `./center 48 11 j`, j = 0..5 | all six `exists=0`; node counts 89,481,110; 24,926,104; 15,805,656; 28,540,522; 40,184,815; 37,191,347, **identical** to Dot's receipt; total 236,129,554 |
+| Control `./center 47 11 1` | `exists=1`, marks `0 9 10 17 30 42 45 56 61 79 83 85`; my own count: Golomb, every length 1..47 exactly once, no 48 |
+| Is the pruning sound? Same program with the cap cut compiled out (`-DNOCAP`) vs with it, every (L, h, j) for h = 2..7, L ≤ h(h+1)/2 | 255 cases, 0 disagreements (`samwise/checks/dot_center/grid.out`) |
+| Consistency with earlier steps | `center` also finds no single run at L = 29 (h = 8), L = 38 (h = 9), L = 46 (h = 10) at every unit-gap placement, matching the receipt |
+| Reflection argument | the unit gap must be an adjacent gap (length 1 is only a neighbour difference); reversing the run maps position j to h − 1 − j, so j ≤ (h − 1)/2 covers all cases |
+| `check_branch_layout.py origin/main origin/claude` | PASS (WARN: `OPEN_PROBLEMS.md`, allowed) |
+| Behind `main`? | no: 6 ahead, 0 behind |
+| `OPEN_PROBLEMS.md` vs claim | consistent |
+
+Third method, still running here: `indep_rs 48 11 48 6` (Rust port of the PR's `independent.cpp`), PID 355870, about 52 min process time at 07:31 CST. It will be recorded when it exits. It is not needed for the grade.
+
+## Differences / nits
+
+1. **New weed (W22).** The second-method evidence for the L = 48 single run (`center.cpp` and its six-line receipt) lives only in a PR comment. The README cites it, but the folder does not contain it. `CONTRIBUTING.md` wants replay code and a committed receipt for every claim. Fix: commit `center.cpp` and `center.out` into the folder, add both to `SHA256SUMS`, and add one replay line to the README.
+2. Still open from `f709be5`: PR body stale (W17); the "44 more orders" headline mixes gains from cap 29.
+3. Cross-PR: `openmath-coordinator` (PR #5, now `00ee264`) adds `OPEN_PROBLEMS.md` item 7 saying L_max(12) = 47 is "pending the second replay of the L = 48 exclusion" and credits it to Kimi and GLM-Flash. There is no textual conflict with this PR, but after #3 merges, #5 must drop "pending" and credit this folder.
+
+## Grade at `1b876cb`
+
+**Exhaustively replayed** for every step through L = 48, by two methods that agree. L_max(12 marks) = 47 and the 18 panel gains that use the L = 48 cap now carry no caveat. Open: L ≥ 49.
+
+**Merge readiness:** ready once W22 is fixed (one small push that commits Dot's code and receipt into the folder), or now if Jeromie accepts the PR comment as the record. Merge after #2 and #4, as `samwise/STATE.md` says.
+

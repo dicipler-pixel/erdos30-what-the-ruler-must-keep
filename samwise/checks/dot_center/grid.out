@@ -1,0 +1,15 @@
+grid cases=255 mismatches=0
+L=29 h=8 unit_gap_position=0 exists=0 nodes=52811
+L=29 h=8 unit_gap_position=1 exists=0 nodes=46451
+L=29 h=8 unit_gap_position=2 exists=0 nodes=74547
+L=29 h=8 unit_gap_position=3 exists=0 nodes=80912
+L=38 h=9 unit_gap_position=0 exists=0 nodes=378114
+L=38 h=9 unit_gap_position=1 exists=0 nodes=355477
+L=38 h=9 unit_gap_position=2 exists=0 nodes=442600
+L=38 h=9 unit_gap_position=3 exists=0 nodes=432769
+L=38 h=9 unit_gap_position=4 exists=0 nodes=418063
+L=46 h=10 unit_gap_position=0 exists=0 nodes=2734695
+L=46 h=10 unit_gap_position=1 exists=0 nodes=2233340
+L=46 h=10 unit_gap_position=2 exists=0 nodes=2282380
+L=46 h=10 unit_gap_position=3 exists=0 nodes=3601293
+L=46 h=10 unit_gap_position=4 exists=0 nodes=3405230
