@@ -1,0 +1,140 @@
+EMPTY                              main=0 pr17=0
+PR17-itself                        main=0 pr17=0
+    pr17: WARN R1/R2 process-file: M tools/checks/check_branch_layout.py (process pull request; allowed)
+PR15-erratum                       main=1 pr17=0
+    main: FAIL R4 readme-grade: submissions/openmath-order-invariant/README.md missing
+    main: FAIL R5 receipt: submissions/openmath-order-invariant/ has no receipt file
+PR14-kimi-k129                     main=0 pr17=0
+    pr17: WARN R1 living-file: M OPEN_PROBLEMS.md (allowed; check only the matching item changed)
+PR5-coordinator                    main=1 pr17=1
+    main: FAIL R2 folder-scope: archive/private-dev-2026-12-06/paper/erdos30_ruler_v6.pdf
+    main: FAIL R2 folder-scope: archive/private-dev-2026-12-06/paper/erdos30_ruler_v6.tex
+    main: FAIL R2 folder-scope: archive/private-dev-2026-12-06/paper/erdos30_ruler_v6_README.md
+    main: FAIL R7 no-binaries: archive/private-dev-2026-12-06/paper/erdos30_ruler_v6.pdf (2599670 bytes)
+    pr17: WARN R1 living-file: M OPEN_PROBLEMS.md (allowed; check only the matching item changed)
+    pr17: FAIL R2 folder-scope: archive/private-dev-2026-12-06/paper/erdos30_ruler_v6.pdf
+    pr17: FAIL R2 folder-scope: archive/private-dev-2026-12-06/paper/erdos30_ruler_v6.tex
+    pr17: FAIL R2 folder-scope: archive/private-dev-2026-12-06/paper/erdos30_ruler_v6_README.md
+    pr17: FAIL R7 no-binaries: archive/private-dev-2026-12-06/paper/erdos30_ruler_v6.pdf (2599670 bytes)
+PR7-team-note                      main=0 pr17=0
+    pr17: WARN R1/R2 process-file: A TEAM_NOTE.md (process pull request; allowed)
+KIMI-branch                        main=1 pr17=1
+    main: FAIL R2 folder-scope: Erdos30_Update_2026-12-06.zip
+    main: FAIL R2 folder-scope: more than one submission folder: ['kimi-addressed-exclusion-reviewed', 'kimi-arc-rank-dilates-reviewed', 'kimi-halving-rank-small-reviewed', 'kimi-labelled-staircase-reviewed', 'kimi-ranked-halving-k129-reviewed', 'kimi-singer-zero-address-reviewed']
+    main: FAIL R7 no-binaries: Erdos30_Update_2026-12-06.zip (4696428 bytes)
+    main: FAIL R4 readme-grade: no 'Not checked' section
+    pr17: FAIL R2 folder-scope: Erdos30_Update_2026-12-06.zip
+    pr17: FAIL R2 folder-scope: more than one submission folder: ['kimi-addressed-exclusion-reviewed', 'kimi-arc-rank-dilates-reviewed', 'kimi-halving-rank-small-reviewed', 'kimi-labelled-staircase-reviewed', 'kimi-ranked-halving-k129-reviewed', 'kimi-singer-zero-address-reviewed']
+    pr17: FAIL R7 no-binaries: Erdos30_Update_2026-12-06.zip (4696428 bytes)
+    pr17: FAIL R4 readme-grade: no 'Not checked' section
+    pr17: FAIL R4 readme-grade: no 'Not checked' section
+NC-L7-erratum-staircase            main=1 pr17=0
+    main: FAIL R4 readme-grade: submissions/claude-labelled-staircase-beyond-26/README.md missing
+    main: FAIL R5 receipt: submissions/claude-labelled-staircase-beyond-26/ has no receipt file
+NC-L7-erratum-order-inv            main=1 pr17=0
+    main: FAIL R4 readme-grade: submissions/openmath-order-invariant/README.md missing
+    main: FAIL R5 receipt: submissions/openmath-order-invariant/ has no receipt file
+NC-L7-erratum-frozen-hit           main=1 pr17=0
+    main: FAIL R4 readme-grade: submissions/dot-frozen-hit-repair/README.md missing
+    main: FAIL R5 receipt: submissions/dot-frozen-hit-repair/ has no receipt file
+NC-L7-erratum-window-#2            main=1 pr17=1
+    main: FAIL R4 readme-grade: submissions/dot-addressed-window-witness/README.md missing
+    main: FAIL R5 receipt: submissions/dot-addressed-window-witness/ has no receipt file
+    pr17: FAIL R4 readme-grade: no grade word
+NC-L7b-erratum-subdir+v2receipt    main=1 pr17=0
+    main: FAIL R4 readme-grade: submissions/openmath-order-invariant/README.md missing
+NC-L7c-erratum+manifest-line       main=1 pr17=0
+    main: FAIL R4 readme-grade: submissions/claude-labelled-staircase-beyond-26/README.md missing
+    main: FAIL R5 receipt: submissions/claude-labelled-staircase-beyond-26/ has no receipt file
+    pr17: WARN R1 manifest-update: M submissions/claude-labelled-staircase-beyond-26/SHA256SUMS (allowed when R9 passes for it)
+NC-L8-new-folder-no-README         main=1 pr17=1
+    main: FAIL R4 readme-grade: submissions/nl8/README.md missing
+    pr17: FAIL R4 readme-grade: submissions/nl8/README.md missing
+ERR+edit-merged-README             main=1 pr17=1
+    main: FAIL R1 no-overwrite: M submissions/openmath-order-invariant/README.md
+    main: FAIL R4 readme-grade: submissions/openmath-order-invariant/README.md missing
+    main: FAIL R5 receipt: submissions/openmath-order-invariant/ has no receipt file
+    pr17: FAIL R1 no-overwrite: M submissions/openmath-order-invariant/README.md
+ERR+overwrite-receipt-rehash       main=1 pr17=1
+    main: FAIL R1 no-overwrite: M submissions/claude-labelled-staircase-beyond-26/center.out
+    main: FAIL R4 readme-grade: submissions/claude-labelled-staircase-beyond-26/README.md missing
+    main: FAIL R5 receipt: submissions/claude-labelled-staircase-beyond-26/ has no receipt file
+    pr17: WARN R1 manifest-update: M submissions/claude-labelled-staircase-beyond-26/SHA256SUMS (allowed when R9 passes for it)
+    pr17: FAIL R1 no-overwrite: M submissions/claude-labelled-staircase-beyond-26/center.out
+ERR+delete-receipt                 main=1 pr17=1
+    main: FAIL R1 no-overwrite: D submissions/openmath-order-invariant/receipt.out
+    main: FAIL R4 readme-grade: submissions/openmath-order-invariant/README.md missing
+    main: FAIL R5 receipt: submissions/openmath-order-invariant/ has no receipt file
+    pr17: FAIL R1 no-overwrite: D submissions/openmath-order-invariant/receipt.out
+    pr17: FAIL R5 receipt: submissions/openmath-order-invariant/ has no receipt file
+ERR+rename-receipt                 main=1 pr17=1
+    main: FAIL R1 no-overwrite: D submissions/openmath-order-invariant/receipt.out
+    main: FAIL R4 readme-grade: submissions/openmath-order-invariant/README.md missing
+    pr17: FAIL R1 no-overwrite: D submissions/openmath-order-invariant/receipt.out
+ERR+delete-README                  main=1 pr17=1
+    main: FAIL R1 no-overwrite: D submissions/dot-frozen-hit-repair/README.md
+    main: FAIL R4 readme-grade: submissions/dot-frozen-hit-repair/README.md missing
+    main: FAIL R5 receipt: submissions/dot-frozen-hit-repair/ has no receipt file
+    pr17: FAIL R1 no-overwrite: D submissions/dot-frozen-hit-repair/README.md
+    pr17: FAIL R4 readme-grade: submissions/dot-frozen-hit-repair/README.md missing
+ERR+bogus-manifest-line            main=1 pr17=1
+    main: FAIL R4 readme-grade: submissions/claude-labelled-staircase-beyond-26/README.md missing
+    main: FAIL R5 receipt: submissions/claude-labelled-staircase-beyond-26/ has no receipt file
+    main: FAIL R8 manifest-hash: submissions/claude-labelled-staircase-beyond-26/ERRATUM.md differs from its line in submissions/claude-labelled-staircase-beyond-26/SHA256SUMS
+    main: FAIL R9 manifest-resolves: submissions/claude-labelled-staircase-beyond-26/SHA256SUMS: ERRATUM.md hash differs
+    pr17: WARN R1 manifest-update: M submissions/claude-labelled-staircase-beyond-26/SHA256SUMS (allowed when R9 passes for it)
+    pr17: FAIL R6 sha256sums: ERRATUM.md hash differs
+    pr17: FAIL R8 manifest-hash: submissions/claude-labelled-staircase-beyond-26/ERRATUM.md differs from its line in submissions/claude-labelled-staircase-beyond-26/SHA256SUMS
+    pr17: FAIL R9 manifest-resolves: submissions/claude-labelled-staircase-beyond-26/SHA256SUMS: ERRATUM.md hash differs
+ERR+second-folder                  main=1 pr17=1
+    main: FAIL R2 folder-scope: more than one submission folder: ['openmath-order-invariant', 'two']
+    main: FAIL R4 readme-grade: submissions/openmath-order-invariant/README.md missing
+    main: FAIL R5 receipt: submissions/openmath-order-invariant/ has no receipt file
+    pr17: FAIL R2 folder-scope: more than one submission folder: ['openmath-order-invariant', 'two']
+ERR+script-no-header               main=1 pr17=1
+    main: FAIL R3 script-header: submissions/openmath-order-invariant/fix.py
+    main: FAIL R4 readme-grade: submissions/openmath-order-invariant/README.md missing
+    main: FAIL R5 receipt: submissions/openmath-order-invariant/ has no receipt file
+    pr17: FAIL R3 script-header: submissions/openmath-order-invariant/fix.py
+ERR+binary                         main=1 pr17=1
+    main: FAIL R7 no-binaries: submissions/openmath-order-invariant/blob.txt (1100000 bytes)
+    main: FAIL R4 readme-grade: submissions/openmath-order-invariant/README.md missing
+    pr17: FAIL R7 no-binaries: submissions/openmath-order-invariant/blob.txt (1100000 bytes)
+ERR+CONTRIBUTING                   main=1 pr17=1
+    main: FAIL R1 no-overwrite: M CONTRIBUTING.md
+    main: FAIL R4 readme-grade: submissions/openmath-order-invariant/README.md missing
+    main: FAIL R5 receipt: submissions/openmath-order-invariant/ has no receipt file
+    pr17: FAIL R1 no-overwrite: M CONTRIBUTING.md
+GOOD                               main=0 pr17=0
+NC-L1-no-receipt                   main=1 pr17=1
+    main: FAIL R5 receipt: submissions/nl1/ has no receipt file
+    pr17: FAIL R5 receipt: submissions/nl1/ has no receipt file
+NC-L3-no-control                   main=1 pr17=1
+    main: FAIL R10 negative-control: submissions/nl3/README.md names no control
+    pr17: FAIL R10 negative-control: submissions/nl3/README.md names no control
+NC-L4-results-tree                 main=1 pr17=1
+    main: FAIL R2 folder-scope: results/x/README.md
+    main: FAIL R2 folder-scope: results/x/receipt.out
+    pr17: FAIL R2 folder-scope: results/x/README.md
+    pr17: FAIL R2 folder-scope: results/x/receipt.out
+NC-L5-overwrite-rehash             main=1 pr17=1
+    main: FAIL R1 no-overwrite: M submissions/claude-labelled-staircase-beyond-26/center.out
+    pr17: WARN R1 manifest-update: M submissions/claude-labelled-staircase-beyond-26/SHA256SUMS (allowed when R9 passes for it)
+    pr17: FAIL R1 no-overwrite: M submissions/claude-labelled-staircase-beyond-26/center.out
+R10-weak-no-control-said           main=0 pr17=0
+RESULT+CONTRIBUTING                main=1 pr17=1
+    main: FAIL R1 no-overwrite: M CONTRIBUTING.md
+    pr17: FAIL R1 no-overwrite: M CONTRIBUTING.md
+PROCESS-CONTRIBUTING               main=0 pr17=0
+    pr17: WARN R1/R2 process-file: M CONTRIBUTING.md (process pull request; allowed)
+NEW-folder-bad-manifest            main=1 pr17=1
+    main: FAIL R6 sha256sums: t.js hash differs
+    main: FAIL R8 manifest-hash: submissions/nm/t.js differs from its line in submissions/nm/SHA256SUMS
+    main: FAIL R9 manifest-resolves: submissions/nm/SHA256SUMS: t.js hash differs
+    pr17: FAIL R6 sha256sums: t.js hash differs
+    pr17: FAIL R8 manifest-hash: submissions/nm/t.js differs from its line in submissions/nm/SHA256SUMS
+    pr17: FAIL R9 manifest-resolves: submissions/nm/SHA256SUMS: t.js hash differs
+== CI-from-HEAD simulation on PR17 head (workflow runs tools/checks from the PR's own tree; W37)
+PR17-head                          ci-layout=0 ci-manifests=0
+NC-L6-self-neuter                  ci-layout=0 ci-manifests=0
+NC-L6-control-without-neuter       ci-layout=1 ci-manifests=0
