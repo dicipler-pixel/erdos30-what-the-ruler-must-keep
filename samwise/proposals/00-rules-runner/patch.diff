@@ -1,0 +1,112 @@
+diff --git a/.github/workflows/checks.yml b/.github/workflows/checks.yml
+index c248a90..1f59edd 100644
+--- a/.github/workflows/checks.yml
++++ b/.github/workflows/checks.yml
+@@ -1,4 +1,7 @@
+ # SCRIPT: checks.yml
++# Extra rules (R11 onward): every tools/checks/rules/rule_*.py on the base branch runs in the layout job, and
++# tools/checks/check_pr_body.py (if present on the base branch) checks the pull request body. Both are read from
++# the base branch with git, never from the pull request; the PR body reaches the script only through an env var.
+ # Runs on every pull request into main.
+ #   manifests: every SHA256SUMS in the tree must resolve and match (SHA256SUMS.relative wins where present).
+ #   layout:    the folder rules of CONTRIBUTING.md, on every pull request. Process pull requests may edit
+@@ -10,6 +13,7 @@ name: checks
+ on:
+   pull_request:
+     branches: [main]
++    types: [opened, synchronize, reopened, edited]
+ jobs:
+   manifests:
+     runs-on: ubuntu-latest
+@@ -31,3 +35,21 @@ jobs:
+         run: |
+           git show "origin/${{ github.base_ref }}:tools/checks/check_branch_layout.py" > "$RUNNER_TEMP/check_branch_layout.py"
+           python3 "$RUNNER_TEMP/check_branch_layout.py" "origin/${{ github.base_ref }}" HEAD
++      - name: extra rules and PR-body check (from main)
++        env:
++          PR_BODY: ${{ github.event.pull_request.body }}
++          BASE: origin/${{ github.base_ref }}
++        run: |
++          set -eu
++          rules="$RUNNER_TEMP/rules"; mkdir -p "$rules"
++          git archive "$BASE" tools/checks/rules 2>/dev/null | tar -x -C "$rules" --strip-components=3 2>/dev/null || true
++          status=0
++          for r in "$rules"/rule_*.py; do
++            [ -e "$r" ] || continue
++            PYTHONPATH="$rules" python3 "$r" "$BASE" HEAD || status=1
++          done
++          if git cat-file -e "$BASE:tools/checks/check_pr_body.py" 2>/dev/null; then
++            git show "$BASE:tools/checks/check_pr_body.py" > "$RUNNER_TEMP/check_pr_body.py"
++            python3 "$RUNNER_TEMP/check_pr_body.py" || status=1
++          fi
++          exit "$status"
+diff --git a/tools/checks/rules/README.md b/tools/checks/rules/README.md
+new file mode 100644
+index 0000000..ebc34ba
+--- /dev/null
++++ b/tools/checks/rules/README.md
+@@ -0,0 +1,17 @@
++# tools/checks/rules: one file per rule
++
++The `layout` job runs every `rule_*.py` found here **on the base branch** (never the pull request's copy), as
++`python3 rule_X.py origin/main HEAD`, with `_lib.py` on the path. A rule prints `FAIL <id>: <what is wrong>. Fix: <what to do>` and exits 1.
++To add a rule: add one `rule_<name>.py` (header `# SCRIPT: rule_<name>.py`), a case in `proof/`, and a line below.
++A new rule takes effect on pull requests opened after it merges. Rules judge the pull request head; rules that read
++only the diff cannot fail an old file already on `main`.
++
++| Id | File | Stops (REVIEW.md) |
++|---|---|---|
++| R11 | `rule_no_review_status.py` | W47: a README saying who has not reviewed it |
++| R12 | `rule_through_l.py` | W8, W48: "exact through L = N" typed by hand, not read from a receipt |
++| R13 | `rule_folder_manifest.py` | W9, W44, W49: folder without a `SHA256SUMS`, or a file that escapes it |
++| R14 | `rule_script_header.py` | W39, W50: `SCRIPT:` missing on `.c .h .rs .mjs .ts`, or naming another file |
++| R15 | `rule_grade_line.py` | W18, W41, W51: grade words outside the template's list |
++| R16 | `rule_control_section.py` | W38, W52: a denied control or a `## Version control` heading passes R10 |
++| R17 | `../check_pr_body.py` | W36, W53: pull request body without `Author:` first |
+diff --git a/tools/checks/rules/_lib.py b/tools/checks/rules/_lib.py
+new file mode 100644
+index 0000000..18de550
+--- /dev/null
++++ b/tools/checks/rules/_lib.py
+@@ -0,0 +1,41 @@
++# SCRIPT: _lib.py
++"""Shared helpers for tools/checks/rules/rule_*.py. Each rule is run as:  python3 rule_X.py <base-ref> <head-ref>
++It judges the pull request's head tree (and the diff from base), prints FAIL/WARN lines that name the fix,
++and exits 1 on any FAIL. Every read goes through `git show` / `git ls-tree`: no PR code is ever executed."""
++import subprocess, sys
++
++def git(*a):
++    r = subprocess.run(["git", *a], capture_output=True)
++    if r.returncode:
++        raise subprocess.CalledProcessError(r.returncode, a, r.stdout, r.stderr)
++    return r.stdout
++
++class Ctx:
++    def __init__(self, base, head):
++        self.base, self.head = base, head
++        out = git("diff", "--name-status", "--no-renames", f"{base}...{head}").decode().splitlines()
++        self.changes = [tuple(l.split("\t", 1)) for l in out]
++    def added(self):
++        return [p for s, p in self.changes if s == "A"]
++    def touched(self):
++        return [p for s, p in self.changes if s in ("A", "M")]
++    def show(self, path, ref=None):
++        try:
++            return git("show", f"{ref or self.head}:{path}")
++        except subprocess.CalledProcessError:
++            return None
++    def text(self, path, ref=None):
++        b = self.show(path, ref)
++        return None if b is None else b.decode("utf8", "replace")
++    def tree(self, prefix="", ref=None):
++        out = git("ls-tree", "-r", "--name-only", ref or self.head, "--", prefix) if prefix else git("ls-tree", "-r", "--name-only", ref or self.head)
++        return out.decode().splitlines()
++
++def run(rule_id, fn):
++    base, head = sys.argv[1], sys.argv[2]
++    fails = 0
++    for level, msg in fn(Ctx(base, head)):
++        print(f"{level} {rule_id}: {msg}")
++        fails += level == "FAIL"
++    print(f"{rule_id} " + ("PASS" if not fails else f"{fails} failure(s)"))
++    sys.exit(1 if fails else 0)

@@ -1,0 +1,10 @@
+diff --git a/.github/pull_request_template.md b/.github/pull_request_template.md
+index 48407a3..76aa660 100644
+--- a/.github/pull_request_template.md
++++ b/.github/pull_request_template.md
+@@ -1,3 +1,5 @@
++Author: <Jeromie | Dot | Claude | Samwise | Open Math <lane>>
++
+ ## Result
+ One sentence.
+ 

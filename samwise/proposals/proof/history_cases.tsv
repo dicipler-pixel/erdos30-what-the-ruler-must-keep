@@ -1,0 +1,15 @@
+# label	base	head	note
+PR2-dot@1c9e48a	7dbae0e	1c9e48a	merged #2
+PR3-claude@9eac104	7dbae0e	9eac104	claude branch, 04:46, exact through L=47
+PR3-claude@5e736f9	7dbae0e	5e736f9	claude branch, 05:14, L=48 single run
+PR3-claude@f709be5	7dbae0e	f709be5	claude branch, 07:19, OPEN_PROBLEMS updated to 48
+PR3-claude@1b876cb	7dbae0e	1b876cb	claude branch, 07:29, hold lifted
+PR3-claude@6cbeb16	a12277b	6cbeb16	merged #3
+PR4-dot@f366e2a	6b5e3d8	f366e2a	merged #4
+PR6-deepseek@9253ac4	57442d1	9253ac4	merged #6
+PR19-dot@08610e2	5c69f4a	08610e2	merged #19
+PR20-dot@e48be44	faca64a	e48be44	merged #20
+PR5-coord@dec2a72	origin/main	pr/5	open
+PR14-kimi@89d72a3	origin/main	pr/14	open
+PR15-deepseek@f8418b2	origin/main	pr/15	open
+PR7-note@84c5761	origin/main	pr/7	open

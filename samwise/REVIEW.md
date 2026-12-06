@@ -273,3 +273,28 @@ Once #17 judges R4/R5/R10 on the whole folder at head (W42 fix), a PR that adds 
 `CONTRIBUTING.md` asks whoever merges to post a short merge record on the PR, with the merge commit and what was re-checked on `main`. My standing routine allowed one comment per PR, the READY record. For #17, #19 and #20 the merge record lived only in `STATE.md` and the role-swap note.
 
 **Resolved (merge record = PR comment).** Jeromie approved (6 Dec 11:03 CST) a second PR comment after each merge. First line: `Merged: <merge sha> at head <head sha>`, then a link to the READY record and the post-merge check of `main` (root `SHA256SUMS` n/n, manifests, layout). The one-comment-per-PR limit is lifted for that merge record. Backfilled: [#17](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/17#issuecomment-7461296910) `5c69f4a` at `14dc0fe`, [#19](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/19#issuecomment-7461297136) `faca64a` at `08610e2`, [#20](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/20#issuecomment-7461297361) `cb33d89` at `e48be44`. Fresh clone at each merge sha: root `SHA256SUMS` 22/22, manifests OK, layout PASS. Later: a script may FAIL a merged PR that lacks this comment.
+
+
+## Garden pass, 6 Dec 2026 11:47 CST (`main` `cb33d89`, PRs #2–#20, open #5 #7 #14 #15)
+
+Method: deterministic only (no model evals, no blinded ablations). Everything below was run: all manifests and replays on `main`, link and number cross-checks, then each proposed rule replayed against 14 real historical heads and 16 synthetic PRs (`proposals/`). Patches: `proposals/README.md`.
+
+**Clean on `main` (checked, nothing to fix):** root `SHA256SUMS` 22/22 and every manifest OK; 76 relative `.md` links resolve outside the archive's "as received" paper (3 dead links there, left alone); the four non-archive replays (`order_invariant.py`, `replay.py` of #19, `replay.js` of #20, `replay.js` of #4) reproduce their receipts byte for byte on a clean copy; the staircase receipt rows give 8, 9, 10, 11, 12 forced gaps at L = 28, 29, 38, 46, 48 as `OPEN_PROBLEMS.md` says; every comma-number in the six submission READMEs is in a receipt or is a stated sum (236,129,554 = the six `center.out` placements); caps 211/418 match `receipt.out`; 464/245/185/76 match the multiplier README. **No wrong merged math claim found.**
+
+| # | Weed | Where | Rule / patch | Bites on |
+|---|---|---|---|---|
+| W47 | A README says who has not reviewed it | `openmath-order-invariant/README.md:123` on `main` | R11, `proposals/W47-…` | #6 head (real) |
+| W48 | "exact through L = N" typed twice | `OPEN_PROBLEMS.md` vs receipt | R12 | `claude` `9eac104`, `5e736f9` (22 vs 47, 48) |
+| W49 | Folder without manifest; additions escape one | #2, #4, #6 on `main`; open #5 | R13 | #2, #4, #6, #5 |
+| W50 | `SCRIPT:` skipped on `.c .h .rs .mjs .ts`; name can be another file | open #14 `replay_search.sh` | R14 | #14 |
+| W51 | Three grade vocabularies; R4 matches substrings | `CONTRIBUTING.md` vs template vs R4 (W18 still open) | R15 | `claude` `9eac104`, `5e736f9` |
+| W52 | "No negative control was run." passes R10 | checker | R16 | synthetic only |
+| W53 | `Author:` first line unenforced | open #5 and #14 bodies lack it | R17 | #5, #14 |
+| W54 | A process PR cannot edit the PR template | checker (blocks the W36 fix) | one word | synthetic S12 |
+| W55 | Traceback on a malformed manifest line | both checkers | `manifest_entries()` | synthetic S14 |
+| W56 | `CONTRIBUTING.md` stale (protection sentence, grade list, rule 1, branch table) | `main` | doc patch | read |
+| W57 | Two different "first caps" at k = 129: 210 (#14, triangular ranks `T_j = 1 + j(j-1)/2`) and 211 (#19, staircase ranks through j = 12) | #14 vs `main` | no rule: each cap sentence names its rank list; do it when #14 resolves its `OPEN_PROBLEMS.md` conflict | not an error: staircase ranks are stricter, so 211 > 210 is consistent (Dot's dual at 210 gives 49361/3 < 16513, Kimi's triangular optimum 16538 is larger) |
+| W58 | 12 of 19 remote branches are fully merged (ahead 0); `claude-erratum-6` is closed unmerged | repository | none: deleting branches is the owner's call | listing |
+| W59 | README says every exclusion is replayed by `independent.cpp`, and the "heavy run" tells Open Math to replay every exclusion with it; the L = 48 single run of 11 was done by `center.cpp`, and `independent.cpp` (no positional prune) has not finished in 4 h 07 min / 23.8 CPU-hours (est. ~3e11 nodes, 15 min on 6 threads) | `claude-labelled-staircase-beyond-26/README.md` lines 44, 125; my PID 355870 | wording; no rule | `l48.log`; does not gate anything, the two other methods agree |
+
+Status of the CI holes: **W37 closed** (#17: checkers read from `main`). **W42 closed** (NC-L7 and S13 pass). **W38 open** (R16 proposed). **W44 open** (R13 proposed). **W45 open** (needs a scratch PR to test; manual review of any `.github/` change meanwhile). **W28 closed** (ruleset). **W18, W16, W36 open** (W56, W51, W54 + W36 patches).

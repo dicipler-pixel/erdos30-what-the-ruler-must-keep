@@ -1,0 +1,6 @@
+main without rules, HEAD=main                  exit=0 | 
+rules on main, HEAD=main                       exit=0 | R14 script-header PASS / R12 claim-matches-receipt PASS / R17 author-line PASS
+rules on main, HEAD=main, empty body           exit=1 | R14 script-header PASS / R12 claim-matches-receipt PASS / FAIL R17 author-line: first line is ''. Fix: make the first line of the pull request body 
+PR with 'awaiting independent review'          exit=1 | R14 script-header PASS / R12 claim-matches-receipt PASS / R17 author-line PASS
+same PR, body has Author line                  exit=1 | R14 script-header PASS / R12 claim-matches-receipt PASS / R17 author-line PASS
+clean PR (no change), Author line              exit=0 | R14 script-header PASS / R12 claim-matches-receipt PASS / R17 author-line PASS

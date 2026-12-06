@@ -1,0 +1,22 @@
+diff --git a/tools/checks/check_branch_layout.py b/tools/checks/check_branch_layout.py
+index 66bacb9..bae24ec 100644
+--- a/tools/checks/check_branch_layout.py
++++ b/tools/checks/check_branch_layout.py
+@@ -29,7 +29,7 @@ Rules (each failure is printed as FAIL <rule>: <detail>; exit 1 if any):
+   R10 negative-control: each submission folder's README names a control ("negative control",
+                         "failing control", or a heading containing "control").  [Claude]
+   Process pull requests (nothing added under submissions/) may also edit or add CONTRIBUTING.md,
+-  README.md, TEAM_NOTE.md and files under tools/checks/ or .github/workflows/; each is a WARN.
++  README.md, TEAM_NOTE.md, .github/pull_request_template.md and files under tools/checks/ or .github/workflows/; each is a WARN.
+   In a result pull request those stay R1/R2 failures.  [Claude]
+   Whole-repo sweep of every manifest at one ref: check_manifests.py <ref>.
+ """
+@@ -57,7 +57,7 @@ LIVING = {"OPEN_PROBLEMS.md"}
+ # Claude: process files, allowed (as WARN) only in a pull request that adds nothing under submissions/.
+ RESULT_PR = any(p.startswith("submissions/") for p in added)
+ def is_process_file(p):
+-    return (p in {"CONTRIBUTING.md", "README.md", "TEAM_NOTE.md"}
++    return (p in {"CONTRIBUTING.md", "README.md", "TEAM_NOTE.md", ".github/pull_request_template.md"}
+             or p.startswith("tools/checks/") or p.startswith(".github/workflows/"))
+ for s, p in changes:
+     if not RESULT_PR and s in ("A", "M") and is_process_file(p):

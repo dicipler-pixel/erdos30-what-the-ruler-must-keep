@@ -1,0 +1,25 @@
+== rule_control_section.py
+  FAIL  PR3-claude@9eac104       FAIL R16 control-is-stated: submissions/claude-labelled-staircase-beyond-26/README.md states no negative control. Fix: add a '## Negative control' section naming the wrong claim that was planted and what the replay prints when it refuses it; a line saying none
+  FAIL  PR3-claude@5e736f9       FAIL R16 control-is-stated: submissions/claude-labelled-staircase-beyond-26/README.md states no negative control. Fix: add a '## Negative control' section naming the wrong claim that was planted and what the replay prints when it refuses it; a line saying none
+  pass: PR2-dot@1c9e48a, PR3-claude@f709be5, PR3-claude@1b876cb, PR3-claude@6cbeb16, PR4-dot@f366e2a, PR6-deepseek@9253ac4, PR19-dot@08610e2, PR20-dot@e48be44, PR5-coord@dec2a72, PR14-kimi@89d72a3, PR15-deepseek@f8418b2, PR7-note@84c5761
+== rule_folder_manifest.py
+  FAIL  PR2-dot@1c9e48a          FAIL R13 folder-manifest: submissions/dot-addressed-window-witness/ has no SHA256SUMS. Fix: from inside the folder run `sha256sum $(ls | grep -v '^SHA256SUMS$') > SHA256SUMS` (add subfolder files by path) and commit it.
+  FAIL  PR4-dot@f366e2a          FAIL R13 folder-manifest: submissions/dot-frozen-hit-repair/ has no SHA256SUMS. Fix: from inside the folder run `sha256sum $(ls | grep -v '^SHA256SUMS$') > SHA256SUMS` (add subfolder files by path) and commit it.
+  FAIL  PR6-deepseek@9253ac4     FAIL R13 folder-manifest: submissions/openmath-order-invariant/ has no SHA256SUMS. Fix: from inside the folder run `sha256sum $(ls | grep -v '^SHA256SUMS$') > SHA256SUMS` (add subfolder files by path) and commit it.
+  FAIL  PR5-coord@dec2a72        FAIL R13 folder-manifest: submissions/openmath-coordinator-window-ledger-review/ has no SHA256SUMS. Fix: from inside the folder run `sha256sum $(ls | grep -v '^SHA256SUMS$') > SHA256SUMS` (add subfolder files by path) and commit it.
+  pass: PR3-claude@9eac104, PR3-claude@5e736f9, PR3-claude@f709be5, PR3-claude@1b876cb, PR3-claude@6cbeb16, PR19-dot@08610e2, PR20-dot@e48be44, PR14-kimi@89d72a3, PR15-deepseek@f8418b2, PR7-note@84c5761
+== rule_grade_line.py
+  FAIL  PR2-dot@1c9e48a          FAIL R15 one-grade-vocabulary: submissions/dot-addressed-window-witness/README.md: grade line uses none of: proved, exhaustively replayed, measured, open. Fix: use those words.
+  FAIL  PR3-claude@9eac104       FAIL R15 one-grade-vocabulary: submissions/claude-labelled-staircase-beyond-26/README.md: grade line uses none of: proved, exhaustively replayed, measured, open. Fix: use those words.
+  FAIL  PR3-claude@5e736f9       FAIL R15 one-grade-vocabulary: submissions/claude-labelled-staircase-beyond-26/README.md: grade line uses none of: proved, exhaustively replayed, measured, open. Fix: use those words.
+  pass: PR3-claude@f709be5, PR3-claude@1b876cb, PR3-claude@6cbeb16, PR4-dot@f366e2a, PR6-deepseek@9253ac4, PR19-dot@08610e2, PR20-dot@e48be44, PR5-coord@dec2a72, PR14-kimi@89d72a3, PR15-deepseek@f8418b2, PR7-note@84c5761
+== rule_no_review_status.py
+  FAIL  PR6-deepseek@9253ac4     FAIL R11 no-review-status: submissions/openmath-order-invariant/README.md:123 states review status ('not accepted until'). Fix: delete the sentence; the reviewer's `Verdict:` comment on the pull request is the only record of review. List what was not checked, 
+  pass: PR2-dot@1c9e48a, PR3-claude@9eac104, PR3-claude@5e736f9, PR3-claude@f709be5, PR3-claude@1b876cb, PR3-claude@6cbeb16, PR4-dot@f366e2a, PR19-dot@08610e2, PR20-dot@e48be44, PR5-coord@dec2a72, PR14-kimi@89d72a3, PR15-deepseek@f8418b2, PR7-note@84c5761
+== rule_script_header.py
+  FAIL  PR14-kimi@89d72a3        FAIL R14 script-header: submissions/kimi-ranked-halving-k129/replay_search.sh says `SCRIPT: replay.sh`, which is the name of a different file. Fix: change it to `SCRIPT: replay_search.sh`.
+  pass: PR2-dot@1c9e48a, PR3-claude@9eac104, PR3-claude@5e736f9, PR3-claude@f709be5, PR3-claude@1b876cb, PR3-claude@6cbeb16, PR4-dot@f366e2a, PR6-deepseek@9253ac4, PR19-dot@08610e2, PR20-dot@e48be44, PR5-coord@dec2a72, PR15-deepseek@f8418b2, PR7-note@84c5761
+== rule_through_l.py
+  FAIL  PR3-claude@9eac104       FAIL R12 claim-matches-receipt: OPEN_PROBLEMS.md:6 says exact through L = 22 but the receipts reach L = 47. Fix: write L = 47, or lower the receipt claim until a receipt backs it.
+  FAIL  PR3-claude@5e736f9       FAIL R12 claim-matches-receipt: OPEN_PROBLEMS.md:6 says exact through L = 22 but the receipts reach L = 48. Fix: write L = 48, or lower the receipt claim until a receipt backs it.
+  pass: PR2-dot@1c9e48a, PR3-claude@f709be5, PR3-claude@1b876cb, PR3-claude@6cbeb16, PR4-dot@f366e2a, PR6-deepseek@9253ac4, PR19-dot@08610e2, PR20-dot@e48be44, PR5-coord@dec2a72, PR14-kimi@89d72a3, PR15-deepseek@f8418b2, PR7-note@84c5761

@@ -1,0 +1,12 @@
+applied 00-rules-runner
+applied W47-review-status-in-readme
+applied W48-claim-typed-not-derived
+applied W49-folder-without-manifest
+applied W50-script-header-gaps
+applied W51-grade-vocabulary
+applied W52-control-denied-passes
+applied W53-author-line-unenforced
+applied W54-template-edit-blocked
+applied W55-manifest-parse-crash
+applied W36-template-author-line
+applied W56-contributing-stale
