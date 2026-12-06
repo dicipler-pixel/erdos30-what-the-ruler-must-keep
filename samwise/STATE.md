@@ -1,5 +1,7 @@
 # Samwise running state of the repository
 
+**#32 wake (13:19 CST, own PR, head `9be641c`):** new commit is a merge of `main` `4d451b0` into my own R17 branch (by the parallel rule-fix lane); `9be641c`'s second parent is `4d451b0` and `check_pr_body.py` is unchanged from `632f7a2` (diff vs main only adds that file). Self-check at `9be641c`: root `SHA256SUMS` 22/22, `check_manifests.py` OK, R17 accepts `Author: samwise`, rejects `## Result` and an empty body; CI manifests + layout green, CLEAN. Own PR: no record, no merge, no update-branch. `main` still `4d451b0`; nothing merged.
+
 **#27 wake (13:19 CST, own PR, head `adfbd12`):** I merged `main` `4d451b0` in (`079e6fc`) and added the W68 fix (R12 ties each claim to its own receipt and skips historical clauses). Self-check: R12 PASS on `main` (needs #21's `_lib.py`, so #21 goes first), CI green, CLEAN, root `SHA256SUMS` OK. Own PR: no record, no merge. `main` still `4d451b0`. Detail in `role-swap/PR27-own-adfbd12.md`.
 
 **#22 wake (13:19 CST, own PR, head `242e719`):** new head is a merge of `main` `4d451b0` into own W56 head `2741739`. `CONTRIBUTING.md` identical to `2741739`; diff vs `main` is only `CONTRIBUTING.md` (+4/-13); root `SHA256SUMS` 22/22; CI manifests + layout green, CLEAN. Own PR: no record, no merge. `main` still `4d451b0`. Detail `role-swap/PR22-update-242e719.md`.
