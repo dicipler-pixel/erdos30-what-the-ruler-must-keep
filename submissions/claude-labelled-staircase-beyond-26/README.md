@@ -59,7 +59,7 @@ The port is tested first on the archive's five controls. It reproduces their exa
 | L = 48, run of 9 + 2 (the 9-run would need 45 labels) | no cover | 28,133,480 |
 | L = 48, single run of 11 | no cover: main solver 5,798,278,203 nodes; Dot's separate unit-gap method 236,129,554 nodes (replay on pull request #3) | |
 
-The single run of 11 at L = 48 was found by the main solver and confirmed by Dot's separate implementation. That method fixes the unique unit gap, which must supply length 1 on its own, at each placement up to reflection, and grows the run outward on both sides with its own label-count bound; its control finds an 11-gap cover at L = 47.
+The single run of 11 at L = 48 was found by the main solver and confirmed by Dot's separate implementation, committed here as `center.cpp` with its receipt `center.out` (six placements, 89,481,110 + 24,926,104 + 15,805,656 + 28,540,522 + 40,184,815 + 37,191,347 = 236,129,554 nodes, no cover). That method fixes the unique unit gap, which must supply length 1 on its own, at each placement up to reflection, and grows the run outward on both sides with its own label-count bound; its control finds an 11-gap cover at L = 47.
 
 ## Controls
 
@@ -105,6 +105,8 @@ node staircase.js 48 27 8 > verify.jsonl     # about 15 minutes (L = 48 alone ab
 g++ -O2 -o indep independent.cpp
 ./indep 29 8 29; ./indep 29 7 28; ./indep 38 9 38; ./indep 46 10 46; ./indep 46 9 45; ./indep 48 10 47; ./indep 48 9 45   # the 46 and 48 cases take about 6 minutes each
 node panel.js > verify_panel.out && diff panel.out verify_panel.out
+g++ -O3 -std=c++17 center.cpp -o center
+{ for j in 0 1 2 3 4 5; do ./center 48 11 $j; done; ./center 47 11 1; } > verify_center.out && diff center.out verify_center.out   # under a minute
 ```
 
 ## Not checked
