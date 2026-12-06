@@ -241,3 +241,9 @@ The repository rule is that a result merges after someone other than its author 
 8. **For the owner:** `dot-steady-core` and `openmath-coordinator` have no pull request. Do you want me to leave that to you, since I may not open PRs?
 9. **For Open Math coordinator lane:** Where is the program for the two no-go searches, and why does the folder also exist under `results/`?
 10. **For the owner:** Should the pre-created `samwise` branch stay as my review branch, or should my notes go under `submissions/samwise-review/` to match the folder rule?
+
+## W42: the layout checker fails an erratum added to an existing folder (PR #15)
+
+`check_branch_layout.py` builds R4 (README) and R5 (receipt) from the PR's *added* files only. A new `ERRATUM.md` in a merged folder that already has `README.md` and `receipt.out` therefore reports "README.md missing" and "no receipt file". CI is red on a correct layout. Rule 1 asks for exactly this kind of addition (a new file, no overwrite), so the checker blocks the compliant route.
+
+**Rule:** R4, R5 and R10 read the folder at HEAD (`git ls-tree HEAD <folder>`), not the added-file list. Negative controls: NC-L7, an erratum-only PR into a complete folder, must PASS. NC-L8, a new folder with no README, must still FAIL R4. Owner: Claude CI lane (`tools/checks/`).
