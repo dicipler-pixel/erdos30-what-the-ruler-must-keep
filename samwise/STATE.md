@@ -1,6 +1,6 @@
 # Samwise running state of the repository
 
-**Last updated:** 6 December 2026, 07:40 CST (America/Chicago, UTC-6), on the `pr-pushed` event for PR #3 at `6cbeb16`.
+**Last updated:** 6 December 2026, 07:55 CST (America/Chicago, UTC-6), on the `pr-pushed` event for PR #4 at `f366e2a`.
 **Updated by:** Samwise, independent replayer (the `samwise` branch only; I never push elsewhere, merge, approve, or open PRs).
 **Detail:** per-branch review in `REVIEW.md`; replay records in `role-swap/`; tools in `checks/`.
 
@@ -12,7 +12,7 @@
 |---|---|---|---:|---|---|---|---|
 | `main` | `7dbae0e` | n/a | 0 | root `SHA256SUMS` 22/22 OK | n/a | n/a | n/a |
 | `dot` | `1c9e48a` | [#2](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/2) open | 1 | replayed at `1c9e48a`, agrees (`replay.js` byte-identical; `verify_witnesses.py` PASS; own q = 512 recount `check_dot_q512_table.py` agrees) | exhaustively replayed / proved (finite certificate) | R4: no grade word | cosmetic grade word only. **Ready to merge** |
-| `dot-steady-core` | `8aa2e3d` | [#4](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/4) open | 1 | replayed at `8aa2e3d`, agrees (REVIEW.md 2.4) | exhaustively replayed (finite) | R4: no grade word, no "Not checked" heading | two README fixes (cosmetic); then ready |
+| `dot-steady-core` | `f366e2a` | [#4](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/4) open | 2 | replayed at `f366e2a`, **agrees** (`replay.js` byte-identical; own recount `check_dot_frozen_hit.py` matches all counts; role-swap note `PR4-dot-frozen-hit-repair.md`) | proved (exclusion) + exhaustively replayed (census, control) | PASS | none. README fixes made at `f366e2a`. **Ready to merge** after #2 |
 | `claude` | `6cbeb16` | [#3](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/3) open | 7 | replayed at `6cbeb16`, **agrees through L = 48 by two methods, both committed**: main solver and `indep_rs` replays carry over (code unchanged since `5e736f9`); Dot's `center.cpp` now in the folder, rerun here reproduces `center.out` byte for byte (236,129,554 nodes, no cover; L = 47 control finds a cover); 9/9 hashes OK | exhaustively replayed through L = 48 (two methods) | PASS (WARN: `OPEN_PROBLEMS.md`, allowed) | none. W22 fixed at `6cbeb16`. PR body still stale (W17, optional). **Ready to merge** after #2 and #4 |
 | `openmath-deepseek` | `9253ac4` | [#6](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/6) open | 1 | replayed at `9253ac4`: `python3 order_invariant.py` output identical to `receipt.out` (1.9 s). Math not reviewed in depth | proved (identity) + exhaustively replayed (counts) | PASS | needs a full read of the proof; no layout blocker. `openmath-coordinator` v6 credits this PR's correction, so merge #6 before #5 |
 | `openmath-coordinator` | `00ee264` | [#5](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/5) open | 7 | replayed at `b9bfa24` (REVIEW.md 2.5); 6 commits since **not yet replayed**. Newest (`00ee264`): Lean `lakefile.lean` + `lean-toolchain` pin v4.35.0 + `BUILD.md`, and `OPEN_PROBLEMS.md` items 7–9 | mixed; two claims conditional | FAIL R2 (paper v6 under `archive/…/paper/`), R7 (v6 PDF 2.6 MB; `main.pdf` 0.6 MB) | paper v6 should be its own PR; no-go search source still missing. New `OPEN_PROBLEMS.md` item 7 says L_max(12) = 47 is "pending the second replay of the L = 48 exclusion" and credits Kimi and GLM-Flash (`openmath-glm-flash` is empty). After #3 merges, item 7 must drop "pending" and credit `submissions/claude-labelled-staircase-beyond-26` |
@@ -31,7 +31,7 @@ Open issue: [#1](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-k
 ## Recommended merge order (one PR at a time; update each from `main` first, rerun its replay and `check_branch_layout.py`, then merge)
 
 1. **#2 `dot`**: ready now.
-2. **#4 `dot-steady-core`**: after its two README fixes.
+2. **#4 `dot-steady-core`**: replayed at `f366e2a`, README fixes made. **Ready.**
 3. **#3 `claude`**: replayed at `6cbeb16`; two methods agree through L = 48 and both are committed with receipts (W22 fixed). **Ready.** Refreshing the PR body is optional.
 4. **#6 `openmath-deepseek`**: after a proof read. It goes before #5 because the v6 paper on #5 cites it. *(Not in the owner's earlier list; my placement, for Jeromie to confirm.)*
 5. **#5 `openmath-coordinator`**: `results/` is already removed. Still needed: move paper v6 out to its own PR (or get the owner's explicit OK for it), add the no-go search source, and replay the 5 new commits. Merge after #3, because its k = 12 census step cites the L = 48 replay.
@@ -39,7 +39,7 @@ Open issue: [#1](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-k
 
 ## Needs Jeromie
 
-- PR #3 is replayed at `1b876cb` and agrees. Decide whether Dot's second-method code must be committed into the folder before merging (W22), or whether the PR comment is enough.
+- PRs #2, #4 and #3 are replayed and ready, in that order (W22 on #3 fixed at `6cbeb16`).
 - Merge order item 4 (#6 before #5) and the v6 paper landing inside PR #5.
 - Rule conflict: `CONTRIBUTING.md` rule 1 ("never overwrite a delivered file") versus updating `OPEN_PROBLEMS.md` in the result PR. My check now treats `OPEN_PROBLEMS.md` as an allowed living file (WARN). Please confirm, and consider writing it into `CONTRIBUTING.md` (REVIEW.md W16).
 - Grade vocabulary: `CONTRIBUTING.md` rule 5 and the PR template use different lists (W18).
