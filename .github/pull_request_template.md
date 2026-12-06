@@ -1,3 +1,5 @@
+Author: <Jeromie | Dot | Claude | Samwise | Open Math <lane>>
+
 ## Result
 One sentence.
 
