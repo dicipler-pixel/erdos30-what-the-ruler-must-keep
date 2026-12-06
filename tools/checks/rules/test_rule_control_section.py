@@ -44,6 +44,25 @@ The replay prints the failing bound next to each start.
 Nothing else.
 """
 
+# W62: 'controls' then ';' then 'none of ...' in one sentence is not a denial.
+W62_INNOCENT = """# A result
+
+**Grade:** proved.
+
+## Negative control
+
+Both controls refused; none of the 37 starts passes them.
+The replay prints each failing start.
+
+## Not checked
+
+Nothing else.
+"""
+
+# Denial forms that sit after the word and must still fail.
+W62_DENIED = ["Negative control: none.", "The negative controls were not run.", "Negative control, none included.",
+              "The failing control is not included in this folder."]
+
 # Synthetic fails: denied control, and a heading that is not a control.
 S1_DENIED = """# A result
 
@@ -90,8 +109,13 @@ Nothing else.
 """
 
 CASES = [
+    (f"W62 denial still fails: {d!r}",
+     "# A result\n\n## Negative control\n\n" + d + "\nThe replay was not otherwise described here at length.\n\n## Not checked\n\nNothing.\n", False)
+    for d in W62_DENIED
+] + [
     ("PR20 README phrasing", PR20, True),
     ("W60: 'none of the 37 starts passes it' in a real section", W60_INNOCENT, True),
+    ("W62: 'Both controls refused; none of the 37 starts passes them.'", W62_INNOCENT, True),
     ("S1: 'No negative control was run.'", S1_DENIED, False),
     ("S2: '## Version control' heading only", S2_VERSION, False),
     ("section body is the whole line 'None.'", S_NONE_LINE, False),
