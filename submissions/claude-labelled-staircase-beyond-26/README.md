@@ -20,7 +20,7 @@ The question is the least total number of gaps that can do this. That addendum s
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Least number of gaps | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 
-The columns from 22–28 on are new: eight gaps last through L = 28 (the archive stopped at 26), and nine, ten, eleven and twelve are forced first at L = 29, 38, 46 and 48. Eleven lasts only two steps. L = 49 onward is open.
+Eight gaps last through L = 28 (the labelled-floor addendum stopped at 26). Nine gaps forced at L = 29 was already found in the archive (`atlas-singer-gap-halving-dot`, its "g₉ ≤ 29" paragraph, with the same eight-gap failure and a nine-gap cover); this folder reproduces it. **New here:** ten, eleven and twelve gaps are forced first at L = 38, 46 and 48. Eleven lasts only two steps. L = 49 onward is open.
 
 Each step has the same two parts:
 - the exclusion: no cover with one gap fewer, checked across every way of splitting the gaps into runs that could carry enough pairs;
@@ -65,16 +65,16 @@ The single run of 11 at L = 48 is the one exclusion so far found by the main sol
 
 When some gap exceeds L, the gaps of length at most L form such a cover, so at least min(L) gaps are ≤ L. Hence the m-th smallest gap is at most the first L where m gaps are forced. The proved caps on the sorted gaps become:
 
-1, 2, 4, 7, 10, 14, 19, 22, **29, 38, 46, 48**
+1, 2, 4, 7, 10, 14, 19, 22, 29, **38, 46, 48** (the cap 29 is from the archive; the bold ones are new)
 
 The bold entries are new. Feeding them into the archive's prime-power panel, with its code copied unchanged in `panel.js` (q ≤ 32,768, 3,590 prime powers), raises the floor on the largest cyclic gap by one at **44 more orders**: 61 in all against the two-scale floor, up from 17. Among them:
 
-| q | 47 | 49 | 83 | 97 | 128 | 173 | 1847 | 14683 | 23369 |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Floor before | 74 | 77 | 129 | 150 | 197 | 265 | 2786 | 22067 | 35107 |
-| Floor now | 75 | 78 | 130 | 151 | 198 | 266 | 2787 | 22068 | 35108 |
+| q | 47 | 49 | 83 | 97 | 173 | 1847 | 14683 | 23369 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Floor before | 74 | 77 | 129 | 150 | 265 | 2786 | 22067 | 35107 |
+| Floor now | 75 | 78 | 130 | 151 | 266 | 2787 | 22068 | 35108 |
 
-The full list is in `panel.out`. One power of two moves: q = 128 goes from 197 to 198, through the cap at L = 48 (the exact minimum there is 464). q = 32 stays at 52. The 18 gains that use the L = 48 cap rest on the exclusion not yet replayed by the second method. These are finite lower bounds on the panel only, not claims about optimality, the exponent, or the prize bound.
+The full list is in `panel.out`. These gains are against the two-scale and labelled method only. They are not new floors for powers of two: there the gap-halving certificate in the archive already gives far more (103 at q = 64, 205 at q = 128, for every planar set of those orders), so the panel's 197 → 198 at q = 128 is superseded, as that addendum already noted for its own 198. The gains that use the cap 29 alone may also overlap with the archive's use of g₉ ≤ 29; the new caps 38, 46 and 48 are what is new. The 18 gains that use the L = 48 cap rest on the exclusion not yet replayed by the second method. These are finite lower bounds on the panel only, not claims about optimality, the exponent, or the prize bound.
 
 ## Against the square root
 
