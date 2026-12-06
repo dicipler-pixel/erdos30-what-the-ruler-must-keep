@@ -309,3 +309,8 @@ Status of the CI holes: **W37 closed** (#17: checkers read from `main`). **W42 c
 
 `openmath-deepseek-team-note` (#7, "Correct the team note") at `45faa3f` holds #15's three erratum commits (`8810527`, `f8418b2`, `b8954ee`) plus a merge of `main`; `git diff --name-only main...45faa3f` is only `submissions/openmath-order-invariant/ERRATUM.md`, the file #15 adds. Title and body no longer describe the content; two open PRs carry one change, and whichever merges first empties the other.
 **Rule:** at every new head, the replayer compares the PR's `main...head` file list with its title/body and with every other open PR; if it is a subset of another open PR's list, record `CHANGES NEEDED` ("duplicates #N: restore your own change or close"). Check: for each open pair (a, b), `set(diff --name-only main...a) <= set(diff --name-only main...b)` → flag in STATE.
+
+## W62: R16 at `54fac46` (own PR #31) still rejects a real control when "none" follows "controls" in the same sentence (seen 6 Dec 12:00 CST)
+A `## Negative control` section reading "Both controls refused; none of the 37 starts passes them." FAILs: `DENY_AFTER` matches `controls?[^.]{0,40}\bnone\b` across the semicolon. Synthetic only (`scratch/pr31-probe.py`); no merged README trips it.
+
+**Rule:** treat "none" after "control" as a denial only when it is the control's own predicate: `controls?\s*(:|—|-|were|was|is|are)?\s*(none|not run|not included)\b`, and stop the window at `;` and `,` as well as `.`. Add the sentence above to `test_rule_control_section.py` as a must-pass case.
