@@ -4,7 +4,7 @@
 
 **Scope and grade:** exact proof of the exclusion rule; exhaustive finite replay of the two specified q=512 wheels and the small 73-site negative control. This is one verified window, not a new record, a minimum-size certificate, an optimal aperture, or an Erdős #30 solution.
 
-**Credits.** Research direction and addressed supplier method: Jeromie N. Beasley. The matched pair, folded readings, and three-mark exclusion rule are prior work recorded in [paper v5](../../archive/private-dev-2026-12-06/paper/part2_v5.tex) and the [Singer builder–breaker archive](../../archive/private-dev-2026-12-06/sources/singer_builder_breaker_20261203/README.md). The deterministic 97-mark reduction, Node replay, independent Python receipt check, and [contributor evidence map](EVIDENCE_MAP.md) are this Dot submission.
+**Credits.** Research direction and addressed supplier method: Jeromie Beasley. The matched pair, folded readings, and three-mark exclusion rule are prior work recorded in [paper v5](../../archive/private-dev-2026-12-06/paper/part2_v5.tex) and the [Singer builder–breaker archive](../../archive/private-dev-2026-12-06/sources/singer_builder_breaker_20261203/README.md). The deterministic 97-mark reduction, Node replay, independent Python receipt check, and [contributor evidence map](EVIDENCE_MAP.md) are this Dot submission.
 
 ## How the certificate works
 
