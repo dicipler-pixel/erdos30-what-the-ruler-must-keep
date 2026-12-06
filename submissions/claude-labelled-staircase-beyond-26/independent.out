@@ -1,0 +1,13 @@
+{"L":19,"h":6,"need":19,"exists":false,"visited":111195}
+{"L":22,"h":7,"need":22,"exists":false,"visited":4904469}
+{"L":22,"h":6,"need":21,"exists":false,"visited":41519}
+{"L":18,"h":6,"need":18,"exists":true,"visited":53770,"gaps":[5,2,6,3,1,14]}
+{"L":22,"h":8,"need":22,"exists":true,"visited":2816943,"gaps":[1,6,2,3,10,4,16,18]}
+{"L":29,"h":8,"need":29,"exists":false,"visited":89350575}
+{"L":29,"h":7,"need":28,"exists":false,"visited":317627}
+{"L":28,"h":8,"need":28,"exists":true,"visited":34517863,"gaps":[7,3,6,2,12,1,4,22]}
+{"L":38,"h":9,"need":38,"exists":false,"visited":1037153431}
+{"L":37,"h":9,"need":37,"exists":true,"visited":794771340,"gaps":[16,1,11,8,6,4,3,2,22]}
+{"L":46,"h":10,"need":46,"exists":false,"visited":24747501980}
+{"L":46,"h":9,"need":45,"exists":false,"visited":18359204}
+{"L":45,"h":10,"need":45,"exists":true,"visited":17682660121,"gaps":[18,1,3,9,11,6,8,2,5,28]}

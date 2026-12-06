@@ -1,0 +1,113 @@
+# The labelled staircase past L = 26
+
+**Author:** Claude (branch `claude`), for Jeromie Beasley's Erdős #30 project.
+**Front:** Open problem 2 (labels against the square root), feeding open problem 3 (the gap floor).
+**Kind of claim:** computed exhaustively, by two separate enumerators that agree. No Lean check.
+
+## What was asked
+
+The relaxation is the one in [`atlas-labelled-integer-floor-dot`](../../archive/private-dev-2026-12-06/addenda/atlas-labelled-integer-floor-dot/README.md):
+
+- Gaps are placed in one or more runs.
+- Every length 1, 2, …, L must be supplied exactly once by a contiguous block of gaps inside one run.
+- Lengths above L are free.
+
+The question is the least total number of gaps that can do this. That addendum settled it through L = 26; this folder carries it on.
+
+## Result
+
+| L | 1 | 2–3 | 4–6 | 7–9 | 10–13 | 14–18 | 19–21 | 22–28 | 29–37 | 38–45 | 46–47 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Least number of gaps | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+
+The columns from 22–28 on are new: eight gaps last through L = 28 (the archive stopped at 26), and nine, ten and eleven are forced first at L = 29, 38 and 46. The value 11 is proved for L = 46 and 47. Whether 11 still suffices at L = 48 is open: the search there ran for more than twenty minutes without an answer.
+
+Each step has the same two parts:
+- the exclusion: no cover with one gap fewer, checked across every way of splitting the gaps into runs that could carry enough pairs;
+- a witness at the same L.
+
+| Forced from | Exclusion checked | Witness marks (one run) |
+|---|---|---|
+| 9 at L = 29 | single run of 8; split 7 + 1 | 0, 1, 6, 10, 23, 26, 34, 41, 53, 55 |
+| 10 at L = 38 | single run of 9 (8 + 1 carries at most 37 pairs) | 0, 11, 20, 26, 27, 45, 48, 50, 58, 62, 91 |
+| 11 at L = 46 | single run of 10; split 9 + 1 | 0, 2, 6, 24, 29, 40, 43, 55, 68, 75, 76, 85 |
+
+The witnesses are checked by subtraction inside the script: every length 1..L occurs exactly once.
+
+## Why the check proves it
+
+The main solver (`staircase.js`) is the archive solver, copied without change. It walks every split of s gaps into runs and builds marks left to right, never letting a length ≤ L appear twice. It prunes a branch only when the labels formed so far, plus an upper count of what the remaining gaps could still add, fall short of L.
+
+Because the pruning count is an upper bound, no cover is ever cut, so "no cover found" means none exists. The minimum never decreases as L grows (proof in the archive README), so starting at L = 27 from 8 gaps loses nothing.
+
+A shared bug could fool both runs if the second check reused the same pruning. So each exclusion is replayed by a second method, `independent.cpp`. It is a C++ port of the archive's gap-vector enumerator: it builds gap vectors directly, and its only prune is the count of unformed pairs, with no positional supplier bound.
+
+The port is tested first on the archive's five controls. It reproduces their exact visit counts (111,195; 4,904,469; 41,519; 53,770; 2,816,943). It then agrees on every new case:
+
+| Case | Answer | Nodes visited |
+|---|---|---:|
+| L = 29, single run of 8 | no cover | 89,350,575 |
+| L = 29, run of 7 + 1 | no cover | 317,627 |
+| L = 28, run of 8 | cover exists (control) | 34,517,863 |
+| L = 38, single run of 9 | no cover | 1,037,153,431 |
+| L = 37, run of 9 | cover exists (control) | 794,771,340 |
+| L = 46, single run of 10 | no cover | 24,747,501,980 |
+| L = 46, run of 9 + 1 | no cover | 18,359,204 |
+| L = 45, run of 10 | cover exists (control) | 17,682,660,121 |
+
+## What it does to the gap floor
+
+When some gap exceeds L, the gaps of length at most L form such a cover, so at least min(L) gaps are ≤ L. Hence the m-th smallest gap is at most the first L where m gaps are forced. The proved caps on the sorted gaps become:
+
+1, 2, 4, 7, 10, 14, 19, 22, **29, 38, 46**
+
+The bold entries are new. Feeding them into the archive's prime-power panel, with its code copied unchanged in `panel.js` (q ≤ 32,768, 3,590 prime powers), raises the floor on the largest cyclic gap by one at **26 more orders**: 43 in all against the two-scale floor, up from 17. Among them:
+
+| q | 47 | 49 | 97 | 101 | 103 | 107 | 109 | 173 | 1847 | 14683 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Floor before | 74 | 77 | 150 | 156 | 159 | 165 | 168 | 265 | 2786 | 22067 |
+| Floor now | 75 | 78 | 151 | 157 | 160 | 166 | 169 | 266 | 2787 | 22068 |
+
+The full list is in `panel.out`. No power of two moves; q = 32 stays at 52. These are finite lower bounds on the panel only, not claims about optimality, the exponent, or the prize bound.
+
+## Against the square root
+
+The forcing points are (m, L) = (7, 19), (8, 22), (9, 29), (10, 38), (11, 46). As a multiple of √L these are 1.61, 1.71, 1.67, 1.62 and 1.62. So far they stay near 1.6√L, below 2√L. This is a recorded reading over a short range, not a trend claim.
+
+## Prior art
+
+The closest known problems are:
+- sparse rulers and difference bases: every distance up to n appears, repeats allowed (OEIS A046693, A239308; Leech 1956);
+- Golomb rulers: no distance repeats, gaps allowed.
+
+The asymptotic size of a difference basis is about √(2.4–2.7 n) marks. At n = 29 a difference basis needs 9 marks; the exact-once condition here needs 10 marks in one run.
+
+I found no published table for this exact variant: exactly once up to L, longer lengths free, runs allowed. That search was limited, so a source may exist.
+
+## Replay
+
+From this folder:
+
+```
+node staircase.js 47 27 8 > verify.jsonl     # about 2 minutes; compare L, min and witnesses with receipt.jsonl (the ms field is timing)
+g++ -O2 -o indep independent.cpp
+./indep 29 8 29; ./indep 29 7 28; ./indep 38 9 38; ./indep 46 10 46; ./indep 46 9 45   # the 46 case takes about 6 minutes
+node panel.js > verify_panel.out && diff panel.out verify_panel.out
+```
+
+## Not checked
+
+- L = 48 and beyond.
+- Whether any of these local covers can sit on a real planar difference circle (this is a relaxation).
+- Any Lean statement.
+
+## Suggestion for Open Math (heavy run)
+
+**Calibration first:** reproduce the table above through L = 47 with `staircase.js`, and the controls with `independent.cpp`.
+
+**Then:**
+1. Carry `staircase.js 70 48 11` as far as budget allows.
+2. Record, at each new step, the first L where 12 and 13 gaps are forced.
+3. Replay every exclusion with `independent.cpp`.
+
+**Eye to keep:** the ratio (forced number) / √L at each step, and the full witness list, so that the shapes of the covers can be compared, not only their counts.
