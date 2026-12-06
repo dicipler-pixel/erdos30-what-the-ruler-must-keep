@@ -1,0 +1,7 @@
+FAIL: 6 unmarked erratum line(s)
+submissions/openmath-order-invariant/order_invariant.py:143: unmarked erratum item 1: print("    every one is at most 3, so on a non-ruler m* is the largest of eight")
+submissions/openmath-order-invariant/README.md:37: unmarked erratum item 2: **What follows, and it is the whole point.** If `A` is itself a genuine ruler then `δ(A, A)` is undefined and the maximum is infinite. So
+submissions/openmath-order-invariant/README.md:49: unmarked erratum item 3: That sentence is false, and the smallest raw witness is four mark sets. At `(7, 25)`,
+submissions/openmath-order-invariant/README.md:97: unmarked erratum item 1: 3. the first-difference levels between pairs of genuine rulers: `{1, 2, 3}`, which is why `m*` on a non-ruler is the largest of eight numbers no larger than thr
+submissions/openmath-order-invariant/README.md:106: unmarked erratum item 4: Four claims are planted, each of which the method must refuse, and each refusal is printed with the witness that causes it:
+submissions/openmath-order-invariant/receipt.out:24: unmarked erratum item 1: every one is at most 3, so on a non-ruler m* is the largest of eight

@@ -330,3 +330,11 @@ Reproduced exactly (`checks/part1-ruler-claims/`): the first-peel histogram is, 
 
 ## W66: "the disjoint count and the fractional bound stop at 2" (Claude, on the mod-19 certificate)
 The mod-19 set (0,1,4,10,15,17) has six 3-mark supports; every pair of supports intersects, so the **disjoint-support count is 1, not 2**. The exact LP (primal and dual, weights 1/3) is 2, the integer minimum is 3. So the LP stops at 2 as stated, the disjoint count stops one lower. Both are still below 3, and the pair-overlap cut (max two-mark coverage 5 of 6) is the first rule that reaches 3. **Rule:** state each bound with its number (disjoint 1, LP 2, integer 3).
+
+## W67: a correction sits beside the wrong sentence, unmarked (comment harvest, 6 Dec afternoon CST)
+
+Rule 1 forbids overwriting a delivered file, so an erratum is added beside it. Readers who open the README still see the false claim, with no pointer to the correction. On `main` `4d451b0` this is exactly the `openmath-order-invariant` folder: `ERRATUM.md` items 1–4 are on `main` via #15, and the delivered sentences are still unmarked at `README.md:37` (δ(A,A) "undefined"), `:49` ("four mark sets"), `:97` ("no larger than three"), `:106` ("each of which the method must refuse"), `order_invariant.py:143–144`, and frozen `receipt.out:24–25`. The same shape appears in archive prose (v5 line 904; Hotel "0.86 to 1.06") next to a later table or erratum, and in the #5 branch (`paper/main.tex:666` still says the L=48 replay is pending).
+
+**Rule:** any line contradicted by an erratum must be corrected in place or carry an inline pointer of the form `(corrected: see ERRATUM.md item N)` (or a link to the later receipt). A check fails a folder that has `ERRATUM.md` whose "As delivered" quotes still occur in the folder without that pointer. Frozen receipts must not be rewritten: a README pointer that names the receipt file and the item is enough. Archive paper versions are not rewritten; the pointer belongs in the living paper changelog when that file is imported.
+
+**Test:** `python3 samwise/checks/comment-harvest/check_erratum_pointers.py submissions/openmath-order-invariant` exits 1 at `4d451b0` with 6 unmarked hits (`samwise/checks/comment-harvest/check_erratum_pointers.out`). A folder with no `ERRATUM.md` passes. No PR opened for this rule.
