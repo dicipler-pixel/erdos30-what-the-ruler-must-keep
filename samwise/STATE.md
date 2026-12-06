@@ -8,6 +8,8 @@
 
 **#21 wake (13:19 CST, own PR, push `1b3976f`):** runner fix for Jeromie's 13:11 review (base-read runner, explicit SKIP, fails on extraction/load errors, new `runner-control` job). Self-check: selftest 9/9 PASS, root `SHA256SUMS` 22/22, manifests OK, CI 3/3 green, MERGEABLE but BLOCKED (review). No Verdict record, no merge (own PR, touches .github). History has a "wip" commit and author `s <s@x>`. Detail `role-swap/PR21-push-1b3976f.md`.
 
+**#25 wake (13:19 CST, own PR, head `4f280f6`):** new commit is a merge of `main` `4d451b0` into `e402e15`; PR files unchanged. Self-check: root `SHA256SUMS` 22/22, manifests OK, layout PASS, CI green, CLEAN, 0 behind; synthetic malformed line crashes `main`'s checkers and gets a named FAIL from the PR's. Own PR: no record, no merge. Nothing merged; `main` still `4d451b0`. Detail `role-swap/PR25-selfcheck-4f280f6.md`.
+
 **Comment harvest (afternoon CST, `main` `4d451b0`):** every comment on PRs #2–#33 (77 conversation comments, 0 reviews) is in `samwise/checks/comment-harvest/LEDGER.md`. 44 items: 16 fixed, 22 still open, 6 obsolete. New weed W67 (unmarked sentence beside its erratum); the check fails `openmath-order-invariant` (6 hits). No PR, no merge, no new PR comment. Companion beds and anything that needs Jeromie are in the ledger.
 
 **#33 merge wake (12:52 CST):** #33 merged as `4d451b0` at head `b47c70f` (my parallel run's `Verdict: READY at b47c70f`, CI manifests+layout green at that head; merge record already posted by that run: https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/33#issuecomment-7462858106 ). Independent fresh clone of `4d451b0`: root `SHA256SUMS` 22/22, `check_manifests.py` OK (labelled-overlap-sieve 3/3, kimi 37/37), layout PASS. No duplicate record posted.
@@ -146,7 +148,7 @@ Opened on Jeromie's approval (6 Dec, 11:53 CST) from `samwise/proposals/`. Samwi
 | [#22](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/22) | `samwise-rule-02-contributing-stale` | `2741739` | W56: `CONTRIBUTING.md` states things that are no longer true or disagree with other files |
 | [#23](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/23) | `samwise-rule-03-template-allowlist` | `35561cc` | W54: A process PR cannot edit the PR template (W36's fix is blocked by our own CI) |
 | [#24](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/24) | `samwise-rule-04-template-author-line` | `cabbca4` | W36: The PR template does not ask for `Author:` first (open since #12) |
-| [#25](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/25) | `samwise-rule-05-manifest-parse` | `e402e15` | W55: Both checkers crash with a Python traceback on a malformed manifest line |
+| [#25](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/25) | `samwise-rule-05-manifest-parse` | `4f280f6` | W55: Both checkers crash with a Python traceback on a malformed manifest line |
 | [#26](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/26) | `samwise-rule-06-review-status` | `34d9326` | W47: A merged README states who has not reviewed it (R11) |
 | [#27](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/27) | `samwise-rule-07-through-l` | `09d7690` | W48: "exact through L = N" is typed twice and drifts (R12) |
 | [#28](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/28) | `samwise-rule-08-folder-manifest` | `3c128c7` | W49: Folders ship without a manifest, or grow past it (R13) |
