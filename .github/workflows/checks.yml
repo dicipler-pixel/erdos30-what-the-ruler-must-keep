@@ -1,0 +1,26 @@
+# SCRIPT: checks.yml
+# Runs on every pull request into main.
+#   manifests: every SHA256SUMS in the tree must resolve and match (SHA256SUMS.relative wins where present).
+#   layout:    the folder rules of CONTRIBUTING.md, on every pull request. Process pull requests may edit
+#              CONTRIBUTING.md, README.md, TEAM_NOTE.md, tools/checks/ and .github/workflows/ (WARN).
+# Both scripts are Samwise's, in tools/checks/.
+name: checks
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 tools/checks/check_manifests.py HEAD
+  layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: layout check on every pull request
+        run: python3 tools/checks/check_branch_layout.py "origin/${{ github.base_ref }}" HEAD
