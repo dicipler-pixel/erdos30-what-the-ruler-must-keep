@@ -86,10 +86,17 @@ case("S9 off-vocabulary grade", s9, R(**{"layout": "PASS", "grade_line": "FAIL"}
 def s10():
     newfolder(readme=lambda t: t.replace("## Not checked", "## Not checked\n\nThis result is awaiting independent review.\n"))
 case("S10 'awaiting independent review'", s10, R(**{"no_review_status": "FAIL"}))
-# W8: OPEN_PROBLEMS says L = 49 but receipts reach 48
+# W8 / W72: OPEN_PROBLEMS live claim is one above the receipt frontier (do not hardcode L; main moved 48 -> 61)
+def _retarget_exact_through(t, new_n):
+    t2, n = re.subn(r"exact through L = \d+", f"exact through L = {new_n}", t, count=1)
+    if n != 1:
+        raise SystemExit(f"S11/S19: expected one live 'exact through L =' clause, found {n}")
+    return t2
 def s11():
-    w("OPEN_PROBLEMS.md", rd("OPEN_PROBLEMS.md").replace("exact through L = 48", "exact through L = 49"))
-case("S11 OPEN_PROBLEMS L=49 > receipts", s11, R(**{"through_l": "FAIL"}))
+    t = rd("OPEN_PROBLEMS.md")
+    m = re.search(r"exact through L = (\d+)", t)
+    w("OPEN_PROBLEMS.md", _retarget_exact_through(t, int(m.group(1)) + 1))
+case("S11 OPEN_PROBLEMS L is one above the receipt frontier", s11, R(**{"through_l": "FAIL"}))
 # W36: template edit in a process PR
 def s12():
     t = rd(".github/pull_request_template.md"); w(".github/pull_request_template.md", "Author: <name>\n\n" + t)
@@ -122,7 +129,7 @@ def s18():
     d = newfolder(readme=lambda t: t.replace("## Not checked", "## Not checked\n\nThe staircase of this folder is exact through L = 48.\n")); add_receipt(d, 22)
 case("S18 R12 bad: own receipt reaches 22, says 48", s18, R(**{"through_l": "FAIL"}))
 def s19():
-    w("OPEN_PROBLEMS.md", rd("OPEN_PROBLEMS.md").replace("exact through L = 48", "exact through L = 22"))
+    w("OPEN_PROBLEMS.md", _retarget_exact_through(rd("OPEN_PROBLEMS.md"), 22))
 case("S19 R12 bad: OPEN_PROBLEMS stale 22", s19, R(**{"through_l": "FAIL"}))
 def s20():
     newfolder(readme=lambda t: re.sub(r"\*\*Grade:\*\*[^\n]*", "**Proved:** the exclusion rule.\n\n**Computed exhaustively:** the census.\n\n**Measured:** the sample.", t))

@@ -1,4 +1,4 @@
-# main 4d451b0 + 12 patches = 608233d
+# main 8b9b845 + 12 patches = 2d6ef6b
 ## A: every folder on main (base = patched main minus the folder, head = patched main)
 A  submissions/claude-labelled-staircase-beyond-26                layout=PASS manifests=PASS rules=PASS
 A  submissions/dot-addressed-window-witness                       layout=PASS manifests=PASS rules=PASS
@@ -6,8 +6,11 @@ A  submissions/dot-frozen-hit-repair                              layout=PASS ma
 A  submissions/dot-half-a-dot-roof                                layout=PASS manifests=PASS rules=PASS
 A  submissions/dot-labelled-overlap-sieve                         layout=PASS manifests=PASS rules=PASS
 A  submissions/dot-ranked-gap-halving                             layout=PASS manifests=PASS rules=PASS
+A  submissions/dot-staircase-50                                   layout=PASS manifests=PASS rules=PASS
 A  submissions/kimi-ranked-halving-k129                           layout=PASS manifests=PASS rules=PASS
+A  submissions/openmath-kimi-review-corrections                   layout=PASS manifests=PASS rules=PASS
 A  submissions/openmath-order-invariant                           layout=PASS manifests=PASS rules=PASS
+A  submissions/openmath-split-class-span                          layout=PASS manifests=PASS rules=PASS
 A  ERRATUM.md of openmath-order-invariant                         layout=PASS manifests=PASS rules=PASS
 group A unexpected: 0
 D  live body of merged #14                                        R17=PASS
@@ -42,7 +45,8 @@ group D unexpected: 0
 == rule_through_l.py
   FAIL  PR3-claude@9eac104       FAIL R12 claim-matches-receipt: OPEN_PROBLEMS.md:6 says exact through L = 22 but the largest receipt reaches L = 47. Fix: write L = 47, or mark the sentence as history ('at the time', 'as of <date>').
   FAIL  PR3-claude@5e736f9       FAIL R12 claim-matches-receipt: OPEN_PROBLEMS.md:6 says exact through L = 22 but the largest receipt reaches L = 48. Fix: write L = 48, or mark the sentence as history ('at the time', 'as of <date>').
-  pass: PR2-dot@1c9e48a, PR3-claude@f709be5, PR3-claude@1b876cb, PR3-claude@6cbeb16, PR4-dot@f366e2a, PR6-deepseek@9253ac4, PR19-dot@08610e2, PR20-dot@e48be44, PR5-coord@dec2a72, PR14-kimi@89d72a3, PR15-deepseek@f8418b2, PR7-note@84c5761, PR14-kimi@merged, PR15-deepseek@merged, PR33-dot@merged
+  FAIL  PR5-coord@dec2a72        FAIL R12 claim-matches-receipt: OPEN_PROBLEMS.md:6 says exact through L = 49 but the largest receipt reaches L = 48. Fix: write L = 48, or mark the sentence as history ('at the time', 'as of <date>').
+  pass: PR2-dot@1c9e48a, PR3-claude@f709be5, PR3-claude@1b876cb, PR3-claude@6cbeb16, PR4-dot@f366e2a, PR6-deepseek@9253ac4, PR19-dot@08610e2, PR20-dot@e48be44, PR14-kimi@89d72a3, PR15-deepseek@f8418b2, PR7-note@84c5761, PR14-kimi@merged, PR15-deepseek@merged, PR33-dot@merged
 ## C: synthetic controls on main
 S0 clean copy of #19               layout=PASS control_section=PASS folder_manifest=PASS grade_line=PASS no_review_status=PASS script_header=PASS through_l=PASS
 S1 'No negative control was run.'  layout=PASS control_section=FAIL folder_manifest=PASS grade_line=PASS no_review_status=PASS script_header=PASS through_l=PASS
@@ -56,7 +60,7 @@ S8 .c file with no header          layout=PASS control_section=PASS folder_manif
 S8b .rs file with no header        layout=PASS control_section=PASS folder_manifest=FAIL grade_line=PASS no_review_status=PASS script_header=FAIL through_l=PASS
 S9 off-vocabulary grade            layout=PASS control_section=PASS folder_manifest=PASS grade_line=FAIL no_review_status=PASS script_header=PASS through_l=PASS
 S10 'awaiting independent review'  layout=PASS control_section=PASS folder_manifest=PASS grade_line=PASS no_review_status=FAIL script_header=PASS through_l=PASS
-S11 OPEN_PROBLEMS L=49 > receipts  layout=PASS control_section=PASS folder_manifest=PASS grade_line=PASS no_review_status=PASS script_header=PASS through_l=FAIL
+S11 OPEN_PROBLEMS L is one above the receipt frontier layout=PASS control_section=PASS folder_manifest=PASS grade_line=PASS no_review_status=PASS script_header=PASS through_l=FAIL
 S12 process PR edits PR template   layout=PASS control_section=PASS folder_manifest=PASS grade_line=PASS no_review_status=PASS script_header=PASS through_l=PASS
 S13 edit of ERRATUM.md already on main layout=FAIL R1 no-overwrite: M submissions/openmath-order-invariant control_section=PASS folder_manifest=PASS grade_line=PASS no_review_status=PASS script_header=PASS through_l=PASS
 S14 malformed SHA256SUMS           layout=FAIL R6/R8/R9 manifest-line: submissions/x-clean/SHA256SUMS: control_section=PASS folder_manifest=FAIL grade_line=PASS no_review_status=PASS script_header=PASS through_l=PASS

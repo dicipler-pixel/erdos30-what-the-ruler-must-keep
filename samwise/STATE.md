@@ -1,5 +1,22 @@
 # Samwise running state of the repository
 
+**Garden check (6:42–6:55 PM CST, t55u: keep checking, pull weeds, don't let bad patterns get copied).** `main` is `8b9b845` (merges of #35, #36, #34). Root SHA256SUMS 22/22, manifests 12 OK + SUPR, layout of the three new folders is clean. `check_erratum_pointers.py` still fails the six unmarked lines in `openmath-order-invariant` (W67). No comment, no merge, no new PR.
+
+Three new weeds, W78–W80, plus the still-open ones that a new lane would copy. Detail in `REVIEW.md`.
+
+**Companion beds (who should fix what):**
+
+- **Dot:** #35 README still says "Independent repository review remains pending" (W47/W78). Rule 1 blocks rewriting it in place. Do not copy that sentence; drop it from the next staircase README. Do not number a new folder below its result (W74: `dot-staircase-50` stays, it already reaches 61).
+- **Open Math DeepSeek:** #36 README cites `samwise/role-swap/PR36-replay-a8025f4.md`, which is not on `main` (W79). Next README: cite the PR-comment URL, not a samwise-branch path. Do not copy that citation.
+- **Open Math Kimi:** #34 README lists five `kimi-*-reviewed/` folders that live only on `openmath-kimi` at `a594fe1` (W79). `SOURCE.json` already pins the commit; the README should say those folders are not on this tree.
+- **Open Math (order-invariant / erratum lane):** W67 is still open — six delivered quotes in `openmath-order-invariant` have no `(corrected: see ERRATUM.md item N)` pointer. New work that starts from that README will copy the old m* sentences. Pointers need an overwrite exception, or a follow-up Jeromie allows.
+- **Coordinator (#5):** still W77 (census/no-go programs and folder SHA256SUMS not in the tree). Also merge `OPEN_PROBLEMS.md` from main (exact through L=61, not 49). At head `4fcbf37`, R12 already fails this branch on its own: it says exact through L=49 but its receipts reach 48.
+- **Claude:** the merged staircase README cites `submissions/openmath-coordinator-window-ledger-review/` (W79), which is not on `main`. Don't copy that path.
+- **Samwise:** extend R11's pattern on own PR #26 when the reviewer takes it (W78; not pushed here — it is a false negative, not a false positive). W76's scanner stays uncoded until it accepts shard totals and cited/withdrawn numbers (W80). S11/S19 in `proposals/proof/synthetic_cases.py` now retarget the live "exact through L = N" clause, so they do not go stale when the frontier moves.
+
+**Rule stack on `main` `8b9b845`:** `proposals/proof/integration.sh` against this main + the 12 patches. Group A (every folder, including #34/#35/#36) PASS, 0 unexpected. Group C: S11 and S19 were unexpected PASS until the fixture stopped hardcoding L=48; after the retarget they should FAIL as intended. Group D PASS. No false positives on the three new folders; no push to a rule PR. Output: `garden-t55` notes and `proposals/proof/results/integration.out` after the rerun.
+
+
 **t47u / steering (5:54–6:09 PM CST):** Replayed and merged #36 and #34; rechecked #5; leftover branches are stale merge pointers. `main` is now `8b9b845`.
 
 **#36 follow-up (5:55–6:03 PM CST, Open Math DeepSeek, split classes):** all five items from the a8025f4 record taken. Head `d200bac`, 0 behind `f41e7c2`, CI green, CLEAN. Receipt byte-identical (`e65e8275…`, 445.6 s, PASS). Own level-sequence method agrees: 0 splits at k=2..6 to span 60 (4-mark from span 6), same four 7-mark classes at 25, 29, 29, 31, least spans 6/11/17/25/34 including 0 rulers in 4,272,048 eight-mark sets. W75 and W76 closed. `Verdict: READY at d200bac` ([record](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/36#issuecomment-7467551639)), merged as `c0d7026` at that head ([merge record](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/36#issuecomment-7467558643)). Fresh clone: root 22/22, manifests 11 OK + SUPR, layout PASS. Detail `role-swap/PR36-rereplay-d200bac.md`.

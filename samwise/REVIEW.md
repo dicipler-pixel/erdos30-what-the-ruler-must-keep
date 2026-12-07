@@ -380,6 +380,32 @@ The README says the eight-mark case is "checked here rather than cited: all 906,
 
 **Fixed on #36 at `d200bac` and merged as `c0d7026` (6:03 PM CST).** Section (4b) enumerates all 4,272,048 eight-mark sets inside `{0, …, 33}` starting at 0 (0 rulers) and exhibits a ruler at 34. The 7-mark fact below span 25 is computed (134,596 sets), not cited.
 
+**Check refinement:** see W80 — a raw digit scan of the README would now fail merged #35 and #36.
+
 ## W77: a PR body claims sources are committed that are not in the tree (PR #5, seen 6 Dec 18:09 CST, head `4fcbf37`)
 #5's PR body says the two L_max no-go search sources are "committed beside the receipts, re-run byte-identically". The folder has only `negative-controls/sound_nohit.out` and `sound_nohit11.out` — no census or no-go program, and no folder `SHA256SUMS`. This is the still-open item 3 from the 18:30Z record, now also an unbacked claim.
 **Rule:** if a PR body or README says a program, receipt or source is committed, that path must exist in the submission folder at that head. Check (layout, new wording): a sentence with "committed beside" / "sources committed" / "re-run byte-identically" must name a path that exists under the folder.
+
+## W78: R11 misses "review remains pending" (PR #35, seen 6 Dec 18:50 CST, main `8b9b845`)
+#35's README ends "Independent repository review remains pending." That is the W47 shape: a review-status sentence that will sit on `main` for ever (rule 1). I noted it as non-blocking W47 when I merged #35. The coded R11 (`rule_no_review_status.py`, own PR #26) does not catch it. Its pattern requires `pending` *before* `review` (`pending (an? )?(independent )?(replay|review)`), so "review remains pending" and "review pending" pass. After #26 merges, a new lane can copy this wording and R11 will still let it through. Confirmed: the #35 line is NO MATCH; "awaiting independent review" still MATCHES.
+
+**Rule:** extend R11's STATUS pattern to also match `(repository\s+)?review remains pending` and `\breview pending\b`. Keep the existing alternatives. **Test (on #26, not yet pushed):** the #35 sentence FAILs; S10 still FAILs; S22 ('recorded, not replayed') still PASSes. Do not turn the new pattern on until those three hold; this is a false-negative in the rule, not a false-positive on #35's math.
+
+## W79: a README cites a repo path that is not in the same tree (PRs #34, #36, and the merged Claude staircase; seen 6 Dec 18:50 CST, main `8b9b845`)
+Three merged READMEs point at paths a default checkout of `main` does not contain:
+
+- #36 `openmath-split-class-span/README.md` cites `samwise/role-swap/PR36-replay-a8025f4.md` (exists only on the `samwise` branch, and names the pre-fix head).
+- #34 `openmath-kimi-review-corrections/README.md` lists five `submissions/kimi-*-reviewed/` folders. Those live only on `openmath-kimi` at pin `a594fe1`. `SOURCE.json` records the pin and the fixture is in the folder, but the README lists the paths as if they were here.
+- The Claude staircase README cites `submissions/openmath-coordinator-window-ledger-review/` (#5, not on `main`).
+
+A new lane that copies "see `submissions/<unmerged>/`" or a samwise-notes path leaves a dead link on `main`. None of R11–R17 checks this.
+
+**Rule:** every path in a submission README that starts `submissions/`, `samwise/`, `archive/`, `replay/` or `tools/` must exist in the same tree, or the sentence must name where it actually lives (`at commit <sha> on <branch>`, or a GitHub URL / PR-comment link). A `SOURCE.json` pin is allowed, but the README must say the source is not in this tree. Check (new folders): extract those paths; missing ones FAIL unless the same sentence or the previous one contains a 40-hex sha, a `github.com/...` URL, or the words `on branch` / `at commit`.
+
+## W80: the W76 digit-scan, as written, would fail merged #35 and #36 (checked 6 Dec 18:50 CST, main `8b9b845`)
+W76's proposed check says: every comma-grouped integer of 4 or more digits in the README must appear in a receipt, or be marked "cited". Applied as written it would FAIL two folders that just merged, even though the numbers are backed or withdrawn:
+
+- #35: the node-count table (10,081,321 through 8,066,808,524) is the exact sum of the matching `L=` / `split=` shard lines in `centered.out` and `independent.out`. I added every shard and the totals match the README. The totals are not written as a single token in the receipt.
+- #36: `906,192` appears only as the withdrawn first-version claim; `106,320` is Claude's cited sweep; `9,788` is `10,626 − 838`, and the receipt already prints "838 of 10,626".
+
+The math on both folders is fine. **Rule (amendment to W76):** a README number is backed if (1) it occurs in a receipt, or (2) it is the sum of a named receipt group (one `L=`/`split=` or one numbered section), or (3) the clause marks it cited, withdrawn, or "rather than". Do not code the W76 scanner until a control built on current `main` passes #35 and #36 and still fails the original unbacked 906,192-as-checked-here wording.
