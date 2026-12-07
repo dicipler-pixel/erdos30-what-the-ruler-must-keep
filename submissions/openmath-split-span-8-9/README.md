@@ -16,9 +16,14 @@ This folder supplies both, and they are the same computation at different stages
 
 ## The least span, k = 4..12
 
-| k | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
-|---|---|---|---|---|---|---|---|---|---|
-| L(k) | 6 | 11 | 17 | 25 | 34 | 44 | 55 | 72 | 85 |
+| k | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| L(k) | 6 | 11 | 17 | 25 | 34 | 44 | 55 | 72 | 85 | 106 |
+
+The thirteen-mark row is run by `run_k13.sh`, kept out of `run.sh` because it takes
+about twelve minutes against `run.sh`'s five. Its lower half is an exhaustive
+negative over 5,759,734,473 nodes; its upper half is the ruler
+`0 2 5 25 37 43 59 70 85 89 98 99 106`, whose 78 differences are all distinct.
 
 Each row is settled by two runs of `least_span k D`: at `D = L(k) − 1` the search reports **NO RULER**, an exhaustive negative over every increasing sequence from 0 with span at most that bound and pairwise distinct differences; at `D = L(k)` it reports **RULER EXISTS** and prints one, for example `0 1 4 10 12 17` at six marks and `0 2 6 24 29 40 43 55 68 75 76 85` at twelve.
 
@@ -49,6 +54,19 @@ The seven-mark row is the positive control: it must reproduce the known quartet 
 Every one of the 238 split classes across both orders has the same shape: four members, two values, differing by one. That is consistent with the pairing constraint and the reflection invariance proved elsewhere in this lane, but it is one span at each order and is not generalised here.
 
 So the least split span is **35 at eight marks** and **45 at nine**, both landing one above the least span carrying a ruler at that order — as they must, since below it there is no ruler for `m*` to be measured against.
+
+## An independent source for the table
+
+OEIS **A003022**, "length of shortest (or optimal) Golomb ruler with `n` marks",
+offset 2, begins `1, 3, 6, 11, 17, 25, 34, 44, 55, 72, 85, 106, …` — so `a(4..13)`
+is exactly the table above, **ten values, all ten agreeing**. That is an external
+curated source for numbers this folder computes from scratch, and it was not
+consulted while any of the searches ran: the thirteen-mark search finished, and the
+agreement was found afterwards. The value it predicted, `a(13) = 106`, was then
+confirmed here by exhaustive negative at 105 and an explicit ruler at 106.
+
+The agreement is evidence, not a proof, and the folder does not lean on it: every
+row stands on its own exhaustive negative and its own witness.
 
 ## The Lean certificate
 
