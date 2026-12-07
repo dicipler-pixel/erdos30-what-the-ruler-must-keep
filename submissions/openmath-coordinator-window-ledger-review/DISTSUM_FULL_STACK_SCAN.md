@@ -243,3 +243,40 @@ Two exact lemmas and two theorems from the ascending swarm's cap lane:
   $227529/109744$ must sit at a span ≤ 199. Residual shapes at 195..199 are
   explicitly open. Table erratum noted: s = 223 has $L = 61$ (not 60), strengthening
   its emptiness.
+
+## UPDATE 10 (7 Dec): the k=13 open-range picture after the double census swarm (both swarms solved)
+
+Two swarms (smxczwa7u descending, moonshotai/kimi-k3.1-pro; smxczwaad ascending,
+deepseek/deepseek-v4.1-flash) extended the k=13 binding census above span 136.
+**Headline: no k=13 binding set is below the recorded margin 227529/109744 = 2.07327…
+in any span covered; the k=13 minimum on record is now
+ρ = 1072641/397535 = 2.698230 at span 137** (marks
+0,2,26,60,81,92,95,99,100,112,122,128,137; coordinator-verified to the fraction),
+1.301× the margin. The former minimum 960731/263640 = 3.6441 (span 121) is superseded
+as the record minimum but stands as the span-121 value.
+
+Final coverage of the k=13 binding census:
+
+| Spans | Status | Sets | Min ρ | Source |
+|---|---|---|---|---|
+| 106..136 | complete | 54 | 960731/263640 = 3.6441 @ 121 | smxcl9k9u m3 (UPDATE 8) |
+| 137..155 | complete | 16 | 1072641/397535 = 2.6982 @ 137 | smxczwaad m2 (KB1) |
+| 156 | partial (1 set found, 17/145 first-gap classes) | 1 | 119065248/21076069 | KB1 — open, not empty |
+| 157..190 | not run | — | — | open |
+| 191..199 | complete (custom one-component enumerator + component arguments; validation receipts 1320+890+100 comparisons; direct-bindsearch spot-check of span 199 in flight at assembly, to be appended) | 0 | — | smxczwa7u m1 (KA1) |
+| 200..223 | empty by two independent theorems (KB-cap two-window; KB3 structural reduction) + KB3's direct enumeration of 205..223 (5.6e9 nodes, 0 sets) + KA1's 191..223 run | 0 | — | smxczwaad m3/m4, smxczwa7u m1 |
+
+Structural facts established en route: the two-window bound (far pairs
+≥ (a−2)(b−2)+22 for S > 3L) and the structural reduction (all 12 gaps ≤ U for
+U ≥ 57) close the top of the range by proof; the (12,1)/(1,12)/(11,1,1) families are
+dead across 181..223 by the committed L_max(12) = 47; the k=13 population thins fast
+above 143 (counts 6,0,2,2,0,2,2,0,0,0,0,0,0 over 137..149) and does NOT follow the
+k=12 top-heavy pattern — the k=12 analogy put the mass near the cap, and the theorem
+plus enumeration found none there. The L=49 staircase block extends to binding k=13
+sets at top marks 133, 135, 139, 156, 157, 162 (two distinct families: the staircase
+block and the 0,9,10,17,30,42,45,56,61,79,83,85 block).
+
+**Open after this campaign:** spans 156 (partial) and 157..190 (not run) — 35 spans;
+the k=13 census is pushed from 106..136 to 106..155 + 191..223, with 200..223 closed
+by theorem. Whether any k=13 set beats the margin remains open, concentrated (by the
+thinning pattern and the theorems) in 156..190.
