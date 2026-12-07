@@ -38,6 +38,8 @@ The full list, with context, is in the paper (Section 13 of v5, `archive/private
    holes. Either constructed refutes the one-window conjecture; either proven
    impossible is its sharpest survival. (`submissions/openmath-coordinator-window-ledger-review/`)
 
+   Erratum: the committed k=12 census receipt covers spans 1–156; spans 157–162 were in flight (`submissions/openmath-coordinator-window-ledger-review/paper/ERRATUM.md`).
+
 9. **The smoothing barrier as a lower bound.** The certified record on the $N^{1/4}$
    constant is now the barrier itself: $C_{5a} \le 2\sqrt2/3$ (closed form, Lean-proved
    end-to-end, [Uma26], 5 Dec 2026) — the finite-certificate race, inside the recorded
