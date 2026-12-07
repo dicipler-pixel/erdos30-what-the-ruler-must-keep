@@ -1,0 +1,11 @@
+{
+  "result_scope": "Odd-root halving-prefix integer inventories with the first eleven labelled rank caps and generic triangular rows thereafter; finite orders q=4,8,16,32,64 only.",
+  "label_cap_source_commit": "a594fe1e2e20cefdc32d66147af738b817aeb2c5",
+  "label_cap_source_path": "submissions/kimi-labelled-staircase-reviewed/README.md (Laws 1-4 and R1)",
+  "label_cap_source_growth": "main path submissions/claude-labelled-staircase-beyond-26/ also carries the checked staircase through L=48.",
+  "halving_source_commit": "7dbae0e9d2900a812568527f0d11e31cf0f2e4de",
+  "halving_source_path": "archive/private-dev-2026-12-06/addenda/atlas-singer-gap-halving-dot/README.md (gap-halving lemma; stated doubling symmetry required)",
+  "origin": "Independent structural-join review, smxbupm6f direction d3 (member m8); packaged here with three exact state models and a self-contained replay.",
+  "independent_radix_guard": "Guard added at packaging; replay requires both C++ modes to reject the (k,M)=(129,210) test with radix overflow, exit 2. Numerical DP transitions are otherwise unchanged.",
+  "not_duplicated": "Current main submissions/dot-ranked-gap-halving handles larger caps 211 and 418 at orders 128 and 256; this package supplies only its small exact table."
+}
