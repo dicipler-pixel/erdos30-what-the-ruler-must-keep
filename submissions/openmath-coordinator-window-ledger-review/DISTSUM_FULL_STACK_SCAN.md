@@ -218,3 +218,28 @@ k = 13 population coincide — and all 60 k = 12 binding sets are insertion-satu
 Scope: spans ≥ 137 not run; ≤ 105 rests on the cited optimal-ruler length
 G(13) = 106, not re-verified. The k = 13 census is pushed, not settled; its span
 range is bounded by 78..223 (DISTSUM UPDATE 4).
+
+## UPDATE 9 (7 Dec): the k=13 census range shrinks by theorem — no binding set at any span >= 200 (smxczwaad m3, coordinator-verified)
+
+Two exact lemmas and two theorems from the ascending swarm's cap lane:
+- **L1 (forced exactness):** for a binding set, the differences $\le L$ are exactly
+  $[1,L]$ (distinct and covering), so the number of far pairs is exactly
+  $\binom{13}{2}-L = 78-L$. Verified on all 54 committed k = 13 sets.
+- **L2 (two-window bound):** for span $S > 3L$, with $a$ = marks $\le L$ and $b$ = marks
+  $\ge S-L$, the far pairs number at least $(a-2)(b-2)+22$ (the $a\cdot b$ cross pairs
+  and both far pairs of each middle mark, minus overlaps; validated on 36000 random and
+  clustered configurations and on all 54 known sets, 0 violations).
+- **Theorem 1 (s ≥ 205 empty):** $L \ge 57$ gives $78-L \le 21 < 22$ — contradiction
+  with $a, b \ge 2$; and $a = 1$ is excluded because every short value would then be a
+  difference of the 12 non-zero marks, giving $L \le L_{\max}(12) = 47$ (committed,
+  two methods) $< 48$.
+- **Theorem 2 (s = 200..204 empty):** at $L = 56$ the case table forces $a = 2$ or
+  $b = 2$ (zero slack: $22 = 22$); WLOG $a = 2$ forces the middle-plus-right to be an
+  all-short 10-mark set, i.e. a 55-span Golomb ruler; the exhaustive enumeration over
+  the two optimal 10-mark rulers (580 candidates) yields 0 admissible
+  (coordinator re-ran the lane's L56/L55/L55b tools: 0 admissible confirmed).
+- **Consequence:** the open k = 13 census range is **137..199 (63 spans)**, not 137..223;
+  spans 200..223 are empty by proof. Any k = 13 set below the margin
+  $227529/109744$ must sit at a span ≤ 199. Residual shapes at 195..199 are
+  explicitly open. Table erratum noted: s = 223 has $L = 61$ (not 60), strengthening
+  its emptiness.
