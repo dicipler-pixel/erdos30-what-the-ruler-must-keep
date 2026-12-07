@@ -94,3 +94,27 @@ the component budget (8/9 targets killed), the refined distance-sum filter (8,15
 the c=5 live region (85 candidate designs, ρ down to 0.2313, bit-exact verified), the
 jammed-end envelope corrected to first-kill-capable at k=26, and the method-closure
 theorem (no distance-sum refinement can reach non-cluster shapes).
+
+## UPDATE 4 (6 Dec, night): audit-swarm refinements to the formula layer (smxcl9k9u m4, coordinator-verified)
+
+- **Prize window is an exact integer condition, not an approximation.** With w = 2u−1 odd,
+  (8u²−8u+2)² = 4w⁴ and (8u²+8u+2)² = 4(w+2)⁴, so the window is 4w⁴ ≤ 81N³ < 4(w+2)⁴,
+  i.e. exactly u−½ ≤ (3/√8)N^{3/4} < u+½. Ties are impossible (they would force
+  3·v₂(N) = 2), so every rounding convention agrees with the inequality at every N —
+  verified to N ≤ 10¹⁰ by exact window tiling (33,541,020 windows, 0 failures), with
+  float-safety margins ≥ 1.79e-10 relative at N ≤ 10¹⁰.
+- **Cap formula and tightness.** cap(k) = max{s : u(s+1) ≤ L_max(k)+1} reproduces the
+  recorded caps 57/83/119/153/162 exactly, and each is tight (u(cap)−1 = L_max(k)).
+  Consequence: the census closure 54/64/68/76/60 is complete over ALL spans. For k = 13
+  (L_max(13) ≥ 49 by the L=49 witness, ≤ C(13,2) = 78 unconditionally) the binding census
+  is a finite search over spans 78..315, and ≤ 78..171 once L_max(13) = 49 is proved.
+- **Sliding-count corrections.** The recorded closed form (3+2√2)m^{5/3} − 2m + 2 carries
+  a weakening (σ ≤ (1+1/√2)m^{5/6}); the exact optimal constant of the underlying
+  optimization is 18·2^{−5/3} = 5.669645 (lane-computed; derivation in the lane's report,
+  independent re-derivation pending — flagged, not yet adopted into the paper). The 0.78
+  crossover of the recorded closed form is q₀ = 3326, not 3335 (coordinator-verified at
+  40 digits; the paper sentence is corrected). All three sliding-count identities were
+  re-verified exactly on the m=13/L=49, m=12/L=47 and m=10/L=29 rulers; the bound
+  dominates the certified L_max(4..12) by 6.60–8.79×.
+- **Independent ρ recheck.** The audit lane's own ρ implementation reproduces all five
+  recorded census minima exactly on all 322 committed lines, each at its recorded span.

@@ -743,7 +743,9 @@ meet the graceful-graph ceiling A005488 at both sizes --- while $q=8,9$ miss it
 ($0.750$, $0.7778$); the ratio is not monotone in $q$.  \emph{Asymptotically} the fixed
 fraction is infeasible: the sliding-count bound $L\le(3+2\sqrt2)\,m^{5/3}-2m+2$ (the
 external wiki claim, now checked end-to-end; every step re-derived) gives
-$L_{\max}(q)/\binom q2=O(q^{-1/3})\to0$, infeasible for $q\gtrsim3335$, with Leech's
+$L_{\max}(q)/\binom q2=O(q^{-1/3})\to0$, infeasible for $q\ge3326$ (the first $q$
+where the recorded closed form falls under the $0.78\binom q2$ line; audit-rechecked),
+with Leech's
 difference-basis ceiling (ratio $\le0.8216$) dominating only in the finite range.  For
 $q\ge13$ the exact values are open ($L_{\max}(12)=47$ is certified and merged on main;
 the rest is compute-bound), with certified lower bounds
