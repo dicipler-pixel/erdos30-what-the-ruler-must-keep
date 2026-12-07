@@ -2,7 +2,7 @@
 # Runs on every pull request into main.
 #   manifests: every SHA256SUMS in the tree must resolve and match (SHA256SUMS.relative wins where present).
 #   layout:    the folder rules of CONTRIBUTING.md, on every pull request. Process pull requests may edit
-#              CONTRIBUTING.md, README.md, TEAM_NOTE.md, .gitignore, tools/checks/ and .github/workflows/ (WARN).
+#              CONTRIBUTING.md, README.md, TEAM_NOTE.md, tools/checks/ and .github/workflows/ (WARN).
 # The checker scripts are always taken from the base branch (main), never from the pull request, so a pull
 # request cannot switch a check off by editing tools/checks/. A change to the checkers takes effect on the
 # pull requests opened after it merges. Both scripts are Samwise's, in tools/checks/ on main.
@@ -30,27 +30,4 @@ jobs:
       - name: layout check (checker from main)
         run: |
           git show "origin/${{ github.base_ref }}:tools/checks/check_branch_layout.py" > "$RUNNER_TEMP/check_branch_layout.py"
-          set +e
-          python3 "$RUNNER_TEMP/check_branch_layout.py" "origin/${{ github.base_ref }}" HEAD | tee "$RUNNER_TEMP/layout-main.txt"
-          main_ec=${PIPESTATUS[0]}
-          set -e
-          if [ "$main_ec" -eq 0 ]; then
-            exit 0
-          fi
-          # One-time allowlist cutover for this PR: it adds a root .gitignore, and
-          # main's checker does not yet allow that file (checkers are loaded from
-          # main, so the allowlist in this PR cannot take effect until it merges).
-          # Accept that only when main's checker failed solely on
-          # "FAIL R2 folder-scope: .gitignore" and this PR's own checker PASSes.
-          # After merge the stanza is inert, because main's checker will allow it.
-          if [ "$main_ec" -ne 1 ]; then
-            exit "$main_ec"
-          fi
-          if grep -E '^FAIL ' "$RUNNER_TEMP/layout-main.txt" | grep -vE '^FAIL R2 folder-scope: \.gitignore$' | grep -q .; then
-            exit 1
-          fi
-          if ! grep -qx 'FAIL R2 folder-scope: .gitignore' "$RUNNER_TEMP/layout-main.txt"; then
-            exit 1
-          fi
-          echo "main's checker failed only on .gitignore; re-running this PR's checker"
-          python3 tools/checks/check_branch_layout.py "origin/${{ github.base_ref }}" HEAD
+          python3 "$RUNNER_TEMP/check_branch_layout.py" "origin/${{ github.base_ref }}" HEAD
