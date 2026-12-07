@@ -108,6 +108,11 @@ theorem (no distance-sum refinement can reach non-cluster shapes).
   Consequence: the census closure 54/64/68/76/60 is complete over ALL spans. For k = 13
   (L_max(13) ≥ 49 by the L=49 witness, ≤ C(13,2) = 78 unconditionally) the binding census
   is a finite search over spans 78..315, and ≤ 78..171 once L_max(13) = 49 is proved.
+  **Sharpened after the merge from main (post-audit):** the relaxed staircase's L = 61
+  exclusion (`submissions/dot-staircase-50`, 13 gaps first forced at L = 61) gives
+  L_max(13) ≤ 60 outright — a 13-mark ruler covering [1,61] would be a 12-gap relaxed
+  cover — so the k = 13 census is finite over spans 78..223 with no new cover theorem
+  needed.
 - **Sliding-count corrections.** The recorded closed form (3+2√2)m^{5/3} − 2m + 2 carries
   a weakening (σ ≤ (1+1/√2)m^{5/6}); the exact optimal constant of the underlying
   optimization is 18·2^{−5/3} = 5.669645 (lane-computed; derivation in the lane's report,

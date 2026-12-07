@@ -1,8 +1,17 @@
+// SCRIPT: SOUND_NOHIT11
+// SCRIPT: SOUND_NOHIT11
 /* Sound no-hit search: does a 10-mark Golomb ruler cover [1,38]?
    Sound caps: single near-cluster (proven: 2 components give <= C(9,2)=36 < 38 close
    pairs; a singleton gives <= L_max(9)=28) => every gap <= 38; gaps distinct (Sidon)
    => span <= 30+31+...+38 = 306.  Prunes: Sidon bitset, uncovered <= remaining pairs,
    wasted budget (#differences > 38 <= 7). */
+/* NOTE (recorded, not fixed): this header comment is STALE — it was copied from
+   sound_nohit.c and describes the 10-mark search.  This program's actual constants
+   are the 11-mark search: #define Q 11, T 46, MAXS 415 (verified by the receipt
+   re-run lane and by the audit swarm).  This file differs from the as-run source
+   by comment lines only (the SCRIPT header and this note); the as-run source's
+   SHA-256 is recorded in as-run-source-hashes.txt, and the run receipts (the DONE
+   lines) were produced by those as-run bytes. */
 #include <stdio.h>
 #include <stdint.h>
 #include <string.h>
