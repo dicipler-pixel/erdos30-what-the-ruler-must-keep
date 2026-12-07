@@ -37,7 +37,18 @@ orders; the finite certificate results are not asymptotic bounds.
   see `lean/BUILD.md`).
 - L_max no-go certificates: see `negative-controls/` (10-mark [1,38]: 57,509,816
   nodes, 0 solutions; 11-mark [1,46]: 1,084,231,440 nodes, 0 solutions — both with
-  the sound caps derived in the paper's addendum).
+  the sound caps derived in the paper's addendum; sources committed beside the
+  receipts, re-run byte-identically; the 11-mark source's header comment is stale
+  — it says 10-mark/[1,38] while the code searches Q=11, T=46, cap 415 — and is
+  committed as run).
+- Binding-census receipts: `negative-controls/` carries the per-span enumerator
+  `bindsearch.c` and the per-span outputs `census_output_k8.txt` .. 
+  `census_output_k12.txt` (54/64/68/76/60 binding sets for k = 8..12; exact-ρ
+  minima 168705/69632, 227529/109744, 1179/484, 1374939/581728, 4743/2048 at
+  spans 35/45/55/78/92; k = 12 spans 4..65 empty by the 66-distinct-differences
+  counting bound, 66..84 enumerated empty; spans 157..162 cap-confirmation runs
+  were in flight at assembly — the recorded maximum binding span is 153 — and
+  are appended on completion), with the folder's `SHA256SUMS`.
 
 ## Negative controls
 - Both no-hit searches above (would have found a ruler covering past the certified
