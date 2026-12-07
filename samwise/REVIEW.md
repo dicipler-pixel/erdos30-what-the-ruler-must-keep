@@ -359,17 +359,27 @@ It rejected merged #33 (bold `**Proved:**` paragraphs, no Grade line) and banned
 ## W72: a rule shipped with controls from old heads only
 W68, W70 and W71 passed my history table because it held no head of #14, #15 or #33. **Rule: a rule ships with a fresh good control and a bad control built on current `main`, and the whole stack is run as a stack (`proposals/proof/integration.sh`: every folder on main through the real runner, real historical heads, 23 synthetic good/bad controls, live PR bodies).** Re-run it whenever `main` moves and before any rule is turned on. Also: never `git add -A` in a worktree where tests ran (a `.pyc` was committed once on #31's branch, removed before pushing; use `PYTHONDONTWRITEBYTECODE=1`).
 
-## W73: a correction that weakens a bound rounds through a looser closed form (PR #34, seen 6 Dec 13:55 CST, head `db8594c`)
+## W73: a correction that weakens a bound rounds through a looser closed form (PR #34, seen 6 Dec 13:55 CST, head `db8594c`) — fixed 6 Dec, merged in #34 as `8b9b845`
 #34's A1 rightly says `|W| <= s^2(s+1)/2` does not give `(2|W|)^(1/3)` exactly. It then switched to `|W|^(1/3)` and printed integer floors 4,5,6. Solving the displayed inequality itself gives 5,6,7, so two values that are proved were marked unproved.
 **Rule:** when a review weakens a bound, its integer table must come from solving the displayed inequality directly (a minimal-s loop committed in the replay with its receipt), not from a rounded closed-form relaxation. The README must name the sharpest closed form the inequality supports, here `(2|W|)^(1/3) - 1/3`.
+
+**Fixed on #34 at `bb33ee3` and merged at `5e28563` as `8b9b845` (6:06 PM CST).** The integer row is 5, 6, 7; the receipt checks `s^2(s+1) >= 2|W|` and the cubic identity for every `1 <= s < 1000`.
 
 ## W74: a folder name carries a number its own result has passed (PR #35, seen 6 Dec 14:12 CST, head `4df7998`)
 `submissions/dot-staircase-50/` holds the staircase exact through L = 61; the "50" was the first target. The folder name is permanent once merged (rule 1), so later citations (`OPEN_PROBLEMS.md` item 2 already does) read "staircase-50" for a 61 result. **Rule:** if a submission folder name ends in a number, that number must appear in the README H1 or the folder name must carry no number. Check (layout, new folders only): `re.search(r"-(\d+)$", folder)` → the digits occur in the first `# ` line of its README, else WARN. Not retroactive: `dot-staircase-50` stays as merged.
 
-## W75: a sweep's lower bound sits one above the scope it claims (PR #36, seen 6 Dec 14:35 CST, head `a8025f4`)
+## W75: a sweep's lower bound sits one above the scope it claims (PR #36, seen 6 Dec 14:35 CST, head `a8025f4`) — fixed 6 Dec, merged in #36 as `c0d7026`
 `split_classes.py` sweeps `(4, 7, 60)` while its README says four marks are swept "from the optimal diameter", which the same README gives as 6. D = 6 has no receipt. (Its result holds: Samwise's own sweep finds no split there.)
 **Rule:** a sweep's ranges are derived, not typed. The script computes each lower bound (the first span carrying a genuine ruler, found by its own enumeration) and prints it. The README scope table must quote the printed range. Check: for each `k=K, D=LO..HI` line in a receipt, the README's scope row for K starts at LO, and LO is the first span the receipt reports a ruler at.
 
-## W76: "checked here" for a computation that is not in the replay (PR #36, seen 6 Dec 14:35 CST, head `a8025f4`)
+**Fixed on #36 at `d200bac` and merged as `c0d7026` (6:03 PM CST).** The four-mark sweep is `(4, 6, 60)`; the receipt has 34,210 sets.
+
+## W76: "checked here" for a computation that is not in the replay (PR #36, seen 6 Dec 14:35 CST, head `a8025f4`) — fixed 6 Dec, merged in #36 as `c0d7026`
 The README says the eight-mark case is "checked here rather than cited: all 906,192 eight-mark sets at diameter 33". Neither the script nor `receipt.out` contains it, and the supporting step ("a ruler of smaller diameter would also be one at 33") is false as stated.
 **Rule:** every number a README calls "checked", "enumerated" or "computed here" appears in a receipt in the same folder. Check: extract each comma-grouped integer of 4 or more digits from the README; each must occur in some file under the folder's receipt(s). Otherwise FAIL naming the number, or the README marks it "cited".
+
+**Fixed on #36 at `d200bac` and merged as `c0d7026` (6:03 PM CST).** Section (4b) enumerates all 4,272,048 eight-mark sets inside `{0, …, 33}` starting at 0 (0 rulers) and exhibits a ruler at 34. The 7-mark fact below span 25 is computed (134,596 sets), not cited.
+
+## W77: a PR body claims sources are committed that are not in the tree (PR #5, seen 6 Dec 18:09 CST, head `4fcbf37`)
+#5's PR body says the two L_max no-go search sources are "committed beside the receipts, re-run byte-identically". The folder has only `negative-controls/sound_nohit.out` and `sound_nohit11.out` — no census or no-go program, and no folder `SHA256SUMS`. This is the still-open item 3 from the 18:30Z record, now also an unbacked claim.
+**Rule:** if a PR body or README says a program, receipt or source is committed, that path must exist in the submission folder at that head. Check (layout, new wording): a sentence with "committed beside" / "sources committed" / "re-run byte-identically" must name a path that exists under the folder.
