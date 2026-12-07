@@ -1,0 +1,10 @@
+{
+  "source_commit": "faac28781e336fa7d96422d6ac4b9fd47fcf082b",
+  "source_folders": [
+    "submissions/openmath-order-invariant/",
+    "submissions/openmath-split-class-span/"
+  ],
+  "origin": "Adversarial audit swarms smxcku3d1 and smxcktww8. Nine defects found by members m6, m5, m3, m7, m4 and m2 across both merged folders, each re-verified here by the lane owner before being recorded. No delivered file is overwritten; every correction is a statement of what the merged text says, what it should say, and the witness that decides it.",
+  "defects": 9,
+  "reproduced_by": "check_defects.py, which asserts each defect is still present and fails if one has been repaired"
+}
