@@ -1,0 +1,2 @@
+cd /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxde2yq7/m2/staged/submissions/openmath-coordinator-window-ledger-review/lean
+LEAN_PATH=<staged-lean-directory>:$LEAN_PATH lean M4Check.lean
