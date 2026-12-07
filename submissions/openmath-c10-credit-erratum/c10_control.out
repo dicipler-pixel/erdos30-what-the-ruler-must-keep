@@ -1,0 +1,30 @@
+C10_CONTROL_01
+==============================================================================
+Five cases on the C10 detector. Cases 3 and 4 exit 1, so an exit-code
+rule counts them as catches; they are crashes, not verdicts.
+
+1. the merged text, the real checker
+   exit 0, RESULT: PASS True, DEFECT PRESENT: True True, last line 'CHECK COMPLETE'
+   clean pass: True   (must be True: the record still describes the tree)
+
+2. the sentence repaired, the real checker
+   exit 1, RESULT: FAIL True, DEFECT PRESENT: False True, last line 'CHECK COMPLETE', traceback False
+   caught: True   naive exit-code rule: True   (both must be True)
+
+3. a crash before the RESULT line, repair applied
+   exit 1, RESULT: FAIL False, traceback True
+   caught: False   naive exit-code rule: True   (must be False, True)
+
+4. a crash after the CHECK COMPLETE sentinel, repair applied
+   exit 1, RESULT: FAIL True, sentinel last True, traceback True
+   caught: False   naive exit-code rule: True   (must be False, True)
+
+5. a checker that never detects anything, on the merged text
+   exit 1, clean pass: False   (must be False: a checker that always fails
+   must also fail case 1, which is what case 1 tests)
+
+==============================================================================
+cases: 5, failures: 0
+RESULT: PASS
+PASS means the real checker passes the merged text and catches the repair,
+and that neither crash and neither blunt checker is counted as a catch.

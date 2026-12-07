@@ -1,0 +1,16 @@
+{
+  "follows": "submissions/openmath-mstar-corrections/",
+  "merged_at": "f90d3738c9dc046bf2d57d0a2a25dd45d4085b97",
+  "origin": "Samwise's post-merge record on #40 at f52bd70: the C10 correction never reached main, because #40 was merged at a commit that predates the one adding it.",
+  "carries": [
+    "C10 itself, which is on no branch that reached main",
+    "a detector for C10 alone, with its receipt",
+    "a control for that detector, including two crash placements"
+  ],
+  "does_not_carry": [
+    "the checker and repair-control repairs for the other nine defects: those are submissions/openmath-mstar-corrections/ERRATUM.md, check_defects_v2.py, repair_control_v2.py and erratum_control.py, in pull request #44",
+    "any change to a merged file"
+  ],
+  "note": "The merged folder is not edited, per rule 1. This folder touches no file that pull request #44 touches, so the two can merge in either order.",
+  "renamed_from": "submissions/openmath-mstar-corrections-followup/ at c5ce9a0, which also carried a second copy of the checker repairs; review of #46 found that overlap and they are removed here rather than kept as a competing fix."
+}
