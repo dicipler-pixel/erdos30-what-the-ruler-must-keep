@@ -147,3 +147,30 @@ theorem (no distance-sum refinement can reach non-cluster shapes).
   span ≥ 910 and every 10-block span ≥ 869 forces total spans ≥ 4,533 of the 4,589
   budget; a slightly better per-block distance-sum bound would kill the partition.
   No obstruction proved; no partition exhibited.
+
+## UPDATE 6 (6 Dec, night): ANGLE 7 — a profile-only no-go and the binding-WLOG census fact (smxcl9k9u m2, coordinator-verified)
+
+- **No-go for end-profile-only arguments.** For a binding set the end profiles satisfy,
+  at every $j<u$: $c+d\le k$; $\binom c2+\binom d2\le j-1$ (the end sub-blocks'
+  difference sets are Sidon-distinct and inside $[1,j-1]$); and
+  $c+d\ge 2k-\binom k2+j-2$ (the star families from $0$ and into $N-1$ are a subset of
+  the exactly $\binom k2-(j-1)$ far pairs). Minimising
+  $\sum_{j<u}[(c_j-\bar a)^2+(d_j-\bar a)^2]$ over monotone profiles under these
+  constraints (exact integer DP) gives $\Phi(k,N)\le\rho$ for every binding set —
+  no violation on all 322 census sets or the L=49 witness. But
+  $\Phi(11,79)=61497/83104=0.7400$ and $\Phi(12,93)=6165/8192=0.7526$ are far below 1
+  while real binding sets there have $\rho=2.698$ and $2.316$: **no argument that reads
+  only the two end profiles can prove the one-window conjecture; any proof must use
+  interior information.** Asymptotically $\Phi/W_{\rm req}\sim2.5N^{-1/4}\to0$.
+  Positive side: $\Phi\ge1$ proves the conjecture for binding sets at $k=13..24$ on the
+  span ranges in the lane's `table_phi.txt` (e.g. $k=13$, spans 78..100).
+- **Binding is WLOG for the minimum (k = 8, 9 complete windows).** An exhaustive
+  all-Sidon-sets sweep at the prize window (1,697,946 sets at k = 8 spans 28..57;
+  134,952,980 at k = 9 spans 36..83; partial k = 10, 11) scores the conjecture's ratio
+  on every set: the minimum over ALL sets equals the minimum over binding sets —
+  $168705/69632$ and $227529/109744$ at the recorded spans and argmin marks. The
+  recorded margin is therefore not an artifact of the binding restriction in the
+  complete k = 8, 9 windows. Per-span binding counts reproduce the committed census
+  exactly (54/64, 0 mismatches; coordinator re-ran `scoreall 8 35 16`: min over all
+  sets = 2.422808 at the recorded argmin marks). k = 12 all-sets: infeasible in
+  budget, no claim made.
