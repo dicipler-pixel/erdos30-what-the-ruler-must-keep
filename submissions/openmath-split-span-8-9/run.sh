@@ -46,20 +46,43 @@ for pair in "7 25" "8 34" "8 35" "9 44" "9 45"; do
 done
 
 echo
-echo "(4) the split witnesses at (8,35) and (9,45), raw marks"
+echo "(4) the split witnesses at (8,35)"
 echo
-./split_class 8 35 2>/dev/null | grep -A5 '^SPLIT' | head -6
-echo "    ..."
-./split_class 9 45 2>/dev/null | grep -A5 '^SPLIT' | head -6
+./split_class 8 35 2>/dev/null | grep -A4 '^SPLIT'
 
 echo
-echo "(5) Lean certificate: the (7,25) split, kernel-checked"
+echo "(5) all 237 nine-mark classes at (9,45), re-derived and diffed"
+echo "    The committed file k9_45.out is the full listing. This regenerates it"
+echo "    from the current source and requires the two to be byte-identical, so"
+echo "    every one of the 237 is checked rather than the first few."
+echo
+./split_class 9 45 2>/dev/null > derived_9_45.tmp
+if diff -q k9_45.out derived_9_45.tmp > /dev/null; then
+  echo "    k9_45.out reproduced byte for byte"
+else
+  echo "    MISMATCH: the committed listing does not match a fresh run"
+  diff -u k9_45.out derived_9_45.tmp | head -20
+  rm -f derived_9_45.tmp
+  exit 1
+fi
+echo "    split classes in it: $(grep -c '^SPLIT' k9_45.out)"
+echo "    distinct class sizes: $(grep '^SPLIT' k9_45.out | sed 's/.*size=\([0-9]*\).*/\1/' | sort -u | tr '\n' ' ')"
+echo "    distinct value sets:  $(grep '^SPLIT' k9_45.out | sed 's/.*values://' | sort -u | tr '\n' ' ')"
+echo "    sha256: $(sha256sum k9_45.out | cut -d' ' -f1)"
+echo "    first and last class:"
+grep -A4 '^SPLIT' k9_45.out | head -5 | sed 's/^/      /'
+echo "      ..."
+grep -A4 '^SPLIT' k9_45.out | tail -5 | sed 's/^/      /'
+rm -f derived_9_45.tmp
+
+echo
+echo "(6) Lean certificate: the (7,25) split, kernel-checked"
 echo "    Building Cert.olean first, because CertNegative imports it."
 cd lean
 LEAN_PATH=".:${LEAN_PATH}" lean -o Cert.olean Cert.lean
 echo "    Cert.lean accepted"
 echo
-echo "(6) Lean negative control: four false propositions must be rejected"
+echo "(7) Lean negative control: four false propositions must be rejected"
 if LEAN_PATH=".:${LEAN_PATH}" lean CertNegative.lean > neg.tmp 2>&1; then
   echo "    REJECTION FAILED: the false propositions were accepted"
   rm -f neg.tmp

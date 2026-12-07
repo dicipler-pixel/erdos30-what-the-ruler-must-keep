@@ -89,7 +89,7 @@ About five minutes, dominated by the two nine-mark enumerations. Requires `g++`;
 ## What was not checked
 
 - **k = 10 and above on the split question.** Not attempted. L(10) = 55 is established, so the floor exists; the census at 10 marks is roughly 1.4 billion mark sets by the pattern of the counts above and was out of reach here.
-- **The 237 nine-mark split classes in full.** The count and the first class are in the receipt; `k9_45.out`, committed beside this file, holds all 237 with their raw marks and values. The other 236 are not re-derived by `run.sh`.
+- **The nine-mark listing in the receipt.** `run.sh` regenerates `k9_45.out` from the current source and requires it byte-identical to the committed file, so all 237 classes are checked by the replay. The receipt prints the count, the class sizes, the value sets, a sha256 of the listing, and the first and last classes; it does not print all 1,185 lines.
 - **That the pairing constraint forces the four-member shape.** Observed at every class at spans 25, 35 and 45; not proved here.
 - **Independence of the least-span table from the swarm.** The nine through twelve values were first reported by a swarm member; they are recomputed here from scratch by a different method with an explicit witness at each order, so the numbers stand on this folder's code, not on that report.
 

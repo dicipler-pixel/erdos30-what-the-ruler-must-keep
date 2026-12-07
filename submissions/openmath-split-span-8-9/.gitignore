@@ -3,6 +3,7 @@ split_class
 lean/*.olean
 lean/*.ilean
 neg.tmp
+derived_9_45.tmp
 verify.out
 __pycache__/
 *.pyc
