@@ -1,0 +1,3 @@
+14 gaps, one run; every label through 63 once; 64 absent
+marks 0 61 96 97 105 115 120 127 148 152 154 165 168 194 256
+{"d": 4, "upper_numerator": 1050301, "reject_above_loss_budget": 13, "largest_dp_layer": 34362, "final_states": 10, "witness_sum": 262571, "witness_actual_loss": 17, "target": 262657, "shortfall": 86}

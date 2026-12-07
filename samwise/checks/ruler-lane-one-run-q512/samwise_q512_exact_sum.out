@@ -1,0 +1,6 @@
+witness {"len": 513, "sum": 262571, "max": 829, "literal_ok": true, "first14": [1, 2, 3, 6, 9, 12, 19, 21, 24, 25, 45, 48, 50, 51], "rank": [1, 2, 4, 7, 10, 14, 19, 22, 29, 38, 46, 48, 61, 62], "matches_claim_sum": true}
+milp_max {"status": 0, "message": "Optimization terminated successfully. (HiGHS Status 7: Optimal)", "sum": 262571, "equals_claim": true, "equals_witness": true, "max": 829, "first14": [1, 2, 3, 6, 9, 12, 19, 21, 24, 25, 45, 48, 50, 51]}
+milp_ge_262572 {"status": 2, "message": "The problem is infeasible. (HiGHS Status 8: model_status is Infeasible; primal_status is None)", "infeasible": true}
+circumference {"required": 262657, "formula": "512*513+1", "claim_sum": 262571, "shortfall": 86, "shortfall_ok": true}
+VERDICT HOLD
+NOT_COVERED L=62 exclusion (rank-14 bound 62 is assumed, not rerun)
