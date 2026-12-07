@@ -9,7 +9,8 @@ q = 10, 11), the sliding-count O(q^{5/3}) bound (checked end-to-end), the census
 corrections (54/64/68/76/60 binding sets for k = 8..12; minima unchanged, margin
 ρ ≥ 227529/109744 = 2.07327…), the method-closure theorem (no distance-sum refinement can reach
 non-cluster shapes), and two live kill directions (jammed-end family from k = 26,
-ρ = 0.9308; c = 5 clique designs from k = 92, ρ = 0.2313), conditional on explicit
+ρ = 0.9308 at the recorded ends, end-block minimum 0.4472; c = 5 clique designs from
+k = 92, ρ = 0.2313 at the recorded design, 0.1764 end-block minimum), conditional on explicit
 Golomb partition constructions that are not exhibited.
 
 **Grade.** Mixed, stated per theorem inside the paper: proved (Theorem A, the

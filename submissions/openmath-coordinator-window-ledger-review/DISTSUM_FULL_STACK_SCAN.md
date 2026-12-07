@@ -53,7 +53,7 @@ OPENMATH_NOTES line 422), a different object. Machine-readable:
 
 The campaign's own Lemma A gap identity, plugged into the distance-sum filter
 (B(m,s) = ⌊m²/4⌋s − D(m), span floors s_i ≥ C(m_i,2)), kills **8,156 of 8,308**
-four-clique design points — 151 surviving multisets, 145 after parity, tightest
+four-clique design points — 152 surviving multisets, 146 after parity, tightest
 slack exactly 0 at (16,16,9,2), u=278. Reproduced independently by the
 coordinator's own implementation (kill count to the digit). Three errata to the
 dossier confirmed and fixed in the paper: two k labels in the thm:distsum table
@@ -91,7 +91,8 @@ sets (spans 106–153), every one re-verified Sidon and binding, none below the 
 2.3159 at span 92). The completed k=12 census is 60 sets at spans 85–153, capped at 162
 by the staircase. The swarm's other accepted results:
 the component budget (8/9 targets killed), the refined distance-sum filter (8,156/8,308),
-the c=5 live region (85 candidate designs, ρ down to 0.2313, bit-exact verified), the
+the c=5 live region (85 candidate designs, ρ down to 0.2313 at the recorded design and
+0.1764 over audited end-block choices — W is fixed by the two end blocks alone), the
 jammed-end envelope corrected to first-kill-capable at k=26, and the method-closure
 theorem (no distance-sum refinement can reach non-cluster shapes).
 
@@ -123,3 +124,26 @@ theorem (no distance-sum refinement can reach non-cluster shapes).
   dominates the certified L_max(4..12) by 6.60–8.79×.
 - **Independent ρ recheck.** The audit lane's own ρ implementation reproduces all five
   recorded census minima exactly on all 322 committed lines, each at its recorded span.
+
+## UPDATE 5 (6 Dec, night): the kill directions under audit (smxcl9k9u m5, coordinator-verified)
+
+- **Survivor count corrected: 152, not 151 (146 after parity, not 145).** The record's
+  own arithmetic already implied it (8,308 − 8,156 = 152); the multiset missing from the
+  earlier survivor list is (2,11,13,17), k = 43, u = 271, refined bound 36,639 against
+  required 36,585 (slack 54). Reproduced under three independent span-floor methods.
+- **W is fixed by the two end blocks alone** (a middle mark can enter neither end
+  profile inside j < u; verified against the full ledger definition on census sets).
+  Consequences at the recorded design points: the jammed-end design's ρ is independent
+  of its middle, and the audited minimum over 4-mark ends is 42912541/95959776 = 0.4472
+  (recorded 0.9308 is one end choice); the c=5 frontier over audited 10-mark ends is
+  39303808758/222755497433 = 0.1764 at end {0,1,3,8,14,18,30,39,58,918} (recorded
+  0.2313 at (10,24,24,24,10)). Both verified by the coordinator's direct profile
+  computation from the definition.
+- **The jammed-end conditional is sharp and far:** the ends' own differences are exactly
+  the 12 dodged values, so a binding middle must supply all of [31,131] — 101
+  consecutive values — inside [139,457]. That is conditional on L_max(18) ≥ 101,
+  against a corpus cover of 90 at q = 18 and a certified frontier at L_max(12) = 47.
+- **The (45,276,276,276,45) partition is within 0.29% of obstruction:** every 24-block
+  span ≥ 910 and every 10-block span ≥ 869 forces total spans ≥ 4,533 of the 4,589
+  budget; a slightly better per-block distance-sum bound would kill the partition.
+  No obstruction proved; no partition exhibited.

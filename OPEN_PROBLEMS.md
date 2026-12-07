@@ -33,10 +33,14 @@ The full list, with context, is in the paper (Section 13 of v5, `archive/private
    $\rho \ge 227529/109744 = 2.07327\ldots$ survives the cap-free census. **Open:** the census at $k \ge 13$;
    and the two live kill directions at the prize window — the 5-way Golomb partition
    of $[1,918]$ into $(45,276,276,276,45)$ with cross-Sidon placement ($c = 5$ designs,
-   85 candidates, $\rho$ down to $0.2313$), and the jammed-end 18-mark middle at
-   $k = 26$ ($\rho = 0.9308$) covering 119 of 131 values while dodging 12 prescribed
-   holes. Either constructed refutes the one-window conjecture; either proven
-   impossible is its sharpest survival. (`submissions/openmath-coordinator-window-ledger-review/`)
+   85 candidates, $\rho = 0.2313$ at the recorded design and $0.1764$ over audited
+   end-block choices — $W$ is fixed by the two end blocks alone), and the jammed-end
+   18-mark middle at $k = 26$ ($\rho = 0.9308$ at the recorded ends; end-block minimum
+   $0.4472$) covering 119 of 131 values while dodging 12 prescribed holes. Audit
+   scoping: a binding jammed-end middle must supply all of $[31,131]$ (101 consecutive
+   values, against a corpus cover of 90 at $q = 18$), so that direction is conditional
+   on $L_{\max}(18) \ge 101$. Either constructed refutes the one-window conjecture;
+   either proven impossible is its sharpest survival. (`submissions/openmath-coordinator-window-ledger-review/`)
 
 9. **The smoothing barrier as a lower bound.** The certified record on the $N^{1/4}$
    constant is now the barrier itself: $C_{5a} \le 2\sqrt2/3$ (closed form, Lean-proved
