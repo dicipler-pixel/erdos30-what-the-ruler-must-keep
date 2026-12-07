@@ -1,0 +1,8 @@
+mode=generic k=3 cap=4 R=3 thresholds=1,2,4 max_sum=7 target=7 slack=0 target_feasible=1 states=1 peak=2 raw_gaps=1,2,4
+mode=generic k=4 cap=6 R=3 thresholds=1,2,4 max_sum=12 target=13 slack=-1 target_feasible=0 states=2 peak=2 raw_gaps=1,2,3,6
+mode=generic k=5 cap=8 R=4 thresholds=1,2,4,7 max_sum=22 target=21 slack=1 target_feasible=1 states=2 peak=4 raw_gaps=1,2,4,7,8
+mode=generic k=5 cap=10 R=4 thresholds=1,2,4,7 max_sum=23 target=21 slack=2 target_feasible=1 states=2 peak=4 raw_gaps=1,2,4,7,9
+mode=labelled11 k=3 cap=4 R=3 thresholds=1,2,4 max_sum=7 target=7 slack=0 target_feasible=1 states=1 peak=2 raw_gaps=1,2,4
+mode=labelled11 k=4 cap=6 R=3 thresholds=1,2,4 max_sum=12 target=13 slack=-1 target_feasible=0 states=2 peak=2 raw_gaps=1,2,3,6
+mode=labelled11 k=5 cap=8 R=4 thresholds=1,2,4,7 max_sum=22 target=21 slack=1 target_feasible=1 states=2 peak=4 raw_gaps=1,2,4,7,8
+mode=labelled11 k=5 cap=10 R=5 thresholds=1,2,4,7,10 max_sum=23 target=21 slack=2 target_feasible=1 states=1 peak=4 raw_gaps=1,2,4,7,9

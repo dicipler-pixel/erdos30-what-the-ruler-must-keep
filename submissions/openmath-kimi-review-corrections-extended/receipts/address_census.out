@@ -1,0 +1,6 @@
+{'q': 4, 'G_star': 10, 'Goff_star': 5, 'full_and_reduced_support': (13, 9), 'record_interval_endpoints': ((-6, 2), (-2, 6)), 'intersection_size': 5, 'dial_orbits': 1}
+{'q': 8, 'G_star': 28, 'Goff_star': 18, 'full_and_reduced_support': (49, 27), 'record_interval_endpoints': ((-24, 2), (-2, 24)), 'intersection_size': 5, 'dial_orbits': 4}
+{'q': 16, 'G_star': 72, 'Goff_star': 45, 'full_and_reduced_support': (133, 71), 'record_interval_endpoints': ((-66, 4), (-4, 66)), 'intersection_size': 9, 'dial_orbits': 6}
+{'q': 32, 'G_star': 198, 'Goff_star': 178, 'full_and_reduced_support': (301, 197), 'record_interval_endpoints': ((-150, 46), (-46, 150)), 'intersection_size': 93, 'dial_orbits': 30}
+{'q': 64, 'G_star': 568, 'Goff_star': 455, 'full_and_reduced_support': (673, 567), 'record_interval_endpoints': ((-336, 230), (-230, 336)), 'intersection_size': 461, 'dial_orbits': 72}
+PASS: exact full-unit/sign-reduced support, Gstar_nonzero and Goff_star at q=4,8,16,32,64
