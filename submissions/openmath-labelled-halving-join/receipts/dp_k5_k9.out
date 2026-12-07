@@ -1,0 +1,38 @@
+mode=generic k=5 cap=3 R=2 thresholds=1,2 status=infeasible states=2 peak=2
+mode=generic k=5 cap=4 R=3 thresholds=1,2,4 status=infeasible states=2 peak=2
+mode=generic k=5 cap=5 R=3 thresholds=1,2,4 max_sum=15 target=21 slack=-6 target_feasible=0 states=3 peak=3 raw_gaps=1,2,3,4,5
+mode=generic k=5 cap=6 R=3 thresholds=1,2,4 max_sum=17 target=21 slack=-4 target_feasible=0 states=3 peak=3 raw_gaps=1,2,3,5,6
+mode=generic k=5 cap=7 R=4 thresholds=1,2,4,7 max_sum=19 target=21 slack=-2 target_feasible=0 states=2 peak=3 raw_gaps=1,2,3,6,7
+mode=generic k=5 cap=8 R=4 thresholds=1,2,4,7 max_sum=22 target=21 slack=1 target_feasible=1 states=2 peak=4 raw_gaps=1,2,4,7,8
+mode=labelled11 k=5 cap=3 R=2 thresholds=1,2 status=infeasible states=2 peak=2
+mode=labelled11 k=5 cap=4 R=3 thresholds=1,2,4 status=infeasible states=2 peak=2
+mode=labelled11 k=5 cap=5 R=3 thresholds=1,2,4 max_sum=15 target=21 slack=-6 target_feasible=0 states=3 peak=3 raw_gaps=1,2,3,4,5
+mode=labelled11 k=5 cap=6 R=3 thresholds=1,2,4 max_sum=17 target=21 slack=-4 target_feasible=0 states=3 peak=3 raw_gaps=1,2,3,5,6
+mode=labelled11 k=5 cap=7 R=4 thresholds=1,2,4,7 max_sum=19 target=21 slack=-2 target_feasible=0 states=2 peak=3 raw_gaps=1,2,3,6,7
+mode=labelled11 k=5 cap=8 R=4 thresholds=1,2,4,7 max_sum=22 target=21 slack=1 target_feasible=1 states=2 peak=4 raw_gaps=1,2,4,7,8
+mode=generic k=9 cap=3 R=2 thresholds=1,2 status=infeasible states=2 peak=2
+mode=generic k=9 cap=4 R=3 thresholds=1,2,4 status=infeasible states=2 peak=2
+mode=generic k=9 cap=5 R=3 thresholds=1,2,4 status=infeasible states=3 peak=3
+mode=generic k=9 cap=6 R=3 thresholds=1,2,4 status=infeasible states=4 peak=4
+mode=generic k=9 cap=7 R=4 thresholds=1,2,4,7 status=infeasible states=4 peak=4
+mode=generic k=9 cap=8 R=4 thresholds=1,2,4,7 status=infeasible states=5 peak=6
+mode=generic k=9 cap=9 R=4 thresholds=1,2,4,7 max_sum=45 target=73 slack=-28 target_feasible=0 states=6 peak=6 raw_gaps=1,2,3,4,5,6,7,8,9
+mode=generic k=9 cap=10 R=4 thresholds=1,2,4,7 max_sum=49 target=73 slack=-24 target_feasible=0 states=6 peak=7 raw_gaps=1,2,3,4,5,7,8,9,10
+mode=generic k=9 cap=11 R=5 thresholds=1,2,4,7,11 max_sum=57 target=73 slack=-16 target_feasible=0 states=5 peak=7 raw_gaps=1,2,4,5,7,8,9,10,11
+mode=generic k=9 cap=12 R=5 thresholds=1,2,4,7,11 max_sum=59 target=73 slack=-14 target_feasible=0 states=5 peak=9 raw_gaps=1,2,3,5,6,9,10,11,12
+mode=generic k=9 cap=13 R=5 thresholds=1,2,4,7,11 max_sum=64 target=73 slack=-9 target_feasible=0 states=5 peak=9 raw_gaps=1,2,3,6,7,9,11,12,13
+mode=generic k=9 cap=14 R=5 thresholds=1,2,4,7,11 max_sum=69 target=73 slack=-4 target_feasible=0 states=5 peak=9 raw_gaps=1,2,3,6,7,11,12,13,14
+mode=generic k=9 cap=15 R=5 thresholds=1,2,4,7,11 max_sum=76 target=73 slack=3 target_feasible=1 states=5 peak=9 raw_gaps=1,2,4,7,9,11,13,14,15
+mode=labelled11 k=9 cap=3 R=2 thresholds=1,2 status=infeasible states=2 peak=2
+mode=labelled11 k=9 cap=4 R=3 thresholds=1,2,4 status=infeasible states=2 peak=2
+mode=labelled11 k=9 cap=5 R=3 thresholds=1,2,4 status=infeasible states=3 peak=3
+mode=labelled11 k=9 cap=6 R=3 thresholds=1,2,4 status=infeasible states=4 peak=4
+mode=labelled11 k=9 cap=7 R=4 thresholds=1,2,4,7 status=infeasible states=4 peak=4
+mode=labelled11 k=9 cap=8 R=4 thresholds=1,2,4,7 status=infeasible states=5 peak=6
+mode=labelled11 k=9 cap=9 R=4 thresholds=1,2,4,7 max_sum=45 target=73 slack=-28 target_feasible=0 states=6 peak=6 raw_gaps=1,2,3,4,5,6,7,8,9
+mode=labelled11 k=9 cap=10 R=5 thresholds=1,2,4,7,10 max_sum=49 target=73 slack=-24 target_feasible=0 states=5 peak=7 raw_gaps=1,2,3,4,5,7,8,9,10
+mode=labelled11 k=9 cap=11 R=5 thresholds=1,2,4,7,10 max_sum=57 target=73 slack=-16 target_feasible=0 states=5 peak=7 raw_gaps=1,2,4,5,7,8,9,10,11
+mode=labelled11 k=9 cap=12 R=5 thresholds=1,2,4,7,10 max_sum=59 target=73 slack=-14 target_feasible=0 states=5 peak=9 raw_gaps=1,2,3,5,6,9,10,11,12
+mode=labelled11 k=9 cap=13 R=5 thresholds=1,2,4,7,10 max_sum=64 target=73 slack=-9 target_feasible=0 states=5 peak=9 raw_gaps=1,2,3,6,7,9,11,12,13
+mode=labelled11 k=9 cap=14 R=6 thresholds=1,2,4,7,10,14 max_sum=69 target=73 slack=-4 target_feasible=0 states=4 peak=9 raw_gaps=1,2,3,6,7,11,12,13,14
+mode=labelled11 k=9 cap=15 R=6 thresholds=1,2,4,7,10,14 max_sum=76 target=73 slack=3 target_feasible=1 states=4 peak=9 raw_gaps=1,2,4,7,9,11,13,14,15
