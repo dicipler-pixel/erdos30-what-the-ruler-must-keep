@@ -4,8 +4,10 @@
 # The Lean half of this folder, kept out of run.sh so that the C++ census still
 # replays on a machine with no Lean. Nothing here can pass by failing to start: a
 # missing toolchain, a toolchain other than the pin in lean-toolchain, a Mathlib
-# that will not import, a missing Cert.olean, a crash, an accepted falsehood and a
-# rejection for the wrong reason all fail the run.
+# that will not import, a missing Cert.olean, a crash, an accepted falsehood, a
+# rejection for the wrong reason, and a prover that is killed after printing the
+# right diagnostic all fail the run. Section 4 re-tests that last rule against
+# planted exit codes, so the rule itself is in the receipt.
 #
 #   sh run_lean.sh > verify_lean.out 2>&1
 #   diff -u receipt_lean.out verify_lean.out
@@ -71,6 +73,45 @@ echo "    accepted falsehood, a missing import, a missing Cert.olean, a crash an
 echo "    rejection for any other reason all fail, and no failure can hide behind"
 echo "    another: each case is its own run."
 echo
+# One rule, used for the seven controls here and re-tested against planted inputs
+# in section 4. A control is a proper rejection only when all of these hold: the
+# prover exited 1 (Lean's exit for an elaboration error, not 0, not a signal), the
+# log is not a resolution failure, the prover was not killed, exactly one error was
+# reported, and its text is the expected native_decide diagnostic.
+# Prints the reason on failure and nothing on success.
+judge_rejection() {
+  j_code=$1
+  j_log=$2
+  j_expect=$3
+  if [ "$j_code" -eq 0 ]; then
+    echo "accepted: the false proposition was proved"
+    return 1
+  fi
+  if [ "$j_code" -ne 1 ]; then
+    echo "exit $j_code, not Lean's rejection exit 1 (a signal, a kill or a tool failure)"
+    return 1
+  fi
+  if grep -q 'unknown module\|unknown identifier\|object file\|failed to open\|no such file' "$j_log"; then
+    echo "a resolution failure, not the mathematics"
+    return 1
+  fi
+  if grep -q 'Killed\|Segmentation fault\|core dumped\|out of memory' "$j_log"; then
+    echo "the prover was killed"
+    return 1
+  fi
+  j_errors=$(grep -c ': error' "$j_log" || true)
+  if [ "$j_errors" -ne 1 ]; then
+    echo "$j_errors errors, expected exactly 1"
+    return 1
+  fi
+  j_flat=$(tr '\n' ' ' < "$j_log" | tr -s ' ')
+  if ! printf '%s' "$j_flat" | grep -qF "$j_expect"; then
+    echo "rejected, but not by the expected diagnostic"
+    return 1
+  fi
+  return 0
+}
+
 n=0
 while [ "$n" -lt 7 ]; do
   n=$((n + 1))
@@ -97,30 +138,8 @@ while [ "$n" -lt 7 ]; do
   code=$?
   set -e
 
-  if [ "$code" -eq 0 ]; then
-    echo "    Control$n  FAIL: accepted. The false proposition was proved."
-    echo "        case: $what"
-    rm -rf "$TMP"
-    exit 1
-  fi
-  if grep -q 'unknown module\|unknown identifier\|object file\|failed to open\|no such file' "$log"; then
-    echo "    Control$n  FAIL: the rejection is a resolution failure, not the"
-    echo "        mathematics. Cert.olean must be built first; see section 2."
-    sed -n '1,6p' "$log" | sed 's/^/        /'
-    rm -rf "$TMP"
-    exit 1
-  fi
-  errors=$(grep -c ': error' "$log" || true)
-  flat=$(tr '\n' ' ' < "$log" | tr -s ' ')
-  if [ "$errors" -ne 1 ]; then
-    echo "    Control$n  FAIL: $errors errors, expected exactly 1."
-    echo "        A second error can hide an accepted case; see the log shape below."
-    sed -n '1,10p' "$log" | sed 's/^/        /'
-    rm -rf "$TMP"
-    exit 1
-  fi
-  if ! printf '%s' "$flat" | grep -qF "$expect"; then
-    echo "    Control$n  FAIL: rejected, but not by the expected diagnostic."
+  if ! reason=$(judge_rejection "$code" "$log" "$expect"); then
+    echo "    Control$n  FAIL: $reason"
     echo "        case: $what"
     sed -n '1,10p' "$log" | sed 's/^/        /'
     rm -rf "$TMP"
@@ -129,13 +148,70 @@ while [ "$n" -lt 7 ]; do
   echo "    Control$n  ok: $what"
 done
 
+echo
+echo "(4) the rejection rule, tested against planted runs"
+echo "    The rule that judges section 3 is fed exit codes and logs that were not"
+echo "    produced by Lean. Only the first may be accepted: a prover that prints the"
+echo "    expected diagnostic and is then killed exits 137 or 139, and that is not a"
+echo "    rejection. Without this section the rule is asserted; with it, it is in the"
+echo "    receipt."
+echo
+EXPECT_REAL='Tactic `native_decide` evaluated that the proposition mstar 7 25 [0, 3, 7, 10, 15, 16, 25] = some 1 is false'
+make_log() { printf '%s\n' "$2" > "$TMP/$1"; }
+make_log planted_ok "Control1.lean:20:62: error: Tactic \`native_decide\` evaluated that the proposition
+  mstar 7 25 [0, 3, 7, 10, 15, 16, 25] = some 1
+is false"
+make_log planted_two_errors "$(cat "$TMP/planted_ok")
+Control2.lean:20:62: error: something else"
+make_log planted_module "Control1.lean:1:0: error: unknown module prefix 'Cert'"
+make_log planted_killed "$(cat "$TMP/planted_ok")
+Killed"
+
+planted=0
+planted_failures=0
+plant() {
+  p_name=$1
+  p_code=$2
+  p_log=$3
+  p_want=$4
+  planted=$((planted + 1))
+  if reason=$(judge_rejection "$p_code" "$p_log" "$EXPECT_REAL"); then
+    p_got="accepted"
+  else
+    p_got="rejected"
+  fi
+  if [ "$p_got" = "$p_want" ]; then
+    p_mark="as required"
+  else
+    p_mark="WRONG"
+    planted_failures=$((planted_failures + 1))
+  fi
+  echo "    $p_name: exit $p_code -> $p_got, $p_mark"
+}
+
+plant "the real rejection shape           " 1   "$TMP/planted_ok"          accepted
+plant "the same log, killed (137)          " 137 "$TMP/planted_ok"          rejected
+plant "the same log, killed (139)          " 139 "$TMP/planted_ok"          rejected
+plant "the same log, accepted (exit 0)     " 0   "$TMP/planted_ok"          rejected
+plant "the same log with a second error    " 1   "$TMP/planted_two_errors"  rejected
+plant "a missing module instead            " 1   "$TMP/planted_module"      rejected
+plant "the right text, 'Killed' in the log " 1   "$TMP/planted_killed"      rejected
+echo "    planted cases: $planted, failures: $planted_failures"
+if [ "$planted_failures" -ne 0 ]; then
+  echo "    FAIL: the rejection rule does not do what section 3 relies on"
+  rm -rf "$TMP"
+  exit 1
+fi
+
 rm -rf "$TMP"
 
 echo
 echo "=============================================================================="
 echo "RESULT: PASS"
 echo "Lean v${PIN} with Mathlib: Cert.lean accepted and Cert.olean built, and all"
-echo "seven false propositions rejected, each by its own native_decide diagnostic,"
-echo "with the true companion of each accepted in the same file."
+echo "seven false propositions rejected, each by its own native_decide diagnostic"
+echo "and a clean exit 1, with the true companion of each accepted in the same file."
+echo "The rule that decides that was itself tested on seven planted runs, including"
+echo "the expected diagnostic followed by a kill (137 and 139), which it rejects."
 echo "The (7,25) split carries a kernel-checked proof term; Cert.lean is the file"
 echo "that proves it, and this receipt is the evidence that the kernel ran."

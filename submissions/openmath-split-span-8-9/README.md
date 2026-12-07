@@ -141,6 +141,7 @@ All three committed receipts are their script's output and reproduce byte for by
 - **The split census is checked against the known answer.** (7,25) must yield exactly 42,504 sets, 10 rulers, 21,248 multi-member classes and one split with values `2,1,1,2`. A census that missed classes or mis-computed `m*` would not reproduce that.
 - **Each Lean control is paired.** Every one of the seven files states the true proposition as well as the false one, and `run_lean.sh` requires the true one accepted and the false one rejected with its own diagnostic. An environment that rejected everything would fail the first half; one that accepted everything would fail the second.
 - **The toolchain and the import are checked before any control runs.** A missing `lean`, a version other than the one in `lean/lean-toolchain`, and a Mathlib that will not import each stop `run_lean.sh` before `RESULT` is printed.
+- **The rejection rule is itself tested.** A control is accepted only on exit exactly 1, not on any nonzero exit: a prover that prints the expected diagnostic and is then killed exits 137 or 139, and the earlier `run.sh` would have read that as a rejection. Section 4 of `run_lean.sh` feeds the same rule seven planted runs — the real shape, the same log at 137, at 139, at exit 0, with a second error, with a missing module, and with `Killed` in the log — and only the first is accepted. Without it the rule is asserted; with it, the rule is in the receipt.
 
 ## What was not checked
 
@@ -154,7 +155,7 @@ All three committed receipts are their script's output and reproduce byte for by
 
 ### A note on `lean/Split7.lean`
 
-`Split7.lean` states that no span below 25 splits at seven marks, so the least split span at that order is exactly 25, and proves it by `native_decide` over every mark set up to span 24. It is committed and it is **not** part of any replay: three runs of `lean Split7.lean` here, the longest stopped at fifteen minutes, none of them terminated, so no receipt in this folder contains its output and no claim here rests on it.
+`Split7.lean` states that no span below 25 splits at seven marks, so the least split span at that order is exactly 25, and proves it by `native_decide` over every mark set up to span 24. It is committed and it is **not** part of any replay. `Cert.olean` builds in 13 s, and `lean Split7.lean` was then run three times at limits of ten, ten and fifteen minutes and once with a four-hour limit that was reached and killed; none of them terminated. So no receipt in this folder contains its output and no claim here rests on it.
 
 Nothing is lost by that, because the statement follows from two things that *are* in the receipts. `least_span 7 24` reports NO RULER exhaustively (`receipt.out`, section 1), the span-25 census reports one split class (`receipt.out`, section 3), and the empty-pool argument above supplies the step between them. What the Lean file adds is a kernel check of that composition, not a new fact.
 
