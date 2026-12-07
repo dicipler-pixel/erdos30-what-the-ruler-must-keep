@@ -1,8 +1,9 @@
 MSTAR_REPAIR_CONTROL_02
 ==============================================================================
 Each repair must make check_defects_v2.py fail cleanly:
-exit 1, an explicit FAIL verdict, and DEFECT PRESENT: False
-in the repaired section. A crash is a failed control, not a catch.
+exit 1, an explicit FAIL verdict, DEFECT PRESENT: False in the
+repaired section, CHECK COMPLETE as the last line, and no traceback.
+A crash anywhere is a failed control, not a catch.
 
 baseline, no repair: exit 0, 9 of 9 confirmed
 
@@ -19,11 +20,12 @@ repairs, each must be detected as a clean fail:
   C8           state that two counts changed                  caught        (8 of 9)
   C9           remove the hypergraph claim from the general list caught        (8 of 9)
 
-crash rejection, a late exception must not count as a catch:
-  late crash after C1-qualify                 rejected     (CRASH, exit 1)
+crash rejection, an exception must not count as a catch:
+  crash before FAIL after C1-qualify         rejected     (CRASH, exit 1)
+  crash after FAIL after C1-qualify          rejected     (CRASH, exit 1)
 
 ==============================================================================
 repairs tested: 11, failures: 0
 RESULT: PASS
 PASS means every minimal repair makes the v2 defect check fail cleanly,
-and a late crash is rejected as a failed control rather than a catch.
+and a crash before or after the FAIL line is a failed control, not a catch.

@@ -1,14 +1,23 @@
 # SCRIPT: MSTAR_ERRATUM_CONTROL_02
 #
 # Negative control for this erratum. It shows that the merged v1 scripts
-# miss two cases, and that the v2 scripts catch both:
+# miss these cases, and that the v2 scripts catch them:
 #
 #   1. An in-place qualification of the C1 sentence (several appended
 #      qualifiers) still makes check_defects.py print 9 of 9 PASS, while
 #      check_defects_v2.py fails with DEFECT PRESENT: False in C1.
-#   2. A late crash in the checker, after the count line, still makes
-#      repair_control.py print RESULT: PASS, while repair_control_v2.py
-#      treats that crash as a failed control and prints RESULT: FAIL.
+#   2. A crash before the FAIL line still makes repair_control.py print
+#      RESULT: PASS, while repair_control_v2.py treats it as a failed
+#      control and prints RESULT: FAIL.
+#   3. A crash after the FAIL line (RESULT: FAIL is printed, then an
+#      exception; both still exit 1) is also accepted by v1 and rejected
+#      by v2, which requires a clean failure and does not ignore a
+#      traceback.
+#
+# This script is part of the only recommended replay, with
+# check_defects_v2.py and repair_control_v2.py. The original
+# check_defects.py and repair_control.py are copied here only as
+# historical evidence, to show that v1 still misses the holes.
 #
 # Nothing in the repository is modified: every copy lives under a
 # temporary directory that is removed at the end.
@@ -33,11 +42,25 @@ QUALIFIERS = (
     ", except when the pool is empty",
 )
 RESULT_PRINT = '    print("RESULT: PASS" if ok else "RESULT: FAIL")'
-LATE_CRASH = (
+SENTINEL_PRINT = '    print("CHECK COMPLETE")'
+CRASH_BEFORE_FAIL = (
     "    if ok:\n"
     '        print("RESULT: PASS")\n'
     "    else:\n"
-    '        raise RuntimeError("late crash after the count line")'
+    '        raise RuntimeError("late crash before the FAIL line")'
+)
+# v1 has no sentinel; crash immediately after the RESULT line.
+CRASH_AFTER_FAIL_V1 = (
+    '    print("RESULT: PASS" if ok else "RESULT: FAIL")\n'
+    "    if not ok:\n"
+    '        raise RuntimeError("late crash after the FAIL line")'
+)
+# v2 prints CHECK COMPLETE, then raises, so a control that only looks at
+# the FAIL line and ignores the traceback would still accept it.
+CRASH_AFTER_FAIL_V2 = (
+    '    print("CHECK COMPLETE")\n'
+    "    if not ok:\n"
+    '        raise RuntimeError("late crash after the FAIL line")'
 )
 
 
@@ -71,13 +94,28 @@ def qualify_readme(root, qualifier):
         ))
 
 
-def inject_late_crash(path):
+def _rewrite(path, old, new):
     with open(path, encoding="utf-8") as handle:
         text = handle.read()
-    if RESULT_PRINT not in text:
-        raise SystemExit(f"RESULT print not found in {path}")
+    if new in text:
+        return
+    if old not in text:
+        raise SystemExit(f"injection target not found in {path}")
     with open(path, "w", encoding="utf-8") as handle:
-        handle.write(text.replace(RESULT_PRINT, LATE_CRASH, 1))
+        handle.write(text.replace(old, new, 1))
+
+
+def inject_crash_before_fail(path):
+    _rewrite(path, RESULT_PRINT, CRASH_BEFORE_FAIL)
+
+
+def inject_crash_after_fail(path, version):
+    if version == "v1":
+        _rewrite(path, RESULT_PRINT, CRASH_AFTER_FAIL_V1)
+    elif version == "v2":
+        _rewrite(path, SENTINEL_PRINT, CRASH_AFTER_FAIL_V2)
+    else:
+        raise SystemExit(f"unknown checker version: {version}")
 
 
 def run(script, cwd=None):
@@ -112,7 +150,8 @@ def c1_present(out):
 def main():
     print("MSTAR_ERRATUM_CONTROL_02")
     print("=" * 78)
-    print("v1 must miss the two holes; v2 must catch both.")
+    print("v1 must miss the C1 qualifications and both crash placements;")
+    print("v2 must catch all of them.")
     failures = 0
 
     # ------------------------------------------------------------------ qualified C1
@@ -139,42 +178,48 @@ def main():
             if not v1_missed or not v2_caught:
                 failures += 1
 
-    # ------------------------------------------------------------------ late crash
-    print("\n2. late crash after the count line")
-    with tempfile.TemporaryDirectory() as root:
-        mine = copy_sources(root)
-        copy_file(mine, "check_defects.py")
-        copy_file(mine, "repair_control.py")
-        inject_late_crash(os.path.join(mine, "check_defects.py"))
-        code1, out1 = run(os.path.join(mine, "repair_control.py"))
-        res1 = verdict_line(out1)
-        v1_missed = code1 == 0 and res1 == "RESULT: PASS"
-        print(f"  v1 repair_control.py: exit {code1}, {res1}"
-              f"{'' if v1_missed else '  (expected PASS; crash counted as catch)'}")
-        if not v1_missed:
-            failures += 1
+    # ------------------------------------------------------------------ crashes
+    crash_cases = (
+        ("2. crash before the FAIL line",
+         lambda path, ver: inject_crash_before_fail(path)),
+        ("3. crash after the FAIL line",
+         lambda path, ver: inject_crash_after_fail(path, ver)),
+    )
+    for heading, inject in crash_cases:
+        print(f"\n{heading}")
+        with tempfile.TemporaryDirectory() as root:
+            mine = copy_sources(root)
+            copy_file(mine, "check_defects.py")
+            copy_file(mine, "repair_control.py")
+            inject(os.path.join(mine, "check_defects.py"), "v1")
+            code1, out1 = run(os.path.join(mine, "repair_control.py"))
+            res1 = verdict_line(out1)
+            v1_missed = code1 == 0 and res1 == "RESULT: PASS"
+            print(f"  v1 repair_control.py: exit {code1}, {res1}"
+                  f"{'' if v1_missed else '  (expected PASS; crash counted as catch)'}")
+            if not v1_missed:
+                failures += 1
 
-    with tempfile.TemporaryDirectory() as root:
-        mine = copy_sources(root)
-        copy_file(mine, "check_defects_v2.py")
-        copy_file(mine, "repair_control_v2.py")
-        inject_late_crash(os.path.join(mine, "check_defects_v2.py"))
-        code2, out2 = run(os.path.join(mine, "repair_control_v2.py"))
-        res2 = verdict_line(out2)
-        # v2 must not pass when its checker crashes on every repair.
-        v2_caught = code2 == 1 and res2 == "RESULT: FAIL"
-        print(f"  v2 repair_control_v2.py: exit {code2}, {res2}"
-              f"{'' if v2_caught else '  (expected FAIL; crash is a failed control)'}")
-        if not v2_caught:
-            failures += 1
+        with tempfile.TemporaryDirectory() as root:
+            mine = copy_sources(root)
+            copy_file(mine, "check_defects_v2.py")
+            copy_file(mine, "repair_control_v2.py")
+            inject(os.path.join(mine, "check_defects_v2.py"), "v2")
+            code2, out2 = run(os.path.join(mine, "repair_control_v2.py"))
+            res2 = verdict_line(out2)
+            v2_caught = code2 == 1 and res2 == "RESULT: FAIL"
+            print(f"  v2 repair_control_v2.py: exit {code2}, {res2}"
+                  f"{'' if v2_caught else '  (expected FAIL; crash is a failed control)'}")
+            if not v2_caught:
+                failures += 1
 
     # ------------------------------------------------------------------ verdict
     print("\n" + "=" * 78)
-    print(f"holes demonstrated: 2, failures: {failures}")
+    print(f"holes demonstrated: 3, failures: {failures}")
     ok = failures == 0
     print("RESULT: PASS" if ok else "RESULT: FAIL")
-    print("PASS means v1 still misses the qualified-C1 mutation and the late")
-    print("crash, and v2 catches both.")
+    print("PASS means v1 still misses the qualified-C1 mutation and a crash")
+    print("before or after the FAIL line, and v2 catches all three.")
     return 0 if ok else 1
 
 

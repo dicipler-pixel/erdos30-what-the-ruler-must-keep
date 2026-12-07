@@ -1,6 +1,6 @@
 # Erratum to the merged m* defect checker and its repair control
 
-Two holes in this folder's own testing survived the merge of #40. The nine defect records, the numerical witnesses, and the original scripts and receipts are unchanged: `check_defects.py`, `repair_control.py`, `receipt.out`, and `repair_control.out` are byte-identical to `main` at `f90d373`. The pointer to this file is in the living index, `OPEN_PROBLEMS.md`, not in the original README.
+Two holes in this folder's own testing survived the merge of #40. The nine defect records, the numerical witnesses, and the original scripts and receipts are unchanged: `check_defects.py`, `repair_control.py`, `receipt.out`, and `repair_control.out` are byte-identical to `main` at `f90d373`. Those originals are kept as historical evidence only and must not be run or copied as the checker. The only recommended replay is `check_defects_v2.py`, `repair_control_v2.py`, and `erratum_control.py`. The pointer to this file is in the living index, `OPEN_PROBLEMS.md`, not in the original README.
 
 Raised on #40 as `Verdict: CHANGES NEEDED at 5a940b5`, 10 seconds after a READY record at the same head. The branch was then updated and merged as `f90d373` at head `f52bd70` with those two items still open. The corrections folder at `f52bd70` is byte-identical to `5a940b5`. Checked against `main` at `f90d373`.
 
@@ -22,7 +22,11 @@ Raised on #40 as `Verdict: CHANGES NEEDED at 5a940b5`, 10 seconds after a READY 
 
 **Why it is wrong.** A checker that prints the count line and then crashes has a nonzero exit, so every repair is marked "caught". In a scratch copy, replacing the checker's `RESULT: FAIL` print with a late exception still produces a PASS receipt, exit 0, byte-identical in substance to the committed `repair_control.out`.
 
-**Corrected script.** `repair_control_v2.py` (new file). A catch requires exit 1, an explicit `RESULT: FAIL` line, and `DEFECT PRESENT: False` in the intended section. A crash or any other nonzero exit is a failed control, not a catch. It also tests the in-place C1 qualification from item 1, and it carries a crash-rejection case that must not be counted as a catch.
+**Corrected script.** `repair_control_v2.py` (new file). A catch requires a clean failure only: exit 1, an explicit `RESULT: FAIL` line, `DEFECT PRESENT: False` in the intended section, `CHECK COMPLETE` as the last stdout line (emitted by `check_defects_v2.py` after its RESULT line), and no traceback or exception text on stdout or stderr. A crash anywhere — before or after the FAIL line — is a failed control, not a catch. Both placements exit 1; v2 does not ignore the traceback. It also tests the in-place C1 qualification from item 1, and it carries crash-before-FAIL and crash-after-FAIL rejection cases that must not be counted as a catch.
+
+## Recommended replay
+
+The only recommended replay is the v2 scripts below. Do not run or copy `check_defects.py` or `repair_control.py` as the checker; they remain in the folder only so a reader can see what was merged, and so `erratum_control.py` can show that those originals still miss the holes.
 
 ## Verify from this folder
 
@@ -38,7 +42,7 @@ grep -n 'openmath-mstar-corrections/ERRATUM.md' ../../../OPEN_PROBLEMS.md
 sha256sum -c SHA256SUMS
 ```
 
-The four original scripts and receipts must match `f90d373` byte for byte. The living-index grep must show the pointer to this file. `erratum_control.py` must show that v1 still misses both holes and that v2 catches both.
+The four original scripts and receipts must match `f90d373` byte for byte; they are evidence, not the checker to run. The living-index grep must show the pointer to this file. `erratum_control.py` must show that v1 still misses the C1 qualifications and a crash before or after the FAIL line, and that v2 catches all three.
 
 ## Negative control
 
@@ -47,9 +51,10 @@ A claim that must not be accepted from this folder:
 | planted claim | why it must fail |
 |---|---|
 | "qualifying the C1 sentence in place, as in 'The identity is proved in general when the ruler pool is nonempty;', is caught by `check_defects.py`" | that mutation still gives 9 of 9, `RESULT: PASS`, exit 0; `erratum_control.py` replays it, and the other appended qualifiers in the same script |
-| "a late crash after the count line makes `repair_control.py` fail" | that mutation still gives `RESULT: PASS`, exit 0; `erratum_control.py` replays it |
+| "a crash before the FAIL line makes `repair_control.py` fail" | that mutation still gives `RESULT: PASS`, exit 0; `erratum_control.py` replays it |
+| "a crash after the FAIL line makes `repair_control.py` fail" | that mutation also still gives `RESULT: PASS`, exit 0: `RESULT: FAIL` is printed, then an exception, both exit 1, and v1 ignores the traceback; `erratum_control.py` replays it, and `repair_control_v2.py` rejects it |
 
-`erratum_control.out` is the committed receipt for both planted claims.
+`erratum_control.out` is the committed receipt for these planted claims.
 
 ## Not checked
 
@@ -59,4 +64,4 @@ A claim that must not be accepted from this folder:
 
 ## Credit
 
-Both holes were raised on #40 by a parallel Samwise replay at `5a940b5`, and they were still present on main after the merge. The wording and the v2 scripts here are Samwise's. The original scripts, receipts, corrections, and source pin are unchanged from `main` at `f90d373`.
+Both holes were raised on #40 by a parallel Samwise replay at `5a940b5`, and they were still present on main after the merge. The wording and the v2 scripts here are Samwise's. The original scripts, receipts, corrections, and source pin are unchanged from `main` at `f90d373` and are historical evidence only.

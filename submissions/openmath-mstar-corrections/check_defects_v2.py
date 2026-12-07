@@ -1,7 +1,8 @@
 # SCRIPT: MSTAR_DEFECT_CHECK_02
 #
-# Corrected checker for the nine merged m* defects. It is a new file: the
-# original check_defects.py is left byte-identical to main.
+# Corrected checker for the nine merged m* defects. This is the recommended
+# checker. The original check_defects.py is kept byte-identical to main as
+# historical evidence only and must not be run or copied as the checker.
 #
 # The v1 C1 test is a prefix match on "The identity is proved in general",
 # so an in-place qualification such as "The identity is proved in general
@@ -217,6 +218,9 @@ def main():
     print("RESULT: PASS" if ok else "RESULT: FAIL")
     print("This script asserts the defects are still there, and that an in-place")
     print("qualification of the C1 sentence is not accepted as the cited claim.")
+    # Sentinel: a clean run ends on this line. A crash after RESULT: FAIL
+    # cannot emit it as the last line, or will also leave a traceback.
+    print("CHECK COMPLETE")
     return 0 if ok else 1
 
 

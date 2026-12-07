@@ -4,14 +4,19 @@
 # is left byte-identical to main.
 #
 # v1 treats any nonzero exit after the "defects confirmed present" count
-# line as a caught repair. Replacing the checker's "RESULT: FAIL" print
-# with a late exception still yields a PASS receipt. This version requires
-# exit 1, an explicit RESULT: FAIL line, and DEFECT PRESENT: False in the
-# intended section. A crash or any other nonzero exit is a FAILED control,
-# not a catch. A committed crash-rejection case checks that this gate holds.
+# line as a caught repair. A crash before or after the FAIL line still
+# yields a PASS receipt, because both exit 1 and the control ignores the
+# traceback. This version counts a repair as caught only on a clean
+# failure: exit 1, an explicit RESULT: FAIL line, DEFECT PRESENT: False
+# in the intended section, CHECK COMPLETE as the last stdout line, and no
+# traceback or exception text on stdout or stderr. A crash anywhere is a
+# failed control, not a catch. Committed crash-before-FAIL and
+# crash-after-FAIL cases check that this gate holds.
 #
 # It also runs the in-place C1 qualification that v1's checker missed, and
-# it drives check_defects_v2.py rather than check_defects.py.
+# it drives check_defects_v2.py rather than check_defects.py. This is the
+# recommended repair control. The original repair_control.py is historical
+# evidence only and must not be run or copied as the checker.
 #
 # Run:  python3 repair_control_v2.py
 # Output committed beside this file as repair_control_v2.out.
@@ -28,12 +33,19 @@ REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 SOURCES = ("openmath-order-invariant", "openmath-split-class-span")
 CHECKER_NAME = "check_defects_v2.py"
 
+SENTINEL = "CHECK COMPLETE"
 RESULT_PRINT = '    print("RESULT: PASS" if ok else "RESULT: FAIL")'
-LATE_CRASH = (
+SENTINEL_PRINT = '    print("CHECK COMPLETE")'
+CRASH_BEFORE_FAIL = (
     "    if ok:\n"
     '        print("RESULT: PASS")\n'
     "    else:\n"
-    '        raise RuntimeError("late crash after the count line")'
+    '        raise RuntimeError("late crash before the FAIL line")'
+)
+CRASH_AFTER_FAIL = (
+    '    print("CHECK COMPLETE")\n'
+    "    if not ok:\n"
+    '        raise RuntimeError("late crash after the FAIL line")'
 )
 
 
@@ -60,15 +72,23 @@ def edit(root, relative, old, new):
         handle.write(text.replace(old, new, 1))
 
 
-def inject_late_crash(script):
+def _rewrite(script, old, new, already):
     with open(script, encoding="utf-8") as handle:
         text = handle.read()
-    if LATE_CRASH in text:
+    if already in text:
         return
-    if RESULT_PRINT not in text:
-        raise SystemExit("RESULT print not found in checker; crash injection failed")
+    if old not in text:
+        raise SystemExit(f"injection target not found in {script}")
     with open(script, "w", encoding="utf-8") as handle:
-        handle.write(text.replace(RESULT_PRINT, LATE_CRASH, 1))
+        handle.write(text.replace(old, new, 1))
+
+
+def inject_crash_before_fail(script):
+    _rewrite(script, RESULT_PRINT, CRASH_BEFORE_FAIL, CRASH_BEFORE_FAIL)
+
+
+def inject_crash_after_fail(script):
+    _rewrite(script, SENTINEL_PRINT, CRASH_AFTER_FAIL, CRASH_AFTER_FAIL)
 
 
 # Each entry: defect id, a short name, and the edits that repair it.
@@ -146,17 +166,35 @@ def section_block(out, defect_id):
     return "\n".join(lines[start:end])
 
 
-def classify(code, out, defect_id=None):
-    # A proper catch is exit 1, RESULT: FAIL, and DEFECT PRESENT: False
-    # in the intended section. Any crash or other nonzero exit is a failed
-    # control, not a catch.
+def last_stdout_line(out):
+    lines = (out or "").splitlines()
+    return lines[-1] if lines else ""
+
+
+def has_crash_text(*chunks):
+    text = "\n".join(chunk or "" for chunk in chunks)
+    if "Traceback" in text:
+        return True
+    if re.search(r"^[A-Za-z_][A-Za-z0-9_]*(Error|Exception): ", text, re.M):
+        return True
+    return False
+
+
+def classify(code, out, err, defect_id=None):
+    # A proper catch is a clean failure only: exit 1, RESULT: FAIL,
+    # DEFECT PRESENT: False in the intended section, CHECK COMPLETE as the
+    # last stdout line, and no traceback or exception text on stdout or
+    # stderr. A crash anywhere is a failed control, not a catch.
     count = ""
-    for line in out.splitlines():
+    for line in (out or "").splitlines():
         if "defects confirmed present" in line:
             count = line.split(":")[-1].strip()
     if code == 0:
         return False, "MISSED", count
-    if code != 1 or "RESULT: FAIL" not in out:
+    if has_crash_text(out, err):
+        return False, "CRASH", count
+    if (code != 1 or "RESULT: FAIL" not in out
+            or last_stdout_line(out) != SENTINEL):
         return False, "CRASH", count
     if defect_id is not None:
         block = section_block(out, defect_id)
@@ -169,16 +207,23 @@ def main():
     print("MSTAR_REPAIR_CONTROL_02")
     print("=" * 78)
     print("Each repair must make check_defects_v2.py fail cleanly:")
-    print("exit 1, an explicit FAIL verdict, and DEFECT PRESENT: False")
-    print("in the repaired section. A crash is a failed control, not a catch.")
+    print("exit 1, an explicit FAIL verdict, DEFECT PRESENT: False in the")
+    print("repaired section, CHECK COMPLETE as the last line, and no traceback.")
+    print("A crash anywhere is a failed control, not a catch.")
 
     failures = 0
 
     # ------------------------------------------------------------------ baseline
     with tempfile.TemporaryDirectory() as root:
         script = build(root)
-        code, out, _err = run(script)
-        baseline_ok = code == 0 and "RESULT: PASS" in out and "9 of 9" in out
+        code, out, err = run(script)
+        baseline_ok = (
+            code == 0
+            and "RESULT: PASS" in out
+            and "9 of 9" in out
+            and last_stdout_line(out) == SENTINEL
+            and not has_crash_text(out, err)
+        )
         print(f"\nbaseline, no repair: exit {code}, "
               f"{'9 of 9 confirmed' if baseline_ok else 'NOT 9 of 9 PASS'}")
         if not baseline_ok:
@@ -192,27 +237,32 @@ def main():
             script = build(root)
             for relative, old, new in edits:
                 edit(root, relative, old, new)
-            code, out, _err = run(script)
-            caught, status, count = classify(code, out, name)
+            code, out, err = run(script)
+            caught, status, count = classify(code, out, err, name)
             print(f"  {name:<12} {description:<46} {status:<13} ({count})")
             if not caught:
                 failures += 1
 
     # ------------------------------------------------------------------ crash rejection
-    print("\ncrash rejection, a late exception must not count as a catch:")
-    with tempfile.TemporaryDirectory() as root:
-        script = build(root)
-        # Apply a real repair so the checker would have failed cleanly.
-        for relative, old, new in REPAIRS[2][2]:  # C1-qualify
-            edit(root, relative, old, new)
-        inject_late_crash(script)
-        code, out, _err = run(script)
-        caught, status, count = classify(code, out, "C1-qualify")
-        if caught:
-            failures += 1
-            print(f"  late crash after C1-qualify                 MISCOUNTED as caught ({count})")
-        else:
-            print(f"  late crash after C1-qualify                 rejected     ({status}, exit {code})")
+    print("\ncrash rejection, an exception must not count as a catch:")
+    cases = (
+        ("crash before FAIL after C1-qualify", inject_crash_before_fail),
+        ("crash after FAIL after C1-qualify", inject_crash_after_fail),
+    )
+    for label, inject in cases:
+        with tempfile.TemporaryDirectory() as root:
+            script = build(root)
+            # Apply a real repair so the checker would have failed cleanly.
+            for relative, old, new in REPAIRS[2][2]:  # C1-qualify
+                edit(root, relative, old, new)
+            inject(script)
+            code, out, err = run(script)
+            caught, status, count = classify(code, out, err, "C1-qualify")
+            if caught:
+                failures += 1
+                print(f"  {label:<42} MISCOUNTED as caught ({count})")
+            else:
+                print(f"  {label:<42} rejected     ({status}, exit {code})")
 
     # ------------------------------------------------------------------ verdict
     print("\n" + "=" * 78)
@@ -220,7 +270,7 @@ def main():
     ok = failures == 0
     print("RESULT: PASS" if ok else "RESULT: FAIL")
     print("PASS means every minimal repair makes the v2 defect check fail cleanly,")
-    print("and a late crash is rejected as a failed control rather than a catch.")
+    print("and a crash before or after the FAIL line is a failed control, not a catch.")
     return 0 if ok else 1
 
 
