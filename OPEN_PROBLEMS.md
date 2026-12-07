@@ -51,4 +51,4 @@ The full list, with context, is in the paper (Section 13 of v5, `archive/private
 
 ---
 
-**Erratum C10: a merged credit line cites a review comment that does not exist.** `submissions/openmath-homometry-small-k/README.md:75` credits the five-mark reconstruction to a review of `submissions/openmath-split-class-span/` that carries no such comment. It is the tenth of the ten defects `submissions/openmath-mstar-corrections/` describes and the only one not on `main`; the detector and its control are in `submissions/openmath-c10-credit-erratum/`, and the repaired checker for the other nine is `submissions/openmath-mstar-corrections/ERRATUM.md`.
+**Erratum C10: a merged credit line cites a review comment that does not exist.** `submissions/openmath-homometry-small-k/README.md:75` credits the five-mark reconstruction to a review of `submissions/openmath-split-class-span/` that carries no such comment. It is the tenth correction of the m\* pack, whose merged folder documents nine; the record, a detector for that sentence and a five-case control are in `submissions/openmath-homometry-small-k/ERRATUM.md`, with their receipts beside it.
