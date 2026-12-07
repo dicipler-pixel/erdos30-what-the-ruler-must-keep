@@ -1,0 +1,8 @@
+q=16: v=273, window=61, planar raw set, doubling invariant, certificates per address=17, witness marks=10, coverage complete
+q=16: displayed-only floor=5, planar-exterior floor=6; sharp inequality t^2(t-1)/2=90 >= 61, predecessor=50 < 61
+q=32: v=1057, window=90, planar raw set, doubling invariant, certificates per address=33, witness marks=13, coverage complete
+q=32: displayed-only floor=6, planar-exterior floor=6; sharp inequality t^2(t-1)/2=90 >= 90, predecessor=50 < 90
+q=64: v=4161, window=184, planar raw set, doubling invariant, certificates per address=65, witness marks=19, coverage complete
+q=64: displayed-only floor=7, planar-exterior floor=8; sharp inequality t^2(t-1)/2=224 >= 184, predecessor=147 < 184
+EXHAUSTIVE q=16: all 89845 candidate subsets of size <=9 fail; literal 10-set passes
+ALL THREE LITERAL WITNESS SETS AND EXACT COUNTING FLOORS PASSED
