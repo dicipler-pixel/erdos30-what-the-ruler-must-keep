@@ -69,7 +69,7 @@ def main(argv=None):
     print("    the sentence that names an author is present: " + str(present))
     print("    This check tests the text and only the text. The provenance of the")
     print("    credit line — why no such author is recorded anywhere — is in")
-    print("    CORRECTIONS_C10.md, which is a reading with its own date, not a")
+    print("    ERRATUM.md in this folder, which is a reading with its own date, not a")
     print("    mechanical check and not part of this receipt.")
     print("    DEFECT PRESENT: " + str(present))
     print()
