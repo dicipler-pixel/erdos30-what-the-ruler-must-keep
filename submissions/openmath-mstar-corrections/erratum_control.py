@@ -13,6 +13,12 @@
 #      exception; both still exit 1) is also accepted by v1 and rejected
 #      by v2, which requires a clean failure and does not ignore a
 #      traceback.
+#   4. A fatal exit after CHECK COMPLETE still makes repair_control.py
+#      print RESULT: PASS, whether or not stderr has text: SystemExit with
+#      a message (exit 1, stderr text), os._exit(3) (exit 3, no stderr),
+#      and SIGABRT or SIGKILL (exit -6 or -9, no stderr). v2 rejects all
+#      four: it requires an empty stderr and a final stdout line
+#      "EXIT: <n>" that equals the real exit code.
 #
 # This script is part of the only recommended replay, with
 # check_defects_v2.py and repair_control_v2.py. The original
@@ -62,6 +68,35 @@ CRASH_AFTER_FAIL_V2 = (
     "    if not ok:\n"
     '        raise RuntimeError("late crash after the FAIL line")'
 )
+
+EXIT_DECL_PRINT = '    print(f"EXIT: {exit_code}", flush=True)'
+V1_RETURN = "    return 0 if ok else 1"
+# Fatal exits after CHECK COMPLETE (v2) or after the closing lines (v1),
+# only when the checker would have failed, so the unmodified baseline
+# still passes.
+FATAL_AFTER_SENTINEL = {
+    "SystemExit(msg), stderr text": (
+        "    if not ok:\n"
+        '        raise SystemExit("fatal checker abort after sentinel")\n'
+    ),
+    "os._exit(3), no stderr": (
+        "    sys.stdout.flush()\n"
+        "    if not ok:\n"
+        "        os._exit(3)\n"
+    ),
+    "SIGABRT, no stderr": (
+        "    sys.stdout.flush()\n"
+        "    if not ok:\n"
+        "        import signal\n"
+        "        os.kill(os.getpid(), signal.SIGABRT)\n"
+    ),
+    "SIGKILL, no stderr": (
+        "    sys.stdout.flush()\n"
+        "    if not ok:\n"
+        "        import signal\n"
+        "        os.kill(os.getpid(), signal.SIGKILL)\n"
+    ),
+}
 
 
 def copy_sources(root):
@@ -114,6 +149,16 @@ def inject_crash_after_fail(path, version):
         _rewrite(path, RESULT_PRINT, CRASH_AFTER_FAIL_V1)
     elif version == "v2":
         _rewrite(path, SENTINEL_PRINT, CRASH_AFTER_FAIL_V2)
+    else:
+        raise SystemExit(f"unknown checker version: {version}")
+
+
+def inject_fatal_after_sentinel(path, version, kind):
+    fatal = FATAL_AFTER_SENTINEL[kind]
+    if version == "v1":
+        _rewrite(path, V1_RETURN, fatal + V1_RETURN)
+    elif version == "v2":
+        _rewrite(path, EXIT_DECL_PRINT, fatal + EXIT_DECL_PRINT)
     else:
         raise SystemExit(f"unknown checker version: {version}")
 
@@ -213,13 +258,44 @@ def main():
             if not v2_caught:
                 failures += 1
 
+    # ------------------------------------------------------------------ fatal after sentinel
+    print("\n4. fatal exit after CHECK COMPLETE")
+    for kind in FATAL_AFTER_SENTINEL:
+        print(f"  {kind}")
+        with tempfile.TemporaryDirectory() as root:
+            mine = copy_sources(root)
+            copy_file(mine, "check_defects.py")
+            copy_file(mine, "repair_control.py")
+            inject_fatal_after_sentinel(os.path.join(mine, "check_defects.py"), "v1", kind)
+            code1, out1 = run(os.path.join(mine, "repair_control.py"))
+            res1 = verdict_line(out1)
+            v1_missed = code1 == 0 and res1 == "RESULT: PASS"
+            print(f"    v1 repair_control.py: exit {code1}, {res1}"
+                  f"{'' if v1_missed else '  (expected PASS; fatal exit counted as catch)'}")
+            if not v1_missed:
+                failures += 1
+
+        with tempfile.TemporaryDirectory() as root:
+            mine = copy_sources(root)
+            copy_file(mine, "check_defects_v2.py")
+            copy_file(mine, "repair_control_v2.py")
+            inject_fatal_after_sentinel(os.path.join(mine, "check_defects_v2.py"), "v2", kind)
+            code2, out2 = run(os.path.join(mine, "repair_control_v2.py"))
+            res2 = verdict_line(out2)
+            v2_caught = code2 == 1 and res2 == "RESULT: FAIL"
+            print(f"    v2 repair_control_v2.py: exit {code2}, {res2}"
+                  f"{'' if v2_caught else '  (expected FAIL; fatal exit is a failed control)'}")
+            if not v2_caught:
+                failures += 1
+
     # ------------------------------------------------------------------ verdict
     print("\n" + "=" * 78)
-    print(f"holes demonstrated: 3, failures: {failures}")
+    print(f"holes demonstrated: 4, failures: {failures}")
     ok = failures == 0
     print("RESULT: PASS" if ok else "RESULT: FAIL")
-    print("PASS means v1 still misses the qualified-C1 mutation and a crash")
-    print("before or after the FAIL line, and v2 catches all three.")
+    print("PASS means v1 still misses the qualified-C1 mutation, a crash")
+    print("before or after the FAIL line, and a fatal exit after CHECK COMPLETE")
+    print("(with or without stderr output), and v2 catches all four.")
     return 0 if ok else 1
 
 

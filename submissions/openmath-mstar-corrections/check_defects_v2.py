@@ -218,10 +218,17 @@ def main():
     print("RESULT: PASS" if ok else "RESULT: FAIL")
     print("This script asserts the defects are still there, and that an in-place")
     print("qualification of the C1 sentence is not accepted as the cited claim.")
-    # Sentinel: a clean run ends on this line. A crash after RESULT: FAIL
-    # cannot emit it as the last line, or will also leave a traceback.
+    # Sentinel: a clean run passes this line. A crash after RESULT: FAIL
+    # cannot reach it, or will also leave a traceback.
     print("CHECK COMPLETE")
-    return 0 if ok else 1
+    # Exit declaration: the last thing a clean run prints, and the last
+    # stdout line. It carries the exit code this run will return, and
+    # repair_control_v2.py matches it against the real exit code. A fatal
+    # exit after CHECK COMPLETE (SystemExit with a message, os._exit, a
+    # signal) either never reaches this line or exits with another code.
+    exit_code = 0 if ok else 1
+    print(f"EXIT: {exit_code}", flush=True)
+    return exit_code
 
 
 if __name__ == "__main__":

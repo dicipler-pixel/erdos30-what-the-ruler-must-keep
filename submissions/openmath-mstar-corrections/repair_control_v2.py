@@ -8,10 +8,14 @@
 # yields a PASS receipt, because both exit 1 and the control ignores the
 # traceback. This version counts a repair as caught only on a clean
 # failure: exit 1, an explicit RESULT: FAIL line, DEFECT PRESENT: False
-# in the intended section, CHECK COMPLETE as the last stdout line, and no
-# traceback or exception text on stdout or stderr. A crash anywhere is a
-# failed control, not a catch. Committed crash-before-FAIL and
-# crash-after-FAIL cases check that this gate holds.
+# in the intended section, CHECK COMPLETE, an empty stderr, and a final
+# stdout line "EXIT: 1" printed by check_defects_v2.py as its last act,
+# which must equal the real exit code, with nothing after it. A crash
+# anywhere is a failed control, not a catch: an exception, a SystemExit
+# with a message on stderr, os._exit with another code, or a signal
+# (SIGABRT, SIGKILL) after CHECK COMPLETE. Committed crash-before-FAIL,
+# crash-after-FAIL and fatal-after-sentinel cases check that this gate
+# holds.
 #
 # It also runs the in-place C1 qualification that v1's checker missed, and
 # it drives check_defects_v2.py rather than check_defects.py. This is the
@@ -34,6 +38,7 @@ SOURCES = ("openmath-order-invariant", "openmath-split-class-span")
 CHECKER_NAME = "check_defects_v2.py"
 
 SENTINEL = "CHECK COMPLETE"
+EXIT_DECL = re.compile(r"^EXIT: (-?\d+)$")
 RESULT_PRINT = '    print("RESULT: PASS" if ok else "RESULT: FAIL")'
 SENTINEL_PRINT = '    print("CHECK COMPLETE")'
 CRASH_BEFORE_FAIL = (
@@ -47,6 +52,31 @@ CRASH_AFTER_FAIL = (
     "    if not ok:\n"
     '        raise RuntimeError("late crash after the FAIL line")'
 )
+EXIT_DECL_PRINT = '    print(f"EXIT: {exit_code}", flush=True)'
+# Fatal exits after CHECK COMPLETE and before the exit declaration.
+FATAL_AFTER_SENTINEL = {
+    "SystemExit(msg), stderr text": (
+        "    if not ok:\n"
+        '        raise SystemExit("fatal checker abort after sentinel")\n'
+    ),
+    "os._exit(3), no stderr": (
+        "    sys.stdout.flush()\n"
+        "    if not ok:\n"
+        "        os._exit(3)\n"
+    ),
+    "SIGABRT, no stderr": (
+        "    sys.stdout.flush()\n"
+        "    if not ok:\n"
+        "        import signal\n"
+        "        os.kill(os.getpid(), signal.SIGABRT)\n"
+    ),
+    "SIGKILL, no stderr": (
+        "    sys.stdout.flush()\n"
+        "    if not ok:\n"
+        "        import signal\n"
+        "        os.kill(os.getpid(), signal.SIGKILL)\n"
+    ),
+}
 
 
 def build(root):
@@ -89,6 +119,11 @@ def inject_crash_before_fail(script):
 
 def inject_crash_after_fail(script):
     _rewrite(script, SENTINEL_PRINT, CRASH_AFTER_FAIL, CRASH_AFTER_FAIL)
+
+
+def inject_fatal_after_sentinel(script, kind):
+    fatal = FATAL_AFTER_SENTINEL[kind]
+    _rewrite(script, EXIT_DECL_PRINT, fatal + EXIT_DECL_PRINT, fatal)
 
 
 # Each entry: defect id, a short name, and the edits that repair it.
@@ -181,20 +216,30 @@ def has_crash_text(*chunks):
 
 
 def classify(code, out, err, defect_id=None):
-    # A proper catch is a clean failure only: exit 1, RESULT: FAIL,
-    # DEFECT PRESENT: False in the intended section, CHECK COMPLETE as the
-    # last stdout line, and no traceback or exception text on stdout or
-    # stderr. A crash anywhere is a failed control, not a catch.
+    # A proper catch is a clean, deliberate failure only:
+    #   - stderr is completely empty;
+    #   - the last stdout line is the exit declaration "EXIT: <n>",
+    #     printed by check_defects_v2.py as its last act, and <n> equals
+    #     the real process exit code;
+    #   - the line before it is CHECK COMPLETE;
+    #   - the exit code is exactly 1 and RESULT: FAIL is present;
+    #   - DEFECT PRESENT: False in the intended section.
+    # Anything else with a nonzero exit is a crash, not a catch.
     count = ""
-    for line in (out or "").splitlines():
+    lines = (out or "").splitlines()
+    for line in lines:
         if "defects confirmed present" in line:
             count = line.split(":")[-1].strip()
     if code == 0:
         return False, "MISSED", count
-    if has_crash_text(out, err):
+    if has_crash_text(out, err) or err != "":
         return False, "CRASH", count
-    if (code != 1 or "RESULT: FAIL" not in out
-            or last_stdout_line(out) != SENTINEL):
+    declared = EXIT_DECL.match(lines[-1]) if lines else None
+    if declared is None or int(declared.group(1)) != code:
+        return False, "CRASH", count
+    if len(lines) < 2 or lines[-2] != SENTINEL:
+        return False, "CRASH", count
+    if code != 1 or "RESULT: FAIL" not in out:
         return False, "CRASH", count
     if defect_id is not None:
         block = section_block(out, defect_id)
@@ -208,7 +253,8 @@ def main():
     print("=" * 78)
     print("Each repair must make check_defects_v2.py fail cleanly:")
     print("exit 1, an explicit FAIL verdict, DEFECT PRESENT: False in the")
-    print("repaired section, CHECK COMPLETE as the last line, and no traceback.")
+    print("repaired section, CHECK COMPLETE, an empty stderr, and a final")
+    print("stdout line EXIT: 1 that equals the real exit code.")
     print("A crash anywhere is a failed control, not a catch.")
 
     failures = 0
@@ -217,11 +263,15 @@ def main():
     with tempfile.TemporaryDirectory() as root:
         script = build(root)
         code, out, err = run(script)
+        lines = out.splitlines()
         baseline_ok = (
             code == 0
             and "RESULT: PASS" in out
             and "9 of 9" in out
-            and last_stdout_line(out) == SENTINEL
+            and len(lines) >= 2
+            and lines[-1] == "EXIT: 0"
+            and lines[-2] == SENTINEL
+            and err == ""
             and not has_crash_text(out, err)
         )
         print(f"\nbaseline, no repair: exit {code}, "
@@ -264,13 +314,31 @@ def main():
             else:
                 print(f"  {label:<42} rejected     ({status}, exit {code})")
 
+    print("\nfatal exit after CHECK COMPLETE, must not count as a catch:")
+    for kind in FATAL_AFTER_SENTINEL:
+        with tempfile.TemporaryDirectory() as root:
+            script = build(root)
+            for relative, old, new in REPAIRS[2][2]:  # C1-qualify
+                edit(root, relative, old, new)
+            inject_fatal_after_sentinel(script, kind)
+            code, out, err = run(script)
+            caught, status, count = classify(code, out, err, "C1-qualify")
+            stderr_note = "stderr text" if err else "stderr empty"
+            label = f"fatal after sentinel: {kind}"
+            if caught:
+                failures += 1
+                print(f"  {label:<48} MISCOUNTED as caught ({count})")
+            else:
+                print(f"  {label:<48} rejected     ({status}, exit {code}, {stderr_note})")
+
     # ------------------------------------------------------------------ verdict
     print("\n" + "=" * 78)
     print(f"repairs tested: {len(REPAIRS)}, failures: {failures}")
     ok = failures == 0
     print("RESULT: PASS" if ok else "RESULT: FAIL")
     print("PASS means every minimal repair makes the v2 defect check fail cleanly,")
-    print("and a crash before or after the FAIL line is a failed control, not a catch.")
+    print("and a crash before or after the FAIL line, or a fatal exit after")
+    print("CHECK COMPLETE, is a failed control, not a catch.")
     return 0 if ok else 1
 
 

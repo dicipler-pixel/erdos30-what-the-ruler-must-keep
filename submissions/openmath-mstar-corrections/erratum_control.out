@@ -25,8 +25,23 @@ v2 must catch all of them.
   v1 repair_control.py: exit 0, RESULT: PASS
   v2 repair_control_v2.py: exit 1, RESULT: FAIL
 
+4. fatal exit after CHECK COMPLETE
+  SystemExit(msg), stderr text
+    v1 repair_control.py: exit 0, RESULT: PASS
+    v2 repair_control_v2.py: exit 1, RESULT: FAIL
+  os._exit(3), no stderr
+    v1 repair_control.py: exit 0, RESULT: PASS
+    v2 repair_control_v2.py: exit 1, RESULT: FAIL
+  SIGABRT, no stderr
+    v1 repair_control.py: exit 0, RESULT: PASS
+    v2 repair_control_v2.py: exit 1, RESULT: FAIL
+  SIGKILL, no stderr
+    v1 repair_control.py: exit 0, RESULT: PASS
+    v2 repair_control_v2.py: exit 1, RESULT: FAIL
+
 ==============================================================================
-holes demonstrated: 3, failures: 0
+holes demonstrated: 4, failures: 0
 RESULT: PASS
-PASS means v1 still misses the qualified-C1 mutation and a crash
-before or after the FAIL line, and v2 catches all three.
+PASS means v1 still misses the qualified-C1 mutation, a crash
+before or after the FAIL line, and a fatal exit after CHECK COMPLETE
+(with or without stderr output), and v2 catches all four.

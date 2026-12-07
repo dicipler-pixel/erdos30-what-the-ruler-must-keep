@@ -63,3 +63,4 @@ RESULT: PASS
 This script asserts the defects are still there, and that an in-place
 qualification of the C1 sentence is not accepted as the cited claim.
 CHECK COMPLETE
+EXIT: 0

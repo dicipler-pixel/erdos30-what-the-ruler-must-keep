@@ -22,7 +22,9 @@ Raised on #40 as `Verdict: CHANGES NEEDED at 5a940b5`, 10 seconds after a READY 
 
 **Why it is wrong.** A checker that prints the count line and then crashes has a nonzero exit, so every repair is marked "caught". In a scratch copy, replacing the checker's `RESULT: FAIL` print with a late exception still produces a PASS receipt, exit 0, byte-identical in substance to the committed `repair_control.out`.
 
-**Corrected script.** `repair_control_v2.py` (new file). A catch requires a clean failure only: exit 1, an explicit `RESULT: FAIL` line, `DEFECT PRESENT: False` in the intended section, `CHECK COMPLETE` as the last stdout line (emitted by `check_defects_v2.py` after its RESULT line), and no traceback or exception text on stdout or stderr. A crash anywhere — before or after the FAIL line — is a failed control, not a catch. Both placements exit 1; v2 does not ignore the traceback. It also tests the in-place C1 qualification from item 1, and it carries crash-before-FAIL and crash-after-FAIL rejection cases that must not be counted as a catch.
+**Corrected script.** `repair_control_v2.py` (new file). A catch requires a clean failure only: exit 1, an explicit `RESULT: FAIL` line, `DEFECT PRESENT: False` in the intended section, `CHECK COMPLETE`, a completely empty stderr, and a final stdout line `EXIT: 1`. `check_defects_v2.py` prints that line as its last act, carrying the exit code it will return, and the control matches it against the real exit code; nothing may follow it. A crash anywhere — before or after the FAIL line, or a fatal exit after `CHECK COMPLETE` — is a failed control, not a catch. That includes `raise SystemExit("fatal checker abort after sentinel")`, which exits 1 and writes plain text to stderr with no traceback, `os._exit(3)`, and `SIGABRT` or `SIGKILL`, which leave stderr empty. Review of `ff9b525` found that the earlier gate accepted the `SystemExit` case. It also tests the in-place C1 qualification from item 1, and it carries crash-before-FAIL, crash-after-FAIL and four fatal-after-sentinel rejection cases that must not be counted as a catch.
+
+**Limit.** A process that has printed the exit declaration and then dies with exactly the declared code and an empty stderr is, from the outside, the same as a clean exit. The declaration is the checker's last statement before it returns, so nothing in the checker runs between the two.
 
 ## Recommended replay
 
@@ -42,7 +44,7 @@ grep -n 'openmath-mstar-corrections/ERRATUM.md' ../../OPEN_PROBLEMS.md
 sha256sum -c SHA256SUMS
 ```
 
-The four original scripts and receipts must match `f90d373` byte for byte; they are evidence, not the checker to run. The living-index grep must show the pointer to this file. `erratum_control.py` must show that v1 still misses the C1 qualifications and a crash before or after the FAIL line, and that v2 catches all three.
+The four original scripts and receipts must match `f90d373` byte for byte; they are evidence, not the checker to run. The living-index grep must show the pointer to this file. `erratum_control.py` must show that v1 still misses the C1 qualifications, a crash before or after the FAIL line, and a fatal exit after `CHECK COMPLETE`, and that v2 catches all four.
 
 ## Negative control
 
@@ -53,6 +55,7 @@ A claim that must not be accepted from this folder:
 | "qualifying the C1 sentence in place, as in 'The identity is proved in general when the ruler pool is nonempty;', is caught by `check_defects.py`" | that mutation still gives 9 of 9, `RESULT: PASS`, exit 0; `erratum_control.py` replays it, and the other appended qualifiers in the same script |
 | "a crash before the FAIL line makes `repair_control.py` fail" | that mutation still gives `RESULT: PASS`, exit 0; `erratum_control.py` replays it |
 | "a crash after the FAIL line makes `repair_control.py` fail" | that mutation also still gives `RESULT: PASS`, exit 0: `RESULT: FAIL` is printed, then an exception, both exit 1, and v1 ignores the traceback; `erratum_control.py` replays it, and `repair_control_v2.py` rejects it |
+| "a fatal exit after `CHECK COMPLETE` makes `repair_control.py` fail" | `SystemExit` with a message, `os._exit(3)`, `SIGABRT` and `SIGKILL` after the sentinel all still give `RESULT: PASS`, exit 0, from v1; `erratum_control.py` section 4 replays them, and `repair_control_v2.py` rejects them |
 
 `erratum_control.out` is the committed receipt for these planted claims.
 

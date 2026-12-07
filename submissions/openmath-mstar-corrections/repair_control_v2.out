@@ -2,7 +2,8 @@ MSTAR_REPAIR_CONTROL_02
 ==============================================================================
 Each repair must make check_defects_v2.py fail cleanly:
 exit 1, an explicit FAIL verdict, DEFECT PRESENT: False in the
-repaired section, CHECK COMPLETE as the last line, and no traceback.
+repaired section, CHECK COMPLETE, an empty stderr, and a final
+stdout line EXIT: 1 that equals the real exit code.
 A crash anywhere is a failed control, not a catch.
 
 baseline, no repair: exit 0, 9 of 9 confirmed
@@ -24,8 +25,15 @@ crash rejection, an exception must not count as a catch:
   crash before FAIL after C1-qualify         rejected     (CRASH, exit 1)
   crash after FAIL after C1-qualify          rejected     (CRASH, exit 1)
 
+fatal exit after CHECK COMPLETE, must not count as a catch:
+  fatal after sentinel: SystemExit(msg), stderr text rejected     (CRASH, exit 1, stderr text)
+  fatal after sentinel: os._exit(3), no stderr     rejected     (CRASH, exit 3, stderr empty)
+  fatal after sentinel: SIGABRT, no stderr         rejected     (CRASH, exit -6, stderr empty)
+  fatal after sentinel: SIGKILL, no stderr         rejected     (CRASH, exit -9, stderr empty)
+
 ==============================================================================
 repairs tested: 11, failures: 0
 RESULT: PASS
 PASS means every minimal repair makes the v2 defect check fail cleanly,
-and a crash before or after the FAIL line is a failed control, not a catch.
+and a crash before or after the FAIL line, or a fatal exit after
+CHECK COMPLETE, is a failed control, not a catch.
