@@ -35,6 +35,16 @@ These were fully contained in `main`, their pull request (if any) was merged or 
 | `openmath-kimi-ranked-inventory` | `c858ca2e13c995e5b6f13e17412a24d32afc1d8c` | [#14](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/14) merged | 11:55 AM |
 | `openmath-split-class-span` | `d200bacdef974e69f596c79399085f68561f9549` | [#36](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/36) merged | 5:24 PM |
 
+### Deleted 7 December 2026 (Central)
+
+[Harvest](HARVEST.md) was published first. Each tip was verified on `main` at `99c5b1c` and each branch was confirmed absent from the remote after deletion.
+
+| Branch | Tip | Merged PR |
+|---|---|---|
+| `openmath-kimi-review-corrections` | `5e28563ed7cf261a4fd54717546588a1d3d24265` | [#34](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/34) |
+| `openmath-labelled-halving-join` | `c38b4ba9724dce818a8c166e58f63e152805a392` | [#37](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/37) |
+| `openmath-homometry-small-k` | `2be0d166950f4d77160cc251a6526f9927393493` | [#38](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/38) |
+
 ## Kept (not deleted)
 
 ### Protected or open
@@ -66,11 +76,3 @@ Fully contained in `main`, but kept because they are the named lane branches and
 | `openmath-glm-flash` | `7dbae0e9d2900a812568527f0d11e31cf0f2e4de` | 3:58 AM | named lane base in CONTRIBUTING.md |
 | `openmath-deepseek` | `9253ac4fb89e3ff8c7a28a8f7a032ce3ea263e66` | 4:35 AM | named lane base in CONTRIBUTING.md; #6 merged from it |
 | `openmath-kimi` | (see unique-commits table) | | also a named lane base |
-
-### Merged, but pushed in the last two hours
-
-| branch | tip | PR | last tip (CST) | why kept |
-|---|---|---|---|---|
-| `openmath-kimi-review-corrections` | `5e28563ed7cf261a4fd54717546588a1d3d24265` | [#34](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/34) merged | 6:05 PM | tip newer than the two-hour cutoff |
-| `openmath-labelled-halving-join` | `c38b4ba9724dce818a8c166e58f63e152805a392` | [#37](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/37) merged | 6:41 PM | tip newer than the two-hour cutoff |
-| `openmath-homometry-small-k` | `2be0d166950f4d77160cc251a6526f9927393493` | [#38](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/38) merged | 7:29 PM | tip newer than the two-hour cutoff |
