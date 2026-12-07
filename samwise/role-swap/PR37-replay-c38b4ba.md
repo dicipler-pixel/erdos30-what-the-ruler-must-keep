@@ -21,3 +21,8 @@ Grades are fine. The scope says relaxation only, with no planar realisation and 
 - Dead code in `original_state_crosscheck.cpp` (`codes()`, `defs`, `R > 54` guard); `mkdir results` is unused.
 
 Verdict `READY at c38b4ba` posted: https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/37#issuecomment-7468475163
+
+## Merge
+Head, CI (manifests + layout SUCCESS) and CLEAN were rechecked at 7:02 PM CST; the only comment was my READY record. `gh pr merge 37 --merge --match-head-commit c38b4ba…` → `dd573d259f25d13236815fcc8cb34c42fa3b2187` at 7:02:30 PM CST. Fresh clone of main `dd573d2`: root 22/22, manifests 13 OK + SUPR (this folder 14/14), layout `8b9b845..dd573d2` PASS. Merge record: https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/37#issuecomment-7468498321
+
+Other open non-own PRs: only #5 (`4fcbf37`, CHANGES NEEDED, DIRTY), not merged. #21–#32 are Samwise's own, not merged.
