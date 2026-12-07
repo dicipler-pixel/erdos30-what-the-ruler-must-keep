@@ -53,3 +53,64 @@ SOL 0 6 10 15 17 18 31 50  span=50
 SOL 0 19 32 33 35 40 44 50  span=50
 SOL 0 19 33 34 37 43 45 50  span=50
 k=8 sets=54 spans=34..50 min_rho=168705/69632=2.4228084789 at span 35
+
+# Per-span execution totals (appended at completion; source: lane m2 transcripts
+# .ultramath/smxc9ghpo/m2/spans/k8/span_<s>.log, byte-identical program):
+# span 1: nodes=1 sols=0
+# span 2: nodes=1 sols=0
+# span 3: nodes=1 sols=0
+# span 4: nodes=1 sols=0
+# span 5: nodes=1 sols=0
+# span 6: nodes=1 sols=0
+# span 7: nodes=2 sols=0
+# span 8: nodes=5 sols=0
+# span 9: nodes=8 sols=0
+# span 10: nodes=15 sols=0
+# span 11: nodes=26 sols=0
+# span 12: nodes=41 sols=0
+# span 13: nodes=63 sols=0
+# span 14: nodes=85 sols=0
+# span 15: nodes=130 sols=0
+# span 16: nodes=178 sols=0
+# span 17: nodes=245 sols=0
+# span 18: nodes=331 sols=0
+# span 19: nodes=448 sols=0
+# span 20: nodes=601 sols=0
+# span 21: nodes=745 sols=0
+# span 22: nodes=999 sols=0
+# span 23: nodes=1212 sols=0
+# span 24: nodes=1596 sols=0
+# span 25: nodes=2073 sols=0
+# span 26: nodes=2503 sols=0
+# span 27: nodes=3245 sols=0
+# span 28: nodes=4126 sols=0
+# span 29: nodes=4848 sols=0
+# span 30: nodes=6390 sols=0
+# span 31: nodes=8050 sols=0
+# span 32: nodes=9363 sols=0
+# span 33: nodes=11846 sols=0
+# span 34: nodes=14929 sols=2
+# span 35: nodes=16629 sols=6
+# span 36: nodes=20411 sols=2
+# span 37: nodes=24545 sols=6
+# span 38: nodes=26182 sols=2
+# span 39: nodes=30856 sols=6
+# span 40: nodes=35618 sols=4
+# span 41: nodes=40828 sols=6
+# span 42: nodes=40139 sols=10
+# span 43: nodes=44574 sols=2
+# span 44: nodes=49430 sols=0
+# span 45: nodes=47560 sols=0
+# span 46: nodes=51428 sols=2
+# span 47: nodes=55273 sols=2
+# span 48: nodes=48856 sols=0
+# span 49: nodes=51456 sols=0
+# span 50: nodes=54055 sols=4
+# span 51: nodes=48807 sols=0
+# span 52: nodes=50770 sols=0
+# span 53: nodes=52719 sols=0
+# span 54: nodes=54660 sols=0
+# span 55: nodes=54416 sols=0
+# span 56: nodes=56750 sols=0
+# span 57: nodes=59090 sols=0
+# k=8 totals: 57 spans, nodes=1089161, sols=54

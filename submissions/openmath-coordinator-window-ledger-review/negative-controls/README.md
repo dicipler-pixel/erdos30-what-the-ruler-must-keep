@@ -16,6 +16,9 @@ binding census:
    (span 78), 4743/2048 (span 92); binding spans max 50/60/86/117/153; complete by the
    staircase caps 57/83/119/153/162 (cap(k) = max{s : u(s+1) <= L_max(k)+1}, tight at
    every k). No set falls below the recorded margin 227529/109744 = 2.07327...
+   All spans through the caps are receipted: k = 12 spans 1..162 enumerated
+   (4..65 empty by the counting bound and by enumeration; 157..162 empty
+   completion runs).
 
 **Grade.** Computed exhaustively (per-span, exact-span protocol). Not asymptotic.
 
@@ -39,7 +42,8 @@ span >= 66) and were also enumerated empty.
 - k = 12: census lane m3 of `smxc9ghpo` (transcripts `spans/span_001..157.log`,
   60 sets at spans 85..153) plus the coordinator's assist runs
   (`.scratch/k12assist/`): spans 66..84 as an independent cross-check (identical
-  node counts) and 154..162 after the swarm deadline stopped the lane's processes.
+  node counts) and 154..162 after the swarm deadline stopped the lane's processes
+  (157..162: sols=0, completing the receipt through the cap).
 - Program: `bindsearch.c` originally authored in lane m6 of swarm `smx9dqfi0`;
   all compiled copies byte-identical (audit-verified).
 - Verification chain: every set re-verified by the lane's own auditor, by the
@@ -60,6 +64,8 @@ span >= 66) and were also enumerated empty.
 
 ## Not checked
 
-- The 11-mark re-run to completion was performed once (888 s, byte-identical DONE
-  line) by the receipt lane; the coordinator has not re-run it a second time.
+- The 11-mark search has two independent complete executions: the receipt lane's
+  monolithic re-run (888 s, byte-identical DONE line) and audit lane AUDIT 2's
+  per-initial-gap resumes (all 46 gaps freshly executed, subtotals summing exactly
+  to the committed receipt).
 - k = 13 and above: open (see OPEN_PROBLEMS item 8); no census receipt exists.
