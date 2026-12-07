@@ -30,7 +30,7 @@ This erratum does not reopen the staircase-cap proof, the 54/64/68/76/60 counts,
 
 > by proof, and by exhaustive replay of the committed receipt through span 156
 
-## Verify from this folder
+## Verify from the repository root
 
 ```
 rec=submissions/openmath-coordinator-window-ledger-review/negative-controls/census_output_k12.txt
