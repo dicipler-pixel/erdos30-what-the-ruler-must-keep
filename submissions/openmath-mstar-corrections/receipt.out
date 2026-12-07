@@ -1,0 +1,57 @@
+MSTAR_DEFECT_CHECK_01
+==============================================================================
+
+C1  the maximum identity omits the nonempty-ruler hypothesis
+    at (3,2) the ruler pool is empty; the definition gives m* = 1
+    order_invariant.m_star_maximum raises: ValueError: max() iterable argument is empty
+    README still carries 'The identity is proved in general': True
+    DEFECT PRESENT: True
+
+C2  the final verdict still asserts a bound of 3 that 24 non-rulers exceed
+    non-rulers at (6,17) with m* > 3: 24
+    the committed receipt still prints the bound: True
+    DEFECT PRESENT: True
+
+C3  the erratum says the verdict was right
+    ERRATUM.md contains that assurance: True
+    while receipt.out still has the false bound: True
+    DEFECT PRESENT: True
+
+C4  the title claims a mark-count universal that the ranges do not cover
+    title: # No split class below seven marks, and span 25 is the smallest span that carries one
+    the claim paragraph qualifies itself to span 60: True
+    DEFECT PRESENT: True
+
+C5  the negative control gives a reason that is impossible
+    multiplicity of 3 in each ruler: 1 and 1
+    both are genuine rulers: True True
+    the README still gives that reason: True
+    DEFECT PRESENT: True
+
+C6  an empty ruler pool is called undefined, not 1
+    at (4,5) there are no rulers; the values are [1]
+    script and receipt both say undefined: True (README now says it differently)
+    DEFECT PRESENT: True
+
+C7  the documented replay captures stderr, so it cannot diff clean
+    README redirects stderr into the compared file: True
+    the script prints elapsed to stderr: True
+    the committed receipt contains an elapsed line: False
+    DEFECT PRESENT: True
+
+C8  a sentence says no sweep number changed, and two did
+    README says no sweep number changed: True
+    while it also states 34,210 at four marks: True
+    and 7,469,172 sets in all: True
+    DEFECT PRESENT: True
+
+C9  the fixed-N hypergraph claim is asserted while its own file disclaims it
+    README lists it among conditions that survive in general: True
+    and elsewhere says the refutation is not reproduced: True
+    DEFECT PRESENT: True
+
+==============================================================================
+defects confirmed present in the merged files: 9 of 9
+RESULT: PASS
+This script asserts the defects are still there. A FAIL means one has been
+repaired since, and this record should be updated rather than trusted.
