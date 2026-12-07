@@ -5,4 +5,5 @@ q=32: displayed-only floor=6, planar-exterior floor=6; sharp inequality t^2(t-1)
 q=64: v=4161, window=184, planar raw set, doubling invariant, certificates per address=65, witness marks=19, coverage complete
 q=64: displayed-only floor=7, planar-exterior floor=8; sharp inequality t^2(t-1)/2=224 >= 184, predecessor=147 < 184
 EXHAUSTIVE q=16: all 89845 candidate subsets of size <=9 fail; literal 10-set passes
-ALL THREE LITERAL WITNESS SETS AND EXACT COUNTING FLOORS PASSED
+NONEMPTY WINDOW CONTROL q=2: D={1,2,4} (mod 7), W={3}, S={1,2}, c=2 by 2+2-1=3 mod 7
+ALL THREE LITERAL WITNESS SETS, COUNTING FLOORS, AND THE TWO-MARK CONTROL PASSED

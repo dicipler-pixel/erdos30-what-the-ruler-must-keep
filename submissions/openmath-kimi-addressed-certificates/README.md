@@ -14,15 +14,16 @@ For finite `S` of size `s` in an abelian group and a planar difference set
   `|S+S-S| ≤ s(s²−s+2)/2` and `(S+S-S) ∩ D = S`.
   Hence `|(S+S-S) \ D| ≤ s²(s−1)/2`.
 
-With `c(∅)=0` handled explicitly, the complete elementary proofs and the
-necessary abelian qualification are in `COUNTING_THEOREM.md`. If `W` is
-nonempty, `s=0,1,2` cannot provide a nonzero difference, so any provider
-has `s ≥ 3`. Equivalently, for nonempty `W`,
+With `c(∅)=0` handled explicitly and `s≥2` for a nonempty window, the
+complete elementary proofs and the necessary abelian qualification are in
+`COUNTING_THEOREM.md`. The necessary condition is
 
-  `c(W) ≥ min{s ≥ 3 : s²(s−1) ≥ |W|}`.
+  `c(W) ≥ min{s ≥ 2 : s²(s−1) ≥ 2|W|}`.
 
-The old cube-root conclusion is restored in that same regime because
-`s²(s-1) <= s³`.
+No third mark is universally required. A separate literal control in the
+replay uses `D={1,2,4}` modulo 7 and `S={1,2}` to cover `{3}` by the identity
+`2+2−1=3 mod 7`. The old cube-root conclusion is retained with the same
+nonempty-window scope because `s²(s-1) <= s³` for `s≥2`.
 
 At the three widths 61, 90 and 184 these floors are respectively **6, 6, 8**.
 The original printed floor is recovered now by a different argument. No
@@ -46,8 +47,8 @@ supplied dials, not deduced from the count:
 - The order-64 branch-on-least-covered-address solver, `bls2`, returns **NONE**
   at size 13 after 50,852,010 nodes (14,201,794 memo states, 434,874 hits).
   No optimum is claimed at order 64; **14–19** is an interval, not a value.
-- The direct exhaustive order-16 enumeration checks all 89,845 proper subsets
-  of the 17-mark dial (sizes 1..9; no cover), with no cover. The direct literal 10-mark witness
+- The direct exhaustive order-16 enumeration checks all 89,845 subsets
+  of sizes 1..9 in this replay. The direct literal 10-mark witness
   then settles 10 there. The same source's prior greedy witnesses
   of sizes 14 and 26 at orders 32,64 were upper bounds, not optimal counts.
 
@@ -55,7 +56,8 @@ supplied dials, not deduced from the count:
 
 Each `data/data_q*.txt` file gives `v,k,|W|,gap,start`, then the ordered marks
 of one planar difference set, followed by its strict cyclic gap interior.
-`verify_addresses.py` checks all directed differences separately, verifies
+`verify_addresses.py` checks all directed differences modulo `v`, validates
+the declared `start` against the computed gap start, verifies
 `2D=D`, and enumerates exactly `k` ordered triples `(b,c,(b+c−x) mod v)` for
 each window address. Witness coverage is also checked with Theorem A's actual
 side conditions: `c != d` and `x not in {b,c,d}`. Every new witness satisfies
@@ -87,8 +89,9 @@ follow-up witness-producing BLS. This produces an *additional* distinct
 13-mark cover rather than merely copying the canonical witness checked by
 `verify_addresses.py`. Receipts have no timings and are deterministic.
 
-The exact order-64 exclusion takes about 11 minutes in this shared VM. This
-is a resource note, not a complexity or optimality certificate. The result's
+A full order-64 exclusion dominates runtime on this shared VM; replays have
+taken tens of minutes across different contention levels. This is a resource
+note, not a complexity or optimality certificate. The output is deterministic. The result's
 proof does not depend on runtime.
 
 ### Negative controls and falsifiability
@@ -97,13 +100,12 @@ proof does not depend on runtime.
   is not abelian; the six listed reduced words in the theorem show why.
 - Removing the starting mark from the order-32 or order-64 raw witness makes
   literal coverage incomplete; `verify_addresses.py` asserts that fact.
-- At each width the exact predecessor fails `s²(s−1) < 2|W|`:
-  5 gives `50 < 122`, while 6 gives `180 ≥ 122` at width 61;
-  5 likewise `50 < 90` while 6 gives `90`, and 7 gives `147 < 368` while 8
-  gives `448` for the doubled width 184. The source's weaker s²(s+1)
-  predecessor arithmetic is printed separately in the receipt.
-- A bad certificate table fails solver startup; there is no fallback to
-  heuristics or a returned infeasibility claim.
+- The predecessor comparisons use `s²(s−1) < 2|W|` consistently:
+  at width 61 that is `100 < 122`, with successor `180 ≥ 122`;
+  at width 90 it is `100 < 180`, with successor `180 = 180`;
+  and at width 184 it is `294 < 368`, with successor `448 ≥ 368`.
+  The direct `q=2` control supplies `{3}` with two marks, ruling out a
+  spurious universal lower bound of three.
 - The order-64 interval is intentionally left open; no exact value 14 or 19
   is claimed and no all-dilate minimum is asserted.
 
@@ -112,15 +114,16 @@ proof does not depend on runtime.
 - **Proved:** the abelian sumset bound, the planar-exterior identity, and the
   exact integer counting floors 6,6,8.
 - **Computed exhaustively:** the order-32 size-12 exclusion and the order-64
-  size-13 exclusion in this replay, and the order-16 direct subset control
-  obtained during the cited independent adversarial replay.
-- **Computed exactly by raw witness:** the literal covers of sizes 10,13,19,
-  and the second unrelated 13-mark BLS cover.
-- **Recorded but not reestablished here:** any separate external multiplier
-  or classification theorem. None is needed for these discrete computations.
-- **Open:** the true order-64 `c(W)` in [14,19], all-other-dilate values,
-  larger order costs, general optimality rules, and asymptotics. The same
-  incumbent greedy counts still are not promoted into exact minima.
+  size-13 exclusion in this replay, and this replay's fresh enumeration of
+  all 89,845 subsets of sizes 1..9 at order 16. It also checks the literal
+  witnesses of sizes 10,13,19 and the independent second 13-mark BLS cover.
+- **Recorded from another run:** earlier independent adversarial-review
+  results proving the same costs; reproducing them is not relied on here.
+  No separate external multiplier or classification theorem is needed for
+  these discrete computations.
+- The true order-64 `c(W)` remains unproved in [14,19], as are all-other-dilate
+  values, larger order costs, general optimality rules, and asymptotics. The
+  incumbent greedy counts are not promoted into exact minima.
 
 ## Not checked
 
@@ -132,3 +135,13 @@ counting bound into an optimality statement.
 
 `SOURCE.json` gives commit/path provenance and the exact history of the
 searches used to verify the new results.
+
+## Review follow record
+
+`check_start_mutation.py` creates the raw start-field corruption from the
+independent review inside `_build/`, separately from the genuine raw data,
+and requires its rejection. The successful `PASS` receipt reports computed
+start 349 vs mutated declaration 1. So changing the input start field can no
+longer pass silently. The literal receipt contains the explicit small two-mark
+window before the final summary. No new initial receipt is copied from an old
+run: generated outputs in `_build/` are compared with these committed files.

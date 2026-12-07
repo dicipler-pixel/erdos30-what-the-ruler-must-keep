@@ -15,17 +15,18 @@ WITNESSES = {
 
 def load(q):
     parts = Path(f'{ROOT}/data/data_q{q}.txt').read_text().split()
-    v,k,l,g,_ = map(int, parts[:5])
+    v,k,l,g,declared_start = map(int, parts[:5])
     D = list(map(int, parts[5:5+k]))
     W = list(map(int, parts[5+k:]))
     assert len(D) == k == len(set(D)) == q+1
     assert D == sorted(D) and len(W) == l
     assert max((D[(i+1) % k]-D[i]) % v for i in range(k)) == g
     start = next((a for a in D if (a+g) % v in D), None)
+    assert start == declared_start, (q, declared_start, start, g)
     assert W == [(start+j) % v for j in range(1,g)]
-    differences = [(b-a) for b in D for a in D if b != a]
+    differences = [(b-a) % v for b in D for a in D if b != a]
     assert len(set(differences)) == len(differences) == v-1 == k*(k-1)
-    assert all(d % v != 0 for d in differences)
+    assert all(d != 0 for d in differences)
     assert {(2*x) % v for x in D} == set(D)
     assert not set(W)&set(D)
     for x in W:
@@ -107,4 +108,10 @@ if __name__ == '__main__':
     for s in range(501):
         assert 2 * sharp_bound(s) == s*s*(s-1)
         assert sharp_bound(s) <= s**3/2
-    print('ALL THREE LITERAL WITNESS SETS AND EXACT COUNTING FLOORS PASSED')
+    # Small nonempty window: two marks suffice; a universal c(W) >= 3 is false.
+    planar7 = {1,2,4}
+    assert {(b-a) % 7 for b in planar7 for a in planar7 if b != a} == {1,2,3,4,5,6}
+    assert all(cover(7, {3}, [a]) != {3} for a in planar7)
+    assert cover(7, {3}, [1,2]) == {3}, "the identity 2+2-1 = 3 mod 7"
+    print('NONEMPTY WINDOW CONTROL q=2: D={1,2,4} (mod 7), W={3}, S={1,2}, c=2 by 2+2-1=3 mod 7')
+    print('ALL THREE LITERAL WITNESS SETS, COUNTING FLOORS, AND THE TWO-MARK CONTROL PASSED')

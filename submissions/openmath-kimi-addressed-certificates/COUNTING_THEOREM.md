@@ -13,8 +13,11 @@ For every finite subset `S` of an abelian group and `s = |S|`,
 Proof. Form the `s(s+1)/2` unordered pairs `{b,c}` with repetition allowed
 and map them by `({b,c},d) -> b+c-d`. For each `x in S`, the `s` inputs
 `({b,x},b)` are pairwise distinct and all map to `x`; their first component
-already determines `b`. Thus at least `s` inputs are shared by each element
-of `S` above the first. Subtracting this multiplicity gives
+already determines `b`. Across distinct `x` these preimage classes are
+disjoint, because the pair determines which `x` is being halved. Hence the
+`s` inputs for each `x in S` are distinct and disjoint across `x`, so at
+least `s(s-1)` of the `s(s+1)/2` inputs are redundant. Subtracting this
+multiplicity gives
 
   `|S+S-S| <= s*s(s+1)/2 - s(s-1) = s(s^2-s+2)/2`. ∎
 
@@ -38,19 +41,26 @@ and `b = d`, then `e = c in S`. If `b != d`, the nonzero differences
   `|(S+S-S) \ D| = |S+S-S|-s <= s^2(s-1)/2`. ∎
 
 For a full certificate window outside `D`, no address of `S+S-S ∩ D=S`
-counts. Set `c(∅)=0`. For a nonempty window, `s=0` or `s=1` gives no
-nonzero difference, and `s=2` also has `s²(s-1)=0`; hence any provider has
-`s ≥ 3`. This gives the exact stronger integer bound
+For a full certificate window outside `D`, no address of `S+S-S ∩ D=S`
+counts; an `s`-mark provider has at most `s²(s-1)/2` new addresses. Set
+`c(∅)=0`. For a nonempty window, zero or one mark has no nonzero difference,
+so any provider has at least two marks. At its optimum `c=c(W) >= 2`, the
+exterior bound gives `c²(c-1) >= 2|W|`. Hence
 
-  `c(W) >= min{s in Z_{>=3} : s²(s-1) >= |W|}`.
+  `c(W) >= min{s in Z_{>=2} : s²(s-1) >= 2|W|}`.
 
-In that nonempty regime, `s²(s-1) <= s³` also recovers
-`c(W) ≥ (2|W|)^(1/3)`. At widths 61,90 and 184, the sharper integer floors
-are **6,6,8**. The initial, weaker, displayed inequality from the reviewed
-text instead merely uses `s²(s+1)` and leaves floors **5,6,7**. Thus the new
-proof does not reinstall the old deduction. It explains precisely why the
-old scope correction was true about that argument but does not withdraw
-the now-proved cube-root conclusion.
+There is **no universal requirement for three marks**. In the planar dial
+`D = {1,2,4}` modulo 7, the strict gap interior is `{3}` and
+`S = {1,2}` covers it, because `2+2-1 = 3 mod 7`. This is a separate small
+literal replay control: its provider has exactly two marks.
+
+Because `s²(s-1) <= s³` for `s>=2`, this restores
+`c(W) ≥ (2|W|)^(1/3)` with the same nonempty-window qualification. At widths
+61, 90 and 184 the sharper integer floors are **6,6,8**. The initial, weaker
+display inequality from the reviewed text merely uses `s²(s+1)` and leaves
+floors **5, 6, 7**. Thus the new proof does not reinstall that deduction. It
+also preserves the correct factor of two and makes no unsupported
+universal three-mark claim.
 
 This is an exact school-level count, not a theorem formalized in Lean, and
 not a claim of optimality of an arbitrary greedy cover.

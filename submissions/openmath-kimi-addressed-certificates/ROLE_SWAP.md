@@ -46,3 +46,19 @@ about one window and dial per order. Those two objects must not be conflated.
 The prior volume of a greedy certificate is a heuristic upper bound; calling
 it a later optimum would be wrong. The order-64 exact optimum remains
 unknown in the interval 14–19.
+
+
+## Independent review after opening the PR
+
+The PR review found three blocking issues in the first submitted presentation.
+They are repaired here: the necessary-count condition is exactly
+`s²(s-1) >= 2|W|` (not `|W|`), no universal three-mark assertion survives the
+explicit `q=2` control, and the declared start field is checked against the
+computed start and directed differences are reduced modulo v. A permanent
+rejection control for start 349 -> 1 runs in the submitted replay. The
+predecessor section now uses 100 < 122, 100 < 180 and 294 < 368, with
+successors 180, 180 and 448. Grade words are the repository's rule-5 names,
+the order-16 enumeration is named as executed here, and each of the `s`
+preinputs `({b,x},b)` of an `x in S` is described as distinct and disjoint
+across x. The adversarial member report remains uncommitted provenance,
+named in SOURCE.json without being a submission dependency.
