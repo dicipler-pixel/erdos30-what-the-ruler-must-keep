@@ -1,0 +1,15 @@
+$ pr43_ie data_q16.txt 9
+nodes=7251
+NONE
+$ pr43_ie data_q16.txt 10
+nodes=107
+FOUND 10: 23 37 46 74 91 95 107 182 214 234
+$ pr43_ie data_q32.txt 11
+nodes=1377791
+NONE
+$ pr43_ie data_q32.txt 12
+nodes=3701695
+NONE
+$ pr43_ie data_q32.txt 13
+nodes=38750
+FOUND 13: 1 2 4 8 16 55 64 110 349 698 703 755 793

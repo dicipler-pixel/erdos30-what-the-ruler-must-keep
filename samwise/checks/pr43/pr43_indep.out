@@ -1,0 +1,18 @@
+q=2 v=7 k=3: planar OK; 7 subsets: |S+S-S|<=s(s^2-s+2)/2 and (S+S-S)∩D=S all hold; max slack used 0 (0 = tight somewhere)
+q=3 v=13 k=4: planar OK; 15 subsets: |S+S-S|<=s(s^2-s+2)/2 and (S+S-S)∩D=S all hold; max slack used 0 (0 = tight somewhere)
+q=4 v=21 k=5: planar OK; 31 subsets: |S+S-S|<=s(s^2-s+2)/2 and (S+S-S)∩D=S all hold; max slack used 0 (0 = tight somewhere)
+q=5 v=31 k=6: planar OK; 63 subsets: |S+S-S|<=s(s^2-s+2)/2 and (S+S-S)∩D=S all hold; max slack used 0 (0 = tight somewhere)
+q=7 v=57 k=8: planar OK; 18000 subsets: |S+S-S|<=s(s^2-s+2)/2 and (S+S-S)∩D=S all hold; max slack used 0 (0 = tight somewhere)
+q=8 v=73 k=9: planar OK; 18000 subsets: |S+S-S|<=s(s^2-s+2)/2 and (S+S-S)∩D=S all hold; max slack used 0 (0 = tight somewhere)
+q=9 v=91 k=10: planar OK; 18000 subsets: |S+S-S|<=s(s^2-s+2)/2 and (S+S-S)∩D=S all hold; max slack used 0 (0 = tight somewhere)
+q=11 v=133 k=12: planar OK; 18000 subsets: |S+S-S|<=s(s^2-s+2)/2 and (S+S-S)∩D=S all hold; max slack used 0 (0 = tight somewhere)
+q=13 v=183 k=14: planar OK; 18000 subsets: |S+S-S|<=s(s^2-s+2)/2 and (S+S-S)∩D=S all hold; max slack used 0 (0 = tight somewhere)
+q=16 v=273 k=17: planar OK; 18000 subsets: |S+S-S|<=s(s^2-s+2)/2 and (S+S-S)∩D=S all hold; max slack used 0 (0 = tight somewhere)
+|W|=61: min s with s^2(s-1)/2>=|W| (i.e. s^2(s-1)>=2|W|) = 6; as printed min{s>=3: s^2(s-1)>=|W|} = 5; old s^2(s+1)/2 = 5
+|W|=90: min s with s^2(s-1)/2>=|W| (i.e. s^2(s-1)>=2|W|) = 6; as printed min{s>=3: s^2(s-1)>=|W|} = 5; old s^2(s+1)/2 = 6
+|W|=184: min s with s^2(s-1)/2>=|W| (i.e. s^2(s-1)>=2|W|) = 8; as printed min{s>=3: s^2(s-1)>=|W|} = 7; old s^2(s+1)/2 = 7
+q=2 D={0,1,3} mod 7, window = strict interior of gap 1->3 = {2}: S={0,1} covers [2] with side conditions; c(W)=2 < 3; s=2 gives s^2(s-1)=4, not 0
+q=16: v=273, longest gap 62 (unique), |W|=61, witness 10 marks covers 61/61
+q=32: v=1057, longest gap 91 (unique), |W|=90, witness 13 marks covers 90/90
+q=64: v=4161, longest gap 185 (unique), |W|=184, witness 19 marks covers 184/184
+q=32b: v=1057, longest gap 91 (unique), |W|=90, witness 13 marks covers 90/90

@@ -1,0 +1,2 @@
+q=16: HiGHS status=Optimal best=10 bound=10 nodes=1757
+q=32: HiGHS time limit 600 s, best=14 bound=8 (MIP too weak; not used as evidence)
