@@ -1,0 +1,20 @@
+orbit q=4 v=21 units=12 min_u maxgap=10 max_u maxgap=10
+orbit q=8 v=73 units=72 min_u maxgap=18 max_u maxgap=28
+orbit q=16 v=273 units=144 min_u maxgap=44 max_u maxgap=72
+orbit q=32 v=1057 units=900 min_u maxgap=76 max_u maxgap=198
+orbit q=64 v=4161 units=2592 min_u maxgap=185 max_u maxgap=568
+orbit q=128 v=16513 units=14112 min_u maxgap=464 max_u maxgap=1438
+address q=4 0inE=False G*=10 Gstar_nonzero=10 Goff*=5 full=13 reduced=9 record_interiors=2 reps=1 full_formula=13
+address q=8 0inE=False G*=28 Gstar_nonzero=28 Goff*=18 full=49 reduced=27 record_interiors=2 reps=4 full_formula=49
+address q=16 0inE=False G*=72 Gstar_nonzero=72 Goff*=45 full=133 reduced=71 record_interiors=2 reps=6 full_formula=133
+address q=32 0inE=False G*=198 Gstar_nonzero=198 Goff*=178 full=301 reduced=197 record_interiors=2 reps=30 full_formula=301
+address q=64 0inE=False G*=568 Gstar_nonzero=568 Goff*=455 full=673 reduced=567 record_interiors=2 reps=72 full_formula=673
+fullrun q=4 C(k+1,2)=15 proper-run violations over all dilates=0 full-cycle failing T: 16..20 count=5
+fullrun q=8 C(k+1,2)=45 proper-run violations over all dilates=0 full-cycle failing T: 46..72 count=27
+fullrun q=16 C(k+1,2)=153 proper-run violations over all dilates=0 full-cycle failing T: 154..272 count=119
+fullrun q=32 C(k+1,2)=561 proper-run violations over all dilates=0 full-cycle failing T: 562..1056 count=495
+A_j from Lam: [1, 2, 4, 7, 10, 14, 19, 22, 29, 38, 46]; all A_j<=1+C(j,2): True; A_5=10 vs 1+C(5,2)=11
+q=25 generic: max ceil B = 40 at M=[4, 5, 6, 7, 8]; B(6)=40
+q=25 actual: max ceil B = 41 at M=[6, 7, 8]; B(6)=803/20
+B decreasing in A_j: True
+ratio outside [1.41,1.72] for L<=47: [1, 3, 5, 6, 9, 13]; min=1.0000 max=1.7056

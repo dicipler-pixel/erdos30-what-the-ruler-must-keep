@@ -1,0 +1,9 @@
+support16 exit=1 FAIL-as-expected
+goff16 exit=1 FAIL-as-expected
+cap803 exit=1 FAIL-as-expected
+ratio-bad exit=1 FAIL-as-expected
+orbit16 exit=1 FAIL-as-expected
+fullrun16 exit=1 FAIL-as-expected
+generic40 exit=1 FAIL-as-expected
+reversecap exit=1 FAIL-as-expected
+receipt-edit exit=1 FAIL-as-expected
