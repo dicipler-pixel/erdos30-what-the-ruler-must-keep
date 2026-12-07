@@ -1,0 +1,12 @@
+k=2 spans 1..100: 100 sets, 100 classes, 0 classes not (singleton or mirror pair)  [0.0s]
+k=3 spans 2..100: 4,950 sets, 2,500 classes, 0 classes not (singleton or mirror pair)  [0.0s]
+k=4 spans 3..100: 161,700 sets, 82,075 classes, 0 classes not (singleton or mirror pair)  [0.2s]
+k=5 spans 4..70: 916,895 sets, 458,745 classes, 0 classes not (singleton or mirror pair)  [1.4s]
+k=6: least span with a non-mirror homometric class: 11; 1 such classes there, e.g. [(0, 1, 2, 6, 8, 11), (0, 1, 6, 7, 9, 11), (0, 2, 4, 5, 10, 11), (0, 3, 5, 9, 10, 11)]
+k=6 Golomb pair (0, 1, 4, 10, 12, 17) (0, 1, 8, 11, 13, 17) homometric: True mirror: False both Golomb: True
+k=6 Golomb: least span with non-mirror homometric pair: 17: [[(0, 1, 4, 10, 12, 17), (0, 1, 8, 11, 13, 17), (0, 4, 6, 9, 16, 17), (0, 5, 7, 13, 16, 17)]]
+m* (6,17): 1,820 sets, 8 rulers, 0 sets with m*(A) != m*(mirror A)  [1.5s]
+m* (6,25): 10,626 sets, 838 rulers, 0 sets with m*(A) != m*(mirror A)  [2.3s]
+m* (7,25): 42,504 sets, 10 rulers, 0 sets with m*(A) != m*(mirror A)  [2.5s]
+m* (7,29): 98,280 sets, 294 rulers, 0 sets with m*(A) != m*(mirror A)  [5.2s]
+m* total sets: 153,230
