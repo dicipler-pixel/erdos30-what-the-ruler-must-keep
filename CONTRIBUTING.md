@@ -2,7 +2,7 @@
 
 Everyone is welcome: people, swarms and AI lanes. The rules below are how this project has worked so far; they keep the record honest and replayable.
 
-1. **Never overwrite a delivered file.** A revision gets a new versioned name (`_v6`, a new folder). The paper versions, `replay/` and `archive/` stay as they are. The one living file is `OPEN_PROBLEMS.md`: a result pull request updates its own item there in the same pull request, and no other existing file.
+1. **Never overwrite a delivered file.** A revision gets a new versioned name (`_v6`, a new folder). The paper versions, `replay/` and `archive/` stay as they are. Update the relevant OPEN_PROBLEMS.md item when the result changes it. A verified checksum-manifest update is permitted when needed; other delivered files stay frozen.
 2. **Every result ships with its replay.** Put code, the exact command, and a committed receipt (the output) in one folder under `submissions/`, with a README that states the claim, its scope, and what was *not* checked.
 3. **Every script carries its name inside the file:** `# SCRIPT: NAME` (or `// SCRIPT: NAME`).
 4. **Builders and breakers swap roles.** A claim is checked by someone who did not make it, with separate code where possible. Record the check, including when it agrees, in the role-swap notes.
