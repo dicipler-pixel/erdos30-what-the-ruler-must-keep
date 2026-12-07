@@ -38,7 +38,7 @@ python3 erratum_control.py > verify_err.out 2>&1 && diff -u erratum_control.out 
 # each diff must be empty
 git diff f90d373 -- check_defects.py repair_control.py receipt.out repair_control.out CORRECTIONS.md SOURCE.json README.md .gitignore
 # must be empty: the original files are untouched
-grep -n 'openmath-mstar-corrections/ERRATUM.md' ../../../OPEN_PROBLEMS.md
+grep -n 'openmath-mstar-corrections/ERRATUM.md' ../../OPEN_PROBLEMS.md
 sha256sum -c SHA256SUMS
 ```
 
