@@ -1,0 +1,81 @@
+SPLIT_CLASS_SPAN_01
+==============================================================================
+
+(1) the fast formula for the first differing level agrees with the definition
+    (6, 17): 1,655,290 unordered pairs of mark sets, 0 disagreements
+
+(2) m* is infinite exactly on the genuine rulers
+    k=6, D=17: sets with no separating level 8, genuine rulers 8  -> EQUAL
+    k=7, D=25: sets with no separating level 10, genuine rulers 10  -> EQUAL
+
+(3) positive control: the method must find the known (7, 25) split
+    k=7, D=25: 42,504 sets, 10 rulers, 21,248 classes with more than one set, 1 split
+        (0, 3, 7, 10, 15, 16, 25)          m* = 2
+        (0, 3, 9, 10, 13, 18, 25)          m* = 1
+        (0, 7, 12, 15, 16, 22, 25)         m* = 1
+        (0, 9, 10, 15, 18, 22, 25)         m* = 2
+    positive control: PASS (expected exactly one split with values 2, 1, 1, 2)
+
+(4) the sweep. Only spans at or above the optimal diameter can split,
+    because below it there is no genuine ruler and m* is undefined.
+    k=2, D=1..60: 60 sets, 0 split classes, no split
+    k=3, D=3..60: 1,769 sets, 0 split classes, no split
+    k=4, D=6..60: 34,210 sets, 0 split classes, no split
+    k=5, D=11..60: 487,425 sets, 0 split classes, no split
+    k=6, D=17..60: 5,457,144 sets, 0 split classes, no split
+    k=7, D=25..35: 1,488,564 sets, 4 split classes, first split at D = 25
+    total sets searched: 7,469,172
+
+(4b) the least span carrying a genuine ruler, computed order by order
+    k=4: 10 sets inside {0, ..., 5} that start at 0, 0 genuine rulers; at span 6 the ruler (0, 1, 4, 6) exists
+    k=5: 210 sets inside {0, ..., 10} that start at 0, 0 genuine rulers; at span 11 the ruler (0, 1, 4, 9, 11) exists
+    k=6: 4,368 sets inside {0, ..., 16} that start at 0, 0 genuine rulers; at span 17 the ruler (0, 1, 4, 10, 12, 17) exists
+    k=7: 134,596 sets inside {0, ..., 24} that start at 0, 0 genuine rulers; at span 25 the ruler (0, 1, 4, 10, 18, 23, 25) exists
+    k=8: 4,272,048 sets inside {0, ..., 33} that start at 0, 0 genuine rulers; at span 34 the ruler (0, 1, 4, 9, 15, 22, 32, 34) exists
+    so the least span is 6, 11, 17, 25, 34 at four to eight marks, computed here (not cited)
+    a set with more marks contains an eight-mark subset, and a subset of a
+    genuine ruler is one, so no mark set of eight or more has a ruler below 34
+
+(5) every split class found, with its raw marks
+    k=7, D=25
+        (0, 3, 7, 10, 15, 16, 25)          m* = 2     by the definition: 2     (same)
+        (0, 3, 9, 10, 13, 18, 25)          m* = 1     by the definition: 1     (same)
+        (0, 7, 12, 15, 16, 22, 25)         m* = 1     by the definition: 1     (same)
+        (0, 9, 10, 15, 18, 22, 25)         m* = 2     by the definition: 2     (same)
+    k=7, D=29
+        (0, 3, 9, 14, 17, 18, 29)          m* = 3     by the definition: 3     (same)
+        (0, 3, 11, 14, 15, 20, 29)         m* = 2     by the definition: 2     (same)
+        (0, 9, 14, 15, 18, 26, 29)         m* = 2     by the definition: 2     (same)
+        (0, 11, 12, 15, 20, 26, 29)        m* = 3     by the definition: 3     (same)
+    k=7, D=29
+        (0, 4, 5, 9, 17, 20, 29)           m* = 3     by the definition: 3     (same)
+        (0, 4, 9, 12, 13, 24, 29)          m* = 2     by the definition: 2     (same)
+        (0, 5, 16, 17, 20, 25, 29)         m* = 2     by the definition: 2     (same)
+        (0, 9, 12, 20, 24, 25, 29)         m* = 3     by the definition: 3     (same)
+    k=7, D=31
+        (0, 4, 7, 11, 19, 20, 31)          m* = 4     by the definition: 4     (same)
+        (0, 4, 11, 12, 15, 24, 31)         m* = 3     by the definition: 3     (same)
+        (0, 7, 16, 19, 20, 27, 31)         m* = 3     by the definition: 3     (same)
+        (0, 11, 12, 20, 24, 27, 31)        m* = 4     by the definition: 4     (same)
+    re-derived by the definition from the record sets: 16 of 16
+
+(6) negative controls
+    'a class splits at k=6, D=40': rejected
+    'the two rulers (0, 1, 4, 10, 12, 17) and (0, 1, 4, 10, 15, 17) are homometric': rejected
+    'no level separates any set at k=6, D=25': rejected (838 of 10,626 have no separating level)
+    controls passed: 3 of 3
+
+==============================================================================
+RESULT: PASS
+
+What the sweep establishes, at the grade of the ranges printed above:
+  - no difference-multiset class splits at k = 2, 3, 4, 5 or 6, for any
+    span from that order's optimal diameter up to 60; split classes
+    reported there: 0
+  - split classes first appear at k = 7, span 25; the searched
+    range holds 4 of them, at spans [25, 29, 31]
+  - span 25 is the smallest span at which a split can exist at all, and
+    section (4b) computes every leg of that: the least span carrying a
+    genuine ruler is 6, 11, 17, 25, 34 at four to eight marks, and a set
+    with more marks contains an eight-mark subset, so nothing of nine or
+    more has a ruler below 34 either

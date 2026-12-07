@@ -1,0 +1,1158 @@
+% Running LaTeX record of "Erdős Problem 30: What the Ruler Must Keep", paper v5 (5 December 2026).
+% Build order: cat part1_v5.tex part2_v5.tex part_locks_v5.tex part_labels_v5.tex part3_v5.tex > erdos30_ruler_v5.tex
+% Build: pdflatex erdos30_ruler_v5.tex (three times). Type 1 fonts via lmodern + T1. Version 4 files are kept unchanged beside these.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{openproblem}{Open problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\GF}{\mathrm{GF}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\grade}[1]{\textup{\textsc{[#1]}}}
+
+\title{Erd\H{o}s Problem 30: What the Ruler Must Keep\\[4pt]
+\large Upper certificates and their walls, Singer gaps read through the projective plane,\\ and the doubling fixed point}
+\author{Jeromie Beasley}
+\date{5 December 2026 \\ \small version 5}
+
+\emergencystretch=3em
+\begin{document}
+\maketitle
+
+\noindent\textit{AI-assisted work. The research direction, the questions and the instruments are the author's. Computation, literature search and drafting were done with Claude (Anthropic), with Open Math swarms, Codex (GPT), Dot, the light-ledger branch, an independent builder--breaker run, the codebase reviewer samwise and other named agents, whose separate contributions are credited in Section~\ref{sec:credit}. Every Singer-side number in Sections~\ref{sec:singer}--\ref{sec:construction} was recomputed for this paper by the scripts in Appendix~\ref{app:repro}; where a result comes from another lane and was re-checked here, the role was swapped and our own code was used. The paper has not been refereed.}
+
+\begin{abstract}
+Erd\H{o}s Problem~30 asks whether the largest Sidon set $h(N)$ in $\{1,\dots,N\}$ satisfies $h(N)=\sqrt N+O_\varepsilon(N^\varepsilon)$. The work reported here attacks it from both sides: shorten a ruler without repeating a distance, and prove that no shorter ruler exists. Both sides expose the same trap. A measurement can keep a true constraint and still lose the exact arrangement that decides whether the constraint can be met.
+
+On the upper side, averaged distance budgets admit mixtures in which no component is a legal ruler. Restoring position and collision labels closes finite cases. Exact certificates force the true optimum at every size from $6$ to $12$ marks that was tried, including $G(11)=72$ by three independent routes, and exclude every diameter from $72$ to $84$ at $12$ marks. A fixed rank-band rule (equal spans forbidden when their ranks differ by at most three) recovers every known minimum from $6$ to $14$ marks, ending at $127$. The certificates also map a set of walls. The fixed-kernel smoothing class is floored at $2\sqrt2/3$ (proved for up to four kernel entries); five- and six-piece kernels cannot go below $0.9466$ and $0.9487$ (the six-piece certificate replayed here). A diameter certificate gives $a(k)\ge k^2-1.885843\,k^{3/2}$ for every $k\ge85$, replayed here in exact arithmetic; on the $N^{1/4}$ scale that is $0.94292$, below Carter--O'Bryant--Tao's $0.94304$. On 5 December 2026 Umaru registered a Lean-verified closed-form bound $h(N)\le\sqrt N+\tfrac{2\sqrt2}{3}N^{1/4}+\tfrac49$ for every $N\ge10^7$, which reaches the smoothing floor itself. Our certificate is therefore a replayed certificate, not a record; its range and the comparisons on overlapping domains are set out in Section~\ref{sec:constants}. No improvement of the exponent $1/4$ is claimed, and none was found.
+
+On the construction side we work with the trace-zero Singer sets $D\subset\Z_v$, $v=q^2+q+1$, for $q=2^m$, $m=4,\dots,11$. All unit dilates have the same flat Fourier magnitudes, yet their largest cyclic gaps differ. We prove that the binomial moments of window occupancy count collinear subsets of an orbit segment in $\mathrm{PG}(2,q)$, so orders $0$--$2$ (and every pooled two-window second moment) are the same for every dilate and order three is the first that differs. Every dilate has exactly one gap of length $1$ and one of length $2$, and $k-3+\Theta_u(4)$ gaps of length at least $4$ with $\Theta_u(4)\in\{0,1\}$; more generally the $j$-th smallest gap is at most $1+\binom j2$, which forces $G\ge\tfrac32q+\tfrac13\sqrt q-O(1)$ in every dilate. Counting the suppliers of each short length in one window raises the square-root coefficient to $1/(2\sqrt2)$, and reading windows $L$ and $2L$ together raises it to $(5-2\sqrt2)/6\approx0.3619$, for every cyclic planar difference set; at the tested sizes the integer floors do not move. One row of the bispectrum fixes a dilate up to translation, and for $2D=D$ one coefficient per doubling orbit suffices ($236$ instead of $4159$ at $q=64$). If $2D=D$, every even gap $G$ forces a second gap $G/2$. Known marks exclude positions: $D\cap((M+M-M)\setminus M)=\varnothing$, and some $O(k^{2/3}(\log k)^{1/3})$ marks determine the whole set. Recomputed from scratch, the record gaps over all dilates are $72,198,568,1438,3454,9968,22134,59724$ for $q=16,\dots,2048$; the last was confirmed in two different fields. Full searches extend this to $112\,664$, $260\,834$ and $571\,140$ at $q=4096,8192,16\,384$, and a complete search of the gaps through $0$ gives $1\,200\,222$ at $q=32\,768$. The residue $0$, which doubling fixes, lies inside every record gap through $q=16\,384$; at $q=16\,384$ the best gap avoiding $0$ anywhere in the family is $398\,076$. The record sits below a random model of the maximum at $q=16$--$128$ and above it from $q=256$: $27$--$29\%$ above at $q=512,1024$, $53\%$ at $q=2048$, and $33$--$41\%$ at $q=4096$--$32\,768$. A model in which doubling halves the density of marks that can close the gap through $0$ predicts the record to within $6\%$ at every size from $4096$ to $32\,768$. Exact moment certificates for an empty window need orders $5,5,7,9,11,13,15,15$; the climb stops at $q=2048$, and no positive certificate of degree three exists for any tested single dilate. A third part measures rulers in motion (Section~\ref{sec:locks}). The $k$-mark gap space at fixed diameter has exactly $\binom{k+1}{4}+k-1$ collision walls in $\binom{k+1}{4}+k-3$ directions, so the five-mark direction solid has $34$ faces. One FFT reads the cost of moving a mark to every site at once: from $7$ to $16$ marks no interior mark of any optimal ruler tested has a legal new site in its span, while runs of marks slide far quieter than chance. A whole-tick lock need not be a continuous one, and a locked eight-mark ruler at span $40$ reaches span $39$ in two steps, the first of which only rearranges it; the routes are read off the start's row of the resolvent of its move matrix. Section~\ref{sec:labels} adds what keeping labels buys. Every ruler length splits exactly as a rank book plus a slack book, $D=R+S$, and $S=0$ at a largest-gap cut. Checking only the pairs inside the two halves of a ruler detects every repeated distance, and no fixed smaller set of pairs does. Eighteen span-$38$ rulers give the same reading at the next move (none down, one up), yet only two of them reach span $37$; the hidden span-$39$ layer is an exact Schur complement of the move matrix. Swapping halves between two locked span-$39$ rulers gives the optimal span-$34$ ruler. A span-only count of short pairs cannot push the forced number of short gaps above $2\sqrt L$, while the labelled count already beats it at $L=14$, where five short gaps fail and six are needed. None of this settles Erd\H{o}s~30; the open problems are listed in Section~\ref{sec:open}.
+\end{abstract}
+
+\paragraph{Grades.} Every result carries one grade.
+\grade{proved}: a proof is given in this paper.
+\grade{compiled}: a Lean~4 theorem recorded as building with only the standard axioms (not recompiled for this paper).
+\grade{exact}: an exact certificate or finite computation in integers or rationals, from the source record.
+\grade{computed}: an exact finite computation re-run for this paper.
+\grade{measured}: a statistic on finite data; a pattern, not a law.
+\grade{recognised}: a result from the literature.
+\grade{recorded}: stated in the source record with its own grade, not re-derived here.
+\grade{open}: not proved.
+Statements marked \emph{structural comparison} relate the work to the author's framework and are used in no proof.
+
+\paragraph{Reading map.} Section~\ref{sec:problem} states the problem with its quantities kept apart. Section~\ref{sec:upper} is the upper side: certificates, walls and constants. Sections~\ref{sec:singer}--\ref{sec:construction} are the construction side: Singer sets, window moments, phase, certificates and the doubling fixed point. Section~\ref{sec:locks} measures rulers in motion: walls, locks and detours. Section~\ref{sec:labels} collects the results that keep labels: the wall ledger, address probes, the hidden layer, donor joins, the two-scale floor, labelled suppliers and the larger Singer sizes. Section~\ref{sec:instruments} is the author's instruments and the structural comparison. Section~\ref{sec:finite} gives finite values; Section~\ref{sec:open} the open problems; Section~\ref{sec:credit} credit and what would count as progress. Proofs of imported facts, reproduction details and evidence tables are in the appendices. The full source ledgers (Open Math Parts 1--88, the light-ledger branch, the Drive workbench, and the private repository) are kept beside this paper in the master record file \texttt{Erdos\_30\_What\_the\_Ruler\_Must\_Keep\_Master\_Paper.md}.
+
+\tableofcontents
+
+%======================================================================
+\section{The problem, with the quantities kept separate}\label{sec:problem}
+
+A set of integers is a \emph{Sidon set}, or Golomb ruler, if its positive differences are all distinct; equivalently, its pairwise sums $a+b$ with $a\le b$ are all distinct. Let $h(N)$ be the largest size of a Sidon subset of $\{1,\dots,N\}$. Let $a(k)$ be the least diameter of a $k$-mark ruler. Then
+\[
+h(N)\ge k\iff a(k)\le N-1,
+\]
+because a set of diameter $D$ occupies $D+1$ consecutive integers. Let $C(v)$ be the largest cyclic Sidon set in $\Z_v$ (distinct ordered nonzero differences). Counting ordered differences gives $C(v)\le B(v)=\lfloor(1+\sqrt{4v-3})/2\rfloor$. This cyclic bound is not a bound on $h(v)$: $h(7)=4$ while $C(7)=B(7)=3$ \grade{computed}. Throughout, $S$ denotes a set, and the modulus, diameter or span is named every time they could be confused.
+
+\paragraph{The question.} Erd\H{o}s Problem~30 (\$1000) asks whether
+\begin{equation}\label{eq:erdos30}
+h(N)=\sqrt N+O_\varepsilon(N^\varepsilon)\qquad\text{for every }\varepsilon>0 .
+\end{equation}
+The problem page records the best upper bound $h(N)\le\sqrt N+0.98183\,N^{1/4}+O(1)$ \cite{EP30,CHO}, and the stronger hope $h(N)=\sqrt N+O(1)$, the question of Erd\H{o}s and Tur\'an whether $K(m)$ stays bounded \cite{Zhang1994}.
+
+\paragraph{The two halves, kept apart.} The upper half of~\eqref{eq:erdos30} is equivalent to a one-sided bound $a(k)\ge k^2-O_\varepsilon(k^{1+\varepsilon})$ for every $\varepsilon>0$ (rename the allowance on inversion). A smaller coefficient of $N^{1/4}$, or even an $o(N^{1/4})$ remainder, does not establish that half: a deficit of order $k^{3/2}/\log k$ is $o(k^{3/2})$ but not $O(k^{1+\varepsilon})$ for $\varepsilon<1/2$. Nor does the upper half give the lower half. The prime-gap interpolation recorded in the work gives $h(N)\ge\sqrt N-O(N^{21/80})$ (Section~\ref{sec:lowertransfer}); reaching every $\varepsilon$ needs another idea.
+
+\begin{proposition}[the bridge between deficit and exponent]\label{prop:bridge}
+\grade{proved} If $a(k)\ge k^2-Ck^{\alpha}$ for all large $k$, with $1\le\alpha<2$, then $h(N)\le\sqrt N+(C/2+o(1))N^{(\alpha-1)/2}$. In particular $\alpha=3/2$ corresponds to the $N^{1/4}$ term, and the upper half of~\eqref{eq:erdos30} needs a deficit $O(k^{1+\varepsilon})$ for every $\varepsilon$.
+\end{proposition}
+\begin{proof}
+Let $k=h(N)$. Then $N-1\ge a(k)\ge k^2-Ck^\alpha$, so $k^2\le N+Ck^\alpha$ and $k\le\sqrt{N+Ck^\alpha}\le\sqrt N+Ck^\alpha/(2\sqrt N)$. Since $k=(1+o(1))\sqrt N$, the last term is $(C/2+o(1))N^{(\alpha-1)/2}$.
+\end{proof}
+
+This is why the record keeps separate ledgers for finite values of $h$, cyclic examples, lower constructions after cutting, and upper bounds. The outside benchmarks are comparisons, not team results, and every decimal is stated with its kind: a numerical optimisation, a finite certificate, an explicit inequality with thresholds and additive terms, or an asymptotic theorem.
+
+\subsection{The literature, checked 5 December 2026}\label{sec:lit}
+\grade{recognised} Tao's table of optimisation constants, entry 5a \cite{TaoTable}, lists the upper constant $c$ in $h(N)\le\sqrt N+cN^{1/4}+O(1)$ as follows (a star marks an entry the table flags as unrefereed or unpublished).
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lp{9.2cm}l}
+\toprule
+$c$ & source & date\\
+\midrule
+$1$ & Erd\H{o}s--Tur\'an \cite{ErdosTuran1941}; Lindstr\"om & 1941; 1969\\
+$0.998$ & Balogh--F\"uredi--Roy & 2021\\
+$0.99703$ & O'Bryant & 2022\\
+$0.98183$ & Carter--Hunter--O'Bryant \cite{CHO} & 2025\\
+$0.97633$ & Carter, Georgiev, G\'omez-Serrano, Hunter, O'Bryant, Tao, Wagner (AlphaEvolve) & 2025\\
+$0.98173^{*}$ & [St26], forum announcement & Feb 2026\\
+$0.9435$ & Hou--Zhao \cite{HouZhao} & Jul--Sep 2026\\
+$0.94325^{*}$ & [Mad26], forum announcement & Aug 2026\\
+$0.9428095^{*}$ & Akwei [Akw26]; certificate released 11 Nov 2026 & Oct--Nov 2026\\
+$0.94304$ & Carter--O'Bryant--Tao \cite{COT} & 26 Oct 2026\\
+$0.942809048611^{*}$ & [Nutz26] & Nov 2026\\
+$2\sqrt2/3\approx0.9428090416$ & Umaru \cite{Uma26}: $h(N)\le\sqrt N+\tfrac{2\sqrt2}{3}N^{1/4}+\tfrac49$ for every $N\ge10^7$, proved end to end in Lean~4 / Mathlib, registered on Palomar & 5 Dec 2026\\
+\bottomrule
+\end{tabular}
+\caption{The upper constant on $N^{1/4}$ \grade{recognised}. Carter--O'Bryant--Tao's $0.94304$ needs $k\ge483$; their abstract rounds the all-$N$ statement to $0.945$. The problem page still shows $0.98183$. Tao's table now records $2\sqrt2/3$ as certified \cite{Uma26}; that $2\sqrt2/3$ is the best the smoothing family can do is argued informally and is not part of the Lean proof. The lower bound recorded for the constant is $0$. The exponent $1/4$ has not moved since 1941.}\label{tab:lit}
+\end{table}
+
+The table now ends at the smoothing floor $2\sqrt2/3=0.94280904158$ itself. Umaru's bound is a closed form (a continuous boxcar smoothing family with renewal weight $\lceil x/m\rceil$, $\delta=2/3$, $m=\lfloor(N/2)^{1/4}\rfloor$) and, unlike the finite certificates [Mad26], [Akw26], [Var26] and [Nutz26] of Tao's table, does not rest on Hou--Zhao's Lemma~2.1, which the table marks as unreviewed. The certificate of value $0.942809491151629$ that the team replayed (Section~\ref{sec:constants}) is the $n=512$ member of Akwei's family and is credited there, not to this work.
+
+On the lower side, Singer's 1938 sets give $h(N)\ge(1-o(1))\sqrt N$ \cite{Singer1938}, and turning that into $\sqrt N-O(N^\varepsilon)$ is a question about prime powers in short intervals. Carter, O'Bryant and Tao bound the largest gap inside a near-optimal ruler by $O(k^{3/2})$ and note that no superlinear lower bound is known \cite[Conj.~7.4]{COT}. Shakan proved that for a prime modulus $p$ some dilate of any $A\subset\mathbb F_p$ has a gap at least $2p/|A|-2$ \cite{Shakan}. The light-ledger lane identified Banakh's MathOverflow question 265085 as the literature form of the Singer-gap question, with a recorded lower bound $q+\sqrt q-1$ on the largest gap of some image of a Singer set; the source page could not be opened from this machine, so the bound is \grade{recorded}, not checked at source. The large ruler searches of Shearer, Dimitromanolakis, and Rokicki--Dogon take every unit dilate of Singer, Bose and Ruzsa sets and cut at the best place \cite{Dimitromanolakis,RokickiDogon}; Dimitromanolakis worked with Singer and Bose constructions.
+
+%======================================================================
+\section{The upper side: what finite refutations teach}\label{sec:upper}
+
+\subsection{The trap: an average that no ruler realises}
+For a finite set $S$ and $d>0$ let $R_d(S)=\#\{x: x,x+d\in S\}$, a labelled integer observable. Legality is $R_d\le1$ \emph{for each} $d$. If a search replaces all these requirements by an averaged budget $\mathbb E R_d\le1$, it may certify an average that no constituent ruler realises. The small cases showed this directly \grade{exact}:
+\begin{itemize}[leftmargin=1.5em]
+\item the triangle lift is feasible at $(k,D)=(8,33)$, where the true minimum is $34$ (there are $0$ rulers at $(8,33)$);
+\item one reported mixture of $399$ atoms consisted entirely of non-Sidon configurations;
+\item the averaged-distinctness relaxation (E-INTEGER) admits diameter $k-1+\sqrt{(k-1)/2}$, a deficit of order $k^2$;
+\item the mean-assignment relaxation admits $D=k^2-(2/\sqrt3)k^{3/2}+O(k)$ \grade{proved, Codex}.
+\end{itemize}
+
+\paragraph{Two collision counts.} In the repeated-positive-difference ledger, $\sum_d\binom{R_d}{2}$ counts three-term progressions once and four-mark matched sums twice. Order four marks $a<b<c<d$ with $a+d=b+c$: this gives both $b-a=d-c$ and $c-a=d-b$, while a three-term progression gives one equality. So the repeated-distance tally and a count of geometric collision types differ by a factor on the quartic part \grade{proved}.
+
+\subsection{Restoring position: finite certificates}
+Conditioning on one mark, on an interior mark, or on the ends gives conditional inequalities with different supplier sets. The certificates that resulted are all \grade{exact} finite statements, replayed by two or three independent routes in the source record:
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Rule R} forces the true optimum at $k=6,\dots,10$: infeasible at $(9,43)$ over $26\,978\,328$ configurations and at $(10,54)$ over $886\,322\,710$. It first fails at $(11,71)$.
+\item \textbf{The composition M4} forces the true optimum $G(11)=72$: infeasible for $D=67,\dots,71$ (clean minima $839$, $552$, $396$, $244$, $112$), witness $0,1,4,13,28,33,47,54,64,70,72$. Three routes agree (M4 certificates fully re-streamed after a verifier bug was caught and fixed; CP-SAT; a member chain).
+\item At $k=12$, M4 is infeasible for every $D=72,\dots,84$ (minima $44$, $72$, $49$, $44$, $48$, $37$, $28$, $77$, $117$, $21$, $61$, $22$, $15$) and feasible at $85$.
+\item The endpoint and tail controls give a finite $13$-mark certificate at diameter $106$; the analogue fails at $14$ marks.
+\item The prime-parity ladder kills every one-below-optimum distance list at $k=7,8,9,10$ ($4\,431\,613\,550$ lists at $k=10$, of which $11\,033$ survive positivity; deepest prime $13$). A separate exact $k=10$, $D=54$ prime-parity exclusion is recorded.
+\item Codex's relaxation ladder: the original $14$-mark relaxation excludes $D\le118$ and the minimum lies in $[119,121]$; at $15$ marks, $150$ is excluded and $151$ feasible; the $16$-mark floor is $160$ and the $17$-mark floor at least $181$. Two fixed rules recover the optimal rulers for $k=6,\dots,14$, as does rank band three, or band two plus U.
+\item \textbf{Rank bands} (Codex, Cycle 17). A span's rank is the number of gaps it crosses. With every global subset floor enforced (the first $n$ sorted distances sum to at least $n(n+1)/2$), forbidding equal spans whose ranks differ by at most $1$, $2$ or $3$ gives exact $14$-mark minima $121$, $125$ and $127$; band two plus the end rule U (every distance touching an end occurs once) also gives $127$, the true optimum. Bands two and three match every true minimum from $6$ to $13$ marks. The decisive holdout $0,1,14,30,51,63,74,82,89,99,117,121,123,126$ passes all $91$ subset floors and every band-two check, with seven repeated lengths, each at rank separation exactly three; the cheapest band-two false profile $(0,2,14,22,23,39,54,65,84,89,112,118,122,125)$ repeats only $23$ and $89$, both touching an end. At $125$ and $126$ all $48$ congruence partitions of the band-three model are empty. The $15$-mark band-three holdout has started. \grade{exact, recorded}
+\item \textbf{The all-slope family} (Cycle 17). For profiles built from $p$ cyclic gaps $1+2[ai+c]_p$ with $s$ gaps replaced arbitrarily, passing the global tent budget at $T=48p$ forces $V+4s+8\ge c_0\,p$, where $V$ counts lengths common to ranks one and three; the proof file establishes $c_0=1/5000$ (the report states $1/1200$; a further file proves $1/100\,000$). So $o(p)$ edits leave $\Omega(p)$ repeated lengths at ranks $(1,3)$. Conversely, for any $0<b<2/\sqrt3$ there are false profiles of diameter $p^2-(b+o(1))p^{3/2}$ passing all subset floors and each adjacent check $(1,2)$ through $(6,7)$. Neither statement reaches arbitrary Sidon rulers. \grade{proved there, recorded}
+\item \textbf{The $14$-mark full-budget problem at $119$} (Cycle 17). Necessary restrictions shrink the possible support from $1\,011\,676\,152$ canonical placements to $35\,137\,395$; every feasible law must give $\Pr(x_8-x_5\ge27)\ge4750/10\,974\,927$. Feasibility is undecided. At $120$, partitions of fourth-mark positions into three bins all admit laws; at least four bins are needed and $33$ suffice. \grade{exact, recorded}
+\item Gap-conditioned capacity rows: all $17$ measured $15$-mark fibres empty within $4$ to $8$ pairs; the eight $16$-mark fibres ($46$M to $306$M candidates) empty in $6$ to $13$ pairs; the control optimum alone from pair $12$ ($212\,484\,296$ candidates). The nine $15$-mark fibres first skipped had index-base discrepancies; the corrected first-zero pairs are $6,7,6,6,7,7,6,8,6$.
+\end{itemize}
+A tested interval is not extended by citing the witness at its upper end, and a rule that identifies a winner at one size is not a portable proof rule: no certificate family has a proved positive margin uniform in $k$ \grade{recorded, Part 27}.
+
+\subsection{The walls}\label{sec:walls}
+The most useful output of the upper side is a list of method classes that provably cannot reach a better exponent, or cannot pass a given constant. Each is \grade{proved} in the source record unless marked.
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{The smoothing floor.} For fixed-kernel smoothing in the Hou--Zhao framework, $ab\ge8/9$, i.e.\ $\sqrt{ab}\ge2\sqrt2/3$, proved on the light-ledger branch for systems with at most four kernel entries; $b>0$ for every admissible system, and $ab$ does not increase with $L$. The floor is equivalent to $9(m+2S-2N)P\ge8$. The barrier needs nonnegative autocorrelation: signed kernels pass every covering inequality with $ab\approx0.1$. The Open Math ledger grades Akwei's barrier as proved for any finite number of symmetric probability kernels; the light-ledger branch calls the general case open. The two classes may differ, and this paper takes the narrower statement. Umaru's Lean proof attains the floor with a continuous family and no finite certificate \cite{Uma26}, as the infimum analysis of the light-ledger branch predicted (the family's infimum is $2\sqrt2/3$ and no finite member reaches it). If the floor is a true barrier for the whole framework, the race on this constant inside smoothing is over; a different argument could still go under it.
+\item \textbf{Five and six pieces.} \grade{exact, Open Math, accepted by review swarm} Whole-class lower bounds $ab\ge1119963/1250000=0.8959704$ at $m=5$ and $ab\ge9/10$ at $m=6$ hold for every $L$ and every finite $R$. Earlier certificates give $\inf ab(5)\le0.8962964637$ and $\inf ab(6)\le0.9074074399$. Both lower bounds exceed $8/9$ and exceed $0.889313$, the value of $ab$ for Carter--O'Bryant--Tao's witness; so five- or six-piece kernels cannot reach the record ($\sqrt{ab}\ge0.9466$ and $0.9487$). This is a limit of the method. The $m=6$ certificate ($23$ rational multiplier sequences, $46$ exact endpoint minima, exact cover of $[0,1000]$ and a tail) was replayed here from the light-ledger delivery: all records pass, least endpoint margin $6.07\times10^{-7}$.
+\item \textbf{Sherali--Adams.} The pairwise position hierarchy admits $D=k^2-(2/\sqrt3)k^{3/2}+O(k)$ and is obstructed up to depth $\lfloor\sqrt{k/32}\rfloor-4$; strengthened subsets admit $(2/\sqrt3)\sqrt{1-2c}$; the global span-subset limit is $\lim(k^2-A(k))/k^{3/2}=4\sqrt2/3$; every genuine ruler has $D\ge(k-\sqrt{8(k-1)/9})^2-O(1/k)$. The palette relaxation (Codex) has optimum $(25/24-o(1))k^2$; that is a statement about the relaxation and its extra hypotheses, not a bound on true rulers, for Singer cuts give infinitely many true rulers with $D/k^2\le1+o(1)$.
+\item \textbf{Cubic arity.} No common occupancy polynomial of degree at most $3$ separates Sidon sets from the parallelogram class; the quartic $\hat P$ together with $U$ and $T_{AP}$ is necessary and sufficient. Any additive collision uses at most four new marks, so local supplier hierarchies close at quartic order ($\alpha_4=C_R$); the unqualified $\alpha_3$ scaling is false.
+\item \textbf{Position-blind rules} need growing row counts (Dot's growing-rows theorem).
+\item \textbf{Product rows add nothing.} A product of two repeated-distance rows forces a positive constituent row, so quadratic rows lie in the linear cone at any cutoff, event set or price; signed prices are valid only if nonnegative (Farkas); a cutoff at $D/2$ is complete (the half-distance theorem: every non-Sidon set repeats a distance below $D/2$), and the band $(D/3,D/2]$ clears the rest.
+\item \textbf{Label-driven smoothing.} Mark-dependent label assignment between two kernels gives no certifiable gain over the fixed kernel (the S9 majority adversary); the S8 bucket association cannot show a gain because joint shuffles preserve every bucket cell.
+\item \textbf{Other fences.} Unweighted higher moments, mass-augmented projection and $p>2$ norms cannot improve the smoothing constant; charging-rule families are floored at $\sqrt{2+\sqrt3}/2\approx0.9659$; bounded-support price families score zero on all scalings of a fixed non-Sidon ruler; continuous geometry (Face Lab) gives collision-free real rulers at every real $D$ and so no integer floor; order-free representations cannot see Sidon.
+\end{enumerate}
+The one door the ledgers name for the constant is location-sensitive arithmetic input of order $N^{3/4}$: an inequality $V+S\Delta\ge\eta N^{3/4}$ would lower $\gamma$ by $\eta/2$ \grade{recorded}. No instrument in the record produced such an input.
+
+\subsection{Constants}\label{sec:constants}
+\paragraph{The $N^{1/4}$ constant.}
+\begin{itemize}[leftmargin=1.5em]
+\item \grade{exact, replayed on the light-ledger branch} Akwei's $n=512$ certificate gives $\gamma=\sqrt{ab}=0.942809491151628931$ ($12\,289$ inequalities). It is the $n=512$ member of the family $a=(4n^2-1)/(3n^2)$, $b=2/3+1/(3n^2)$, whose limit is exactly $2\sqrt2/3$. It is not the team's result and is not an optimality statement.
+\item \grade{recorded, resting on Hou--Zhao's chain of inequalities} The effective bound $h(N)\le\sqrt N+0.9428094912\,N^{1/4}+0.4483$ for $N\ge1\,500\,625$. The sharp additive constant at the threshold is $0.4481964$; it falls to $0.4455$ for $N\ge10^8$ and to $0.4446$ for $N\ge10^{12}$.
+\item \grade{exact} A self-built certificate gives $\gamma\le0.9432684124591$ ($16$ kernels, $129$ inequalities); Tao's table lists the team's earlier jointly optimised certificate as $0.94325^*$.
+\end{itemize}
+
+\paragraph{Window ledger.} \grade{compiled, campaign} For every Sidon set and every window, $k^2-N=\mathrm{BOUND}-\mathrm{EDGE}-\mathrm{LAG}-\mathrm{INTERIOR}$ exactly (Theorem~A). Conjecture~2$''$ \grade{open}, $\mathrm{EDGE}+\mathrm{LAG}\ge\theta_0u$ at one window, would give $c\le\sqrt{1-\theta_0}$; $\theta_0=1/9$ gives $2\sqrt2/3$. Its wide-band form is refuted.
+
+\paragraph{The diameter constant.} Bounds of the form $a(k)\ge k^2-\gamma k^{3/2}$ (Table~\ref{tab:diam}). By Proposition~\ref{prop:bridge} a diameter constant $\gamma$ corresponds to $\gamma/2$ on $N^{1/4}$.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{p{3.4cm}p{3.0cm}p{4.6cm}p{2.3cm}}
+\toprule
+$\gamma$ & range & source & grade\\
+\midrule
+$1.88606965=37721393/20000000$ & $k\ge483$ & exact un-rounding of Carter--O'Bryant--Tao's $1.88607$ & recognised\\
+$1.8860636456$ & $k\ge483$ & light-ledger triple & exact\\
+$1.885868$ & $k\ge1000$, with additive $-44$ & swarm member m1 & exact\\
+$1.8859$ & $k\ge20\,000$, no additive term & m1 & exact\\
+$1.885843$ & every $k\ge85$ & light-ledger certificate \texttt{af8be4bd} ($257$ inequalities), exact inversion, $k=85$--$6000$ checked and a proved tail; replayed here & exact\\
+$1.8856190$ & from the effective bound for $N\ge1\,500\,625$, additive $0.4483$ & the $n=512$ certificate doubled; the pointwise diameter statement has not been derived & exact constant, range not replayed\\
+\bottomrule
+\end{tabular}
+\caption{Diameter constants. Thresholds and additive terms are part of each statement; dropping the $-44$ or moving the threshold changes it.}\label{tab:diam}
+\end{table}
+\grade{exact, replayed here} The certificate's own data give $a=1.3133550945$, $b=0.6769692039$, $ab=0.8891009527$ and the rational enclosure $1.885842<2\sqrt{ab}<1.885843$. The inversion is exact: with $F(H)=k^2H/(H+a(k-1))-bH$, $F''<0$ and $F(H^*)=(k-\sqrt{ab(k-1)})^2$ at the stationary point. On the $N^{1/4}$ scale this is $0.9429215$, below Carter--O'Bryant--Tao's $0.9430348$ (their witness $ab=0.889314680826$) and above Akwei's unrefereed $0.9428095$ and Umaru's certified $2\sqrt2/3$. Carter--O'Bryant--Tao's pointwise statement is stronger below $k=112$, and Umaru's theorem covers $N\ge10^7$, which every ruler of $3217$ or more marks needs (ERDOS30\_UMA\_WINDOW\_01). So on $112\le k\le3216$ none of the explicit statements collected in Tables~\ref{tab:lit} and~\ref{tab:diam} gives a smaller coefficient. That is a comparison inside those tables, not a survey of the literature, and the exact pointwise integer bounds on the overlapping domains have not yet been compared; outside that stretch the certificate is superseded. The old additive $-44$ belongs to a different chain (a discrete rounding term) and is not part of this bound.
+
+\paragraph{What the upper work leaves.} An exact finite certificate is a laboratory for measuring what erasing a position costs. A useful next theorem must have a quantifier that survives increasing $k$, not a higher score after a change of model. The failed all-ones residual, the reversed-$Q$ comparison, the control rows and both sides of every stopping decision are kept in the record so that no new team starts from a version of a rule that has already been set aside.
+%======================================================================
+\section{Singer sets: the fixed tick is the measuring instrument}\label{sec:singer}
+
+\begin{definition}
+Let $q$ be a prime power, $v=q^2+q+1$ and $k=q+1$. A \emph{planar} (perfect) difference set is $D\subset\Z_v$, $|D|=k$, such that every nonzero residue is $d-d'$ for exactly one ordered pair $(d,d')\in D^2$. For a unit $u$ the \emph{dilate} is $uD$. A \emph{cyclic gap} of a $k$-set $S=\{s_1<\dots<s_k\}\subset\{0,\dots,v-1\}$ is $s_{i+1}-s_i$ or $s_1+v-s_k$; $G(S)$ is the largest. For a window length $r$ and start $a$, $J_u(a)=|uD\cap[a,a+r)|$ is the window occupancy, and $N_0(S,r)=\#\{a:J(a)=0\}$ counts empty starts.
+\end{definition}
+
+\paragraph{The sets used.} For $q=2^m$, $m=4,\dots,11$, $D$ is the trace-zero Singer set $D=\{i:\Tr_{\GF(q^3)/\GF(q)}(\alpha^i)=0\}$ with $\alpha$ a root of a primitive polynomial of degree $3m$ over $\GF(2)$ (Appendix~\ref{app:repro}); for $q=512$ and $1024$ the polynomials are those of the master record ($x^{27}+x^5+x^2+x+1$, i.e.\ \texttt{0x8000027}, and $x^{30}+x^6+x^4+x+1$, \texttt{0x40000053}), so unit labels agree with it. For $q=2048$ we use $x^{33}+x^{13}+1$, a field different from the builder--breaker run's $x^{33}+x^6+x^4+x+1$; record gaps and empty-window counts do not depend on the field, because trace-zero sets from different primitive elements are unit dilates of one another. Primitivity and planarity were checked for every $q$ \grade{computed}.
+
+\begin{proposition}[cut transfer and exact excess]\label{prop:cut}
+\grade{recognised; excess proved} If $S$ is Sidon modulo $v$ with $|S|=k$ and $G$ is a cyclic gap, cutting the circle at that gap gives a Sidon set of $k$ integers in $N=v-G+1$ consecutive integers. For a planar $D$ of order $q$ and any gap of any dilate,
+\[
+k-\sqrt N=\frac{q+G-1}{q+1+\sqrt{v-G+1}}>\frac{q+G-1}{2q+2}.
+\]
+\end{proposition}
+\begin{proof}
+The cut is Appendix~\ref{app:cut}. For the excess, $k^2=v+q$, so $k^2-N=q+G-1$; divide by $k+\sqrt N$ and use $\sqrt N<k$.
+\end{proof}
+Cutting gives an existence witness, not a proof of optimality among all integer rulers.
+
+\begin{proposition}[empty starts]\label{prop:N0}
+\grade{proved} If the gaps of $S$ are $g_1,\dots,g_k$, then $N_0(S,r)=\sum_i(g_i-r)_+$. Moreover $N_0(S,r)-N_0(S,r+1)$ is the number of gaps of length at least $r+1$, so the function $r\mapsto N_0(S,r)$ determines the gap multiset.
+\end{proposition}
+\begin{proof}
+A gap of length $g$ between marks $s$ and $s+g$ leaves $g-1$ unmarked sites; a window $[a,a+r)$ inside it must have $s<a$ and $a+r\le s+g$, so there are $(g-r)_+$ legal starts. Including the forward endpoint would put a mark in the window. Each empty window lies in exactly one gap. The difference identity follows term by term.
+\end{proof}
+
+\begin{corollary}[conditional]\label{cor:conditional}
+\grade{proved} If for infinitely many prime powers $q$ some dilate of a planar difference set of order $q$ has a gap $G\ge c\,(v/k)\ln k$, then $h(N)\ge\sqrt N+(c/4-o(1))\ln N$ infinitely often, so $h(N)=\sqrt N+O(1)$ fails. This is a lower-order gain and does not touch~\eqref{eq:erdos30}.
+\end{corollary}
+\begin{proof}
+By Proposition~\ref{prop:cut}, $h(N)-\sqrt N\ge(q+G-1)/(2q+2)\ge\frac c2\frac{v}{k^2}\ln k$, with $v/k^2\to1$ and $\ln k=(\tfrac12+o(1))\ln N$.
+\end{proof}
+
+\subsection{Flat magnitudes and the fixed tick}
+Write $F_S(\xi)=\sum_{x\in S}e^{-2\pi ix\xi/v}$.
+\begin{lemma}[flat spectrum]\label{lem:flat}
+\grade{recognised} For planar $D$, $|F_D(\xi)|^2=q$ for every $\xi\ne0$, and $F_D(0)=q+1$. For a unit $u$, $uD$ is planar and $F_{uD}(\xi)=F_D(u\xi)$. So all dilates and translates have the same magnitudes and the same autocorrelation; they form a homometric family \cite{Patterson1939,RosenblattSeymour}, and every statistic of $|F|$ alone takes one value on all of them.
+\end{lemma}
+Proof: Appendix~\ref{app:flat}. The Erd\H{o}s--Tur\'an discrepancy inequality \cite{ErdosTuran1948} with $|F|=\sqrt q$ gives a largest gap $O(k^{3/2}\log k)$ for every dilate; the point is that it is the same bound for all of them.
+
+\begin{remark}[the fixed tick]\label{rem:tick}
+The count at a specific address is the correlation of $1_{uD}$ with the interval indicator. Relabelling by $u$ carries a shift by one to a shift by $u$, not to itself. If the measuring instrument keeps one tick fixed, relabelling is not a symmetry of the whole experiment. Unframed spectra can agree while the paired data (state, fixed shift) disagree. Nothing here equates flat magnitude with zero holonomy, or derives a physical energy.
+\end{remark}
+
+\begin{lemma}[the trace-zero set and its stabiliser]\label{lem:singer}
+\grade{proved} For $q=2^m$, $D$ is well defined modulo $v$, planar, and $2D=D$; $0\notin D$; the order of $2$ modulo $v$ is exactly $3m$.
+\end{lemma}
+\begin{proof}
+Appendix~\ref{app:singer} gives well-definedness, planarity and $2D=D$. $\Tr(1)=1+1+1=1$ in characteristic $2$, so $0\notin D$. $2^{3m}=q^3\equiv1\pmod v$. For $0<j\le2m$, $1<2^j\le q^2<v$. For $2m<j<3m$ write $j=2m+s$, $0<s<m$; then $q^2\equiv-(q+1)$ gives $2^j\equiv v-(q+1)2^s$, strictly between $1$ and $v$.
+\end{proof}
+
+\begin{lemma}[dilate classes]\label{lem:frob}
+\grade{proved, computed} $uD=u'D$ whenever $u'u^{-1}\in\langle2\rangle$, so there are at most $\varphi(v)/(3m)$ classes of dilates up to translation. For $m=4,\dots,11$ equality holds, every orbit of doubling on units has exactly $3m$ elements, and the class counts are $12,60,144,672,1440,9728,19800,108996$ ($6,30,72,336,720,4864,9900,54498$ up to reflection $u\leftrightarrow-u$).
+\end{lemma}
+
+\subsection{Record gaps, recomputed}
+\begin{table}[H]\centering\small
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$q$ & $v$ & $r$ & $G$ & record unit & $G/((v/k)\ln k)$ & $G/$random & $k-\sqrt N$ & least $G$\\
+\midrule
+16 & 273 & 46 & 72 & 11 & 1.583 & 0.862 & 2.787 & 44\\
+32 & 1057 & 112 & 198 & 85 & 1.768 & 0.827 & 3.674 & 76\\
+64 & 4161 & 268 & 568 & 221 & 2.126 & 0.983 & 5.050 & 185\\
+128 & 16513 & 623 & 1438 & 845 & 2.312 & 0.998 & 6.216 & 464\\
+256 & 65793 & 1421 & 3454 & 1165 & 2.431 & 1.062 & 7.320 & 990\\
+512 & 262657 & 3196 & 9968 & 2753 & 3.120 & 1.272 & 10.317 & 2202\\
+1024 & 1049601 & 7099 & 22134 & 18079 & 3.118 & 1.294 & 11.359 & 4895\\
+2048 & 4196353 & 15617 & 59724 & 119433$^*$ & 3.824 & 1.526 & 15.129 & 10749\\
+\bottomrule
+\end{tabular}
+\caption{The largest cyclic gap $G$ over all unit dilates \grade{computed}, with $r=\lceil(v/k)\ln k\rceil$. ``Random'' is the model maximum $(v/k)(\ln k+\ln M+0.5772)$ over the $M$ classes up to translation and reflection (a heuristic, used in no proof). $k-\sqrt N$ is the excess of the cut ruler, $N=v-G+1$. ``Least $G$'' is the smallest largest gap over all dilates. $^*$Unit in the field $x^{33}+x^{13}+1$; the builder--breaker field gives $281\,459$. The $q=2048$ row was computed twice, in two fields, with identical class count, record gap and $8\,363\,043\,744$ empty windows. The random model treats the $M$ classes as independent draws; reflection and doubling copies are not independent, which is why the classes are counted up to both. Rows for $q=4096$ to $32\,768$ are in Table~\ref{tab:bigq}.}\label{tab:gaps}
+\end{table}
+
+The records through $q=1024$ agree with every earlier build (two fields each through $q=256$, the light-ledger and paper\_3 builds at $q=512$ and $1024$). At $q=16$--$128$ the record sits below the random model (ratios $0.83$ to $1.00$); the measured excess starts at $q=256$ ($6\%$), reaches $27$--$29\%$ at $q=512$ and $1024$ and $53\%$ at $q=2048$ (Figure~\ref{fig:gaps}), and sits at $33$--$41\%$ from $q=4096$ to $32\,768$ (Table~\ref{tab:bigq}) \grade{measured}. The excess does not grow monotonically. The ratio to the window length jumps from $3.12$ to $3.82$ between $q=1024$ and $2048$; with two independent builds agreeing, the jump is real for this record; the larger sizes give $3.31$, $3.53$, $3.59$ and $3.52$, so it is not a trend. Rulers at least this good are already in the Rokicki--Dogon tables, so the rows are calibration, not records.
+
+\paragraph{Caps.} \grade{proved} Cutting at a gap $G$ gives a $k$-mark ruler of diameter $v-G$, so any diameter bound $a(k)\ge k^2-\gamma k^{3/2}$ caps every Singer gap: $G\le v-k^2+\gamma k^{3/2}=\gamma k^{3/2}-k+1$. With Carter--O'Bryant--Tao's $\gamma=1.88607$ ($k\ge483$) this gives $21\,402.6$ at $q=512$ and $60\,869.3$ at $q=1024$, two to three times the records. For $q\le256$ the light-ledger lane's Fej\'er caps $105,309,913,2663,7713$ hold on every record gap \grade{recorded, computed there}; their constant $2$ in $2q^{3/2}+2$ is prior art, and a Delsarte linear program shows that no better positive-definite kernel beats it. At $q=512$ the modulus $v=262\,657$ is prime, so Shakan's theorem applies and gives a dilate with a gap at least $2v/k-2\approx1022$; the record is ten times that \grade{computed}.
+
+\subsection{An exact pair at $q=512$}\label{sec:pair512}
+\grade{computed} With the field \texttt{0x8000027} and $r=3196$:
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+dilate & unit $u$ & largest gap & window $r$ & empty starts\\
+\midrule
+$q=16$ & 29 & 44 & 46 & 0\\
+$q=16$ & 11 & 72 & 46 & 26\\
+$q=512$ & 1229 & 2229 & 3196 & 0\\
+$q=512$ & 515 & 3612 & 3196 & 416\\
+\bottomrule
+\end{tabular}
+\caption{Two exact pairs: the same flat magnitudes, different empty windows.}\label{tab:pair}
+\end{table}
+
+Every one of the $262\,656$ directed differences was checked. Each dilate has exactly one adjacent pair of marks (Theorem~\ref{thm:census}); they start at $228\,956$ ($u=1229$) and $228\,558$ ($u=515$). Translate each pair to $\{0,1\}$: for $u=515$ there is no other mark within $\pm2011$; for $u=1229$ the next mark is at $+2012$, which is where the two first differ. At the matched offset $32\,706$ the windows start at $261\,662$ (occupancy $13$) and $261\,264$ (occupancy $0$). The empty starts for $u=515$ are exactly $261\,057$ to $261\,472$, all $416$ of them inside the one gap of length $3612$ (Figure~\ref{fig:pairs}).
+
+%======================================================================
+\section{Window moments are line incidences}\label{sec:incidence}
+
+Let $\mathcal P_u=\{uD+t:t\in\Z_v\}$. Because $uD$ is planar, $\mathcal P_u$ is the line set of a projective plane of order $q$ on $\Z_v$, and $x\mapsto u^{-1}x$ carries it to the classical Singer model, in which $x\mapsto x+1$ is a Singer cycle $\sigma$. Let $W_r=\{0,\dots,r-1\}$.
+
+\begin{theorem}[moments as collinear subsets]\label{thm:incidence}
+\grade{proved} Fix a unit $u$ and $r\ge1$. For every $i\ge2$,
+\[
+\sum_{a\in\Z_v}\binom{J_u(a)}{i}=\#\{T\subset W_r:|T|=i,\ T\text{ lies on one line of }\mathcal P_u\},
+\]
+and $\sum_aJ_u(a)=rk$. Hence, for every dilate, $\sum_a\binom{J_u(a)}{0}=v$, $\sum_aJ_u(a)=rk$ and $\sum_a\binom{J_u(a)}{2}=\binom r2$. The third is $\Theta_u(r)$, the number of collinear triples among $r$ consecutive points $b,\sigma^wb,\dots,\sigma^{(r-1)w}b$ of an orbit of $\sigma^w$, $w=u^{-1}$; and $\sum_aJ_u(a)^3=rk+3r(r-1)+6\Theta_u(r)$.
+\end{theorem}
+\begin{proof}
+The lines of $\mathcal P_u$ are the sets $uD-a$, and they are pairwise distinct: if $uD-a=uD-a'$ with $t=a-a'\ne0$, then $uD+t=uD$ and the difference $t$ would occur $k\ge2$ times. So $\sum_a\binom{J_u(a)}{i}$ counts pairs (line $L$, $i$-subset $T\subset L\cap W_r$). For $i\ge2$ two distinct points lie on exactly one common line (for $x\ne y$ there is exactly one ordered pair $(d,d')\in(uD)^2$ with $d'-d=y-x$, and $uD-(d-x)$ is the unique line through both), so each $i$-subset is counted once if collinear and not at all otherwise. For $i=2$ every pair is collinear; for $i=1$ each point lies on $k$ lines. The orbit-segment form is the isomorphism $x\mapsto wx$; the power-sum identity is $J^3=6\binom J3+6\binom J2+J$.
+\end{proof}
+
+\begin{corollary}[order three is the first that sees the dilate]\label{cor:order3}
+\grade{proved} Any bound on the window law of a single dilate that uses only $\mu_0,\mu_1,\mu_2$ takes the same value for all dilates. The first dilate-dependent quantity is the collinear-triple count $\Theta_u(r)$. This was first stated in pooled form in the light-ledger builder record of 1 December; the aggregate incidence statistic is in the Ordered Differences report of the same day; the per-dilate form at every order is from the phase paper of 3 December.
+\end{corollary}
+
+\begin{corollary}[empty windows are lines that miss a segment]\label{cor:blocking}
+\grade{proved} $J_u(a)=0$ exactly when the line $uD-a$ misses $W_r$. So $G(uD)\ge r+1$ if and only if the orbit segment $\{0,w,\dots,(r-1)w\}$ is not a blocking set of $\mathrm{PG}(2,q)$, and the number of empty windows is $\sum_{\text{gaps}}(g-r)_+$.
+\end{corollary}
+
+The smallest blocking sets are the lines themselves; any other minimal blocking set has at least $q+\sqrt q+1$ points \cite{Bruen1970}. Our segments have $r\approx q\ln q$ points, far above that. The gap question asks how long an orbit segment of a power of the Singer cycle can be and still miss a line. Most plane curves over $\GF(q)$ are not blocking \cite{AsgarliGhioca}; we found no result about Singer-orbit segments.
+
+\subsection{The census of small gaps}
+\begin{theorem}[small-gap census]\label{thm:census}
+\grade{proved; computed on every class for $q=16,\dots,2048$} Let $D$ be planar of order $q\ge3$ and $u$ a unit. Then $uD$ has exactly one gap of length $1$ and exactly one gap of length $2$. Let $\Theta_u(4)$ be the number of collinear triples in $W_4$ for $\mathcal P_u$. Then $\Theta_u(4)\in\{0,1\}$, no four consecutive points are collinear, the number of gaps of length exactly $3$ is $1-\Theta_u(4)$, and
+\begin{gather*}
+\#\{\text{gaps}\ge4\}=k-3+\Theta_u(4),\\
+H_3:=\sum_g(g-3)_+=(q-1)^2,\qquad H_4:=\sum_g(g-4)_+=q^2-3q+3-\Theta_u(4).
+\end{gather*}
+\end{theorem}
+\begin{proof}
+No three consecutive integers $x,x+1,x+2$ lie in $uD$, since the difference $1$ would occur twice. Hence the unique ordered pair with difference $1$ is an adjacent pair (one gap of length $1$), and the unique pair with difference $2$ has no mark between it (one gap of length $2$). In $W_4$ the triples $\{0,1,2\}$ and $\{1,2,3\}$ are translates of a three-term progression of step $1$ and are never collinear. If $\{0,1,3\}$ and $\{0,2,3\}$ were both collinear, their lines would share $0$ and $3$, hence coincide, and would contain $\{0,1,2\}$; so at most one of them is collinear, $\Theta_u(4)\in\{0,1\}$, and $W_4$ is never collinear. By Theorem~\ref{thm:incidence} and inclusion--exclusion, $N_0(r)=\sum_i(-1)^iS_i(r)$ with $S_i$ the collinear $i$-subsets of $W_r$. So $N_0(3)=v-3k+3$ and $N_0(4)=v-4k+6-\Theta_u(4)$. With $v=q^2+q+1$ and $k=q+1$ these are $(q-1)^2$ and $q^2-3q+3-\Theta_u(4)$, and Proposition~\ref{prop:N0} gives $\#\{\text{gaps}\ge4\}=N_0(3)-N_0(4)=q-2+\Theta_u(4)$. Likewise $N_0(1)-N_0(2)=k-1$ and $N_0(2)-N_0(3)=k-2$, which with the two unique short gaps gives the count $1-\Theta_u(4)$ of gaps of length $3$.
+\end{proof}
+The number of classes with $\Theta_u(4)=1$ is $2,4,4,10,12,38,40,108$ for $q=16,\dots,2048$ \grade{computed}. So dilates differ already at window length $4$. $H_3=(q-1)^2$ was proved on the light-ledger branch; Theorem~\ref{thm:incidence} gives it in one line, and the $H_4$ form was found in the 5 December read of that branch.
+
+\subsection{Forced short gaps and a universal floor}
+\begin{theorem}[forced short gaps]\label{thm:shortgaps}
+\grade{proved in the builder--breaker run; checked here on every class for $q=16,\dots,1024$} Let $D$ be planar of order $q$, $u$ a unit, and $g_{(1)}<g_{(2)}<\dots<g_{(k)}$ the cyclic gaps of $uD$ in increasing order. They are distinct, and $g_{(j)}\le1+\binom j2$ for every $j$. Consequently, for every $1\le s<k$,
+\[
+G(uD)\ \ge\ \Big\lceil\frac{v-s-\binom{s+1}{3}}{k-s}+\frac{k-s-1}{2}\Big\rceil ,
+\]
+and with $s=\lfloor\sqrt q\rfloor$, $G(uD)\ge\tfrac32q+\tfrac13\sqrt q-O(1)$ for every dilate.
+\end{theorem}
+\begin{proof}
+Two gaps of the same length would be two adjacent pairs with the same difference, so the gaps are distinct. Suppose $g_{(j)}>L:=1+\binom j2$. Then at most $j-1$ gaps have length $\le L$. Every distance $d\in\{1,\dots,L\}$ occurs as a difference of an ordered pair of marks, and the forward arc between them consists only of gaps of length at most $d\le L$; so it is a run of consecutive short gaps. The short gaps, $s\le j-1$ of them, fall into maximal runs, and the number of nonempty consecutive sub-runs is at most $s(s+1)/2\le\binom j2<L$. Distinct distances need distinct sub-runs (a sub-run fixes its sum), so at most $\binom j2$ distances can be realised, a contradiction (here $L<v$, which holds under the assumption). For the floor: the $s$ smallest gaps sum to at most $\sum_{j\le s}(1+\binom j2)=s+\binom{s+1}3$, and the other $k-s$ gaps are distinct and at most $G$, so they sum to at most $(k-s)G-\binom{k-s}2$. All gaps sum to $v$; rearrange. Expanding at $s=\lfloor\sqrt q\rfloor$ gives the asymptotic form.
+\end{proof}
+\begin{table}[H]\centering\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+$q$ & 16 & 32 & 64 & 128 & 256 & 512 & 1024\\
+\midrule
+universal floor (best $s$) & 27 & 51 & 100 & 197 & 391 & 777 & 1548\\
+least largest gap over dilates & 44 & 76 & 185 & 464 & 990 & 2202 & 4895\\
+ratio & 1.63 & 1.49 & 1.85 & 2.36 & 2.53 & 2.83 & 3.16\\
+\bottomrule
+\end{tabular}
+\caption{The floor of Theorem~\ref{thm:shortgaps} against the smallest largest gap over all dilates \grade{computed}. The floor is linear in $q$; it does not make $G/q$ unbounded.}\label{tab:floor}
+\end{table}
+The census (Theorem~\ref{thm:census}) is the case $j=1,2$ with equality: $g_{(1)}=1$ and $g_{(2)}=2$. Compare the multiplicity floor $\lfloor3q/2\rfloor+1$ recorded on the light-ledger branch (Section~\ref{sec:construction}); Theorem~\ref{thm:shortgaps} sharpens it by $\tfrac13\sqrt q$. Section~\ref{sec:twoscale} raises the coefficient of $\sqrt q$ to $1/(2\sqrt2)$ and then to $(5-2\sqrt2)/6$, and Section~\ref{sec:labelled} sharpens the staircase itself: $g_{(5)}\le10$ and $g_{(6)}\le14$.
+
+\paragraph{Check.} \grade{computed} For $q=16,\dots,256$ the pooled exact moments satisfy $\mu_1=kr/v$ and $\mu_2=\binom r2/v$ identically; $\sum_aJ^3$ takes $6,30,71,334$ distinct values for $q\le128$. A role-swap agent rebuilt the fields and checked Theorem~\ref{thm:incidence} and Corollary~\ref{cor:blocking} unit by unit at $q=16,32$ ($144$ and $900$ units) with no mismatch.
+
+%======================================================================
+\section{Which phase information can be discarded}\label{sec:phase}
+
+\subsection{Full triple data are a mask}
+A fully addressed triple records $T_u(s,t)=\#\{x:x,x+s,x+t\in uD\}\in\{0,1\}$. Choose a directed difference $s\ne0$; it has a unique ordered supplier $(x_0,x_0+s)$. Then $t\mapsto T_u(s,t)$ is exactly the mask of $uD-x_0$ \grade{proved}. So full addressed triple data determine the dilate; what loses information is summing them. The window reads them through one weighted sum,
+\[
+\Theta_u(r)=\sum_{0<s<t<r}(r-t)\,T_u(s,t),
+\]
+\grade{proved}
+and that single score can tie when the gap geometry differs.
+
+\subsection{One row of the bispectrum}
+Let $K$ be a field containing a primitive $v$-th root of unity $\omega$ ($K=\mathbb C$, or $K=\GF(p)$ with $p\equiv1\bmod v$). For $f:\Z_v\to K$ let $F_i=\sum_xf(x)\omega^{-ix}$, $P_i=F_iF_{-i}$ and $B_i=F_iF_1F_{-i-1}$.
+
+\begin{lemma}[one row fixes the set up to translation]\label{lem:onerow}
+\grade{proved; recognised over $\mathbb C$} Suppose $P_i\ne0$ for $1\le i\le v-1$. Then $g_i=F_i/F_1^i$ satisfy $g_1=1$ and $g_{i+1}=g_iP_{i+1}/B_i$; $F_1^v=P_1/g_{v-1}$; and any $f'$ with the same $F_0$, $P_i$ and $B_i$ is a translate of $f$.
+\end{lemma}
+\begin{proof}
+$P_i\ne0$ gives $F_i\ne0$ and $B_i\ne0$. From $P_{i+1}=F_{i+1}F_{-i-1}$ and $B_i=F_iF_1F_{-i-1}$, $F_{i+1}=P_{i+1}F_iF_1/B_i$; divide by $F_1^{i+1}$. Next $P_1=F_1F_{v-1}=g_{v-1}F_1^v$. If $f'$ shares the data then $g_i'=g_i$ and $(F_1')^v=F_1^v$, so $F_1'=\omega^jF_1$ and $F'_i=\omega^{ij}F_i$ for all $i$; this is the transform of the translate by $-j$, and Fourier inversion applies because $v\ne0$ in $K$. Translation multiplies $F_i$ by $\omega^{-ih}$, which cancels in $P_i$ and $B_i$.
+\end{proof}
+
+\begin{corollary}[Singer dilates]\label{cor:onerow}
+\grade{proved} For $f=1_{uD}$, $F_0=k$ and $P_i=q$ for all $i\ne0$ in every such field (for $\GF(p)$, $p>v>q$, so $p\nmid q$). Hence $B_1,\dots,B_{v-2}$ with $k$ and $q$ determine $uD$ up to translation, and $B_i(uD)$ is the row $\xi=u$ of the bispectrum of $D$ read along multiples of $u$.
+\end{corollary}
+Over $\mathbb C$ the recurrence is the recursive phase recovery of Bartelt, Lohmann and Wirnitzer \cite{BLW1984}; completeness of the bispectrum for non-vanishing transforms is classical \cite{SadlerGiannakis}, uniqueness can fail when transforms vanish \cite{YellottIverson}, and $|G|$ coefficients suffice for commutative groups \cite{Mataigne2024}. What is specific here: exact arithmetic over $\GF(p)$, and the non-vanishing hypothesis is automatic for planar sets. It is identifiability, not a bound on the gap. \grade{computed} The recurrence recovered every class as a translate at $q=16,32,64$ over two primes each, and the author's independent replay did the same at $q\le64$ and for four classes each at $q=128,256$.
+
+\begin{corollary}[one coefficient per doubling orbit]\label{cor:tree}
+\grade{proved in the builder--breaker run; orbit counts computed here} Let $2D=D$ (the trace-zero sets for $q=2^m$). Then $F_{uD}(2i)=F_{uD}(i)$ for every $i$, and $B_1=F_1^2F_{-2}=qF_1$. Quotient the path $1,2,\dots,v-1$ by the doubling orbits; the quotient graph is connected because the path is. Along a spanning tree rooted at the orbit of $1$, each edge, labelled by an adjacent pair $(i,i+1)$, gives $F_i/F_{i+1}=B_i/(qF_1)$. So $B_1$ and one more indexed coefficient per remaining orbit recover every $F_i$, hence the unique doubling-fixed translate of $uD$ (a nonzero translate $D+t$ fixed by doubling would make $t$ a period, impossible for a planar set).
+\end{corollary}
+\begin{table}[H]\centering\small
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$q$ & 16 & 32 & 64 & 128 & 256 & 512 & 1024 & 2048\\
+\midrule
+full row $v-2$ & 271 & 1055 & 4159 & 16511 & 65791 & 262655 & 1049599 & 4196351\\
+doubling orbits & 26 & 72 & 236 & 788 & 2756 & 9728 & 35026 & 127164\\
+\bottomrule
+\end{tabular}
+\caption{Coefficients needed by the full row (Lemma~\ref{lem:onerow}) and by the orbit tree (Corollary~\ref{cor:tree}). Orbit counts were counted directly here for every $q$ and agree with the builder--breaker run's Burnside counts. Exact reconstructions over two primes each passed for all $432$ class-field pairs at $q=16,32,64$ in that run; larger $q$ are counts, not reconstructions. The tree is sufficient, not shown minimal.}\label{tab:tree}
+\end{table}
+The fully addressed triple slice already gives the set directly: for $d\ne0$ with unique supplier $(a,a+d)$, $T(d,e)=f(a+e)$, an exact binary row with no Fourier step, keeping orientation (reflection sends it to $e\mapsto f(1-e)$ in the frame anchored at the adjacent pair) \grade{proved}.
+
+\subsection{Window compression}
+\grade{computed} Classes can share $\Theta_u(r)$ and differ in gap. At $q=64$: units $149,233$, $\Theta=45\,594$, gaps $292,444$. At $q=128$: units $795,845$, $\Theta=285\,494$, gaps $914$ and $1438$ (the record). At $q=256$: units $361,745$, $\Theta=1\,848\,687$, gaps $1297$ and $1666$; units $401,1117$, $\Theta=1\,906\,572$, gaps $1357,1666$; in both pairs one class has no empty window and the other has $245$. Pooled third-order same-score breakers are also reported at $q=1024$ and $q=2048$, including the latter's $S_3=311\,257\,424$ tie with $0$ against $7363$ empty windows \grade{recorded}. In the builder--breaker catalogue, $q=2048$ has $203$ groups of classes with equal $S_3$, of which $88$ mix classes with and without an empty window \grade{recorded}. Neither $(S_3,S_4)$ nor two $S_3$ values at lengths $\lfloor r/2\rfloor$ and $2r$ collided in any tested catalogue; that is separation of finitely many classes, not a theorem. At $q=512$, clipping each dilate to a signed window around its adjacent pair separates the target labels from width $2012$ (not $2011$) and all translation classes from width $2020$ (not $2019$) \grade{recorded}. So no function of $\Theta_u(r)$ alone decides whether a dilate has an empty window. The pair $(S_3,S_4)$ separates every class for $q\le256$ (separation of finitely many classes, not a formula). At fixed $r$ the full window law gives $N_0$ exactly, but $N_0$ does not determine $G$ (at $q=256$, $37$ positive values of $N_0$ are shared by classes with different $G$); over all $r$ the law determines the gaps (Proposition~\ref{prop:N0}).
+
+\subsection{Three kinds of return}
+Fixed-site windows count empty starts. Clockless pooled returns add consecutive gaps and forget where they began. An indexed weighted triple of gaps keeps directions and offsets in \emph{mark order}, not site order. These are different. In $\Z_{73}$ the gap orders
+\[
+(16,5,17,2,6,4,3,20)\quad\text{and}\quad(16,5,3,4,6,17,2,20)
+\]
+both give Sidon sets with $56$ distinct directed differences; neither is a rotation of the other or of its mirror; and their multisets of sums of $j$ consecutive gaps agree for every $j\ne4$. At $j=4$ the shortest sums are $15$ and $18$ \grade{computed}. This is not a Singer example. In a finite Singer survey through $q=512$ the replay found no distinct non-mirror orbits with identical full gap histograms under that survey's normalisation \grade{recorded}. When the indexed gap transform has no vanishing Fourier coefficient, triple-phase recovery on the mark clock retains order up to rotation; a vanishing coefficient is a genuine failure (a four-gap pair on $26$ sites is kept in the record).
+
+\subsection{The phase eye is generic}
+\grade{measured} A low-frequency ``phase eye'' (the window signal truncated at frequency $F_0$, its minimum read against $G$) ranks dilates by largest gap with Spearman correlation $0.972,0.945,0.933,0.911$ for $q=32,\dots,256$, against null $95\%$ points $0.452,0.277,0.129,0.095$. The breaker showed that the eye is a generic smoothing detector: it scores $0.91$--$0.96$ on random subsets, $0.94$--$0.97$ on greedy Sidon sets, and $0.94$--$1.00$ on Bose and Ruzsa sets; a Gaussian of width $r/8$ in real space gives $\rho\ge0.997$ in every family; its best cut-off sits at the main lobe $v/r$ of the window's own kernel. ``Phase only'' is automatic whenever magnitudes are the same across a family. The triple eye ($\Theta$) correlates $0.94,0.87,0.57,0.61,0.53$ with the gap for $q=16,\dots,256$, and no cubic reading tried does better by more than $0.06$.
+
+%======================================================================
+\section{Exact certificates for empty windows}\label{sec:lp}
+
+For order $m$ the moment program is $\min p_0$ subject to $\sum_jp_j\binom ji=\mu_i$ ($0\le i\le m$), $p_j\ge0$, over the pooled law of $J$ (uniform on units and starts), with full support $\{0,\dots,k\}$ \cite{Kwerel1975,Prekopa1988,BorosPrekopa1989}. A dual vector $y$ with $\sum_iy_i\binom ji\le[j=0]$ certifies $\Pr(J=0)\ge\sum_iy_i\mu_i$; a matching primal law shows sharpness; a feasible law with $p_0=0$ at order $m-1$ shows that order cannot certify (Appendix~\ref{app:lp}). Every number is an exact rational, re-checked without floats.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{rrrrlcc}
+\toprule
+$q$ & $r$ & windows $T$ & empty $N_0$ & $\Pr(J=0)$ & least order & Bonferroni order\\
+\midrule
+16 & 46 & 39\,312 & 1\,632 & $34/819$ & 5 & 5\\
+32 & 112 & 951\,300 & 32\,580 & $181/5285$ & 5 & 7\\
+64 & 268 & 10\,785\,312 & 129\,996 & $3611/299592$ & 7 & 11\\
+128 & 623 & 233\,031\,456 & 2\,127\,216 & $6331/693546$ & 9 & 13\\
+256 & 1421 & 2\,273\,806\,080 & 8\,798\,016 & $45823/11842740$ & 11 & 17\\
+512 & 3196 & 68\,988\,436\,992 & 154\,949\,544 & & 13$^\dagger$ & 21$^\dagger$\\
+1024 & 7099 & 623\,462\,994\,000 & 652\,225\,200 & & 15$^\dagger$ & 27$^\ddagger$\\
+2048 & 15617 & 15\,093\,727\,822\,404 & 8\,363\,043\,744 & & 15$^\S$ & 33$^\S$\\
+\bottomrule
+\end{tabular}
+\caption{The pooled window law. Rows $q\le256$ \grade{computed} in the phase paper; $T$ and $N_0$ at $q=512,1024$ \grade{computed} here. $^\dagger$ from paper\_3 \grade{recorded}; $^\ddagger$ re-checked from the rebuilt histogram. $^\S$ builder--breaker run; $T$ and $N_0$ recomputed here in a second field, and its order-$15$ certificate checked here in exact arithmetic (moments recomputed from its raw histogram, dual feasible on every $j=0,\dots,k$, objective $845988880067027/24880255669373639535\approx3.40\times10^{-5}$, about $6\%$ of the true $5.54\times10^{-4}$). The $q=512,1024$ orders were reproduced by that run too. The $q=16$--$128$ orders were first found in the Ordered Differences report of 1 December, including the sharp $q=16$ bound $19/630$.}\label{tab:lp}
+\end{table}
+
+\begin{table}[H]\centering\small
+\begin{tabular}{rlrr}
+\toprule
+$q$ & sharp bound at least order & $\approx$ & bound $\div$ true\\
+\midrule
+16 & $19/630$ & 0.030159 & 0.726\\
+32 & $8/6795$ & 0.0011773 & 0.0344\\
+64 & $23353/14155722$ & 0.0016497 & 0.137\\
+128 & $18685057/3670245432$ & 0.0050910 & 0.558\\
+256 & $356441999/195689435760$ & 0.0018215 & 0.471\\
+\bottomrule
+\end{tabular}
+\caption{Sharp moment bounds on $\Pr(J=0)$ \grade{computed}; dual coefficients and primal laws are in the phase paper's evidence appendix.}\label{tab:bounds}
+\end{table}
+
+The least order runs $5,5,7,9,11,13,15,15$: it follows $2m-5$ through $q=1024$ and then stops climbing at $q=2048$, so the pattern was never a law. Using the proved occupancy cap $K=\min(k,\lfloor(1+\sqrt{8r-7})/2\rfloor)$ (the $\binom J2$ differences inside a window are distinct and below $r$), the least orders at $q=512,1024$ drop to $12$ and $14$; single record dilates need only $7,7,9$ at $q=512,1024,2048$ \grade{recorded}. The Bonferroni order is the first positive odd truncation of inclusion--exclusion; Codex proved that it exceeds $kL/v$ \grade{recorded, proved there}, and it grows about like $q^{0.57}$ on the panel \grade{measured}. By Corollary~\ref{cor:order3} orders $0$--$2$ carry no information about which dilate has the gap, so whatever a certificate gains comes from collinear $i$-subsets with $i\ge3$. \begin{theorem}[no cubic certificate]\label{thm:cubic}
+\grade{proved in the builder--breaker run; finite check recorded} For $k\ge3$ every positive full-support dual of degree at most three is, up to the vertex structure of the dual polyhedron, $p_a(j)=(1-j)(a-j)(a+1-j)/(a(a+1))$ with $2\le a\le k-1$, i.e.\ $1-j+((4a-2)\binom j2-6\binom j3)/(a(a+1))$ in the binomial basis. So a single dilate has a positive degree-three certificate at length $r$ if and only if $v-kr+((4a-2)\binom r2-6S_3)/(a(a+1))>0$ for some $a$. At its target length, no tested dilate at any $q$ satisfies this.
+\end{theorem}
+The proof: a positive optimum sits at a vertex with four tight evaluations; if $0$ were not tight the cubic would have four positive integer roots and vanish; so $p(0)=1$, $p\le0$ on $j\ge1$ forces the first root at $1$ and the other two adjacent. Together with Corollary~\ref{cor:order3}, this says the pooled cubic layer can neither tell dilates apart reliably (it ties, with different emptiness) nor certify emptiness on its own; what it loses is exactly the addressing that the triple slice and the orbit tree keep. The pooled mixed second moment of two windows, $\sum_aJ_r(a)J_s(a+h)=rs+q\,|W_r\cap(h+W_s)|$, is also the same for every dilate \grade{proved there}, so no family of pooled two-window second moments can separate them.
+
+Two limits: the moments come from full counts that already show $N_0>0$, so the certificates measure how many moments the method needs and are not a new proof that an empty window exists; and the pooled program says nothing about which dilate has it. The light-ledger value $m^*=13$ belongs to a different program ($q=64$, $r=512$).
+
+\paragraph{A pointwise majorant is a different test.} A truncation of the window transform plus a triangle tail depends only on $(q,r,v)$. For $q=64$ the archived test saw the apparent dark patch at band $1$ but proved it at $1684$ of $2080$ bands. A pointwise one-sided majorant using signed modes $-466,\dots,466$ gives about $0.99890682343399$ at the empty $q=512$ start and about $13.36275360704506$ at the occupied control \grade{recorded, reconstructed}; the archived upward bound is $0.99890682344$. The reconstruction keeps all $933$ coefficients (the original table was not recovered; the $\GF$ field of the earlier $q=64$ test, \texttt{0x40027}, is a distinct convention). To turn a strict bound below $1$ into a proof, one must establish the pointwise roof inequality with rigorously rounded error and then use integer occupancy. The number $466$ is not claimed optimal, and it is not $466$ magnitudes that found the window.
+
+%======================================================================
+\section{Indexed exclusion: what known marks forbid}\label{sec:exclusion}
+
+\begin{theorem}[indexed exclusion]\label{thm:exclusion}
+\grade{proved in the builder--breaker run; checked here} Let $D$ be planar and $M\subseteq D$ any set of known marks. Then
+\[
+D\cap\big((M+M-M)\setminus M\big)=\varnothing .
+\]
+\end{theorem}
+\begin{proof}
+Let $x=b+c-d$ with $b,c,d\in M$ and $x\notin M$. Then $x-b=c-d$. If $x\in D$, the ordered pairs $(x,b)$ and $(c,d)$ would realise the same difference; they differ because $x\notin M$; and the difference is nonzero, else $x=b\in M$. So $x\notin D$.
+\end{proof}
+Every window covered by excluded positions is certified empty pointwise, with no alignment to the largest gap and no Fourier truncation. This works with the ordered marks themselves, which is the author's rule of raw ordered data first.
+
+\begin{theorem}[a sparse exclusion certificate exists]\label{thm:sparse}
+\grade{proved in the builder--breaker run} Some $M\subseteq D$ with $|M|\le\min\big(k,\lceil2k(8\ln(4v)/k)^{1/3}\rceil\big)=O\big(k^{2/3}(\log k)^{1/3}\big)$ satisfies $(M+M-M)\setminus M=\Z_v\setminus D$; so $M$ determines $D$ by exclusion.
+\end{theorem}
+\begin{proof}
+Fix $x\notin D$. For each $b\in D$ let $(c,d)$ be the unique pair with $c-d=x-b$, so $x=b+c-d$; swapping $b$ and $c$ gives the same $d$, so $b\mapsto c$ is an involution and gives at least $k/2$ unordered pairs $\{b,c\}$, none containing $d$ (as $x\notin D$). For fixed $d$ at most one pair is possible ($b+c=b'+c'$ with $b\ne b'$ repeats the difference $b-b'=c'-c$). So the triples $\{b,c,d\}$ form a hypergraph of maximum degree $2$, and greedily at least $k/8$ of them are disjoint. Sample each mark independently with probability $p=\min(1,(8\ln(4v)/k)^{1/3})$. A fixed $x$ is missed with probability at most $(1-p^3)^{k/8}\le e^{-p^3k/8}=1/(4v)$; the union bound over $x$ gives failure probability at most $1/4$, and Markov gives $|M|>2pk$ with probability at most $1/2$. Some sample avoids both.
+\end{proof}
+This is existence, not a way to find the marks by queries; finding $M$ without knowing $D$ is the open half (Open Problem~\ref{op:discover}).
+
+\begin{table}[H]\centering\small
+\begin{tabular}{rrrr}
+\toprule
+$q$ & known marks sampled & certified empty windows (record dilate, length $r$) & nonmarks excluded\\
+\midrule
+256 & 96 & 176 & \\
+512 & 192 & 416 & \\
+1024 & 256 & 4\,154 & \\
+2048 & 512 & 60\,687 & all $4\,194\,304$\\
+\bottomrule
+\end{tabular}
+\caption{Builder--breaker samples \grade{recorded}. Our role-swap check \grade{computed}: in the record dilate at each $q=16,\dots,1024$, random known-mark sets of size $\lfloor3k^{2/3}\rfloor$ ($17$ to $304$ marks; $20$ trials each through $q=256$, $4$ above) never excluded a mark, and in every trial excluded every one of the $v-k$ nonmarks.}\label{tab:exclusion}
+\end{table}
+
+%======================================================================
+\section{From a gap witness to a construction that might scale}\label{sec:construction}
+
+\subsection{The doubling fixed point}
+\begin{lemma}[halving]\label{lem:halving}
+\grade{proved; computed for every class, $q=16,\dots,2048$} Let $v$ be odd and $S\subset\Z_v$ with $2S=S$. If $S$ has a gap of even length $G$, then $S$ also has a gap of length $G/2$.
+\end{lemma}
+\begin{proof}
+Let the gap run from the mark $a$ to the mark $a+G$, with no mark strictly between. Let $h=(v+1)/2$, the inverse of $2$. Since $hS=S$, the points $a'=ha$ and $ha+hG$ are marks, and $hG\equiv G/2$. If a mark $x$ lay strictly inside $(a',a'+G/2)$, then $2x\in S$ would lie strictly inside $(a,a+G)$, because doubling maps that arc of length $G/2<v/2$ injectively onto the arc of length $G$. So $(a',a'+G/2)$ is a gap.
+\end{proof}
+At $q=1024$, unit $18079$ has the record gap $22\,134$ and, as the lemma forces, the gap $11\,067$; at $r=7099$ the two contribute $15\,035+3\,968=19\,003$ empty starts, all of that dilate's \grade{computed}. Unit $13609$ has largest gap $4895$ and none. The lemma gives a second gap once the first is known; it does not produce a long first gap or an asymptotic bound.
+
+\paragraph{Where the record sits.} \grade{computed} Since $2D=D$ and $0\notin D$, doubling fixes the residue $0$, which therefore lies in some gap of every dilate. For every $q=16,\dots,2048$ and both record units listed, the record gap contains $0$, and in the full searches at $q=4096$, $8192$ and $16\,384$ every maximising unit has its largest gap through $0$ (Section~\ref{sec:bigq}). On the light-ledger read, the enrichment of $0$ in the record gap over chance is $4.00,4.44,5.88,7.72,10.45$ for $q=16,\dots,256$ \grade{measured}. This is the first Singer-specific locator of the record gap that the work has found. It locates the gap; it does not bound it.
+
+\subsection{Projection and the block-sum relaxation}
+\grade{recorded, proved on the light-ledger branch} Projecting to a smaller cyclic quotient gives $\Gamma(R)\ge\mathrm{cyc}_d(\pi_d(R))$, so $\max_u\Gamma(uD)\ge M(q)$; $M(q)$ is exact for all $114$ prime powers $q\le500$, and $M(277)=1612>277\ln277$. The projection table's claim ``proved in all $98$ rows'' overstates: in $26$ rows $M(q)$ is below the trivial bound $\lceil v/k\rceil$, and ``every image has gap $\ge M(q)$'' is false ($1507$ against $1612$ at $q=277$). The block-sum relaxation of the gap has ratio at least $3/2+\varepsilon$, effective with $\delta=10^{-71}$ in one version and $10^{-60}$ in another; it improves a relaxation, not a bound on the gap. From $\lambda=1$ alone, the multiplicity argument guarantees only that the largest gap is at least $\lfloor3q/2\rfloor+1$; that is a floor, not a cap on the largest gap.
+
+\subsection{Larger fixtures}
+\grade{recorded} The $q=4096$ fixture with unit $402\,995$ lists gaps $68\,633$ and $71\,039$; the $q=16\,384$ holdout and an index-$73$ experiment at $q=2^{21}$ (reporting $507\,112$ consecutive empty quotient sites with exact occupancy-pattern exclusions) are finite constructions, not proofs of a uniform exponent in either direction; the complete searches that replace the $q=4096$ fixture are in Section~\ref{sec:bigq}. A third-party claim of a $4091$-mark ruler without raw marks and generator is an evidence lead; a verified $4084$-mark construction is not substituted for it. The archive's $238/240$ near-match is not a full witness. Smallest largest gap over all dilates: at least $0.6262\,q\ln q$ for all $q\le2003$, with a dip at $q=433$ \grade{measured}.
+
+\subsection{The lower transfer}\label{sec:lowertransfer}
+\grade{recorded, proved in Part 11} Singer sets with the Baker--Harman--Pintz prime-gap exponent give $h(N)\ge\sqrt N-O(N^{21/80})$ and $a(k)\le k^2+O(k^{61/40})$; any uniform prime-gap exponent $\theta$ gives $\theta/2$. The cyclic bridge $h(N)\ge C(N)$ with $C(v)\ge B(v)-1$ fails at $v=134$, where no $11$-mark Sidon set exists and $C(134)=10$ (prior art, OEIS A260999).
+%======================================================================
+\section{Locks, detours and the next wall: what a legal move can reach}\label{sec:locks}
+
+The sections above measure rulers where they stand. This section measures what happens when a ruler moves: which wall it meets first, whether any legal move is open at all, and whether a ruler that looks locked can still be shortened if it is first allowed to rearrange. The instruments are the author's Face Lab pages (\emph{Five marks, one shape}; \emph{The Next Wall}; \emph{The Grid and the Wall}; the Reciprocal Atlas; \emph{Four methods for the Sidon ruler}). Every number below was recomputed for this paper with separate code, the builder and breaker roles swapped (Appendix~\ref{app:repro}).
+
+\subsection{The wall solid}\label{sec:wallsolid}
+Write a $k$-mark ruler of diameter $D$ by its gaps $g=(g_1,\dots,g_m)$, $m=k-1$, $\sum g_i=D$. At fixed $D$ the gap vectors fill an open simplex of dimension $k-2$. A ruler stops being Sidon exactly when two of its interval sums become equal, or when a gap closes. Each such event is a hyperplane in gap space, a \emph{wall}.
+
+\begin{theorem}[the wall count]\label{thm:walls}
+\grade{proved} For $k\ge4$, the $k$-mark gap space at fixed diameter has exactly $\binom{k+1}{4}+(k-1)$ distinct walls. After projection onto the fixed-diameter plane they point in exactly $\binom{k+1}{4}+(k-3)$ distinct directions: the only parallel walls are the pair ``first gap $=0$'' and ``first gap $=$ the rest'', and the pair ``last gap $=0$'' and ``last gap $=$ the rest''.
+\end{theorem}
+\begin{proof}
+An interval sum is $\sum_{a\le j<b}g_j$, a run of consecutive gaps. Two distinct runs give the same wall as the two runs left after their common part cancels; nested runs never become equal for positive gaps, and two overlapping runs cancel to two disjoint (possibly touching) runs. So the equality walls are in bijection with pairs of disjoint runs $[a,b)$, $[c,d)$ with $0\le a<b\le c<d\le m$, and there are $\binom{m+2}{4}=\binom{k+1}{4}$ of them. The $m$ collapse walls $g_i=0$ are the rest. Two walls with normals $n,n'$ are parallel in the fixed-diameter plane exactly when $n'=\lambda n+\mu\mathbf 1$ for some $\lambda\ne0$ and $\mu$, with $\mathbf 1=(1,\dots,1)$; $\mu=0$ only returns the same wall. Every normal has entries in $\{-1,0,1\}$ and is not constant (here $m\ge3$). If $\mu\ne0$, the affine map $v\mapsto\lambda v+\mu$ must send the values taken by $n$ injectively into $\{-1,0,1\}$, so $n$ cannot take all three values; each of $n,n'$ takes exactly two. Two collapse normals $e_i,e_j$ ($i\ne j$) differ by no multiple of $\mathbf 1$ since $m\ge3$. Two equality normals with values $\{\pm1\}$ would need $\pm\lambda+\mu\in\{\pm1\}$ with $\mu\ne0$, which forces $\lambda=0$. So one normal is a collapse normal $e_i$ and the other is $\pm(2e_i-\mathbf 1)$: an equality wall whose two runs are the single gap $i$ and all the other gaps. All the other gaps form one run only when $i=1$ or $i=m$, which gives exactly the two end pairs.
+\end{proof}
+
+\noindent\grade{computed} The count was checked by direct enumeration for $k=4,\dots,12$ (FACE\_LAB\_\allowbreak NEXT\_\allowbreak WALL\_\allowbreak CHECK\_01):
+
+\begin{table}[H]\centering\small
+\begin{tabular}{rrrr}
+\toprule
+marks $k$ & walls & directions & faces of the direction solid\\
+\midrule
+4 & 8 & 6 & 12\\
+5 & 19 & 17 & 34\\
+6 & 40 & 38 & 76\\
+7 & 76 & 74 & 148\\
+8 & 133 & 131 & 262\\
+11 & 505 & 503 & 1006\\
+12 & 726 & 724 & 1448\\
+\bottomrule
+\end{tabular}
+\caption{Walls and wall directions of the $k$-mark gap space at fixed diameter (Theorem~\ref{thm:walls}).}\label{tab:walls}
+\end{table}
+
+For five marks the solid whose faces point along the 17 directions, two opposite faces each, has 34 faces, 90 edges and 58 vertices ($58-90+34=2$). This is the ruler-aligned solid of the Face Lab. Measured from a ruler, the distance to the nearest wall along its own normal is exact by construction; the regular solids, sampling fixed directions, overestimate it by medians of $5$--$41\%$ and at worst by $73\%$ (Face Lab table, \grade{recorded}). The arrangement itself is the one Beck, Bogart and Pham use to count Golomb rulers as lattice points of an inside-out polytope, with its regions as the combinatorial types \cite{BBP12,BC24}; the direction solid, which turns ``how far from failing'' into an exact distance, is the addition here.
+
+\paragraph{Open chambers and unit-separated chambers.} The two must be kept apart. In an open chamber of real gap vectors a ruler can be scaled down without crossing a wall, so no open chamber has a shortest point. Requiring every gap and every difference of distances to be at least one tick (unit separation) changes that. Notik showed that for Singer rulers with at most $104$ marks, cut at the largest gap, each is the only shortest point of its own chamber, conjectured this for all prime powers, and records that Ma and Zhang have since proved it \cite{Notik26}. Section~\ref{sec:ledger} gives the prefix identity behind it.
+
+\subsection{The next wall}\label{sec:nextwall}
+Clearance alone does not fix which obstruction comes next. \grade{computed} The two optimal 11-mark rulers
+\[
+A=(0,1,4,13,28,33,47,54,64,70,72),\qquad B=(0,1,9,19,24,31,52,56,58,69,72)
+\]
+have the same diameter and the same squared clearance $10/69$ in the fixed-diameter plane, with different nearest walls (span $2\to6=6\to9$ for $A$, span $1\to4=7\to11$ for $B$). Move one mark by one tick and record, for every wall, the time at which its signed residual changes sign. Every one-tick move tested on $A$ meets its walls only on landing ($t=1$); moving mark $3$ of $B$ by $+1$ crosses span $1\to3=3\to4$ in the middle of the tick, at $t=\tfrac12$ (from $9$ against $10$ to $10$ against $9$). The walls near $A$ pass through lattice points; one wall near $B$ passes between them.
+
+\subsection{The FFT hands}\label{sec:ffthands}
+\begin{proposition}[one transform for every landing site]\label{prop:landing}
+\grade{proved} Let $T$ be a set of integer marks with indicator $a$, autocorrelation $r(d)=\#\{(u,v)\in T^2:v-u=d\}$, and $c=r$ with $c(0)=0$. For an integer $x\notin T$ the number of repeated-distance pairs created by adding $x$ to $T$ is
+\[
+\Delta(x)=E(T\cup\{x\})-E(T)=(a*c)(x)+\tfrac12(a*a)(2x),
+\]
+where $E=\sum_{d>0}\binom{r(d)}{2}$. Both terms are convolutions, so one zero-padded FFT gives $\Delta$ at every $x$ at once.
+\end{proposition}
+\begin{proof}
+A new pair of equal distances either matches a new distance $|x-s|$ ($s\in T$) with an old one, or matches two new ones. The first kind: for fixed $s$, $|x-s|=v-u$ with $u<v$ in $T$ means $x-s=\pm(v-u)$, and $\sum_{s}c(x-s)=(a*c)(x)$ counts each such (new, old) coincidence once, the two signs of $c$ covering the two sides of $s$. The second kind: $|x-u|=|x-v|$ with $u\ne v$ happens exactly when $u+v=2x$; $(a*a)(2x)$ counts ordered pairs, and $u=v=x$ is excluded because $x\notin T$, hence the factor $\tfrac12$.
+\end{proof}
+
+\noindent\grade{computed} Take each interior mark of an optimal ruler out, and read $\Delta$ at every site of $[0,D]$ (SIDON\_FFT\_\allowbreak NEXT\_\allowbreak OBSTRUCTION\_01; all $9\,372$ FFT values agree with direct counts):
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lp{1.6cm}p{3.2cm}p{2.2cm}p{1.8cm}}
+\toprule
+marks & interior marks & marks with a legal new home in $[0,D]$ & cheapest one-tick nudge & mean nudge cost\\
+\midrule
+4 & 2 & 0 & 1 & 2.33\\
+5 & 3 & 1 & 1 & 2.60\\
+6 & 4 & 1 & 2 & 4.00\\
+7 & 5 & 0 & 2 & 4.11\\
+8 & 6 & 0 & 3 & 4.36\\
+9 & 7 & 0 & 3 & 5.08\\
+10 & 8 & 0 & 4 & 6.20\\
+11 ($A$ / $B$) & 9 & 0 & 5 / 4 & 6.35 / 6.59\\
+12 & 10 & 0 & 6 & 7.83\\
+13 & 11 & 0 & 4 & 8.05\\
+14 & 12 & 0 & 6 & 9.18\\
+15 & 13 & 0 & 6 & 8.58\\
+16 & 14 & 0 & 6 & 9.44\\
+\bottomrule
+\end{tabular}
+\caption{Single-mark relocation of optimal rulers. From $7$ marks to $16$ no interior mark of any optimal ruler tested has a legal new site in its own span. At $5$ and $6$ marks the one legal move lands on another optimal ruler ($0,3,4,9,11$, the reverse of $0,2,7,8,11$; and $0,1,4,10,15,17$).}\label{tab:fftlock}
+\end{table}
+
+\subsection{Twins, ladders and noise cancelling}\label{sec:twinladder}
+\grade{measured} Three probes on the same optimal rulers: a single mark; a \emph{twin}, two marks moved by the same tick (their own distance kept); a \emph{ladder}, a run of consecutive marks slid together (every rung kept). Two cancellations: subtract the chance background (a move changing $n$ distances on a ruler using $u$ of its $D$ possible distances would hit about $nu/D$ old ones), and compare $+1$ against $-1$ (antiphase). The twin finds a link the single probe cannot see: at $7$ marks, marks $2$ and $4$ together by $+2$ give $0,3,4,12,18,23,25$, another optimum; at $6$ marks twin and ladder reach $0,1,8,12,14,17$. From $8$ to $16$ marks no probe of any kind finds a legal slide in the span. After the background is removed (Figure~\ref{fig:locks}b), single nudges sit near chance ($-0.1$ to $-1.5$), twins below it ($-2$ to $-4.7$) and ladders far below it, the gap widening with size ($-5.2$ at $8$ marks, $-14.8$ at $16$). Antiphase cancellations are rare (for example $4$ of $28$ ladder moves for $A$, $8$ of $28$ for $B$). The background model is a heuristic; the ordering of the three probes and its growth with $k$ is the reading.
+
+\subsection{The whole-tick grid}\label{sec:grid}
+\grade{computed, replayed} The complete census of eight-mark rulers at spans $34$--$40$, mirrors counted separately, each interior mark staying or moving by at most one tick (edges unordered):
+
+\begin{table}[H]\centering\small
+\begin{tabular}{rrp{1.4cm}p{1.4cm}p{1.5cm}p{2.3cm}p{1.2cm}}
+\toprule
+$D$ & rulers & one-mark edges & two-mark edges & three-mark edges & triples with no usable corner & clear triples\\
+\midrule
+34 & 2 & 0 & 0 & 0 & 0 & 0\\
+35 & 18 & 0 & 0 & 0 & 0 & 0\\
+36 & 28 & 0 & 0 & 4 & 4 & 0\\
+37 & 96 & 2 & 2 & 2 & 2 & 0\\
+38 & 182 & 6 & 28 & 22 & 20 & 0\\
+39 & 384 & 10 & 42 & 50 & 44 & 0\\
+40 & 758 & 46 & 86 & 188 & 172 & 2\\
+\bottomrule
+\end{tabular}
+\caption{The eight-mark move census (from \emph{The Grid and the Wall}; every row re-enumerated here by separate code, GRID\_AND\_WALL\_\allowbreak ROLE\_SWAP\_01).}\label{tab:grid}
+\end{table}
+
+Along a straight segment between two rulers every difference of two indexed distances is affine in time, so a sign change between the ends forces a collision on every continuous route, and no sign change means the straight segment is clear. At span $40$ the triple from $(0,2,11,12,18,32,37,40)$ to $(0,2,12,13,18,33,37,40)$ changes no sign, yet all six intermediate corners are illegal (two close a gap, four repeat a distance); on the doubled grid the half-tick schedule moving marks $3,4,3,6,4,6$ is clear at every step and lands on the doubled finish. At span $36$ the triple from $(0,1,3,14,21,26,30,36)$ to $(0,2,3,14,21,27,31,36)$ changes four signs, so no schedule avoids those four walls. A whole-tick obstruction need not be a continuous one, and a legal landing need not be a clear route.
+
+\subsection{Rearrange before shortening}\label{sec:rearrange}
+\grade{computed} With single moves and two-mark moves (each of two interior marks moving one tick in either direction) at fixed span $40$, the connected piece of the start $(0,2,11,12,18,32,37,40)$ among all $758$ rulers is three rulers, itself and $(0,2,11,12,17,33,37,40)$, $(0,2,11,12,17,33,36,40)$; the finish $(0,2,12,13,18,33,37,40)$ has no such move at all. If two-mark moves must go the same way, or every mark including the first may move with the ruler translated back, the start has no legal move even with spans up to $42$ (REARRANGE\_THEN\_\allowbreak SHORTEN\_\allowbreak ROLE\_SWAP\_01--03). So no whole-tick detour of this kind exists; the one triple, or the six half-ticks, connect the two.
+
+To ask whether the start can be shortened, let $M$ be the legal-move matrix (up to three marks, the end mark included, each moving one tick, every landing Sidon). The coefficient of $t^j$ in
+\[
+(I-tM)^{-1}=\sum_{j\ge0}t^jM^j
+\]
+counts the $j$-step routes between rulers, and the row of the start, read at the rulers of span below $40$, counts the routes that shorten it. This is the addressed form of a resolvent: the trace would discard exactly the addresses that are wanted. The row gives no one-step route and exactly three two-step routes:
+\begin{align*}
+(0,2,11,12,18,32,37,40)&\to(0,1,10,12,18,33,37,40)\to(0,1,10,13,18,33,37,39),\\
+(0,2,11,12,18,32,37,40)&\to(0,1,11,13,17,32,37,40)\to(0,1,10,13,17,31,37,39),\\
+(0,2,11,12,18,32,37,40)&\to(0,1,11,13,17,32,37,40)\to(0,1,11,13,17,31,36,39).
+\end{align*}
+Every landing has $28$ distinct distances. The first step keeps the span and rearranges; only the second shortens (Figure~\ref{fig:locks}c). This is one verified shortening of one locked ruler, not a speed-up and not a bound. Section~\ref{sec:hidden} shows why counting uphill moves cannot predict such a route, and Section~\ref{sec:ledger} prices each step in an exact ledger.
+
+\paragraph{Does it shorten in general?} \grade{measured} An equal-budget race (SIDON\_DESCENT\_\allowbreak RACE\_01--02): the same eight starting rulers per size, three above the optimum, $30\,000$ cost evaluations per start, each strategy repairing collisions after the span is reduced by one (squeezing all marks, or pulling only the end mark in), plain randomized enumeration as the baseline.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{llr}
+\toprule
+marks & strategy & starts reaching the optimum (of 8)\\
+\midrule
+8 & plain enumeration & 6\\
+8 & end mark first, single moves & 4\\
+8 & squeeze; single, twin, ladder or triple & 2 each\\
+8 & two-mark moves & 0\\
+9 & plain enumeration & 0 (no step on any start)\\
+9 & end mark first, two- or three-mark moves & 0 (one step on 3 starts each)\\
+9 & single moves & 0 (one step on 1 start)\\
+\bottomrule
+\end{tabular}
+\caption{The descent race. At $8$ marks enumeration wins; at $9$ it stalls, and only multi-mark moves make progress. Twins and ladders read the structure better than they shorten.}\label{tab:race}
+\end{table}
+
+\noindent The comparison this section points to scores the verified final span and lets the search rearrange at the same span, or briefly go longer, before asking it to shorten; it should be run at $10$--$12$ marks with budgets about a hundred times larger, both $11$-mark optima separately (open problem~\ref{op:rearrange}).
+
+\subsection{Structural comparisons}\label{sec:knotcomp}
+\emph{Structural comparison; used in no proof.} The warning of this section has a counterpart in knot theory. A minimal crossing diagram need not realize the unknotting number: the standard diagram of $10_8$ needs three crossing changes while $u(10_8)=2$ (Nakanishi, Bleiler). Lee shows $u(13\mathrm n3370)=2$ while its strong Bernhard--Jablan number, one plus the least unknotting number over one crossing change in a minimal diagram, is $3$ \cite[Thm.~5.1]{Lee26}: the shortest description of the object is not where the shortest route begins. Brittenham and Hermiller show that unknotting number is not additive, $u(7_1\#\overline{7_1})\le5<6$ \cite{BH25}, and that $4_1$ and $9_{10}$, with unknotting numbers $1$ and $3$, can be unknotted together in $3$ changes; they call such pairs symbionts \cite{BH26}. Solving the joined object is not solving its pieces. The ruler analogue measured here is that runs and pairs of marks, moved as one, reach what single marks cannot, and that a locked ruler opens after one step that does not shorten it. The author's Dunford--Riesz practice, a contour that pulls out a whole spectral block without tracking its eigenvectors one at a time, is the source of the addressed-resolvent readout above, with the trace replaced by the entries that keep their addresses.
+%======================================================================
+\section{Labels, seams and hidden layers: what keeping the address buys}\label{sec:labels}
+
+The sections above found the same trap on both sides: a reading that keeps a true count and drops the address loses what decides the next step. This section collects the results that came after version~4 by keeping labels. They were found in the follow-up lanes credited in Section~\ref{sec:credit}; each was re-run here with separate code, builder and breaker roles swapped, and the scripts are listed in Appendix~\ref{app:repro}.
+
+\subsection{The wall ledger: rank plus slack}\label{sec:ledger}
+Let $x_0<x_1<\dots<x_m$ be an integer Sidon ruler with adjacent gaps $g_i=x_i-x_{i-1}$ and diameter $D=\sum g_i$. Its $\binom{m+1}{2}$ positive distances are distinct; let $\rho_i$ be the ordinal position of $g_i$ when they are sorted (here ``rank'' means this ordinal position, not the number of gaps a span crosses as in Section~\ref{sec:upper}). Put
+\[
+R=\sum_i\rho_i,\qquad S=\sum_i(g_i-\rho_i).
+\]
+
+\begin{proposition}[rank plus slack]\label{prop:ledger}
+\grade{proved} $S\ge0$ and $D=R+S$; the summand $g_i-\rho_i$ is the number of positive lengths below $g_i$ that the ruler does not realise. For two rulers with the same number of marks and the same labels, let $n_+$ ($n_-$) count the pairs (adjacent gap, non-adjacent distance) whose order is reversed with the gap rising above (dropping below) the distance. Then
+\[
+D'-D=n_+-n_-+S'-S .
+\]
+\end{proposition}
+\begin{proof}
+The distances are distinct positive integers, so $\rho_i$ is the number of realised lengths at most $g_i$, which is $g_i$ minus the number of missing lengths below $g_i$. Summing gives $D=R+S$ with $S\ge0$. For the change, $\rho_i$ is one plus the number of labelled distances below $g_i$. A reversed comparison between two adjacent gaps raises one rank by one and lowers the other by one, so these cancel. A reversed comparison between an adjacent gap and a non-adjacent distance changes that gap's rank by $+1$ or $-1$. So $R'-R=n_+-n_-$, and $D'-D=(R'-R)+(S'-S)$.
+\end{proof}
+
+\begin{proposition}[a largest-gap cut has no slack]\label{prop:cutslack}
+\grade{proved} Cut a planar difference set at a largest cyclic gap $G$. The resulting ruler has $S=0$. So shortening it by $s$ ticks, to any ruler with the same labels, needs $n_--n_+\ge s$, with equality when the endpoint is again a largest-gap cut.
+\end{proposition}
+\begin{proof}
+Every $d<G$ is a difference of exactly one ordered pair on the circle, and the forward arc between them consists of gaps of length at most $d<G$, so it avoids the removed gap and $d$ is an ordinary distance of the cut ruler. The retained gaps are all shorter than $G$, since the gaps are distinct. So every length below a retained gap is realised, and $\rho_i=g_i$ for every $i$. The rest is Proposition~\ref{prop:ledger} with $S'\ge0$.
+\end{proof}
+This prefix observation is also the basis of the chamber result of Notik, Ma and Zhang quoted in Section~\ref{sec:wallsolid}.
+
+\grade{computed} The ledger identity held on $1200$ random pairs of rulers with $5$ to $8$ marks, with no failure, and the $q=4$ Singer cut $(0,2,7,8,11)$ has $R=11$, $S=0$. At $q=16$ the cut of unit $29$ (diameter $229$) and the cut of unit $11$ (diameter $201$) differ by $28$ ticks; $1237$ labelled comparisons reverse, of which $90$ downward and $62$ upward count in the ledger \grade{recorded}. Along the three-step detour of the ruler $A=(0,1,9,20,26,33,36,38)$ through span $39$ (Section~\ref{sec:hidden}):
+
+\begin{table}[H]\centering\small
+\begin{tabular}{llrrr}
+\toprule
+move & landing & $R$ & $S$ & span\\
+\midrule
+start & $(0,1,9,20,26,33,36,38)$ & 34 & 4 & 38\\
+up & $(0,1,9,21,26,32,36,39)$ & 33 & 6 & 39\\
+across & $(0,1,9,21,25,31,36,38)$ & 33 & 5 & 38\\
+down & $(0,1,9,21,24,31,35,37)$ & 34 & 3 & 37\\
+\bottomrule
+\end{tabular}
+\caption{Rank and slack along the shortening detour \grade{computed}; it matches the follow-up review's ledger. The last move shortens while $R$ rises: the slack pays for it.}\label{tab:ledger}
+\end{table}
+$R$ is a function of the ruler, so its changes add to zero around any closed loop of moves; the unsigned number of reversals is the quantity that depends on the path. Ranking moves by the signed wall count alone fails, as the last row shows; the slack term has to be kept.
+
+\subsection{Address probes: half the pairs are enough}\label{sec:seam}
+A \emph{probe} at a labelled pair of marks asks whether that pair's distance occurs exactly once among all pairs. A fixed selection of pairs is \emph{complete} if every non-Sidon integer ruler with $k$ marks fails some selected probe.
+
+\begin{theorem}[the seam selection]\label{thm:seam}
+\grade{proved} Split the ordered marks into a left block of $\lfloor k/2\rfloor$ marks and a right block of $\lceil k/2\rceil$, and select every pair inside either block. This selection of $\binom k2-\lfloor k^2/4\rfloor$ pairs is complete, and no complete selection is smaller.
+\end{theorem}
+\begin{proof}
+\emph{Completeness.} Take a repeated distance. If one of its two suppliers lies inside a block, that probe fails. Otherwise both cross the seam: $a\to c$ and $b\to d$ with $a,b$ left and $c,d$ right, $c-a=d-b$, and the two pairs share no mark. Say $a<b$; then $d=c+(b-a)>c$, and $b-a=d-c$. The pairs $(a,b)$ and $(c,d)$ lie inside the blocks and repeat a distance, so their probes fail. The collision that was not looked at forces one that was.
+
+\emph{Minimality.} Draw an arrow $i\to j$ ($i<j$) for every unselected pair. If two arrows $i\to j\to\ell$ existed, place the marks in increasing order with $x_i+x_\ell=2x_j$ and every other distance distinct: the hyperplane $x_i+x_\ell=2x_j$ meets the open cone of increasing coordinates, no other equality between two distances defines the same hyperplane, so removing the finitely many other walls leaves a relatively open set containing a rational point, and clearing denominators gives an integer ruler. Its only repeated distance has both suppliers unselected, so no probe fails. Hence the unselected arrows contain no directed path of length two, every vertex is a source, a sink or isolated, and there are at most $|\text{sources}|\cdot|\text{sinks}|\le\lfloor k^2/4\rfloor$ unselected pairs. The balanced split attains this.
+\end{proof}
+\grade{computed} All fixed probe masks were enumerated for $k=3,\dots,6$ (minimum $1,2,4,6$), the split was checked against a full distance census on $3472$ rulers of span $15$ in the follow-up run, and here on $20\,000$ random rulers with $3$ to $12$ marks and spans up to $3k^2$, with no mismatch. At $14$ marks it takes $42$ probes instead of $91$; at $16$ marks $56$ instead of $120$. This counts probes in this model; it is not a claim that building the distance counts takes half the time, and it says nothing at a fixed diameter. In a mixture with one common nonnegative weight per candidate, the diagonal row of a selected pair has coefficient $\mathrm{mult}(d)-1\ge0$ on its own length, so if all selected rows hold, every candidate with positive weight is itself Sidon: a complete diagonal row bank leaves nothing for a midpoint condition to add. The matched-midpoint control $A=(0,2,6,8)$, $B=(0,1,5,8)$ (shared middle gap $4$; their half-weight mixture passes every pooled capacity, and the doubled meeting places $8$ and $6$ separate them) still has its job against an incomplete bank.
+
+\subsection{The hidden layer}\label{sec:hidden}
+Take every eight-mark ruler of span $34$ to $40$ ($2,18,28,96,182,384,758$ of them, $1468$ in all), first mark at $0$. A move shifts one, two or three of the other marks by one tick each, in either direction, and must land on a Sidon ruler; intermediate clearance is not required. Ask which span-$38$ rulers reach span $37$ or less without exceeding a cap.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{rr}
+\toprule
+cap on span & starts reaching span $\le37$ (of $182$)\\
+\midrule
+38 & 22\\
+39 & 26\\
+40 & 26\\
+\bottomrule
+\end{tabular}
+\caption{The cap matters once \grade{computed}. Of the $102$ span-$38$ rulers with no move at span $\le38$, exactly two gain a route at cap $39$, and none more at cap $40$.}\label{tab:hidden}
+\end{table}
+
+\grade{computed} Eighteen span-$38$ rulers give the same immediate reading: no move at span $\le38$ and exactly one move up to $39$. Two of them, $A=(0,1,9,20,26,33,36,38)$ and $(0,1,9,22,26,33,36,38)$, reach span $37$ in three moves, inside a reachable piece of seven rulers. The other sixteen never reach it under cap $39$; their reachable pieces have two to four rulers. For $A$ and the control $B=(0,1,4,14,22,31,33,38)$ the numbers of walks to a ruler of span $\le37$ at lengths $1$ to $5$ are $0,0,1,2,8$ and $0,0,0,0,0$. Same first reading, different futures; a count of uphill moves cannot tell them apart.
+
+\begin{proposition}[the hidden layer is a Schur complement]\label{prop:schur}
+\grade{proved} Let $V$ be the rulers of span $\le38$, $H$ those of span $39$, and $M$ the adjacency matrix at cap $39$, in blocks $M_{VV},M_{VH},M_{HV},M_{HH}$. Over formal power series in $z$,
+\[
+\big[(I-zM)^{-1}\big]_{VV}=\Big[I-zM_{VV}-z^2M_{VH}(I-zM_{HH})^{-1}M_{HV}\Big]^{-1}.
+\]
+\end{proposition}
+\begin{proof}
+Block inversion: $I-zM_{HH}$ is invertible as a formal series, and the $VV$ block of the inverse of $\left[\begin{smallmatrix}I-zM_{VV}&-zM_{VH}\\-zM_{HV}&I-zM_{HH}\end{smallmatrix}\right]$ is the inverse of its Schur complement.
+\end{proof}
+Expanding the middle term counts walks that enter $H$, move any number of times there, and return to $V$ at a named ruler. Dropping it is the cap-$38$ model; replacing it by a scalar uphill degree gives $A$ and $B$ the same reading. The move graph is undirected, so $M$ is symmetric and its self-commutator is zero: non-normality of $M$ cannot explain the rescued rulers, and direction enters only through the cap and the target.
+
+\subsection{Donor joins}\label{sec:donor}
+\begin{proposition}[forbidden translations]\label{prop:join}
+\grade{proved} Let $L$ and $R$ be ordered blocks starting at $0$, and $H$ the positive distances internal to either. If a distance repeats in $H$, no translation gives a Sidon ruler. Otherwise, for an integer $t>\max L$, the join $L\cup(t+R)$ is Sidon if and only if $t\notin H+L-R$.
+\end{proposition}
+\begin{proof}
+Every cross distance is $t+r-l$; it equals an internal distance $h$ exactly when $t=h+l-r$. Two cross distances cannot coincide: $t+r-l=t+r'-l'$ for different pairs gives $r-r'=l-l'\ne0$, a shared internal difference, already excluded.
+\end{proof}
+\grade{computed} The left donor $(0,1,4,9\,|\,16,26,37,39)$ and the right donor $(0,5,6,9\,|\,20,27,37,39)$ cannot go below span $39$ by sliding their own right halves. The left block of the first with the right block of the second, $(0,7,17,19)$ shifted by $15$, gives $(0,1,4,9,15,22,32,34)$, with $28$ distinct distances; an exhaustive search finds no eight-mark ruler of span $\le33$, so this is the known optimum, not a record. At span $38$ no pair of donors both unable to shorten alone does this. The forbidden-translation rule agreed with literal distance counts on $162\,146$ decisions in the follow-up run and on $117\,000$ random tests here. Choosing a new partner for the seam, not dragging the old seam, made the difference.
+
+\subsection{A two-scale floor for planar gaps}\label{sec:twoscale}
+\begin{theorem}[one and two windows]\label{thm:twoscale}
+\grade{proved in the follow-up run; proof read and constants recomputed here} For every cyclic planar difference set of order $q$,
+\[
+G\ \ge\ \tfrac32q+c\sqrt q-O(q^{1/4}),
+\]
+with $c=1/(2\sqrt2)\approx0.3536$ from one window and $c=(5-2\sqrt2)/6\approx0.3619$ from two windows.
+\end{theorem}
+\begin{proof}[Proof outline]
+Fix $L$ with $2L<v$ and call a gap short if it is at most $L$. If some gap is longer, cut there; the short gaps fall into maximal runs of $t_1,t_2,\dots$ gaps, $s=\sum t_i$. Every $d\le L$ has exactly one directed supplier, whose arc lies in one run, so the runs carry exactly $L$ pairs of marks at distance $\le L$ (\emph{supplier edges}). Let $H$ bound $h(L+1)-1$ and $K$ bound $h(2L+1)-1$, so $H=\sqrt L+O(L^{1/4})$ and $K=\sqrt{2L}+O(L^{1/4})$ by the elementary rank-span count. A mark has at most $H$ edge neighbours on each side, and both sides share one window of length $2L$, so at most $K$ in all; at index $i$ of a run of $t$ gaps the degree is at most $\min(K,\min(i,H)+\min(t-i,H))$. With $x=t/\sqrt L$ the normalised edge capacity of a run is
+\[
+f(x)=\begin{cases}x^2/2,&0\le x\le1,\\ x-\tfrac12,&1\le x\le\sqrt2,\\ x/\sqrt2-(\sqrt2-1)^2/2,&x\ge\sqrt2,\end{cases}
+\]
+and $f(x)/x$ is nondecreasing, so broken-up runs are no better than one run: $L\le Lf(s/\sqrt L)+O(sL^{1/4})$. The solution of $f(\lambda)=1$ lies on the third piece, $\lambda=5/\sqrt2-2$, so $s\ge\lambda\sqrt L-O(L^{1/4})$, and inverting, $g_{(j)}\le j^2/\lambda^2+O(j^{3/2})$ for $j=O(\sqrt q)$. Sum the smallest $t\sqrt q$ gaps with this bound and the rest as distinct integers at most $G$; all gaps sum to $q^2+q+1$. The coefficient of $\sqrt q$ is $t/2-t^3/(3\lambda^2)$, largest at $t=\lambda/\sqrt2$, where it equals $\lambda/(3\sqrt2)=(5-2\sqrt2)/6$. With one window only ($K$ dropped) the same recipe gives $\lambda=3/2$ and $1/(2\sqrt2)$.
+\end{proof}
+\grade{computed} The follow-up scripts rerun byte for byte ($25\,596$ exact checks of the capacity formula and its envelope; $10\,463$ checks of the supplier count on real Singer sets at $q=16$--$256$). An exact search over every way of splitting $s$ gaps into runs never beat the envelope ($H\le8$, $s\le29$). The error terms carry no explicit constants, and the gain is too small to move an integer floor at any tested size:
+
+\begin{table}[H]\centering\small
+\begin{tabular}{rrrrrrrrrrrr}
+\toprule
+$q$ & 16 & 64 & 256 & 1024 & 2048 & 4096 & 8192 & 16384 & 32768\\
+\midrule
+Theorem~\ref{thm:shortgaps} & 27 & 100 & 391 & 1548 & 3088 & 6167 & 12320 & 24620 & 49214\\
+one window & 27 & 100 & 391 & 1548 & 3089 & 6167 & 12320 & 24621 & 49216\\
+two windows & 27 & 100 & 391 & 1548 & 3089 & 6167 & 12320 & 24621 & 49216\\
+\bottomrule
+\end{tabular}
+\caption{Integer floors on the largest gap \grade{computed}. The real smallest largest gaps sit $1.6$ to $3.2$ times above them (Table~\ref{tab:floor}), and that ratio grows with $q$.}\label{tab:twoscale}
+\end{table}
+
+\subsection{Several centres, and labelled suppliers}\label{sec:labelled}
+\paragraph{Span-only.} Relax a run of $t$ short gaps to marks $x_0<\dots<x_t$, all gaps at most $L$, with every block of $j$ consecutive marks spanning at least the least diameter of a $j$-mark ruler. This imposes the Sidon cap at every centre and over any number of chained windows at once. The quantity is the number $E$ of pairs at distance $\le L$.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{rrrrl}
+\toprule
+$L$ & $t$ & cap of Theorem~\ref{thm:twoscale} & exact maximum of $E$ & a maximiser\\
+\midrule
+6 & 5 & 11 & 9 & $(0,1,5,6,11,17)$\\
+6 & 8 & 17 & 8 & $(0,2,8,14,20,26,32,38,44)$\\
+11 & 6 & 16 & 15 & $(0,6,7,9,14,17,25)$\\
+11 & 7 & 19 & 16 & $(0,5,15,16,23,24,26,34)$\\
+12 & 7 & 19 & 16 & $(0,1,10,11,13,22,25,34)$\\
+12 & 8 & 21 & 18 & $(0,1,11,12,22,23,32,34,44)$\\
+14 & 8 & 24 & 21 & $(0,6,11,12,14,20,25,34,44)$\\
+16 & 8 & 24 & 22 & $(0,1,13,14,16,28,29,34,44)$\\
+\bottomrule
+\end{tabular}
+\caption{The several-centres condition cuts below the two-window cap from $t=4$ on \grade{computed}, in two independent searches. Marks bunched at the start of the run are not the maximiser.}\label{tab:spanonly}
+\end{table}
+
+\begin{proposition}[the span-only ceiling]\label{prop:ceiling}
+\grade{proved in the follow-up run; checked here} Any inference $s\ge\lambda\sqrt L$ that uses only these span bounds and the unlabelled pair count has $\lambda\le2$, so its coefficient is at most $\lambda/(3\sqrt2)\le\sqrt2/3\approx0.4714$.
+\end{proposition}
+\begin{proof}
+Let $a(n)$ be the least diameter of an $n$-mark ruler, so $a(n)\sim n^2$ (Carter--O'Bryant--Tao below, Singer cuts above \cite{COT,Singer1938}). For large $n$ put $L=a(n+8)$. Take two copies of an optimal $n$-mark ruler and, if needed, an optimal $r$-mark ruler, $r$ least with $\binom r2\ge\max(0,L-n(n-1))$, so $r=o(n)$. Join successive clusters by five gaps of length exactly $L$, adding four filler marks per join, so no gap exceeds $L$ and the whole is one short run. A block inside one cluster inherits that cluster's span bounds. A block touching at most one cluster but not contained in it spans at least $L$ and has at most $n+8$ marks, which need at most $a(n+8)=L$. A block touching two clusters spans at least $5L$ and has at most $2n+r+8$ marks, which need $(4+o(1))L$. So every span bound holds, there are at least $n(n-1)+\binom r2\ge L$ pairs at distance $\le L$, and only $(2+o(1))\sqrt L$ short gaps.
+\end{proof}
+The construction repeats short lengths across the copies, so it limits only counts that forget labels.
+
+\paragraph{Labelled.} On a planar circle every $d\le L$ has exactly one directed supplier, so the runs of short gaps must supply each length $1,\dots,L$ \emph{exactly once}. Keeping that condition, the least number of short gaps is found by an exact cover of $\{1,\dots,L\}$ by the length masks of runs with no repeated short length.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{lrrrrrrrrrrrrrrrr}
+\toprule
+$L$ & 1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16\\
+\midrule
+labelled minimum & 1&2&2&3&3&3&4&4&4&5&5&5&5&\textbf{6}&6&6\\
+span-only minimum & 1&2&2&3&3&3&4&4&4&5&5&5&5&\textbf{5}&6&6\\
+\bottomrule
+\end{tabular}
+\caption{Least number of short gaps \grade{computed}: $L\le16$ in the follow-up run, $L\le15$ here by a separate search. The two first separate at $L=14$.}\label{tab:staircase}
+\end{table}
+
+\grade{computed} At $L=14$ the span-only condition admits five short gaps: the marks $(0,3,4,6,11,17)$ meet every block span bound and give $14$ pairs at distance $\le14$, but $3,6,11$ repeat and $9,10,12$ are missing. Five gaps split into several runs give at most $\binom52+\binom22=11$ pairs, and all $14^5=537\,824$ ordered single runs of five gaps fail to supply $1,\dots,14$ exactly once. Six suffice: the gaps $(1,3,6,2,5,14)$ supply each length through $14$ once.
+
+\begin{corollary}[a sharper staircase]\label{cor:staircase}
+\grade{proved by exhaustive computation} In every planar difference set whose largest gap exceeds $14$, the gaps in increasing order satisfy $g_{(5)}\le10$ and $g_{(6)}\le14$, against $11$ and $16$ from Theorem~\ref{thm:shortgaps}.
+\end{corollary}
+\begin{proof}
+If $g_{(6)}>14$, at most five gaps are at most $14$, and Table~\ref{tab:staircase} says six are needed. The case $g_{(5)}\le10$ is the same at $L=10$.
+\end{proof}
+Real Singer sets are far inside: over all dilates at $q=16$--$256$ the fifth and sixth smallest gaps are at most $8$ and $9$ \grade{computed}. This tightens the short-gap staircase at $L=14$; it does not yet move an integer floor on the largest gap, and whether the labelled minimum outgrows $2\sqrt L$ is open.
+
+\paragraph{The eye on real data.} \grade{computed} Let $s(L)$ be the fewest cyclic gaps of length at most $L$ over all dilates. At $L=q$ the ratio $s(L)/\sqrt L$ is $2.50,3.18,4.38,6.54,9.31$ for $q=16,\dots,256$, roughly $0.6\sqrt q$, while every bound of the kind above is a fixed $\lambda\le2$. The looseness of the floor comes from the $\sqrt L$ shape of the supplier argument; a gain at finite $q$ needs a condition that ties different $L$ together, or one that uses the whole circle.
+
+\subsection{Larger Singer sizes, and the address $0$}\label{sec:bigq}
+\begin{table}[H]\centering\footnotesize
+\begin{tabular}{rrrrrrrp{3.1cm}}
+\toprule
+$q$ & $G$ & unit & $G/((v/k)\ln k)$ & $G/$random & $k-\sqrt N$ & least $G$ & scope\\
+\midrule
+4096 & 112\,664 & 477\,079 & 3.307 & 1.326 & 14.274 & 23\,553 & full search; all $72$ maximisers through $0$\\
+8192 & 260\,834 & 751\,797 & 3.533 & 1.379 & 16.434 & & full maximum; all $78$ through $0$\\
+16384 & 571\,140 & 9\,824\,945 & 3.592 & 1.412 & 17.939 & & full search; all $84$ through $0$; best gap avoiding $0$: $398\,076$\\
+32768 & 1\,200\,222 & 19\,613\,435 & 3.523 & 1.344 & 18.819 & & gaps through $0$ only; $90$ maximisers\\
+\bottomrule
+\end{tabular}
+\caption{Record gaps beyond Table~\ref{tab:gaps}, from the follow-up runs \grade{recorded}; derived columns computed here. At $q=32\,768$ the witness file was checked here: $32\,769$ marks, all $1\,073\,774\,592$ nonzero differences distinct, doubling-fixed, gap through $0$ from $-74\,499$ to $+1\,125\,723$. Whether a gap avoiding $0$ beats it there is open.}\label{tab:bigq}
+\end{table}
+
+\begin{proposition}[where the record's sister sits]\label{prop:sister}
+\grade{proved} Let $2D=D$ and let the gap through $0$ run from $-b$ to $a$. Then $a$ and $b$ are odd, $a+b$ is even, and $((v-b)/2,(v+a)/2)$ is a gap of length $(a+b)/2$.
+\end{proposition}
+\begin{proof}
+If $a$ were even, $a/2$ would be a mark ($2D=D$) inside the gap; likewise for $b$. Multiplying by $h=(v+1)/2$, the inverse of $2$, maps marks to marks; an odd point $y\in(-b,a)$ goes to $(y+v)/2$, so every point of $((v-b)/2,(v+a)/2)$ doubles into $(-b,a)$, which holds no mark. Its ends are the images of $-b$ and $a$, which are marks.
+\end{proof}
+At $q=32\,768$ the predicted sister $(536\,850\,047,\,537\,450\,158)$, of length $600\,111$, is exactly the largest gap of the winning dial not through $0$ \grade{computed}. This places the companion of Lemma~\ref{lem:halving}; it does not prove that a long gap through $0$ exists.
+
+\paragraph{Why the address $0$ wins.} \grade{measured} If an even mark lay in the gap through $0$, half of it would be a mark closer to $0$; so only odd addresses must be empty, and the gap through $0$ behaves like a gap at half the density. Model the dilate classes as independent: the gap through a fixed point at half density, maximised over the $M$ classes, solves $(1+x)e^{-x}=1/M$ with gap $2x\,v/k$; an ordinary gap, maximised over $Mk$ gaps, is $\ln(Mk)\,v/k$.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$q$ & through $0$ & model & ratio & avoiding $0$ & model & ratio\\
+\midrule
+4096 & 112\,664 & 119\,572 & 0.942 & & 82\,605 & \\
+8192 & 260\,834 & 267\,912 & 0.974 & & 184\,397 & \\
+16384 & 571\,140 & 567\,631 & 1.006 & 398\,076 & 395\,161 & 1.007\\
+32768 & 1\,200\,222 & 1\,264\,144 & 0.949 & open & 874\,134 & \\
+\bottomrule
+\end{tabular}
+\caption{The records against the doubling model (a heuristic; classes are not independent). With the doubling rule built in, the records look like extremes of independent dials. At $q=32\,768$ a gap avoiding $0$ would have to be about $1.37$ times the model's extreme to win.}\label{tab:doublingmodel}
+\end{table}
+The staged search at $q=16\,384$ keeps both thresholds: before full coverage an off-zero gap can come from splitting either kind of sample gap, so it is bounded by $\max(A,B)$, not by $B$ alone, and a dial is dropped only when both readings are strictly below their incumbents ($48.9\%$ fewer projections; $258$ dials sorted in full) \grade{recorded}.
+
+\subsection{Structural comparisons}\label{sec:labelscomp}
+\emph{Structural comparison; used in no proof.} Several results of this section sit on cards of the author's operator-first Atlas \cite{AtlasZ}. The hidden layer is card B48 (the seam is a Schur complement) with its entry ``Schur memory as one channel measure'', applied literally, since the move graph is a matrix; it is the discrete form of eliminating a hidden sector in the author's neutrino paper \cite{NeutrinoZ}, with the matched controls of \emph{The Weight Between}. The eighteen rulers with one reading and two futures are cards B108 and B161. The wall ledger is card B203: the step sizes give the route, the signs give the endpoint, and at $q=16$ the route crosses $1237$ reversals for a net of $28$. In the language of \emph{Light Keeps the Ledger} \cite{LightZ}, the reversals that only add are the count rail and the signed net is the phase rail. In the gravity paper's language \cite{GravityZ}, the unit-separated chamber sits inside the open chamber as the licence wall sits inside the metric wall, and the ledger $D=R+S$ keeps adding up after the order inside a chamber breaks; the signed count can take either sign while $S\ge0$, and the route count of Section~\ref{sec:rearrange} needs no sign at all, as the contour layer needs no definiteness. The path ledger of card B159 is the unsigned reversal count, not $R$.
+%======================================================================
+\section{The author's instruments, and why the problem needs them}\label{sec:instruments}
+
+The guiding input is the author's rule: \emph{raw ordered data first}. Keep indices, orientation and signed data. Use the intrinsic quantum geometric tensor (IQGT) only where the construction and its calibration exist; no IQGT construction exists for this problem yet, and its absence is stated rather than filled by a look-alike angle. The discrete experiments start from the difference, the collision and the ordered placement, not from an imported model metric. Knots, prime arms, element peels, Andrews--Curtis presentations and Sidon rulers do not share admissibility rules because one picture can host them all.
+
+The 34-face diamond, One Tree Every Shape, the Ordered Light Reader, flat and curved comparison shapes, and the seven-to-next-placement experiments carry one question: \emph{what can this particular state still do next?} For an allowed site set $A$ and the catalogue $F$ of forbidden difference labels, the number of forbidden incidences at an address is an indicator convolution; a zero certifies the absence of those incidences, with collisions inside the new mark checked separately. The FFT is fast evaluation, not permission to round or change coordinates without controls. With a pinned labelled shape, rotation, reversal and shuffled-order controls show which margins are stable before a new reading is applied. The ordered benchmark keeps pictures and magnitudes tied while the next exact operation differs. That is the transferable idea; a mixer is not a proof.
+
+\paragraph{What was tested, with outcomes} \grade{recorded}.
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Location-aware non-normality $Q(w)$}: the maximum over $w$ of the corrected excess equals $k(k-2)(k^2-1)/6$ at $w=D+1$ for every ruler, so it carries no location signal; optimal rulers sit below random at the natural width ($-0.62$ median, $2$ of $70$ positive). It separates all $31$ homometric pairs but gives no diameter law.
+\item \textbf{Balls and trees}: exact identities ($S=H-T$, $C_R\le S\le H$, sharp at four marks; $D=\binom k2+H$); $U$ enters the $13$-mark certificate ($U=0$, $C_{\mathrm{tail}}=0$ and $\mathbb E[N_{27}]\le1$ give $D\ge106$); round-trip echo separates $27$ of $31$ pairs.
+\item \textbf{Breathing balls}: $512$ trials at $8$ marks, inner kicks reach the optimum $29$ times against a baseline $14$; all settings $0$--$1$ at $9$ marks; each requested rule lost to its opposite. The outer-shell peel sum telescopes to $\tfrac12\ln(g_{j+1}/g_{i+1})$, so the outer-shell field depends only on boundary-gap ratios. The second order halted at its calibration gate.
+\item \textbf{Gap-conditioned rows, moving cut, two-lamp clock, prefix row}: $15$- and $16$-mark fibres emptied; the prefix row is one pair earlier on all eight $14$-mark fibres; shuffled keys never help, so the effect is geometric.
+\item \textbf{Moment Ladder card}: mapped exactly ($Q=2(T_2-P_2)$); as a bound its rungs give $k\lesssim1.565\sqrt D$, weaker than $1.414\sqrt D$.
+\item \textbf{Ordered Light Reader}: certified ($637$ prefixes, $248$ rejections, all witnessed); its rules lose to the fixed inspection list ($39/64$ against $44/64$).
+\item \textbf{The Atlas}: $211$--$212$ cards audited against the problem ($24$ narrow applications, $37$ refuted transfers, $324$ no-link rows); cards B37 ($\rho$-cores) and B110/B114 (an order invariant) were built and set aside; the order invariant is \emph{not} a multiset function: at $(k,D)=(7,25)$, of the $21{,}248$ difference-multiset classes holding more than one mark set exactly one class splits by the invariant --- the four mark sets $(0,3,7,10,15,16,25)$, $(0,3,9,10,13,18,25)$, $(0,7,12,15,16,22,25)$ and $(0,9,10,15,18,22,25)$ share a single difference multiset and carry the invariant values $2,1,1,2$ (none of the four is a genuine ruler); at $(6,17)$ the $923$ classes split none \grade{exhaustively replayed, PR~\#6, \texttt{submissions/openmath-order-invariant}}). The replay proves the sharper fact behind the correction: the invariant equals the maximum, over genuine rulers $B$, of the first level at which $A$ and $B$ differ, so it is infinite on every genuine ruler and cannot rank rulers against each other at all. A second full read (all $212$ cards and $30$ embedded entries of the continuous edition~v6) gave two transfers that held: the seam selection of Theorem~\ref{thm:seam} (cards B5, B132, B133, B212) and the two-threshold Singer search of Section~\ref{sec:bigq} (cards B104, B110, B202). The hidden-layer test (Section~\ref{sec:hidden}) came from the author's neutrino paper, and the L/2L reading of Theorem~\ref{thm:twoscale} from card B132. The B91 positivity criterion needs its second diagonal condition on the boundary $g_{11}=0$, where the two printed conditions admit $\mathrm{diag}(0,-1)$.
+\item \textbf{Apéry twice}: the algebra checks exactly ($21/21$, mechanism $T\mapsto T^2-2$); as a Sidon price ladder it gives nothing.
+\end{itemize}
+\paragraph{Not yet tested.} \emph{The Weight Between} and state-dependent weights beyond two-kernel labels; the proper outer-shell reading and breathing room; the phase-lag sweep $\{0,0.35,0.7,1.4,\pi\}$; bubbles; a Dunford contour construction; RIDE\_RULER\_02; the two deferred $16$-mark clock-arm fibres. These are open inputs, not failures.
+
+\subsection{Structural comparison with the IQGT framework}
+\emph{Flagged structural comparison; nothing above depends on it.} In the author's framework a projector family keeps two books: the real part (the metric) measures size, and the imaginary part (the curvature) carries phase. For Singer sets the comparison is exact at the level of the circulant. The incidence matrix of the Singer plane satisfies $CC^{\mathsf T}=qI+J=k^2P_0+qP_1$ with complementary projectors $P_0=J/v$ and $P_1=I-P_0$ (checked for $q=2,3,4,5,7,16$; the symmetric-design identity). So the size book of every dilate is the same two-projector operator, with eigenvalue moduli the flat $\sqrt q$, and everything that tells dilates apart sits in the unitary phases $F_{uD}(\xi)/\sqrt q$. The breaker sets the limit: that is true of any family with fixed magnitudes. The part specific to planar sets is Theorem~\ref{thm:incidence}: the record first appears at third order, where the triple product lives, paired with the interval; and the doubling fixed point (Section~\ref{sec:construction}) is the first place where the Singer structure itself, not a generic smoother, points at the record gap. The one-row bispectrum states $b_u(i)=F_iF_1F_{-i-1}/q^{3/2}$ form a true Gram geometry (least eigenvalues $+0.53,+0.39,+0.47$ at $q=16,32,64$) with nonzero three-point phases, yet neither angle nor phase reads the record gap ($|\rho|\le0.31$) \grade{measured}. Two controls from the builder--breaker run sharpen this. Aligning the states on the unique adjacent pair, a label-free anchor, instead of on the largest gap, gives mean phases $0.463,0.856,1.096$ at $q=16,32,64$ (against $0.260,0.589,0.992$ for largest-gap alignment and $1.443,1.344,1.369$ for the raw rows) and does not recover the gap ranking: largest-gap alignment leaks the target. And a genuine finite projector family built straight from the anchored marks, $P_u=|\psi_u\rangle\langle\psi_u|$ with $\psi_u=1_{uD-a}/\sqrt k$, has positive real Gram entries (at least $2/k$, from the shared marks $0,1$), so every triangle Bargmann phase is zero. Curvature appears only through the choice of embedding; no intrinsic differential IQGT exists for this discrete family yet \grade{proved there}.
+
+%======================================================================
+\section{Finite values}\label{sec:finite}
+\grade{exact unless marked}
+\begin{itemize}[leftmargin=1.5em]
+\item $h(N)$ is known exactly through $h(375)=23$; $h(N)-\lfloor\sqrt N\rfloor\le4$ for $N\le586$, conditional on the published $G(k)$ for $k\le28$.
+\item $h(587)=28$, conditional on $a(28)=585$ (Lean plateau theorem plus an endpoint lemma); $h(588)\in\{28,29\}$, and $h(588)=28$ follows if no optimal $28$-mark ruler has end gap $1$ (uniqueness of the optimal ruler would suffice but is not necessary) \grade{open}.
+\item Certified excess records $h(N)-\lfloor\sqrt N\rfloor\ge d$ for $d=0,\dots,17$, the last $h(4\,118\,064)\ge2046$; the excess divided by $\ln N$ rises from $0.74$ to $1.12$ \grade{measured}.
+\item $C(134)=10<B(134)-1$; $C(136)=11$; $\delta(v)\le2$ for $v\le306$ (by citation and witnesses); no $18$-mark Sidon set modulo $308$.
+\item Census at $(9,D)$: $2,8,8,42,80,192,334,796,1398,2850,4194$ rulers for $D=44,\dots,54$; $(6,19)$ has $40$ rulers, $(6,17)$ has $8$, $(7,24)$ and $(8,33)$ have none.
+\item The second bridge: $h(N)\le C(M)+R(N,M)$ for every $M$, with $R(N,2N-1)=0$ and $R(N,M)\le\lfloor h(N)/2\rfloor$; $R(N)=5$ at $N=78,82,84$; Singer and Bose cuts force deletion numbers $\rho\approx0.4q$, up to $21$ near $N=2700$. Only the forward direction ($R(N)=O_\varepsilon(N^\varepsilon)$ would give the prize) is proved.
+\item The $2^{17}$ decider ran $36$\,h\,$46$\,min and confirmed the printed Rokicki--Dogon rows at $n=131\,043$ and $262\,112$.
+\end{itemize}
+
+%======================================================================
+\section{Open problems}\label{sec:open}
+
+\paragraph{Upper side.}
+\begin{openproblem}[the prize]
+$a(k)\ge k^2-O(k^{3/2-\eta})$ for some $\eta>0$, i.e.\ any exponent below $1/4$. Every record agrees this needs positional information of order $N^{3/4}$, beyond fixed-kernel smoothing.
+\end{openproblem}
+\begin{openproblem}[the floor for every $m$]
+Prove $9(m+2S-2N)P\ge8$ for all $m\ge5$, now bracketed at $m=5,6$; reconcile the even and odd families $8/9+8/(9m(m+2))$ and $8/9+2/(9m(m+1))$ with the certificate family $8/9+2/(9n^2)-1/(9n^4)$.
+\end{openproblem}
+\begin{openproblem}[Conjecture 2$''$]
+$\mathrm{EDGE}+\mathrm{LAG}\ge\theta_0u$ at one window with $\theta_0>0.1106871$; and whether $1.885843$ holds for every $k\ge85$.
+\end{openproblem}
+\begin{openproblem}[the barrier as a theorem]
+Prove, and check in Lean, that every certificate of the Hou--Zhao smoothing framework has $\sqrt{ab}\ge2\sqrt2/3$. Akwei's argument is unrefereed and Umaru's registration states that optimality is not mechanized; the light-ledger floor covers at most four kernel entries, with the $m=5,6$ bounds above.
+\end{openproblem}
+\begin{openproblem}[below the floor]
+Find any argument outside smoothing that gives $C_{5a}<2\sqrt2/3$. The ledgers name location-sensitive input of order $N^{3/4}$ as the one door (Section~\ref{sec:walls}).
+\end{openproblem}
+\begin{openproblem}[above zero]
+The recorded lower bound for $C_{5a}$ is $0$. Any construction giving $C_{5a}>0$ refutes Erd\H{o}s~30; showing $C_{5a}=0$ is a first step toward it.
+\end{openproblem}
+\begin{openproblem}[the saving law]
+Extend the saving law past $k=40\,178$; a construction with saving $s_k\ge k^{1+\delta}$ would refute Erd\H{o}s~30.
+\end{openproblem}
+
+\paragraph{Lower side.}
+\begin{openproblem}[the gap]\label{op:gap}
+Is there $c>0$ such that for infinitely many $q$ some dilate of a Singer set has largest gap $\ge c\,(v/k)\ln k$? Equivalently (Corollary~\ref{cor:blocking}), an orbit segment of length $c\,q\ln q$ of a power of the Singer cycle misses a line. A yes refutes $h(N)=\sqrt N+O(1)$ (Corollary~\ref{cor:conditional}). This is S1 in the light-ledger record and Banakh's Problem~2 in a strong form. Measured ratios: $1.58$ to $3.82$ through $q=2048$, then $3.31$, $3.53$, $3.59$ and $3.52$ at $q=4096$--$32\,768$.
+\end{openproblem}
+\begin{openproblem}[a dilate-sensitive bound]
+Any gap lower bound for Singer dilates that grows faster than $v/k$; Shakan gives a factor $2$ for prime moduli, which include $v=262\,657$ at $q=512$.
+\end{openproblem}
+\begin{openproblem}[from the fixed point to a bound]
+The record gap contains the doubling fixed point $0$ at every $q\le16\,384$. Prove that the gap containing $0$ in a suitable dilate has length $\ge c\,(v/k)\ln k$, or explain the enrichment.
+\end{openproblem}
+\begin{openproblem}[effective third order]
+An explicit inequality bounding $N_0$ or $G$ of one dilate from the row $B_1,\dots,B_{v-2}$, or from $(S_3,\dots,S_m)$ with $m$ small. Identifiability is settled (Lemma~\ref{lem:onerow}); effectiveness is open.
+\end{openproblem}
+\begin{openproblem}[certificate order]
+The least moment order runs $5,5,7,9,11,13,15,15$. Does it stay bounded, or resume? Compute $q=4096$ as a held-out size, fixing the prediction first.
+\end{openproblem}
+\begin{openproblem}[discovering the marks]\label{op:discover}
+Theorem~\ref{thm:sparse} says $O(k^{2/3}(\log k)^{1/3})$ known marks determine $D$. Under a fixed budget of membership queries, how many queries does it take to find such marks, and can a gap be certified with fewer than $k$ queries?
+\end{openproblem}
+\begin{openproblem}[the floor and the gap]
+Close the distance between the universal floor $\tfrac32q+\tfrac{5-2\sqrt2}{6}\sqrt q$ (Theorem~\ref{thm:twoscale}) and the measured smallest largest gaps ($1.5$ to $3.2$ times it, the ratio growing with $q$), and between either and the record ($G/q$ from $4.5$ to $36.6$). Local window conditions alone cannot do it (Proposition~\ref{prop:ceiling} and the eye of Section~\ref{sec:labelled}).
+\end{openproblem}
+\begin{openproblem}[labels against the square root]
+Does the labelled minimum number of short gaps (Table~\ref{tab:staircase}) grow faster than $2\sqrt L$? What is the exact optimum of the span-only relaxation, known to lie between $1.5355\sqrt L$ and $2\sqrt L$? Can the error terms of Theorem~\ref{thm:twoscale} be made explicit enough to move an integer floor?
+\end{openproblem}
+\begin{openproblem}[the rival at $q=32\,768$]
+Does any gap avoiding $0$ beat $1\,200\,222$ at $q=32\,768$? The doubling model predicts the best such gap near $874\,000$ (Table~\ref{tab:doublingmodel}); explain why the zero address wins, as a theorem rather than a model.
+\end{openproblem}
+
+\paragraph{Moving rulers.}
+\begin{openproblem}[rearrange, then shorten]\label{op:rearrange}
+Run the descent race of Section~\ref{sec:rearrange} at $10$--$12$ marks with budgets about a hundred times larger, both $11$-mark optima separately, letting each strategy rearrange at the same span or briefly go longer before shortening, and scoring only the verified final span. Does any multi-mark strategy beat plain enumeration as the size grows? Keep the addressed return layer of Proposition~\ref{prop:schur}, and the slack of Proposition~\ref{prop:ledger}, against a raw search on equal budgets.
+\end{openproblem}
+\begin{openproblem}[locks]
+Is every optimal ruler with at least $7$ marks locked against single-mark relocation in its span (checked here for $7$--$16$)? How does the distance, in moves, from a locked ruler to a shorter one grow with $k$?
+\end{openproblem}
+\begin{openproblem}[the wall arrangement]
+Count the chambers of the $k$-mark wall arrangement that contain integer points at diameter $a(k)$, and measure how the walls sit around the optima: through lattice points, as for the $11$-mark ruler $A$, or between them, as for $B$.
+\end{openproblem}
+
+\paragraph{Finite and formal.}
+\begin{openproblem}[finite]
+$h(588)$; the $14$-mark relaxation at $119$ and $120$; the $15$-mark band-three holdout; the $16$-mark questions at $158$ and $176$.
+\end{openproblem}
+\begin{openproblem}[formal]
+Lean statements of Theorems~\ref{thm:incidence}, \ref{thm:census}, \ref{thm:shortgaps}, \ref{thm:cubic}, \ref{thm:exclusion}, \ref{thm:sparse}, \ref{thm:seam} and \ref{thm:twoscale}, Lemma~\ref{lem:halving}, Propositions~\ref{prop:ledger}, \ref{prop:cutslack}, \ref{prop:join} and \ref{prop:sister}, the one-row lemma and the orbit tree, on the light-ledger \texttt{differenceReps} base.
+\end{openproblem}
+
+%======================================================================
+\section{Credit, coverage, and what would count as progress}\label{sec:credit}
+
+\paragraph{Who did what.} The research direction, the questions and the visual instruments are Jeromie Beasley's; he leads the Open Math swarms. Claude wrote the lead notes, audits, replays, the phase paper and reviews, and this paper. Codex (GPT), as second lead, wrote the cycle reports: the Sherali--Adams barrier, the relaxation ladder, the subset limits and the Bonferroni-order bound. Dot ran the fibre and gap runs, Face Lab and the growing-rows theorem. The Open Math swarms (DeepSeek and Kimi members, DeepSeek as checker) produced the finite certificates, the walls of Section~\ref{sec:walls}, the $m=5,6$ bounds and the campaign's Lean corpus. The light-ledger branch produced the finite lanes, the floor for $m\le4$, the projection theorem, $H_3$, the Fej\'er caps and the Singer Lean files. An independent builder--breaker run (3 December, one model in separate builder and breaker passes, local CPU only, nothing published) extended the Singer rows to $q=2048$ and supplied the forced-short-gap floor, the orbit tree, the no-cubic theorem, the indexed exclusion theorems and the breaker refutations; its workbench is kept in full with the paper. The light-ledger delivery of 5 December supplied the replayable $m=6$ and diameter certificates. The Face Lab pages (\emph{Five marks, one shape}, \emph{The Next Wall}, \emph{The Grid and the Wall}, the Reciprocal Atlas and \emph{Four methods for the Sidon ruler}) are the author's instruments, built with AI assistance; the GPT lane supplied the eight-mark census and span-$40$ witness of \emph{The Grid and the Wall}, the reachability count and the addressed-resolvent readout of Section~\ref{sec:rearrange}, and the knot comparisons, each re-run here by separate code. Lee's theorem and Brittenham and Hermiller's examples belong to their authors. After version~4, Dot (with AI assistance) wrote the review of version~4 (the one-window floor $1/(2\sqrt2)$, the rank--slack ledger, the $B_2$ split of the $q=512$ collisions and the corrections adopted here), the full Atlas~v6 read with the seam selection and the $q=16\,384$ census, the donor joins and the $q=32\,768$ search, the two-scale floor, the hidden-layer test and the Zenodo transfer note, and the labelled-supplier separation with the proof of the span-only ceiling. The codebase reviewer samwise reviewed the two-scale commit and measured the floor against the true smallest gaps. Claude mapped the review onto the Atlas, ran the several-centres test and the doubling-model eye, and role-swapped every follow-up result. An unnamed external reviewer wrote the 35-page Singer-gaps review; paper\_3's agent the $q=512$, $1024$ rows; the Fable lane the one-row bispectrum check and the window compression. Umaru's bound, Akwei's certificate, Singer's theorem, the bispectrum recursion and every outside bound belong to their authors. A rerun is verification, not a transfer of credit.
+
+\paragraph{Evidence status.}
+\begin{table}[H]\centering\small
+\begin{tabular}{p{4.2cm}p{5.4cm}p{4.8cm}}
+\toprule
+evidence & status & boundary\\
+\midrule
+Integer and upper suite & replayed: $14$ lower witnesses, $54$ exact small values to $N=218$, $112$ window certificates, nine prefixes; refinement to $375$ & not an all-$N$ theorem\\
+Endpoint lane & $28$ marks, $378$ distinct differences and $406$ sums replayed & uses the external optimal-ruler table\\
+Cyclic lane & $100$ rows replayed; full powersets to $v=16$, fixed-cardinality decisions to $47$ & not every large exclusion\\
+Singer side & every number of Sections~\ref{sec:singer}--\ref{sec:construction} recomputed here except those marked recorded; $q=2048$ built in a second field & finite computation\\
+Builder--breaker run & $q=2048$ row, orbit counts, short-gap inequality, exclusion identity and the order-$15$ certificate re-checked with our own code & proofs read, not formalised\\
+Light-ledger certificates & $m=6$ verifier and diameter replay rerun: both pass & the certificates' own models and ranges\\
+Moving rulers & wall count proved and enumerated to $k=12$; $9\,372$ FFT readings checked directly; the eight-mark census re-enumerated; reachability and the three shortening routes recomputed & optimal rulers to $16$ marks; races at $8$ and $9$ marks only\\
+Follow-up results & ledger identity ($1200$ pairs), seam selection ($20\,000$ rulers), hidden layer and walk counts, donor join ($117\,000$ tests), two-scale constants and envelope, labelled staircase to $L=15$, $q=32\,768$ witness file: all re-run here & $q=4096$--$16\,384$ searches and the full census at $q=32\,768$ not re-run\\
+Lean & named builds and pins preserved; not rerun & build log, not a new audit\\
+Swarm claims & $88$ parts plus 53a; $877$ swarm files indexed & indexed is not reproduced\\
+\bottomrule
+\end{tabular}
+\caption{What was replayed for this paper and its master record.}
+\end{table}
+
+\paragraph{What would count as progress now.} On the upper side: reproduce one nontrivial exclusion at the first currently failing size with a labelled witness and a matched breaker, and only then attempt a uniform argument. For a construction: freeze a projection or label rule (the doubling fixed point is the natural one) that predicts an empty candidate before it is read, hold out both dilates and field conventions, save raw marks and exact checks for any new witness, and compare with the strongest known finite examples under the same span convention. For phase: ask which smaller certificate \emph{proves} a window empty, as against a statistic that predicts one, and test an occupied control every time. Do not restart from a discarded average, and do not claim a prize from a finite patch.
+
+\paragraph{The road from here.} With the constant on $N^{1/4}$ at the smoothing floor, three roads stay open, in order of reach. First, the barrier as a theorem: a machine-checked proof that no smoothing certificate goes below $2\sqrt2/3$, for which the LP and no-cubic machinery of Section~\ref{sec:lp} is suited; it would close the decimal race and redirect effort. Second, the lower wall: from $q=256$ on, every record gap measured here sits above the random model (Tables~\ref{tab:gaps} and~\ref{tab:bigq}), though not by a monotonically growing margin, and the forced short gaps, the orbit tree and indexed exclusion fix what any interval cut of a Singer set must respect; turning $\sqrt N-O(N^\varepsilon)$ into a theorem still needs primes in short intervals or a construction that does not wait for prime powers. Third, the exponent: a stability theorem that any Sidon set within $O(N^{1/4})$ of the maximum is close to a Singer-type set would let the construction-side structure of this paper act on the upper side. That is the only road in view toward the prize, and it is open research.
+
+\paragraph{Access boundary.} The Git snapshots used are pinned in the master record. The older private \texttt{erdos30-workbench} repository was not reachable at its known address, which does not establish its deletion. The public swarm handoff omits about $4.9$\,GB of per-member tables, which are indexed, not embedded. Drive is represented by the saved Drive ledger, not by a fresh sync.
+
+%======================================================================
+\section*{Plates}
+\addcontentsline{toc}{section}{Plates}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig_f1_constant_v5_light.png}
+\caption{(a) The upper constant $c$ on $N^{1/4}$ from Tao's table 5a, read on 5 December 2026; open markers are entries the table flags as unrefereed. The dashed line is the smoothing floor $2\sqrt2/3$; the star on it is Umaru's Lean-verified closed-form bound for $N\ge10^7$ \cite{Uma26}. (b) The 2026 entries. The gold diamond is the replayed diameter certificate ($0.94292$ on this scale, valid for every $k\ge85$); its comparison with other bounds is the one inside Tables~\ref{tab:lit} and~\ref{tab:diam}.}\label{fig:const}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig_f2_record_gaps_v5_light.png}
+\caption{(a) The record Singer gap in window lengths $(v/k)\ln k$: computed here for $q=16$--$2048$ ($q=2048$ in two fields), full searches from the follow-up runs at $q=4096$--$16\,384$; the open marker at $q=32\,768$ covers gaps through $0$ only. (b) The record against the random-model maximum over dilate classes: below it at $q=16$--$128$, above it from $q=256$, by $27$--$29\%$ at $q=512,1024$, $53\%$ at $q=2048$ and $33$--$41\%$ beyond.}\label{fig:gaps}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig_f3_pairs_light.png}
+\caption{Every cyclic gap of one dilate in circle order, with the window length $r$ dashed and the part of each gap above $r$ (its empty starts) in gold. (a, b) The $q=512$ pair: unit $1229$ has no gap above $r=3196$; unit $515$ has one gap of $3612$, giving all $416$ empty starts. (c) At $q=1024$, unit $18079$: the record gap $22\,134$ and the gap $11\,067$ that Lemma~\ref{lem:halving} forces.}\label{fig:pairs}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig_f4_floor_tree_light.png}
+\caption{(a) Gaps divided by $q$: the record over all dilates, the least largest gap over all dilates, and the floor proved by Theorem~\ref{thm:shortgaps}, which every dilate clears at every $q$ checked. (b) Coefficients needed to fix a dilate up to translation: one full bispectrum row against one coefficient per doubling orbit (Corollary~\ref{cor:tree}).}\label{fig:floor}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig_f5_singer_clock_light.png}
+\caption{The Singer clock at $q=64$: the $65$ marks of the trace-zero set on $\Z_{4161}$, every pair joined by a faint chord (each nonzero difference occurs once). (a) Unit $1$, whose largest gap, $185$, is the smallest over all dilates. (b) The record unit $221$: the gold arc is the record gap $568$, and the white tick, the residue $0$ fixed by doubling, sits inside it.}\label{fig:clock}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig_f6_locks_light.png}
+\caption{Rulers in motion. (a) Distinct wall directions of the $k$-mark gap space (Theorem~\ref{thm:walls}); five marks give $17$ directions, the $34$-face solid. (b) The mean number of repeated distances a one-tick probe creates on the optimal ruler, minus the chance background: single marks near chance, twins below it, ladders far below it and falling with size. (c) One of the three verified two-step routes from the locked span-$40$ ruler to span $39$; moved marks in gold.}\label{fig:locks}
+\end{figure}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{fig_f7_labels_light.png}
+\caption{Labels. (a) The least number of short gaps (length at most $L$) forced in a planar set: the staircase of Theorem~\ref{thm:shortgaps}, the span-only several-centres minimum, and the labelled minimum, in which each length $1,\dots,L$ is supplied exactly once (Table~\ref{tab:staircase}); the labelled count separates at $L=14$. (b) Record gaps through $0$ divided by the doubling model, and the best gap avoiding $0$ at $q=16\,384$ divided by the ordinary-gap model (Table~\ref{tab:doublingmodel}; a heuristic).}\label{fig:labels}
+\end{figure}
+
+%======================================================================
+\appendix
+\section{Proofs of imported facts}\label{app:proofs}
+
+\subsection{Flat spectrum}\label{app:flat}
+$|F_D(\xi)|^2=\sum_{d,d'\in D}e^{-2\pi i(d-d')\xi/v}$. The $k$ diagonal pairs give $k$; every nonzero $t$ occurs once as $d-d'$, so the rest is $\sum_{t\ne0}e^{-2\pi it\xi/v}=-1$ for $\xi\ne0$. Hence $|F_D|^2=q$. For a unit $u$, $u(d-d')$ runs over all nonzero residues once, so $uD$ is planar, and $F_{uD}(\xi)=F_D(u\xi)$.
+
+\subsection{The trace-zero Singer set}\label{app:singer}
+Let $\alpha$ generate $\GF(q^3)^\times$, of order $(q-1)v$; $\beta=\alpha^v$ generates $\GF(q)^\times$. The trace $\Tr(x)=x+x^q+x^{q^2}$ is $\GF(q)$-linear, so $\Tr(\alpha^{i+v})=\beta\Tr(\alpha^i)$ and $D$ is well defined mod $v$. Points of $\mathrm{PG}(2,q)$ are the classes $\alpha^i\GF(q)^\times$; $\ker\Tr$ is a $2$-dimensional subspace, a line with $q+1$ points. Multiplication by $\alpha$ acts as $i\mapsto i+1$ on points and permutes lines, and every line is $\{x:\Tr(\gamma x)=0\}$, a translate of $D$. Two points lie on exactly one line, so translates of $D$ meet in exactly one point: every nonzero difference occurs once (Singer \cite{Singer1938}). In characteristic $2$, $\Tr(x^2)=\Tr(x)^2$, so $2D=D$.
+
+\subsection{The cut}\label{app:cut}
+Shift so that the far end of the gap is $0$. The elements become integers in $[0,v-G]$. If $x-y=z-w\ne0$ for such integers, the same holds mod $v$, so the ordered pairs coincide by the Sidon property mod $v$.
+
+\subsection{Moment certificates}\label{app:lp}
+For any law with the given moments, $\Pr(J=0)=\sum_jp_j[j=0]\ge\sum_jp_j\sum_iy_i\binom ji=\sum_iy_i\mu_i$. A feasible law at order $m-1$ with $p_0=0$ makes that order's optimum $0$, and lower orders have fewer constraints. The odd Bonferroni sums are the case $y_i=(-1)^i$.
+
+\section{Reproducibility}\label{app:repro}
+Primitive polynomials over $\GF(2)$ for $m=4,\dots,11$: $x^{12}+x^6+x^4+x+1$, $x^{15}+x+1$, $x^{18}+x^7+1$, $x^{21}+x^2+1$, $x^{24}+x^7+x^2+x+1$, $x^{27}+x^5+x^2+x+1$, $x^{30}+x^6+x^4+x+1$, $x^{33}+x^{13}+1$. Primitivity is checked in the script against the full factorisation of $2^{3m}-1$.
+
+{\footnotesize
+\begin{longtable}{p{4.3cm}p{4.6cm}p{5.6cm}}
+\toprule
+script & name & reproduces\\
+\midrule
+\endhead
+\texttt{scripts/\allowbreak paper\_checks.py} & ERDOS30\_PAPER\_\allowbreak CHECKS\_01 & Tables \ref{tab:gaps}, \ref{tab:pair}; Theorem \ref{thm:census} counts; Lemma \ref{lem:halving}; the $73$-site pair; $h(7)$, $C(7)$ (11\,s)\\
+\texttt{scripts/\allowbreak final\_figures.py} & ERDOS30\_FINAL\_\allowbreak FIGURES\_01 & Figures \ref{fig:const}--\ref{fig:clock}, light and dark; the live data of the HTML edition\\
+\texttt{scripts/\allowbreak build\_final\_html.py} & ERDOS30\_FINAL\_\allowbreak HTML\_01 & the HTML edition (run after the PDF build, which writes the label file it reads)\\
+(cell) & ERDOS30\_UMA\_\allowbreak WINDOW\_01 & the range $112\le k\le3216$ (first $k$ forced past $N=10^7$ is $3217$)\\
+\texttt{scripts/\allowbreak builder\_breaker\_checks.py} & SBB\_ROLE\_SWAP\_\allowbreak CHECKS\_01 & $q=2048$ second field; Theorem \ref{thm:shortgaps} check; Table \ref{tab:exclusion} check; order-15 certificate (80\,s)\\
+(cell) & ERDOS30\_Q2048\_\allowbreak EXTRA\_01, SBB\_ORBIT\_\allowbreak COUNT\_\allowbreak CHECK\_01 & census, halving, fixed point at $q=2048$; Table \ref{tab:tree}\\
+(cell) & LIGHT\_LEDGER\_\allowbreak D46E8BE\_\allowbreak REPLAY\_01 & the $m=6$ and diameter replays\\
+\texttt{sources/\allowbreak singer\_builder\_\allowbreak breaker\_\allowbreak 20261203/} & its own scripts and ledger & the builder--breaker results (73 files, checksums pass)\\
+phase paper \texttt{lp/} & LP\_EXACT\_MOMENT\_\allowbreak CERT\_01, LP\_VERIFY\_\allowbreak CERTS\_01 & Tables \ref{tab:lp}, \ref{tab:bounds} ($q\le256$)\\
+phase paper \texttt{fable/} & bispec\_row\_check, window\_compression & one-row checks; equal-$\Theta$ groups\\
+phase paper \texttt{breaker/} & BRK\_P2\_EYE\_03 and others & the eye and its controls\\
+(cell) & FACE\_LAB\_NEXT\_\allowbreak WALL\_\allowbreak CHECK\_01 & Theorem \ref{thm:walls} counts to $k=12$; the $11$-mark pair\\
+\texttt{../sidon-fft-\allowbreak next-\allowbreak obstruction-\allowbreak 2026-12-05/} & SIDON\_FFT\_\allowbreak NEXT\_\allowbreak OBSTRUCTION\_01, SIDON\_TWIN\_\allowbreak LADDER\_\allowbreak NOISECANCEL\_01, SIDON\_DESCENT\_\allowbreak RACE\_01--02 & Tables \ref{tab:fftlock}, \ref{tab:race}; Figure \ref{fig:locks}b\\
+(cell) & GRID\_AND\_WALL\_\allowbreak ROLE\_SWAP\_01, REARRANGE\_THEN\_\allowbreak SHORTEN\_\allowbreak ROLE\_SWAP\_01--03 & Table \ref{tab:grid}; Section \ref{sec:rearrange}\\
+\texttt{scripts/\allowbreak locks\_figure.py} & ERDOS30\_LOCKS\_\allowbreak FIGURE\_01 & Figure \ref{fig:locks}\\
+\texttt{review-paper3-\allowbreak campaign-2026-12-04/} & Q1024\_INDEPENDENT\_\allowbreak CHECK\_01 & the $q=1024$ row by a second field\\
+\texttt{erdos30-full-paper-\allowbreak 2026-12-05/\allowbreak addenda/} & atlas-v6-dot, atlas-two-scale-dot, atlas-labelled-suppliers-dot & Theorems \ref{thm:seam}, \ref{thm:twoscale}; Tables \ref{tab:hidden}, \ref{tab:staircase}, \ref{tab:bigq} (follow-up runs, with their receipts)\\
+\texttt{addenda/\allowbreak atlas-v6-roleswap-\allowbreak 2026-12-05/} & role-swap record & every follow-up check run here, with outputs\\
+\texttt{addenda/\allowbreak atlas-multicentre-\allowbreak 2026-12-05/} & MULTI\_CENTRE\_\allowbreak JOINT\_01, MULTI\_CENTRE\_\allowbreak EYE\_02 & Table \ref{tab:spanonly} ($L\le11$); the eye of Section \ref{sec:labelled}\\
+(cell) & RANK\_SLACK\_\allowbreak LEDGER\_\allowbreak CHECK\_01, ERDOS30\_V5\_\allowbreak NUMBERS\_01--02 & Propositions \ref{prop:ledger}, \ref{prop:cutslack}; Table \ref{tab:ledger}; derived columns of Table \ref{tab:bigq}\\
+(cell) & SEAM\_AND\_\allowbreak MEMORY\_GATE\_\allowbreak ROLE\_SWAP\_01, LABELLED\_\allowbreak SUPPLIER\_\allowbreak ROLE\_SWAP\_01, TWO\_SCALE\_\allowbreak ROLE\_SWAP\_01--02 & Theorem \ref{thm:seam}; Section \ref{sec:hidden}; Table \ref{tab:staircase}; Theorem \ref{thm:twoscale}\\
+(cell) & ATLAS\_V6\_\allowbreak FOLLOWUP\_\allowbreak ROLE\_SWAP\_01, ANCHOR\_\allowbreak EXTREME\_\allowbreak VALUE\_EYE\_01--02 & Proposition \ref{prop:join}; the $q=32\,768$ witness; Table \ref{tab:doublingmodel}\\
+\texttt{scripts/\allowbreak figures\_v5.py} & ERDOS30\_FIGURES\_\allowbreak V5\_01 & Figures \ref{fig:const}, \ref{fig:gaps}, \ref{fig:labels}\\
+\bottomrule
+\end{longtable}}
+Paths are relative to \texttt{research/} in the author's repository \texttt{periodic-primes-private}. Outputs of the checks are in \texttt{erdos30-full-paper-2026-12-05/outputs/}.
+
+\begin{thebibliography}{99}\small
+\bibitem{EP30} T.~Bloom, \emph{Erd\H{o}s Problem \#30}, erdosproblems.com/30 (accessed 5 Dec 2026).
+\bibitem{TaoTable} T.~Tao et al., \emph{Optimization constants}, entry 5a, teorth.github.io/optimizationproblems (accessed 5 Dec 2026).
+\bibitem{CHO} Carter, Hunter and O'Bryant, upper bound $0.98183$ on the $N^{1/4}$ constant (2025), as listed in \cite{EP30,TaoTable}.
+\bibitem{HouZhao} J.~Hou, H.~Zhao, An improved upper bound for finite Sidon sets via vector-valued smoothing, arXiv:2607.01169 (2026).
+\bibitem{Uma26} N.~Umaru, An exact closed-form upper bound for finite Sidon sets, Lean~4.36 / Mathlib formalization, github.com/hhmm-umr/finite-sidon-upper-bound (commit d0fed5e), doi:10.5281/zenodo.24852846, Palomar entry PALOMAR-2026-12-05-000029 v1 (5 December 2026).
+\bibitem{BBP12} M.~Beck, T.~Bogart, T.~Pham, Enumeration of Golomb rulers and acyclic orientations of mixed graphs, Electron.\ J.\ Combin.\ 19(3) (2012) P42.
+\bibitem{BC24} T.~Bogart, D.~F.~Cu\'ellar, An Ehrhart theoretic approach to generalized Golomb rulers, Contrib.\ Discrete Math.\ 20(2) (2025) 481--496; arXiv:2308.11118.
+\bibitem{Lee26} S.-J.~Lee, Computation of unknotting numbers: which knot breaks the Bernhard--Jablan conjecture?, arXiv:2609.09861v2 (2026), Theorem~5.1.
+\bibitem{BH25} M.~Brittenham, S.~Hermiller, Unknotting number is not additive under connected sum, Ann.\ of Math.\ 204(2) (2026) 795--817; arXiv:2506.24088.
+\bibitem{BH26} M.~Brittenham, S.~Hermiller, Unknotting number and connected sums: the knots $4_1$ and $5_1$, arXiv:2601.18757 (2026).
+\bibitem{COT} D.~Carter, K.~O'Bryant, T.~Tao, On the diameter and distribution of Sidon sets, arXiv:2610.36207 (2026).
+\bibitem{Singer1938} J.~Singer, A theorem in finite projective geometry and some applications to number theory, Trans. Amer. Math. Soc. 43 (1938), 377--385.
+\bibitem{ErdosTuran1941} P.~Erd\H{o}s, P.~Tur\'an, On a problem of Sidon in additive number theory, and on some related problems, J. London Math. Soc. 16 (1941), 212--215.
+\bibitem{ErdosTuran1948} P.~Erd\H{o}s, P.~Tur\'an, On a problem in the theory of uniform distribution I, II, Indag. Math. 10 (1948).
+\bibitem{Shakan} G.~Shakan, A large gap in a dilate of a set, arXiv:2004.14828.
+\bibitem{Dimitromanolakis} A.~Dimitromanolakis, Analysis of the Golomb ruler and the Sidon set problems, and determination of large, near-optimal Golomb rulers, Diploma thesis, Technical Univ. of Crete (2002).
+\bibitem{RokickiDogon} T.~Rokicki, G.~Dogon, Golomb ruler tables, cube20.org/golomb (accessed 3 Dec 2026).
+\bibitem{Zhang1994} Z.~X.~Zhang, Finding finite $B_2$-sequences with larger $m-a_m^{1/2}$, Math. Comp. 63 (1994), 403--414.
+\bibitem{Patterson1939} A.~L.~Patterson, Homometric structures, Nature 143 (1939), 939--940.
+\bibitem{RosenblattSeymour} J.~Rosenblatt, P.~D.~Seymour, The structure of homometric sets, SIAM J. Algebraic Discrete Methods 3 (1982), 343--350.
+\bibitem{Kwerel1975} S.~M.~Kwerel, Most stringent bounds on aggregated probabilities of partially specified dependent probability systems, J. Amer. Statist. Assoc. 70 (1975), 472--479.
+\bibitem{Prekopa1988} A.~Pr\'ekopa, Boole--Bonferroni inequalities and linear programming, Oper. Res. 36 (1988), 145--162.
+\bibitem{BorosPrekopa1989} E.~Boros, A.~Pr\'ekopa, Closed form two-sided bounds for probabilities that at least $r$ and exactly $r$ out of $n$ events occur, Math. Oper. Res. 14 (1989), 317--342.
+\bibitem{SadlerGiannakis} B.~M.~Sadler, G.~B.~Giannakis, Shift- and rotation-invariant object reconstruction using the bispectrum, J. Opt. Soc. Amer. A 9 (1992), 57--69.
+\bibitem{Bruen1970} A.~Bruen, Baer subplanes and blocking sets, Bull. Amer. Math. Soc. 76 (1970), no.~2.
+\bibitem{AsgarliGhioca} S.~Asgarli, D.~Ghioca, C.~H.~Yip, Most plane curves over finite fields are not blocking, arXiv:2211.08523.
+\bibitem{BLW1984} H.~Bartelt, A.~W.~Lohmann, B.~Wirnitzer, Phase and amplitude recovery from bispectra, Appl. Opt. 23 (1984), 3121--3129.
+\bibitem{YellottIverson} J.~I.~Yellott, G.~J.~Iverson, Uniqueness properties of higher-order autocorrelation functions, J. Opt. Soc. Amer. A 9(3) (1992), 388--404.
+\bibitem{Mataigne2024} S.~Mataigne, J.~Mathe, S.~Sanborn, C.~Hillar, N.~Miolane, The selective $G$-bispectrum and its inversion, NeurIPS 2024; arXiv:2407.07655.
+\bibitem{Notik26} E.~Notik, Golomb rulers with real marks: the real and integer optima agree up to ten marks, arXiv:2611.22656v2 (26 Nov 2026); the proof for all prime powers is credited there to Ma and Zhang.
+\bibitem{AtlasZ} J.~Beasley, \emph{The Operator-First Relational Atlas}, continuous edition v4, card set v7 (B1--B207), doi:10.5281/zenodo.23590925 (2026); continuous edition v6 (B1--B212) in the author's repository.
+\bibitem{NeutrinoZ} J.~Beasley, What the Neutrino State Must Keep, doi:10.5281/zenodo.24210039 (2026).
+\bibitem{LightZ} J.~Beasley, Light Keeps the Ledger: Matter, Direction, and the Wall Between Them, doi:10.5281/zenodo.23043570 (2026).
+\bibitem{GravityZ} J.~Beasley, The Ledger Outlives the Metric, doi:10.5281/zenodo.22959910 (2026).
+\end{thebibliography}
+\end{document}

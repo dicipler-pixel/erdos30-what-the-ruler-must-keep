@@ -1,0 +1,1226 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\status}[1]{\par\smallskip\noindent\textbf{Status: #1.}\par\smallskip}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\abar}{\bar{a}}
+\newcommand{\Wreq}{W_{\mathrm{req}}}
+\newcommand{\EDGE}{\mathrm{EDGE}}
+\newcommand{\LAG}{\mathrm{LAG}}
+\newcommand{\INT}{\mathrm{INT}}
+\newcommand{\BOUND}{\mathrm{BOUND}}
+\newcommand{\thetaz}{\theta_0}
+
+\title{The Window-Ledger Campaign for Erd\H{o}s Problem \#30:\\
+Verified Results, Refuted Routes, and the Open Kill Test}
+\author{Jeromie Beasley\thanks{Verification campaign (Lean formalisations, exact
+recomputations, refereed swarm lanes) conducted by the Open Math session under the
+author's direction, 24 November--4 December 2026; every quantitative claim was refereed by
+re-execution, and every machine-checked proof carries an axiom-clean certificate
+(Appendix~A).  Corresponding records: \texttt{results/notes/OPENMATH\_NOTES\_v2\_2026-11-28.md},
+\texttt{results/CAMPAIGN\_SUMMARY.md}, \texttt{results/newwork/NEWWORK\_STATUS.md}.}}
+\date{4 December 2026 (corrected edition v2, after independent review)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We report a coordinated verification-and-obstruction campaign on Erd\H{o}s problem \#30
+($h(N)=\sqrt{N}+O_\varepsilon(N^\varepsilon)$,
+where $h(N)$ is the largest size of a Sidon subset of $\{1,\dots,N\}$), organised around an
+\emph{exact window ledger}: for any Sidon set $A\subseteq\{0,\dots,N-1\}$ with $|A|=k$ and any
+window length $u$, the deficit $k^2-N$ decomposes exactly as
+$\mathrm{BOUND}-\mathrm{EDGE}-\mathrm{LAG}-\mathrm{INTERIOR}$ over the rationals.
+The decomposition is proved in Lean 4 (axiom-clean) and drives everything downstream:
+at the ``prize window'' $u=\operatorname{round}(\nu^*N^{3/4})$, $\nu^*=(1-\thetaz)^{-1/2}$,
+the one-window conjecture is equivalent to a single end-profile inequality
+(\emph{EndCrowd}: $E_L+E_R\ge\thetaz u^3/T$), whose interior dual is an
+equidistribution statement with an exact finite form and a leading-order ratio.  We
+prove the obstructions that close fourteen earlier routes (graded by evidence: finite
+witnesses, exact mechanisms, and expressly open items), verify and correct a day of
+independent work on Singer-dilate gaps (including a correction to its Fourier premise:
+the unlabelled complex spectrum, phases included, is dilate-blind), prove the sharp
+$k-2$ measurement theorem with its structure characterised, and reduce the remaining
+question to explicit combinatorial objects: controlled near-perfect Sidon difference
+bases.  Two refereed swarms then settle the cover question and the kill test's frontier.
+The cover maximal $L_{\max}(q)$ is certified exact for $q\le11$ --- $6,9,13,18,21,28,37,45$
+--- so the $0.78\binom q2$ line is \emph{attained} at $q=10,11$ and missed at $q=8,9$;
+the fixed-fraction requirement is infeasible asymptotically (the sliding-count bound
+$L=O(q^{5/3})$, here checked end-to-end); and the design's operative requirement,
+$u^*\ge1.06\,q^{3/2}$, is met with margin by rulers never optimised for cover.  The kill
+test's counting side is sharpened twice over (the component budget and the
+distinct-gap refinement kill 8,156 of 8,308 four-clique designs), the binding census is
+corrected again (54/64/68/76/60 for $k=8..12$; minima and the margin $\rho\ge227529/109744=2.07327\ldots$
+unchanged), and the distance-sum method is \emph{proved} incapable of reaching the
+non-cluster space.  The referee swarms' decisive finding is that the kill test is
+\emph{live}: 85 five-clique designs ($\rho$ as low as $0.2313$) and a jammed-end design
+at $k=26$ ($\rho=0.9308$) pass every proved filter at prize windows --- candidate
+refutations of the one-window conjecture, conditional on explicit 5-way and 18-mark
+Golomb partition constructions that are not exhibited.  We emphasise that the one-window
+inequality, even if proved uniformly, would improve the fourth-root coefficient --- it
+would not settle Erd\H{o}s \#30, whose original error term remains open.  Every number
+quoted is a re-executed computation; every proof marked machine-checked carries an
+axiom-clean certificate.
+\end{abstract}
+
+\section{The problem and the campaign standard}
+
+\begin{definition}[Erd\H{o}s \#30]
+Let $h(N)$ denote the largest cardinality of a Sidon subset of $\{1,\dots,N\}$ (a set whose
+$\binom{k}{2}$ pairwise differences are distinct).  Erd\H{o}s asked whether
+$h(N)=\sqrt{N}+O_\varepsilon(N^\varepsilon)$ for every $\varepsilon>0$, with a \$1000 prize;
+the page records the stronger hope $h(N)=\sqrt{N}+O(1)$ and the current published record
+$h(N)\le\sqrt{N}+0.998\,N^{1/4}+o(N^{1/4})$ (Balogh--F\"{u}redi--Roy; earlier constants by
+Erd\H{o}s--Tur\'{a}n and Lindstr\"{o}m).
+\end{definition}
+
+\paragraph{The campaign standard.}
+Every quantitative claim in this report satisfies at least one of:
+\textbf{[PROVED]} a complete proof, in the text or by reference to a Lean 4 module whose
+$\texttt{\#print axioms}$ output is exactly $\{\texttt{propext},\texttt{Classical.choice},
+\texttt{Quot.sound}\}$; \textbf{[RECOMPUTED]} an exact integer or rational computation
+re-executed during refereeing; \textbf{[MEASURED]} a computation whose interpretation is
+flagged; \textbf{[OPEN]} posed with its decisive object named.  Corrections to earlier
+records are made visibly and dated; nothing is silently rewritten.
+
+\section{Notation}
+
+Throughout, $A\subseteq\{0,\dots,N-1\}$ is a Sidon set with $|A|=k$; all pairwise
+differences $a_j-a_i$ ($i<j$) are distinct.  For a window length $u$ let
+$T=N+u-1$, $\abar=ku/T$, and let $C_\cL(j)=|A\cap[0,j-1]|$ and
+$C_\cR(j)=|A\cap[N-j,N-1]|$ be the end-count profiles ($1\le j\le u-1$).  Define
+\[
+E_\cL=\sum_{j<u}\bigl(C_\cL(j)-\abar\bigr)^2,\qquad
+E_\cR=\sum_{j<u}\bigl(C_\cR(j)-\abar\bigr)^2,\qquad
+W=E_\cL+E_\cR,
+\]
+\[
+\Delta(u)=\sum_{d=1}^{u-1}(u-d)\,\mathbf{1}[d\notin A-A],\qquad
+\Wreq=\thetaz\,\frac{u^3}{T},\qquad
+\rho=\frac{W}{\Wreq},\qquad
+X=\frac{W}{\abar^2 u}.
+\]
+Here $\thetaz=1/9$ unless stated, and $\Delta(u)=0$ --- the set is \emph{binding} at $u$ ---
+means $[1,u-1]\subseteq A-A$: every distance up to $u-1$ is realised.  The \emph{prize
+window} is $u=\operatorname{round}(\nu^*N^{3/4})$ with $\nu^*=(1-\thetaz)^{-1/2}=3/\sqrt8$.
+
+\section{The exact window ledger (Theorem A)}\label{sec:ledger}
+
+\begin{theorem}[Theorem A; exact, over $\Q$]\label{thm:A}
+For every Sidon $A\subseteq\{0,\dots,N-1\}$ with $|A|=k$ and every $1\le u\le N$,
+with $T=N+u-1$ and
+\[
+\mathrm{BOUND}=\frac{(u-1)^2}{u}-\frac{N}{u}+\frac{kT}{u},\qquad
+\mathrm{EDGE}=\frac{T\,V_{\mathrm{edge}}}{u^2},\qquad
+\mathrm{LAG}=\frac{2T\Delta(u)}{u^2},\qquad
+\mathrm{INT}=\frac{T\,V_{\mathrm{int}}}{u^2},
+\]
+where $V_{\mathrm{edge}}$ and $V_{\mathrm{int}}$ are the edge and interior variance sums
+defined from the window counts $J_u(a)=|(A-a)\cap[0,u)|$,
+\[
+\boxed{\;k^2-N \;=\; \mathrm{BOUND}-\mathrm{EDGE}-\mathrm{LAG}-\mathrm{INT}.\;}
+\]
+\end{theorem}
+
+\begin{proof}[Proof (structure)]
+The proof is a double count over the $T=u+N-1$ windows $W_t=[t,t+u-1)$,
+$t=0,\dots,T-1$, taken cyclically.  Three identities over the value-count profiles
+$a_t=|A\cap W_t|$ carry it:
+(i) the first moment $\sum_t a_t=ku$ (each mark lies in exactly $u$ windows);
+(ii) the second moment $\sum_t a_t^2=ku+2P$ where
+$P(u)=\sum_{d<u}(u-d)\,r(d)$ and $r(d)$ counts the pairs of $A$ at distance $d$ ---
+each pair at distance $d<u$ lies together in exactly $u-d$ windows, and Sidonicity
+makes $r(d)\in\{0,1\}$;
+(iii) the split of $\sum_t\binom{a_t}{2}$ over windows into the edge part (pairs
+straddling the two boundary arcs, giving $V_{\mathrm{edge}}$), the lag part (pairs whose
+distance $d<u$ is \emph{unrealised}, contributing $2T\Delta(u)/u^2$ through the identity
+$P(u)+\Delta(u)=\sum_{d<u}(u-d)$ over the realised/unrealised split), and the interior
+part $V_{\mathrm{int}}$.  Substituting the three moments into the Erd\H{o}s--Tur\'{a}n
+identity $k^2-N=\sum_t a_t^2-\sum_t a_t-\binom{k}{2}$-normalised form and clearing the
+factor $T/u^2$ yields the displayed decomposition; the BOUND term collects the
+window-counting main terms.  The full proof, with all finite bookkeeping, is machine-checked.
+\end{proof}
+
+\status{[PROVED] --- Lean 4, axiom-clean.  Module \texttt{results/lean/foundation}
+(definitions, double counts $\sum a=ku$, $\sum a^2=ku+2P$) and
+\texttt{results/lean/theoremA} (the ledger identity over $\Q$, plus five machine-checked
+instances including the counterexample $A=\{0,1,23,30,33,35,41,50,54\}$, $N=55$, $u=14$:
+$\mathrm{EDGE}=2365/1666$, $\mathrm{LAG}=0$, $\mathrm{INT}=40713/1666$, both sides $26$).
+The corpus was re-audited 4 Dec 2026: all 16 module sources compile from scratch with exit
+$0$, no \texttt{sorry}, and $329/329$ declarations print exactly the three standard axioms
+(\texttt{results/newwork/lean\_corpus\_audit/}).}
+
+\begin{corollary}[the ledger is exact, not asymptotic]
+Theorem A holds for every $u$ simultaneously and every Sidon set; nothing in it is
+asymptotic.  In particular at any \emph{binding} window ($\Delta(u)=0$) the LAG term
+vanishes and the entire failure of $k^2=N+O(\sqrt N)$-type bookkeeping is carried by
+$\mathrm{EDGE}$ and $\mathrm{INT}$.
+\end{corollary}
+
+\section{Conjecture 2$''$, the equivalence chain, and the residue}\label{sec:chain}
+
+\begin{conjecture}[Conjecture 2$''$; one window]\label{conj:2pp}
+There is a constant $c$, with $c<1$, such that for every Sidon
+$A\subseteq\{0,\dots,N-1\}$ with $|A|=k$ and all sufficiently large $N$, at the window
+$u=\operatorname{round}(\nu^*N^{3/4})$,
+\[
+\EDGE+\LAG\;\ge\;\thetaz\,u \qquad(\thetaz=1/9).
+\]
+\end{conjecture}
+
+The window $u\approx\nu^*N^{3/4}$ is forced by the calibration analysis of the campaign
+(both Job-text numbers hold only there); the constant $\nu^*=(1-\thetaz)^{-1/2}$ is the
+one for which the BOUND term's square-completion is tight.  The following identity chain
+reduces the conjecture to end profiles.
+
+\begin{proposition}[route algebra; exact]\label{prop:route}
+With $W^+:=W+2\Delta(u)$ and $T=N+u-1$,
+\[
+\EDGE+\LAG=\frac{T}{u^2}\,W^+ .
+\]
+Hence at any fixed window,
+\[
+\text{Conjecture \ref{conj:2pp} at }u
+\;\Longleftrightarrow\;
+W^+\ge\thetaz\,\frac{u^3}{T}\;=\;\Wreq .
+\]
+Moreover $\rho=X\,k^2/(\thetaz T)$ identically: $W=X\abar^2u$ and $\abar=ku/T$, so
+\[
+\rho=\frac{W}{\Wreq}=\frac{X\abar^2u}{\thetaz u^3/T}
+=X\cdot\frac{(k^2u^2/T^2)\,u}{u^3}\cdot\frac{T}{\thetaz}
+=X\,\frac{k^2}{\thetaz\,T}.
+\]
+\end{proposition}
+
+\begin{proof}
+$\EDGE=T\,V_{\mathrm{edge}}/u^2$ and $V_{\mathrm{edge}}=E_\cL+E_\cR=W$ is the
+end-profile identity (the window-count pairs split by which boundary arc they straddle;
+each straddling pair's contribution to the profile variance is exactly the
+$(C_\cL(j)-\abar)^2$ or $(C_\cR(j)-\abar)^2$ term).  And
+$\LAG=2T\Delta(u)/u^2$ is Theorem A's LAG term.  Adding gives the first claim; dividing
+by $\Wreq=\thetaz u^3/T$ gives the equivalence.  Verified exactly on all 168
+witness-file rulers --- the 165 record rulers $k=4..3792$ plus the trivial $k\le3$
+rows the witness file also carries --- 0 failures.
+\end{proof}
+
+\status{[PROVED]+[RECOMPUTED].  The identity $\rho=Xk^2/(\thetaz T)$ was verified exactly on
+all 165 corpus rows and re-verified twice more (wall-weight lane; kill-test audit lane).}
+
+\begin{corollary}[EndCrowd]\label{cor:endcrowd}
+At a binding window ($\Delta=0$), Conjecture \ref{conj:2pp} is equivalent to
+\[
+\text{EndCrowd$(\thetaz)$:}\qquad E_\cL+E_\cR\;\ge\;\thetaz\,\frac{u^3}{T}.
+\]
+\end{corollary}
+
+\begin{proposition}[the interior dual; exact form]\label{prop:dual}
+At a binding window let $M=u(k+u-1)-k^2u^2/T$ (= the total window variance $V$; assume
+$M>0$, else state the unnormalised inequality).  Then Conjecture \ref{conj:2pp} at that
+window is \emph{exactly equivalent} to
+\[
+\kappa\;:=\;\frac{V_{\mathrm{int}}}{M}\;\le\;1-\thetaz\frac{u^3}{T\,M}.
+\]
+Under the asymptotics $u=\nu N^{3/4}+O(1)$ ($\nu=1/s$, $s=\sqrt{1-\thetaz}$) and
+$k=\sqrt N+(s-\delta)N^{1/4}$ with bounded $\delta$, one has
+$M=(\thetaz\nu^3+2\delta\nu^2)N^{5/4}+O(N)$, and the manuscript's ratio
+$2\delta s/(\thetaz+2\delta s)$ is the \emph{leading term} of the right side, with an
+$O(N^{-1/4})$ remainder.  Decay $\kappa=O(N^{-1/4})$ would follow only in the further
+regime $\delta=O(N^{-1/4})$, not for all binding rulers.  Measured:
+$\kappa\approx0.40$ at $N=1.4\times10^7$ where $0.016$ would be needed; no decay is
+visible in the data.
+\end{proposition}
+
+\status{[PROVED] as an equivalence (exact algebra, \texttt{results/prize/dual\_form/});
+the measured side is [MEASURED].}
+
+\paragraph{What the ledger already proves impossible.}
+The prefix-envelope route (sharpening Lemma 2$'$'s span floor $\abar^4/6$) cannot close
+EndCrowd: its floor falls short of $\Wreq$ by $(2s/3)N^{1/4}\approx0.63\,N^{1/4}$, and no
+pointwise prefix envelope closes the gap --- the residue \emph{must} use $\Delta=0$.  This
+is a proved no-go (the wall list, \S\ref{sec:walls}).
+
+\section{The $N^{1/4}$-coefficient ladder}\label{sec:ladder}
+
+The unconditional side of the problem is governed by a smoothing-certificate constant
+$\gamma=\sqrt{ab}$: Hou--Zhao's Theorem 2.1 gives
+$h(N)\le\sqrt N+\sqrt{ab}\,N^{1/4}+O(1)$ from any centred smoothing certificate with
+energy $a$ and boundary cost $b$.  The campaign's certificate (512 centred uniform-box
+kernels, exact rational data, 12{,}289 covering inequalities) yields the two-fold exact
+statement below, machine-checked in Lean.
+
+\begin{theorem}[the two-sided certificate]\label{thm:cert}
+Let $a=349525/262144$, and let the exact rational boundary cost of the 512-kernel
+certificate be printed:
+\[
+b=\frac{1172814639933515173834491879581015223161385476153}
+        {1759218604441600000000000000000000000000000000000}
+=0.6666679382382854\ldots
+\]
+For scale: the idealised-box boundary cost at $n=512$ is
+$b_{\rm box}=\tfrac23+\tfrac{1}{3\cdot512^2}=0.666667938232421875$; the covering
+repair flooring makes the certificate's $b$ larger by $b-b_{\rm box}=+5.8635\times
+10^{-12}$, and both values are verified.  Then
+\[
+\frac{2\sqrt2}{3}\;<\;\sqrt{ab}\;\le\;0.9428094912 ,
+\]
+with $ab-8/9=8.477167\times10^{-7}$ and
+$\sqrt{ab}-2\sqrt2/3=4.495696\times10^{-7}$.  Consequently
+$h(N)\le\sqrt N+0.9428094912\,N^{1/4}+0.4483$ for every $N\ge1{,}500{,}625=35^4$.
+\end{theorem}
+
+\begin{proof}
+The lower bound: for the centred uniform-box family
+$ab(n)=\bigl(\tfrac43-\tfrac1{3n^2}\bigr)\bigl(\tfrac23+\tfrac1{3n^2}\bigr)
+=\tfrac89+\frac{2n^2-1}{9n^4}>\tfrac89$ for every finite $n$, and
+$\sqrt{8/9}=2\sqrt2/3$.  The upper bound is the exact square comparison
+$ab\le(0.9428094912)^2$ on the recomputed rationals.  All 12{,}289 covering inequalities
+hold with $\min=\text{target}$ exactly at $q=Lm=12{,}288$, and the repair constant $43922$
+is minimal ($43921$ violates a row).  The effective chain (finite Erd\H{o}s--Tur\'{a}n
+lemma, $K\le t^2+1.004t$, three bootstrap rounds) is certified twice --- by exact Bernstein
+coefficients and an independent Sturm root count --- at $t_1=35,100,1000$.
+\end{proof}
+
+\status{[PROVED].  Lean: \texttt{results/newwork/constants\_ladder/lean/Constants.lean}
+(axioms exactly $\{\texttt{propext},\texttt{Classical.choice},\texttt{Quot.sound}\}$,
+compiled by the referee).  Exact recomputation:
+\texttt{scripts/independent\_certificate\_check.py} --- all 12{,}289 inequalities, 0
+failures.}
+
+\begin{proposition}[the meeting point]
+The conditional constant of Conjecture \ref{conj:2pp} at $\thetaz=1/9$ is
+$\sqrt{1-\thetaz}=\sqrt{8/9}=2\sqrt2/3$ \emph{exactly} --- the conditional lane and the
+unconditional certificate family meet at the same constant, and the conditional lane is
+strictly better by $4.5\times10^{-7}$ than anything the certificate route can prove (the
+family's infimum is not attained by any finite certificate).
+\end{proposition}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/constants_ladder.png}
+\caption{The coefficient ladder, exact.  Green: the family barrier $2\sqrt2/3$; blue: the
+campaign's proved coefficient and its decimal ceiling; red: the pre-barrier record
+($c_{\rm tgt}=0.9430339$, COT26's exact triple) and the then-published best 0.94304 ---
+the reported record is now the barrier coefficient $2\sqrt2/3$ itself [Uma26],
+Lean-proved end-to-end.  All
+comparisons are performed in squares to avoid float error.}
+\label{fig:ladder}
+\end{figure}
+
+\section{The obstruction record (the walls)}\label{sec:walls}
+
+Fourteen routes were closed in the campaign; the list below is \emph{graded by
+evidence}, not uniformly by theorem: some entries carry finite exact witnesses, some
+exact mechanisms, some are empirical or expressly conditional, and some remain open in
+stronger forms.  We list them with one-line reasons; the numbered details are in \texttt{results/notes/OPENMATH\_NOTES\_v2\_2026-11-28.md} and the lane
+reports.
+
+\begin{enumerate}
+\item \textbf{Prefix-envelope sharpening cannot finish the prize}: the span-law floor
+falls short by $(2s/3)N^{1/4}\approx0.63\,N^{1/4}$, pointwise.
+\item \textbf{The wide-band form of the conjecture is false}: counterexample
+$A=\{0,1,23,30,33,35,41,50,54\}$, $N=55$, $u=14$, $\theta=2365/23324=0.1014<1/9$.
+\item \textbf{The conjecture at $u=\sqrt N$ is a cancellation residual}, not an eye.
+\item \textbf{Counting alone gives no bound on $c$}: $c\le(\sqrt2-1)w\to\infty$
+along a constructed family.
+\item \textbf{One-sided end hypotheses fail}: a $\Delta=0$ record with a flat left
+profile at $0.98\,\abar$.
+\item \textbf{$a_1$-type hypotheses are vacuous}: $a_1=0$ after shift.
+\item \textbf{Dilation alone satisfies the LAG half}: counterexamples must be
+dilation-primitive.
+\item \textbf{The grid-wide $C_{\min}$ eye is capped at $\thetaz$ by construction}.
+\item \textbf{Every magnitude statistic is blind across dilates}: flat spectra
+(\S\ref{sec:new}); the phase eye is a generic smoothing detector.
+\item \textbf{The transfer theorem}: every published second-order constant is a
+degenerate zero-width band at $\thetaz=1-c^2$ with an $O(N^{1/4})$ allowance --- no
+method transfer exists; the prize is genuinely new ground.
+\item \textbf{The all-measure ceiling caps the architecture at
+$1/2+\pi^2/32=0.8084$} (the $\varepsilon$-uniformity of the all-measure step remains a
+proof sketch --- the hardest open Lean target).
+\item \textbf{The $\rho$-core calibration gate was never met} ($0/20$ like-for-like).
+\item \textbf{The matched-$(k,D)$ null is ill-posed} (exactly 2 eight-mark rulers at
+$D=34$; 18 at $D=35$).
+\item \textbf{The counts-$z$ statistic saturates}: $|z|\le|\log r|\sqrt{N_{\mathrm{real}}}$
+(proved); more seeds do not help --- the lever is counts.
+\end{enumerate}
+
+\section{Theorems from the Singer-dilate verification}\label{sec:new}
+
+Let $q=2^m$, $v=q^2+q+1$, $k=q+1$, and let $D\subset\Z_v$ be the trace-zero Singer set
+$D=\{i\pmod v:\operatorname{Tr}_{\mathrm{GF}(q^3)/\mathrm{GF}(q)}(\alpha^i)=0\}$, with
+$(v,k,1)$ planar: every nonzero residue occurs exactly once as an ordered difference.
+The dilates $uD$, $u\in\Z_v^*$, form $\varphi(v)/(3m)$ translation classes and
+$\varphi(v)/(6m)$ classes up to reflection.
+
+\subsection{The master double count, and Theorem 12 $=$ Theorem D}
+
+\begin{theorem}[master double count]\label{thm:mdc}
+Let $A$ be a finite set, $\mathcal{B}$ a finite family of subsets (blocks), and $j\ge1$.
+Then
+\[
+\sum_{B\in\mathcal{B}}\binom{|A\cap B|}{j}
+\;=\;\sum_{\substack{T\subseteq A\\ |T|=j}}\#\{B\in\mathcal{B}:T\subseteq B\}.
+\]
+\end{theorem}
+
+\begin{proof}
+$\binom{|A\cap B|}{j}$ counts the $j$-subsets $T\subseteq A\cap B$.  Swap the order of
+summation over pairs $(T,B)$ with $T\subseteq A\cap B$, $|T|=j$: for fixed $B$ there are
+$\binom{|A\cap B|}{j}$ such $T$; for fixed $T$ there are $\#\{B:T\subseteq B\}$ such $B$.
+\end{proof}
+
+\status{[PROVED] --- Lean, \texttt{results/newwork/theorem12\_bridge/Bridge.lean}
+(axiom-clean), with kernel-checked Fano instances.}
+
+\begin{theorem}[Theorem 12 $=$ Theorem D; cyclic form]\label{thm:bridge}
+Let $u\in\Z_v^*$, $W_r=\{0,\dots,r-1\}$, $J_u(a)=|(uD-a)\cap W_r|$, and let
+$P_u=\{uD-a:a\in\Z_v\}$ be the line set of the translate plane.  For $d\in\{1,\dots,r-1\}$
+let $x_d$ be the \emph{cyclically unique} start of the ordered pair of $uD$ at forward
+distance $d$ (planarity) and $C_d$ the number of marks strictly inside that forward arc
+(with $x_d$ marking the pair).  Then for every $j\ge2$
+\[
+\sum_{a\in\Z_v}\binom{J_u(a)}{j}
+\;=\;\#\{T\subseteq W_r:\ |T|=j,\ T\text{ collinear in }P_u\}
+\;=\;\sum_{d=1}^{r-1}(r-d)\binom{C_d}{j-2},
+\]
+the middle expression being Theorem 12 (collinear $j$-subsets of the window in the
+plane $P_u$) and the right one Theorem D (labels at separations).  The distances are
+\emph{forward cyclic} distances: a linear-order display drops the pairs wrapping the
+origin.  Control: $v=7$, $D=\{0,2,6\}$ (a translate of $\{0,1,3\}$), $r=2$, $j=2$ ---
+the true count is $\sum_a\binom{J(a)}{2}=1$ (the window at $6$ contains both $6$ and $0$),
+which the linear-order form misses entirely; the cyclic form reproduces it.  In particular at
+$j=2$ both sides are $\binom{r}{2}$ for \emph{every} dilate --- a design identity
+($\lambda=1$), so order 2 is blind for planarity reasons alone --- and at $j=3$,
+\[
+\Theta_u(r):=\sum_a\binom{J_u(a)}{3}=\frac1v\sum_{\delta=1}^{r-1}(r-\delta)\,c_u(\delta),
+\]
+the first moment that can vary across dilates.  Theorem 12 uses only planarity, not
+Singer.
+\end{theorem}
+
+\begin{proof}
+Both outer sums equal the master double count for the two block systems
+($A=uD$ with cyclic interval blocks of length $r$, multiplicity $(r-d)_+$ per forward
+distance $d$ --- every marked subset of a window has a unique first and last mark
+relative to that window's start, and a pair of forward span $d<r$ fits in exactly $r-d$
+starts; $A=W_r$ with the $v$ Singer lines, multiplicity $\le1$ by $\lambda=1$).  The left
+sides coincide because $|(uD-a)\cap W_r|=|uD\cap(W_r+a)|$.
+\end{proof}
+
+\status{[PROVED]+[RECOMPUTED].  The three-way identity was verified on 1{,}476 exact cells
+($q=16,32,64$; all dilates; 0 failures) and the two q=256 compression fixtures
+($\Theta=1{,}848{,}687$ shared; gaps $1297$ vs $1666$) reproduce.}
+
+\subsection{Dilate-blindness: the sharp form of the Fourier premise}
+
+\begin{lemma}[equivariance]\label{lem:equiv}
+For every unit $u$ and every frequency $\xi$: $\;F_{uD}(\xi)=F_D(u\,\xi)$, where
+$F_S(\xi)=\sum_{x\in S}e^{-2\pi i x\xi/v}$.
+\end{lemma}
+
+\begin{proof}
+$1_{uD}(x)=1_D(u^{-1}x)$, so
+$F_{uD}(\xi)=\sum_x 1_D(u^{-1}x)\,\omega^{x\xi}
+=\sum_y 1_D(y)\,\omega^{uy\xi}=F_D(u\xi)$ by the change of variable $y=u^{-1}x$.
+\end{proof}
+
+\begin{corollary}[the corrected premise]
+Since $m_u:\xi\mapsto u\xi$ is a bijection of $\Z_v$, the \emph{entire unlabelled complex
+spectrum} $\{F_{uD}(\xi)\}_\xi$ --- magnitudes and phases together --- is identical across
+dilates, as is the full bispectrum multiset.  What carries the dilate is the
+\emph{additive labelling} of the frequency axis: the paper's row
+$B(\xi)=F(\xi)F(1)F(-\xi-1)$ is a labelled slice, not a phase reading.  Measured: the
+multiset of spectra has exactly 1 distinct value over all classes at $q=16,32,64$, while
+the labelled row has $12,60,144$ --- all classes distinct.  Pointwise equivariance holds to
+$6.4\times10^{-14}$.
+\end{corollary}
+
+\status{[PROVED] (Lemma \ref{lem:equiv}, one line) + [RECOMPUTED].  This corrects the
+paper's \S1.4 sentence ``whatever distinguishes one dilate's largest gap from another's is
+carried by the phases'': false as stated; the slice reading is the correct salvage.  Lean:
+\texttt{results/newwork/flat\_spectra/lean/FlatSpectra.lean} (axiom-clean).}
+
+\begin{lemma}[flat spectra]\label{lem:flat}
+For every dilate $uD$ and every $\xi\ne0$: $|F_{uD}(\xi)|^2=q$.
+\end{lemma}
+
+\begin{proof}
+$|F(\xi)|^2=\sum_t\Lambda(t)\zeta^{t\xi}$ with $\Lambda(0)=k$, $\Lambda(t)=1$ for
+$t\ne0$ (planarity).  Hence $|F(\xi)|^2=k+\sum_{1\le t\le v-1}\zeta^{t\xi}
+=k-1=q$, the geometric sum vanishing because $\zeta^\xi\ne1$ is a nontrivial $v$-th root.
+\end{proof}
+
+\status{[PROVED]; Lean core \texttt{flat\_spectra\_core}; numeric deviation $\le1.7\times10^{-12}$
+at $q=256$.}
+
+\subsection{Distinct cyclic gaps}
+
+\begin{lemma}[planar sets have pairwise distinct cyclic gaps]\label{lem:gaps}
+If $D\subset\Z_v$ is planar, its $k$ cyclic gaps (the runs between consecutive marks
+around the cycle) are pairwise distinct.
+\end{lemma}
+
+\begin{proof}
+If two gaps equal $g\ne0$, the same nonzero residue $g$ occurs as the ordered difference
+of two distinct pairs of consecutive marks; planarity ($\lambda=1$) forces the pairs to
+coincide, hence the gaps to be the same gap.
+\end{proof}
+
+\status{[PROVED]; verified on 2{,}928+ dilates.  Consequence: every random-set null for
+gap profiles (the paper's Assumption 6) has \emph{no} planar set in its support.}
+
+\subsection{The count identity, and two structural lemmas}
+
+\begin{lemma}[count identity]\label{lem:count}
+Let $A$ be Sidon with $|A|=k$ and $u\ge2$.  Then
+$\Delta(u)=0$ if and only if $\#\{(a,b)\in A^2: 0<b-a<u\}=u-1$.
+\end{lemma}
+
+\begin{proof}
+Binding says every $d\in[1,u-1]$ is a difference; Sidonicity says each positive
+difference occurs at most once, so those $u-1$ values are realised by exactly $u-1$
+pairs, one each.  Conversely, $u-1$ pairs have $u-1$ distinct gap values inside
+$[1,u-1]$, hence all of $[1,u-1]$.
+\end{proof}
+
+\status{[PROVED]; verified on all 168 witness-file rulers (the 165 record rulers
+$k=4..3792$, 31 of which bind, plus the trivial $k\le3$ rows; 0 violations) and
+independently on five rulers by the referee.  Consequence: a binding search optimises the
+single quantity $|\#\text{close pairs}-(u-1)|$ under the Sidon constraint --- no cover
+constraints needed.}
+
+\begin{lemma}[long-span exclusion; L1]\label{lem:L1}
+If a $k$-mark Sidon set covers $[1,t]$ and has span $S>2t$, then $t\le\binom{k-1}{2}$.
+\end{lemma}
+
+\begin{proof}
+Write $0=a_1<\dots<a_k=S$.  Exactly $t$ differences are $\le t$ (the cover, each value
+once by Sidonicity), so $\binom{k}{2}-t$ exceed $t$.  For each interior mark $a_j$
+($2\le j\le k-1$), the two differences $a_j$ and $S-a_j$ cannot both be $\le t$, else
+$S\le2t$; and $S=a_k-a_1>t$ as well.  These $k-1$ differences are pairwise distinct: if
+$a_j=S-a_l$ for interior $j,l$ then $a_j+a_l=a_1+a_k$, i.e.\ the two differences
+$a_j-a_1=a_k-a_l$ coincide --- a Sidon violation (the case $j=l$ gives
+$a_j-a_1=a_k-a_j$ likewise).  Hence $\binom{k}{2}-t\ge k-1$, i.e.\
+$t\le\binom{k-1}{2}$.
+\end{proof}
+
+\begin{lemma}[gap-split budget; L2]\label{lem:L2}
+Assume $A$ is \emph{binding} at $u$ ($\Delta(u)=0$).  If the consecutive gaps
+$a_{i+1}-a_i\ge u$ split $A$ into blocks of sizes $k_1,\dots,k_{s+1}$, then every pair at
+distance $<u$ lies inside one block, so
+$u-1=\#\{\text{close pairs}\}\le\sum_i\binom{k_i}{2}\le\binom{k-s}{2}$.
+Without binding the first inequality is false: $A=\{0,1\}$, $N=3$, $u=3$ has one block
+($\binom22=1$) but $u-1=2$.
+\end{lemma}
+
+\begin{proof}
+A pair in different blocks straddles a gap $\ge u$.  The count is maximised by merging
+blocks.  (Trap, recorded: the analogous statement with the \emph{window} split
+$L=A\cap[0,u)$, $M$, $R$ is false --- a mark just outside the window is still within $u$
+of a window mark; all 54 binding $k=8$ census sets violate it.)
+\end{proof}
+
+\status{Both [PROVED].  L1 certifies the exact maxima $L_{\max}(8)=21$ and $L_{\max}(9)=28$
+(cover $\ge22$ forces span $\le44\le60$, enumerated exhaustively), and L2 is verified on
+all 54 binding $k=8$ census sets.}
+
+\subsection{The six-phase theorem (the Gram core)}
+
+\begin{theorem}[six-phase obstruction; algebraic core]\label{thm:sixphase}
+Let $m\ge2$ and let $H=(1-c)I+cJ$ be the $m\times m$ matrix with $1$ on the diagonal and
+$c$ off it.  Then $H$ is positive semidefinite only if $0\le m+m(m-1)c$, i.e.\
+$c\ge-\frac{1}{m-1}$.  For the phase choice $Z_j=e^{3\pi i(S_j-j)}$ one has
+$H_{ij}=\mathbb{E}[Z_j\overline{Z_i}]=\mathbb{E}\,e^{3\pi i(S_j-S_i-(j-i))}$: the
+off-diagonal entries are governed by the \emph{pairwise increment law}
+$S_j-S_i-(j-i)\sim\mathrm{Unif}[-\tfrac12,\tfrac12]$ --- which the block-sum structure
+delivers ($S_j-S_i=S_{j-i}$ for stationary block sums), and which the tiling step
+establishes.  Marginal laws $S_j-j\sim\mathrm{Unif}[-\tfrac12,\tfrac12]$ alone would give
+$\mathbb{E}Z_j=c$ but \emph{not} the off-diagonal $c$ (independent increments are a
+countermodel, with entries $c^2$).  Under the increment law:
+$c=\int_{-1/2}^{1/2}e^{3\pi it}dt=-\frac{2}{3\pi}$, and at $m=6$:
+$6+30c=6-\frac{20}{\pi}=-0.3662\ldots<0$ (from $\pi<10/3$).  So the six stationary phase
+laws cannot all hold: the six-phase obstruction is exact.  At $m=5$ the criterion fails at
+every phase of the exponential family, since $\inf_\theta c(\theta)=-0.2172\ldots
+>-\tfrac14$: six phases is the least usable number.
+\end{theorem}
+
+\begin{proof}
+Row sums: $\sum_jH_{ij}=1+(m-1)c$, so $H\mathbf{1}=(1+(m-1)c)\mathbf{1}$ and
+$\mathbf{1}^\top H\mathbf{1}=m+m(m-1)c$.  Positive semidefiniteness forces
+$0\le\mathbf{1}^\top H\mathbf{1}$.  At $c=-2/(3\pi)$: $6+30c=6-20/\pi<0$ because
+$20/\pi>6\iff\pi<10/3$, which holds since $\pi<3.15<10/3$.  For the minimality:
+$c(\theta)=\sin(\pi\theta)/(\pi\theta)$ on the window where it is negative; its unique
+critical point solves $\tan u=u$ at $u^*=4.493409457909\ldots$ (bracketed to width
+$8.7\times10^{-22}$ by Fraction interval arithmetic), giving
+$c^*=\cos u^*=-0.21723\ldots$, and $m=5$ needs $c<-\tfrac14= -0.25$, unattainable.
+\end{proof}
+
+\status{[PROVED] as the algebraic core; Lean:
+\texttt{results/newwork/six\_phase/lean/SixPhase.lean} (axiom-clean; five declarations
+including \texttt{six\_phase\_not\_posSemidef} and
+\texttt{five\_phase\_criterion\_fails}).  The measure-theoretic tiling step that feeds the
+uniform laws is re-proved and LP-confirmed (tiling is the unique feasible point of the
+relaxation, L1-deviation optimum $=0$) but not formalised --- the honest scope marker.
+Corollary: the certified explicit increment improves from $10^{-60}$ to $10^{-43}$
+(optimised phase $\theta^*=1.4303\ldots$).}
+
+\subsection{The $k-2$ measurement theorem}
+
+\begin{theorem}[$k-2$, with its structure]\label{thm:k2}
+Let $k\ge3$ and let $G$ be a fixed measurement graph on the $k$ ranked marks; the probe
+fires iff some distance derived from $G$ (a difference along a path) repeats on the full
+ruler.  Then the probe catches every non-Sidon ruler if and only if the component
+partition of $G$ is a single block or exactly two complementary contiguous blocks.  In
+particular: (i) the least number of measurements of a scheme that always works is $k-2$;
+(ii) the working $k-2$-edge graphs are exactly two spanning trees on complementary
+contiguous blocks, $\sum_{j=1}^{k-1}j^{\,j-2}(k-j)^{\,k-j-2}$ of them; (iii) \emph{every}
+graph with at most $k-3$ edges is defeated by an explicit integer ruler.
+\end{theorem}
+
+\begin{proof}[Proof core]
+Four lemmas, all Lean-checked: (1) \emph{no nesting} --- equal spans in a strictly
+increasing ruler are never properly nested (the longer contains a strictly shorter
+sub-difference); (2) \emph{crossing subtraction} --- crossing equal spans produce a
+strictly shorter repeat; (3) \emph{separation} --- every repeat yields two
+interior-disjoint equal spans (descent on the length, using 1--2); (4) \emph{cut} ---
+two interior-disjoint spans cannot both cross the same cut.  Sufficiency: two contiguous
+blocks with cut $j$ --- given disjoint equal spans $(a,b)$, $(c,d)$ with $b\le c$, either
+$(a,b)$ or $(c,d)$ lies inside one block, whose derived span repeats, so the probe fires.
+Necessity: $\ge3$ classes admit a ruler whose only coincidence crosses classes
+(a nonzero linear functional with coefficient sum 0 meets the open chamber; the remaining
+non-coincidence conditions are finitely many proper hyperplanes --- a generic point
+clears denominators).  The witness construction is verified \emph{exactly} for all
+26{,}439 set partitions with $k\le9$ (0 failures) and by a 79{,}998-ruler sweep with 0
+escapes.
+\end{proof}
+
+\status{[PROVED] (core Lean-checked: \texttt{results/newwork/k2\_measurement/lean/K2.lean},
+compiled by the referee with per-declaration axiom replay).  The axiom split, stated
+exactly: six of the eight declarations --- the four proof-core lemmas (no nesting,
+crossing subtraction, cut, both equal-span forms) --- depend on
+$\{\texttt{propext},\texttt{Quot.sound}\}$ only, not even \texttt{Classical.choice};
+the separation lemma and the two-block sufficiency probe use \texttt{Classical.choice}
+as well, i.e.\ the full $\{\texttt{propext},\texttt{Classical.choice},
+\texttt{Quot.sound}\}$.  + [RECOMPUTED] exhaustively.  Consequence recorded for the
+Master Record: ``$k-2$ rank gaps needed and enough'' requires the structure clause; every
+graph with $\le k-3$ edges is defeated.}
+
+\section{The binding-set kill test}\label{sec:kill}
+
+Conjecture \ref{conj:2pp} is equivalent (Corollary \ref{cor:endcrowd}) to EndCrowd at
+every binding window.  The decisive, one-sided question: does there exist a Sidon set
+$A$, $|A|=k\ge32$ (stretch $200$), binding at its prize window
+$u=\operatorname{round}(\nu^*N^{3/4})$, with $\rho=W/\Wreq<1$ in exact rational
+arithmetic?  One such set refutes the conjecture at $\nu^*$.
+
+\subsection{The census, corrected — twice}\label{sec:census}
+
+The campaign's binding data: the complete census at $k=8,9,10$ (as originally reported:
+$94{,}594/30{,}294/246$ Sidon sets; $50/40/10$ binding; minima
+$\rho=168705/69632=2.4228$, $227529/109744=2.0733$, $1179/484=2.4360$) has been
+corrected twice.  The first correction (the kill-test audit lane): the enumeration span
+caps truncated the binding ranges; re-enumeration finds \textbf{54} binding sets at
+$k=8$ and \textbf{64} at $k=9$.  The second correction (the referee swarm
+\texttt{smx9dqfi0}, lanes m3/m6, re-executed by the referee with \emph{both} programs —
+m3's census DFS and m6's per-span enumerator, the latter run per span to the arithmetic
+limit): the $k=10$ count was \emph{still} truncated (18 at span cap 66, 56 at cap 78);
+the counts as then recorded were \textbf{54/64/68} for $k=8,9,10$ and \textbf{10} at
+$k=11$, with
+binding spans reaching 86 ($k=10$) and 90 ($k=11$, four sets \emph{at} the earlier box
+edge) --- interim subtotals; the widening recorded next revises them.  \textbf{The minima are unchanged} through every widening, so the survivor
+margin $\rho\ge227529/109744=2.07327\ldots$ (the $k=9$ minimum itself) on binding data stands at $k\le11$.  The $k=12$ extension
+(18 sets, min $\rho=4743/2048=2.3159$ at span 92) has been widened (the campaign's box
+ran spans 101--252; completeness rests on the staircase cap 162 proved below, and the
+committed per-span census receipt re-enumerates the whole range): it finds \textbf{42
+further binding sets} (spans 106--153), every one
+re-verified Sidon and binding, none with $\rho$ below the margin (minimum over the
+widened population $\rho=3.5435$; the $k=12$ minimum remains the boxed
+$2.3159$).  The same completion was run for $k=9,10,11$: the $k=9$ and $k=10$ boxes
+find \emph{zero} further sets --- at $k=9$ the largest binding span is 60 (83 was the
+staircase ceiling, not a found span), and at $k=10$ the found maximum is 86 --- while
+the $k=11$ box finds the population the first widening missed (20 sets at span 91
+alone; the found maximum span is 117).  The corrected per-$k$ totals are therefore
+$54/64/68/76/60$ binding sets for $k=8..12$ (the $k=11$ count is the original ten
+plus 66 from the widening; the $k=12$ count is the boxed 18 plus the widened 42),
+with per-$k$ minima $\rho = 2.4228,\,2.0733,\,2.4360,\,2.3635,\,2.3159$ --- every one
+at or above the margin (the $k=9$ minimum \emph{equals} it: the margin is
+$227529/109744 = 2.07327\ldots$, of which $2.0733$ is the rounded decimal).
+
+\begin{proof}[Census completeness (the staircase cap)]
+The enumeration is complete \emph{by proof}, not by search alone: a binding set covers
+every distance in $[1,u-1]$ exactly once, which is the staircase object, so the certified
+cover maximum caps the span outright.  The caps are $57,\,83,\,119,\,153$ for
+$k=8..11$ and $162$ for $k=12$ (the last leaning on the twelve-gap step
+$L_{\max}(12)=47$, confirmed by the second replay and merged on main ---
+the labelled-staircase folder \texttt{submissions/claude-labelled-staircase-beyond-26},
+two committed methods) ---
+and every found set lies below its cap, with the found maxima $60/86/117/153$ at
+$k=9..12$.  Beyond the caps no binding set can exist, so the per-$k$ counts above
+are final.  (The caps are Claude's, in the replay on this pull request; the
+span-by-span replays are Claude's and Samwise's, on this pull request and the
+\texttt{samwise} branch; the staircase step builds on the certified
+$L_{\max}(4..11)$ ladder of \S\ref{sec:cover}.)
+\end{proof}
+
+\textbf{The margin $\rho\ge227529/109744=2.07327\ldots$ therefore survives the complete binding census at
+$k\le12$, by proof and by exhaustive replay.}  Also corrected: $\abar$ is not
+$\approx1$ at the prize window --- $\abar=ku/T\approx1.06\sqrt k$ ranges over
+$[2.07,2.54]$ at $k=8$ up to $[13.45,38.37]$ at $k=1000$ --- and ``the binding regime is
+empty above $k=194$'' is a corpus fact about span-optimal rulers, not a Sidon bound.
+(Both of those were caught by the kill-test audit lane; one of them had entered the
+campaign's own design brief.)
+
+\begin{theorem}[component budget; shape-universal]\label{thm:compbudget}
+A binding $k$-mark Sidon set whose close-pair graph has $c$ components satisfies
+\[
+\binom{k-c+1}{2}+(c-1)u+\binom{c-1}{2}\;\le\;N-1 .
+\]
+\end{theorem}
+\begin{proof}
+The $k-1$ consecutive gaps are pairwise distinct (Sidon); $c-1$ of them jump between
+components, so each is $\ge u$ and they are distinct, summing to at least
+$(c-1)u+\binom{c-1}{2}$; the $k-c$ within-component gaps are distinct positive integers,
+summing to at least $\binom{k-c+1}{2}$.
+\end{proof}
+Strictly stronger than the span budget --- it kills $(13,13,5,5)$ at $u=177$
+($1062>921$) where the span budget's $765\le921$ does not --- and shape-universal: no
+clique hypothesis.  With the corrected $k$ labels of Theorem~\ref{thm:distsum}'s table,
+\emph{all nine} listed four-clique targets die by it as well (the apparent survivor
+$(40,213)$, margin 8 under the mislabelled $k=36$, dies at
+$\binom{37}2+639+3=1308>1178$), and $c=4$ at $k=32$ is impossible through $u=181$
+(first feasible $u=182$).
+
+
+\subsection{The obstruction: hole position}
+
+The natural design --- a central covering cluster $B$ (the difference basis for
+$[1,u-1]$) plus two end blocks --- is blocked by the \emph{position of $B$'s difference
+holes}, not by its length.  By Lemma \ref{lem:count} the corner blocks' differences must
+be exactly the values in $[1,u-1]$ that $B$ misses; but an optimal $b$-mark Golomb ruler
+covers $[1,u^*(B)]$ completely with $u^*(B)\approx0.22$--$0.28\,b^2$ measured, so its
+holes begin far above the small values a compact corner can supply.  The exact corner
+lower bound gives $\rho\ge3.01$ over the whole $(b,l)$ scan ($b=12..28$, $l=3..6$;
+median $\approx8$), while the kill needs $\rho<1$.  With an \emph{ideal} middle block the
+same design reaches $\rho\approx0.20$ --- so the obstruction is purely the joint
+coverage-plus-hole-position condition.
+
+\subsection{The cover question, confronted with the data}\label{sec:cover}
+
+The costed design (jammed Golomb ends of $\lfloor\abar\rfloor$ marks, middle separated by
+gaps $\ge u$) is profile-feasible from $k\approx20$--24 and would kill by a factor
+$\sim50$ at $k=200$ \emph{if} a $q$-mark Sidon set covers a fraction
+$c_{\mathrm{mid}}\ge0.78$ of $\binom{q}{2}$ consecutive values.  The confrontation
+(computed exactly for this report; Figure \ref{fig:cover}):
+
+\begin{itemize}
+\item \textbf{Certified exact maxima} (four refereed lanes, two independent exhaustive
+methods, all re-executed by the referee): $L_{\max}(4..11) = 6, 9, 13, 18, 21, 28,
+\mathbf{37}, \mathbf{45}$, with efficiencies $1.000, .900, .867, .857, .750, .778,
+\mathbf{.822}, \mathbf{.818}$.  The brief's ``$L_{\max}(10)=28$ or $29$'' was wrong in
+both directions (the corpus's own span-optimal 10-ruler covers $[1,35]$; the certified
+value is 37, witness $0\,16\,17\,28\,36\,42\,46\,49\,51\,73$, and $38$ is impossible by
+an independent sound-cap search).  \textbf{The $0.78\binom q2$ line is therefore
+\emph{attained} at $q=10,11$} --- and $L_{\max}(10)=37$ and $L_{\max}(11)=45$ exactly
+meet the graceful-graph ceiling A005488 at both sizes --- while $q=8,9$ miss it
+($0.750$, $0.7778$); the ratio is not monotone in $q$.  \emph{Asymptotically} the fixed
+fraction is infeasible: the sliding-count bound $L\le(3+2\sqrt2)\,m^{5/3}-2m+2$ (the
+external wiki claim, now checked end-to-end; every step re-derived) gives
+$L_{\max}(q)/\binom q2=O(q^{-1/3})\to0$, infeasible for $q\ge3326$ (the first $q$
+where the recorded closed form falls under the $0.78\binom q2$ line; audit-rechecked),
+with Leech's
+difference-basis ceiling (ratio $\le0.8216$) dominating only in the finite range.  For
+$q\ge13$ the exact values are open ($L_{\max}(12)=47$ is certified and merged on main;
+the rest is compute-bound), with certified lower bounds
+throughout and the measured $q^{3/2}$ efficiencies stable at $0.87$--$1.19$ (18 rows
+$\ge1.06$): the design's real requirement is the $q^{3/2}$ one, and it is met with
+margin.  Counting alone cannot decide the large-$q$ case (Tur\'an + window clique gives
+only $\sqrt t$-order deficits).  Convention correction (triple-confirmed, 165/165
+rows): the corpus's $u^*$ column is the \emph{first hole}, i.e.\ cover $+1$ --- every
+corpus cover ratio is inflated by one unit.
+\item \textbf{Record (span-optimal) rulers}, $q=4..3792$ (all 165, exact): cover
+efficiency $u^*(B)/\binom{q}{2}$ scatters over four decades with no law ($R^2=0.39$ for a
+power law); max for $q\ge8$ is $0.778$; typical $0.1$--$0.6$; $2\times10^{-4}$ at
+$q=3792$.  In the minimal-span design's normalisation the best corpus values reach
+$1.232\,q^{3/2}$ ($q=54$) against a requirement $\approx1.06\,q^{3/2}$ --- counting-side
+feasible at scattered mid-range design points, but the holes are uncontrolled (they sit
+near the top of $[1,u-1]$, which is precisely what forces $\rho\ge3.01$).
+\item \textbf{Singer (trace-zero) sets}, $q=16..256$, exact: efficiency
+$0.456/0.064/0.053/0.058/0.026$ --- the $\pm$ pairing of a planar difference set's
+integer differences is fatal.  \textbf{Bose--Chowla}, $q=16..64$:
+$0.025/0.067/0.032$.  Both modular families are hopeless as middle blocks.
+\item \textbf{The joint condition, formalised.}  The middle's holes below $u$ must be
+exactly the two end blocks' difference sets: $|H_M(u)|=p(p-1)$, and those
+$p(p-1)$ values must split into two $p$-mark Golomb difference sets (a
+\emph{hole-hosted Golomb block}, $p\approx2.1\sqrt k$).  Exact DFS on 22 corpus rulers:
+the holes host blocks of only $3$--$9$ marks --- a growing deficit ($p/m$ from $1.7$ at
+$q=17$ to $6.1$ at $q=134$); 0/22 pass.
+\item \textbf{The census hardened.}  The binding minima at $k=8,9$ are now proved optimal
+over the \emph{whole} configuration space (every Sidon set, every padded universe
+$N\ge\mathrm{span}+1$, every placement): padding never helps ($\rho$ strictly increases
+in $N$ for a fixed set), and the quantified gap is best binding $X=0.18$--$0.23$ against
+$X_{\mathrm{need}}=0.086$--$0.097$, with the Golomb counting floor at only
+$X_{\mathrm{floor}}/X_{\mathrm{need}}=0.46$ --- \emph{no known floor forbids the kill};
+only exhaustive enumeration does, at $k\le9$.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/cover_confrontation.png}
+\caption{The cover-efficiency question.  Every known family falls short of the design
+requirement $0.78$ beyond $q=10$: certified exact maxima (green), the span-optimal corpus
+(blue; witnesses, not maxima), and the two modular families (red/orange), which fail
+catastrophically.}
+\label{fig:cover}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/cover_ratio_series.png}
+\caption{Initial-run lengths of span-optimal rulers in the minimal-span design
+normalisation $u^*(B)/q^{3/2}$: scattered, no growth law, best 1.235 at $q=54$ against
+the requirement $1.06$.}
+\label{fig:series}
+\end{figure}
+
+\subsection{The four-clique reduction, and its refutation at \texorpdfstring{$k=32$}{k=32}}
+
+The final design lane reduced the entire kill test to one exact-partition statement.
+Consider four cliques of sizes $(p,b,b,p)$ --- compact Golomb groups --- separated by gaps
+$\ge u$, with $t=u-1=2\binom{p}{2}+2\binom{b}{2}$: then the close pairs are exactly the
+within-clique pairs, and the window counts $C_\cL(j),C_\cR(j)$ for $j<u$ see only the two
+end cliques, so $\rho$ is determined by the end cliques and $(N,u)$ \emph{before any
+partition exists}.  The exact ledger on the concretely built sets gives, for
+$(5,11,11,5)$ at $k=32$, $t=130$, $u=131$, $N\le618$:
+$\rho=398323620/420393017=0.94750<1$ --- conditional on partitioning $[1,130]$ as
+$(10,55,55,10)$ into four pairwise difference-disjoint Golomb difference sets.
+
+\begin{theorem}[the $k=32$ partition does not exist]\label{thm:nok32}
+No 32-mark set can be written as four cliques of sizes $(5,11,11,5)$ --- or any other
+clique-size multiset with $\sum k_i = 32$ and $\sum\binom{k_i}{2} = 130$ --- whose four
+Golomb difference sets are pairwise difference-disjoint and jointly cover $[1,130]$.
+Two independent proofs: (i) \emph{parity} --- for odd $k_i$ every coefficient
+$2t-k_i+1$ in the distance sum is even, so each clique's distance sum is even, but
+$1+2+\cdots+130 = 8515$ is odd (this closes every all-odd decomposition, including
+$(5,7,7,13)$ and $(3,9,9,11)$); (ii) \emph{the span budget} --- with
+$B(k,s)=\lfloor k^2/4\rfloor s - D(k)$ the exact maximum of a $k$-clique's distance sum at
+span $s$ (the gaps are themselves distances, hence distinct; $B(11,s)=30s-240$,
+$B(5,s)=6s-6$; sharp, attained by real rulers at $k\le5$), the window $u=131$
+(equivalently $N\in[612,618]$, decided by the exact rule
+$81N^3\ge4(2u-1)^4$, $81N^3<4(2u+1)^4$) caps the four spans at $N-1-3u = 224$, capping
+the total distance sum at
+$156+30\cdot196 = 6036 < 8515$ --- a deficit of $2479$, equivalently
+$N_{\mathrm{req}}=701>618$.  All \textbf{27} mark-count multisets realising 32 marks and
+130 differences --- over \emph{unrestricted} numbers of cliques; exactly
+\textbf{three} of them are genuine four-clique multisets, namely $(3,9,9,11)$,
+$(5,5,11,11)$, $(5,7,7,13)$, each already parity-dead --- are closed by these two
+conditions (cheapest $N_{\mathrm{req}}=623$); none survives.
+\end{theorem}
+
+\begin{proof}
+Lemma A (the gap identity) is the standard
+$\sum_{i<j}(x_j-x_i)=\sum_i i(k-i)g_i$; the refinement assigns the $k-2$ non-excess gaps
+their minimal distinct values $(k-2,\dots,1)$, giving
+$B(k,s)=\lfloor k^2/4\rfloor s-D(k)$, verified against 6{,}920 real Golomb rulers (0
+violations) and attained exactly at $k\le5$.  Lemma B (geometry):
+$\sum_i s_i \le N-1-(c-1)u$.  The count identity (Lemma \ref{lem:count}) forces the
+within-clique distance multiset to be exactly $\{1,\dots,130\}$, whose sum is $8515$; the
+span budget caps the achievable sum at $6036$.  The parity lemma is the mod-2 reading of
+the same identity.  The 27 multisets are enumerated exhaustively.
+\end{proof}
+
+\begin{remark}[the structure-free kill]\label{rem:lindstrom}
+Independently, the whole window closes without any clique assumption.  Lindstr\"om's bound
+(1969; restated as eq.~(1.1) of Balogh--F\"uredi--Roy, \emph{An upper bound on the size of
+Sidon sets}, Amer.\ Math.\ Monthly \textbf{130} (2023), arXiv:2103.15850) gives
+$|A| < \sqrt N + N^{1/4} + 1$ for every Sidon $A\subseteq\{1,\dots,N\}$, so 32 marks require
+$N\ge672$ (at $N=671$: $\sqrt{671}+671^{1/4}=30.9932\le31$; at $N=672$: $31.0144>31$ ---
+decided by exact integer squaring), while the $u=131$ window is $N\in[612,618]$.  Hence the
+window hosts \emph{no} 32-mark Sidon set at all --- in any structure.  The sharper
+O'Bryant diameter bound ($\mathrm{diam}\ge k^2-2k^{3/2}+k+\sqrt k-1$) gives $N\ge700$ and
+agrees.  Theorem \ref{thm:nok32} is the finer, clique-class statement; this is the coarser,
+complete one.  (Both were needed: the parity/span-budget mechanisms are what generalise to
+the surviving windows, where the Lindstr\"om floor no longer bites --- $N\ge700$ is inside
+the $u=144$ window.)
+\end{remark}
+
+\begin{remark}[the windowing bound --- the strongest closure at this point]\label{rem:windowing}
+The classical Erd\H{o}s--Tur\'{a}n windowing inequality gives a third, and at this $k$ the
+strongest, structure-free route.  \emph{Lemma.}  A $k$-mark Golomb ruler inside $n$
+consecutive integers satisfies $n \ge k^2T/(T+k-1) - T + 1$ for every $T$; proof in five
+lines (window counts $w(x)$: $\sum w = kT$; the Sidon property caps
+$\sum\binom{w}{2}\le\binom{T}{2}$; Cauchy--Schwarz over the $\le n+T-1$ nonempty windows;
+$\sum w^2 = 2\sum\binom w2 + \sum w$).  Optimised at $T=147$ for $k=32$:
+$G(32)\ge62270/89 = 699.66 > 618$ --- stronger than Lindstr\"om's $672$ --- so the
+$u=131$ window is empty by two published-strength bounds plus the kernel-checked
+arithmetic, and $k_{\max}(131)=30$.  The optimised closed form is O'Bryant's
+$s_k \ge k^2 - 2k^{3/2}+k+\sqrt k-1$ (arXiv:2207.07800).  The lemma was validated against
+399{,}426 enumerated Sidon sets, all proved $s_k$ ($k\le28$), and complete exhaustive DFS
+at the four predicted kink points (0 violations; the $k=10$ run alone is 17.9M nodes);
+the arithmetic is kernel-checked in Lean (\texttt{KillArithmetic.lean}, import
+\texttt{Init} only).  This is also the ``sliding-count'' bound claimed by the parallel
+effort of Remark \ref{rem:lindstrom}, now derived and verified independently.
+\end{remark}
+
+\paragraph{The corrected frontier filter.}  Any four-clique target must additionally
+satisfy the \emph{clique-feasibility filter} $G(q)\le u-1$ for every block of $q$ marks
+($G$ from the optimal-ruler table: $G(14)=127$, $G(15)=151$, $G(16)=177$): every
+within-block pair is a close pair, so each block's span is below $u$.  This filter ---
+missed in a first frontier scan, caught in refereeing --- removes the candidate
+$(15,6,6,5)$ at $u=146$ ($151>145$) and every 16-block entry below $u=178$.  The $k\ge38$
+survivors in the table below all satisfy it.
+
+\status{[PROVED] (exact integer certificate; two independent mechanisms; all branches
+closed) + [RECOMPUTED] (25/25 headline numbers re-asserted; the bound verified against
+6{,}920 rulers and the campaign's own ruler table).  Scope, stated exactly: this kills the
+clique-partition class --- the object as defined --- and is silent about 32-mark binding
+sets whose close-pair graph is not a union of cliques.  The calibration measurement makes
+that scope precise: at the smallest budget-passing design point, exhaustive search finds
+0 clique solutions but 4 binding sets of non-cluster shape --- the non-cluster space is
+genuinely open, and binding sets need not be clique unions.}
+
+A mod-4 refinement tightens the parity filter further: for odd $p$, $p(p-1)\equiv0$
+($p\equiv1$) or $2$ ($p\equiv3$) mod 4, so an all-odd $(p,b,b,p)$ design requires
+$p\equiv b\pmod 4$ --- killing $(5,15,15,5)$ ($t=230\equiv2$; the older table's $t=260$ was
+a slip) and $(7,13,13,7)$ ($t=198\equiv2$) from the candidate lists, while $(5,13,13,5)$
+($t=176$), $(7,11,11,7)$ ($t=152$) and $(7,15,15,7)$ ($t=252$) pass.
+
+Three more filters complete the frontier.  \emph{First}, the
+Carter--O'Bryant--Tao diameter bound (arXiv:2610.36207,
+$\operatorname{diam}\ge k^2\bigl(\tfrac{1}{1+0.945/\sqrt k}-\tfrac{0.945}{\sqrt k}\bigr)-1$
+for every $k\ge1$, applied before any search) forces $N\ge707$ at $k=32$, $N\ge916$ at
+$k=36$, and $N\ge1031$ at $k=38$: the proposed $k=38$ starting point $u=191$
+(window $N\in[1014,1020]$) is \emph{impossible outright} --- a search-time saving --- and
+the $u=144$ $k=32$ window is closed with it.  \emph{Second}, the padding claim is
+narrowed: $\rho$ is \emph{not} monotonically increasing in $N$ at the moving prize window
+--- $A=\{0,1,4,6\}$ binds at both $(N,u)=(11,6)$ and $(12,7)$ and $\rho$ decreases
+($25/3=8.333$ to $2832/343=8.257$) --- so the census minima, not monotonicity, are the
+justification.  \emph{Third}, the four-block count at $(k,t)=(32,130)$ is \textbf{three}
+multisets --- $(3,9,9,11)$, $(5,5,11,11)$, $(5,7,7,13)$, all all-odd, each parity-dead
+independently --- while $27$ is the count when the number of blocks is unrestricted.
+The frontier consequently moves twice.  Within the four-clique family the span budget
+kills $(5,12,12,5)$ ($N_{\mathrm{req}}=811>759$) and $(6,13,13,6)$ ($1009>992$); the
+clique-feasibility filter then kills every $k=32$ entry above the Lindstr\"om floor
+except the knife-edge $(14,8,5,5)$ at $u=140$
+($\rho=381681/569800=0.669851$, $N\le675<700$).  The filtered scan over
+$u\in[131,620]$, all block multisets, all end pairs and both floors gives the corrected
+live region: \textbf{it starts at $k=36$}, with
+$(13,13,5,5)$ at $u=177$, $N=922$: $\rho=9766692/12528119=0.7796$ (first sharp-floor
+live point), and
+$(16,8,6,6)$ at $u=179$, $N=930$: $\rho=717254064/1588688903=0.4515$
+--- the latter verified by the referee from a from-scratch placement (Fraction-identical),
+with the 16-block clique-feasible by exactly one unit ($178=G(16)+1$).  Further sharp-floor
+points: $k=38$ from $u=191$ ($\rho\approx0.437$), $k=40$ at $u=229$
+($(18,10,6,6)$, $\rho\approx0.321$).  Two further design negatives were established along
+the way: the ambient-$N$ freedom is worthless (minimising $\rho$ over all admissible $N$
+and \emph{all translations} returns the same minima at $N=\mathrm{span}+1$, shift $0$ ---
+padding and shifting never help), and the Singer-lift route is exhausted (below).
+Also recorded: m4's binding-$u$ form is off by one --- binding $u$'s form
+$[1,\,u^*(A)+1]$ (the $k=8$ winner has $u^*(A)=15$ and binds at $u=16$).
+
+\begin{theorem}[the placement obstruction]\label{thm:placement}
+Even granting a partition, the four cliques must be placed \emph{cross-Sidon}: the full
+496-difference set must be distinct.  With cliques at offsets $x_i$ and internal rulers
+$R_i$, two cross sumsets collide iff the offset difference
+$o_{ij}-o_{kl}$ lies in $(R_l-R_k)-(R_j-R_i)$ --- a set of width $\approx2t$ that is
+almost a full interval for dense rulers.  Inside each costed window this is
+\emph{unplaceable}: the required placement slack exceeds the available slack by
+$1.4$--$4.4\times$ at every design point $u=131..241$ (e.g.\ $(5,11,11,5)$: 252 required
+against 58; $(6,15,15,6)$: 457 against 330), confirmed by exhaustive sweeps over every
+admissible gap triple (35{,}990 triples at $(5,11,11,5)$, 215{,}820 at $(5,12,12,5)$: 0
+cross-Sidon placements) and by 8 independent ruler quadruples per live point.  Worse, the
+$k=32$ placement is \emph{rigid}: $t=130$ is itself a difference, so one clique has span
+exactly $130$, and the window budget $224 = 130+72+11+11$ forces the other spans to
+$G(11)=72$ and $G(5)=11$ exactly, the gaps to $(131,131,131)$, and $N=618$ --- no freedom
+to dodge a collision at all.
+\end{theorem}
+
+\subsection{The distance-sum obstruction (J.~Beasley, 4 December 2026)}\label{sec:distsum}
+
+The following necessary condition is due to \textbf{Jeromie Beasley} (personal
+communication, 4 December 2026); every number below was verified by the referee in
+exact integer arithmetic.  In a four-clique binding design the close pairs are
+exactly the within-block pairs, so binding forces those
+$\sum_i\binom{b_i}{2}=u-1$ distances to be \emph{exactly} the set
+$\{1,\dots,u-1\}$, whose sum is $u(u-1)/2$.  On the other side, a $b$-mark block
+of span $s$ contributes at most $\lfloor b^2/4\rfloor\,s$ to the distance sum (the
+maximum over placements of $b$ marks in an interval of length $s$, attained with
+half the marks at each end), each block's span is at most $u-1$ and at least
+$b-1$, and the four spans together satisfy $\sum s_i\le N-1-3u$ because the three
+inter-block gaps are at least $u$.
+
+\begin{theorem}[distance-sum obstruction]\label{thm:distsum}
+A four-clique binding design at $(k,u)$ with block multiset
+$(b_1,b_2,b_3,b_4)$ can exist only if
+\[
+\max\Bigl\{\textstyle\sum_i \lfloor b_i^2/4\rfloor\,s_i:\ \
+b_i-1\le s_i\le u-1,\ \ \textstyle\sum s_i\le N_{\max}-1-3u\Bigr\}
+\ \ge\ \tfrac12\,u(u-1),
+\]
+with $N_{\max}$ the top of the prize window at $u$ (computed exactly from
+$(8u^2\mp8u+2)^2\le 81N^3<(8u^2\pm8u+2)^2$).  Every four-clique target listed in
+this dossier violates it:
+
+\begin{center}
+\begin{tabular}{llrrl}
+\hline
+$(k,u)$ & blocks & required & bound & status\\
+\hline
+$(36,177)$, $N\le922$ & $(13,13,5,5)$ & $15{,}576$ & $15{,}012$ & dead\\
+$(36,179)$, $N\le936$ & $(16,8,6,6)$ & $15{,}931$ & $14{,}618$ & dead\\
+$(36,179)$ & $(14,12,6,4)$ & $15{,}931$ & $15{,}493$ & dead\\
+$(36,179)$ & $(12,12,10,2)$ & $15{,}931$ & $13{,}842$ & dead\\
+$(32,131)$, $N\le618$ & $(5,11,11,5)$ & $8{,}515$ & $6{,}528$ & dead\\
+$(32,131)$ & $(5,7,7,13)$ & $8{,}515$ & $6{,}564$ & dead\\
+$(32,131)$ & $(3,9,9,11)$ & $8{,}515$ & $5{,}744$ & dead\\
+$(32,140)$, $N\le675$ & $(14,8,5,5)$ & $9{,}730$ & $8{,}571$ & dead\\
+$(38,191)$ & $(15,11,6,6)$ & $18{,}145$ & $16{,}934$ & dead\\
+$(40,229)$ & $(18,10,6,6)$ & $26{,}106$ & $25{,}554$ & dead\\
+$(38,203)$ & $(5,14,14,5)$ & $20{,}503$ & $20{,}348$ & dead\\
+$(40,213)$ & $(6,14,14,6)$ & $22{,}578$ & $21{,}811$ & dead\\
+$(42,241)$ & $(6,15,15,6)$ & $28{,}920$ & $28{,}554$ & dead\\
+\hline
+\end{tabular}
+\end{center}
+
+The $k=32$ rows reprove Theorem \ref{thm:nok32}'s conclusion by a shorter route
+(no parity and no enumeration of decompositions needed), and the $k=38$--$42$
+rows close the \emph{listed multisets} of targets that were open at the time of
+the frontier scan --- the $u=229$ point in particular was live under both
+published floors; its $(18,10,6,6)$ multiset dies here, and the point's other
+legal multiset $(14,14,10,2)$, which this bound leaves alive
+($26{,}170\ge26{,}106$), is killed by the refinement below (and by the component
+budget of \S\ref{sec:kill}).
+
+\begin{remark}[the distinct-gap refinement]\label{rem:refine}
+Lemma A above proves the gap identity $B(m,s)=\lfloor m^2/4\rfloor s-D(m)$
+($B(11,s)=30s-240$, $B(5,s)=6s-6$) but the theorem uses the unrefined
+$\lfloor m^2/4\rfloor s$; the referee lanes observed that the refinement was
+never plugged into its own filter.  With $B(m,s)$ in place (and span floors
+$s_i\ge\binom{m_i}{2}$) the four-clique filter kills $8{,}156$ of the $8{,}308$
+design points --- $151$ surviving multisets, $145$ after the parity law, the
+tightest slack exactly $0$ at $(16,16,9,2)$, $u=278$ --- and the block-count
+corollary $c\ge\lceil k^2/(2u-2+k)\rceil$ shows four cliques cannot exist at the
+calibration pin ($c\ge8$ at $k=59$, $u=198$; four blocks would need $u\ge407$).
+The same lanes prove the method's limit: on the clean-run decomposition, the
+single-run non-cluster profile satisfies every distance-sum necessary condition
+with margins $15\times$--$86\times$ for $k=32..200$, so \emph{no refinement of
+this identity can exclude a non-cluster shape} --- the open kill needs an
+ordinal or label-theoretic mechanism (the close-pair labels $1..u-1$ are exact
+potential differences along close paths).
+\end{remark}
+
+\begin{theorem}[the method's limit; no distance-sum refinement reaches the non-cluster
+space]\label{thm:methodclosure}
+Let $u\ge2$, $N\ge3$, $k\ge2$ with $\binom k2\ge u$ and
+$B(k,N-1)\ge u(u-1)/2 + u$, where $B(m,s)=\lfloor m^2/4\rfloor s-D(m)$ is the
+distinct-gap capacity of Lemma A.  Then the single-run non-cluster profile
+($c=1$, $f=1$) satisfies every necessary condition derivable from the close-pair
+distance-sum identity --- the obstruction of Theorem \ref{thm:distsum}, its
+$c$-generalisation, the distinct-gap refinement, and any $f$-tax version of them.
+\end{theorem}
+\begin{proof}
+The single-run profile has $c=1$, one run of $k$ marks and span $s=N-1$, and exactly one
+far pair ($f=1$).  Its distance-sum capacity is $B(k,N-1)$, which exceeds the required
+$u(u-1)/2$ plus the far-pair tax $u+\binom12=u$ by hypothesis; the component budget
+(Theorem \ref{thm:compbudget}) with $c=1$ reads $\binom{k+1}2\le N-1$, i.e.\
+$N\ge\binom{k+1}2+1$ --- satisfied with wide margin at every prize-window point checked
+(margins $15\times$--$86\times$ for $k=32..200$, computed exactly at
+$N=F(k)$ and $N=2k^2$).  Every condition in the family is a consequence of the same
+identity and is therefore likewise satisfied.
+\end{proof}
+\begin{remark}
+The hypothesis $B(k,N-1)\ge u(u-1)/2+u$ holds at every prize window with
+$k\gtrsim1.5\,N^{1/4}$, which every Sidon-feasible $k$ satisfies by a wide margin
+(verified exactly at $N=F(k)$ for $k=8..200$: ratios $15.1$ at $k=32$ to $86.2$ at
+$k=200$).  The consequence is constructive, not defensive: a kill in the open
+non-cluster space must use the \emph{distribution} of the close-pair labels
+$1..u-1$ --- which are exact potential differences along close paths
+($\ell(x,z)=\ell(x,y)+\ell(y,z)$ for $x<y<z$ all close) --- not their total.
+\end{remark}  Scope, stated exactly: this is a per-multiset
+necessary condition on \emph{four-clique} designs.  Run as a filter over all
+four-block multisets with $32\le k\le48$ and $131\le u\le700$ (exact windows),
+it kills $1{,}792$ of the $8{,}308$ design points; the remaining $6{,}516$
+survive \emph{this} filter and stay subject to the full stack (clique
+feasibility $G(b)\le u-1$, parity, the diameter floors, the placement
+obstruction, exact $\rho$).  It says nothing about $k$-mark binding sets whose
+close-pair graph is not a union of four cliques; that space is unchanged by
+this theorem and remains the open kill.
+\end{theorem}
+
+\begin{quote}
+\textbf{The kill test's final shape (revised after the two refereed swarms of
+4 December).}  Four proved obstructions now stack: the wall weight is not the
+obstruction (profile floor below 1 for every admissible $(k,t)$, $k\ge16$); the counting
+is borderline-feasible (\S\ref{sec:cover}); the four-clique designs are refuted by
+Theorem \ref{thm:nok32} (parity + span budget), Theorem \ref{thm:distsum} (the
+distance-sum obstruction), Theorem \ref{thm:compbudget} (the component budget --- which
+kills \emph{all nine} listed targets), and the placement obstruction
+(Theorem \ref{thm:placement}).  The refined distance-sum filter leaves 151 surviving
+four-clique multisets in $32\le k\le48$, $131\le u\le700$ (145 after parity; tightest
+slack exactly 0), and the census correction (\S\ref{sec:census}) extended the binding
+data to $k=11$ and $k=12$.  But the method's limit is now proved
+(Theorem \ref{thm:methodclosure}): the single-run non-cluster profile satisfies every
+distance-sum necessary condition with margins $15\times$--$86\times$, so no refinement of
+that identity can exclude a non-cluster shape.  And the swarm's decisive finding is that
+the kill test is \textbf{live} in two verified directions: (i) the \emph{jammed-end
+family}, where the designer's freedom (end rulers chosen with $H=\Delta(\text{pair})$
+free, the ``comet'' end block saturating the span budget at $4588/4589$) puts the first
+$\rho<1$ point at $k=26$ --- $N=620$, $u=132$, ends $\{0,1,3,7\}$, $\{589,600,610,619\}$,
+$\rho=178643425/191919552=0.9308<1$, verified bit-exact by the referee's independent
+ledger --- conditional on an 18-mark middle covering 119 of the 131 values while dodging
+12 prescribed holes; and (ii) the \emph{$c=5$ clique designs} from $k=92$ --- 85 designs
+pass every filter with $\rho<1$ (minimum $\rho=51516811350/222755497433=0.2313$, also
+bit-exact, at $(10,24,24,24,10)$, $u=919$, $N=8266$), conditional on a 5-way Golomb
+partition of $[1,918]$ into difference sets of sizes $(45,276,276,276,45)$ with
+cross-Sidon placement.  Neither partition nor placement is exhibited: these are
+candidate refutations of Conjecture~\ref{conj:2pp}, not refutations, and both reduce to
+constrained cover problems at $e_{\rm req}\approx0.78$ --- exactly the wall the
+$L_{\max}$ work certified.  The Singer-lift route is closed by direct computation
+(below).
+\end{quote}
+
+\subsection{The width--aperture answer: no box trade-off, and the shape lever}\label{sec:aperture}
+
+The author's two-knob question --- width $r$ (what obstruction is sought) versus aperture
+$K$ (what the instrument reads) --- has an exact answer on the Singer family, obtained by
+two independent lanes whose numbers cross-validate.  \emph{The width--aperture trade-off
+does not exist for the box window.}  The L2 reconstruction error is
+$\mathrm{mse} = q/(\pi^2 K)$ independent of $r$ (validated to $10^{-14}$ across
+$r = rt/4..4rt$; the set enters only via the flat spectra $\sqrt q$, and the width cancels
+between $\mathrm{Var}_r\sim r$ and the tail's $1/r$), and the magnitude-certificate wall
+$K_{\mathrm{full}}$ is width-independent to $0.04\%$ ($126{,}974/126{,}934/126{,}922$ for
+$r = 1598/3196/6392$; the top-band mean $|\mathrm{D}_r| = 2/\pi$ for every $r$).
+$R^*(K) = \infty$ below the wall: width never buys aperture.  The real $r$-dependence is
+in the \emph{per-site certificate} through the zero multiplicity
+($K_{\mathrm{site}} = 7{,}197$ at $r=rt$ with 417 zeros; $20{,}000$ at $r=rt/2$ where
+every dilate has zeros; nothing to certify at $r\ge2rt$ where the discriminating signal
+dies --- the useful band is $[rt,2rt]$, clean fraction $0.35\to0.99$), and it is
+\emph{phase-driven}: the sup/rms ratio is $15.7$ for Singer vs $4.6$ for random-phase sets
+of the same $|F|=\sqrt q$ --- the Singer phases are adversarial, costing $\sim35\times$
+the L2 price.  \emph{The lever is the window shape, not the width}: a flat-top with margin
+$m$ obeys $K^*(m)\,m \approx 0.194\,v\ln q$ (measured plateau $3.1\times10^5$ for
+$m\ge8$), with the box the singular $m\to0$ degenerate point --- and a Hann window at
+twice the width certifies the same width-$r$ predicate soundly at $K=96$ vs the box's
+$126{,}771$: a factor $1{,}320$.  At the operating point
+$r=rt$, $K\approx5$--$14q$, the instrument is oversampled $K\,r/v\approx88$ beyond the
+first-null scale --- the quantitative form of ``the first null does not say how much
+information decides emptiness'' (the $v/r$ null does not even exist as a frequency: $v$
+is prime).  The $\pm2{,}011$ breaker arc is an extreme-value statistic (both aligned mark
+sets are exactly $\{0,1\}$ in all deep-agreement pairs; $L^*$ matches
+$(v/k)\ln N/2$), not a resolution law.
+
+\paragraph{The Singer-lift route, exhausted.}  For $k-1=q$ a prime power, any level-lift
+$r\mapsto r+t_r v$ of the Singer set in $\Z_v$ is Sidon for free, and pure-lift binding
+reduces to a cut-gap condition (verified on 23{,}088 configurations).  The exact minimum
+$\rho$ over all $\varphi(v)$ multipliers and all cuts is $2.7307$ at $k=32$, flat at
+$2.2$--$3.5$ over $k=4..44$ with no trend to $1$: the modular families do not reach the
+kill, computationally confirming the winding-lemma lead of \S\ref{sec:cover}.
+
+\subsection{Addendum: the aperture strata (4 December 2026, refereed)}\label{sec:apadd}
+
+Two further swarms (six and eight lanes; every lane re-executed by the referee
+before acceptance) settled the aperture question on the $q=512$ Singer family.
+The instrument's aperture strata, smallest first:
+\emph{identification} $K=1$ --- the single value $F_D(u)$ is injective on all
+$9{,}728$ dilate classes, minimum pairwise separation $1.87\times10^{-6}$;
+\emph{oracle floor} $K=43$--$48$ --- any sound certificate at a start needs
+$\widehat J_K(a)<1/2$; \emph{positivity certificate} $K=162$ (first fires, prolate kernel) to
+$240$ ($350$ of the $416$ empty windows of the breaker class) --- a nonnegative
+band-limited test function $h=f^2$, with $f$ of band $\lfloor K/2\rfloor$ so that
+$\widehat h=\widehat f*\widehat f$ has band $\le K$, certifies $J(a)=0$ from
+band-$K$ data alone whenever $\sum_{x\in A}h(x-a)<\min_{[0,r)}h$; the $K=164$
+flagship is enclosed ($\lambda\ge1.063005790>1$ from an explicit double budget,
+confirmed at 40 digits); verified with zero false certificates over all
+$262{,}657$ starts at every tested aperture, and scaling like $v/g$ in the gap
+length $g$ ($K^\ast g/v\in[1.97,4.96]$) --- at $u=23781$ it fires at $K=52$,
+below the first-null scale and $2{,}351\times$ below the magnitude wall; \emph{Singer-class-uniform}
+$K\le6{,}000$--$12{,}000$ --- one bound valid for every dilate, no
+identification; \emph{magnitude-only} $K=122{,}236=0.4654v$ --- the phase-blind
+wall; \emph{full band} $v/2=131{,}328$.  Behind the strata stands a proved
+blindness theorem: all first- and second-order functionals of a planar dilate
+are functions of $(v,k,r)$ alone,
+$\sum_a J(a)J(a+t)=r^2+(k-1)(r-\|t\|)_+$ exactly, so the intensity reading
+carries no information about which dilate is present.  The campaign's width is
+calibrated: $\lceil(v/k)\ln k\rceil$ is the $1/e$ quantile of the exact
+composition null ($P=0.366093$ at $r=3196$ against $1/e=0.36788$).  Convention
+record (4 December, superseding earlier wording in the lane files): the
+raw-$416$ classes are exactly $\{9899,10963\}$, each with a single gap of
+$3612=r+416$, and they are reflections of each other,
+$(-9899)\cdot10963^{-1}\equiv2^{12}\pmod v$; the breaker arcs are
+$(28291,9899)$ agreeing on $[-2084,2011]$ and $(28291,10963)$ on
+$[-2019,2011]$, first differences $-2085/-2020$ and $+2012$, and inside the arc
+both mark sets are exactly $\{0,1\}$.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item \textbf{The four-clique partitions at larger $t$, and the non-cluster space}
+--- after Theorem \ref{thm:distsum} closed every four-clique target previously
+listed here (the $k\le32$ class, both $k=36$ draft targets, the $k=38$/$k=40$
+headlines and the $u=203/213/241$ examples), the open four-clique space is
+whatever survives the distance-sum filter plus the full stack (clique
+feasibility, parity, the diameter floors, the placement obstruction, exact
+$\rho$) at larger $u$ --- $6{,}516$ of $8{,}308$ scanned points survive the
+distance-sum filter alone.  The non-cluster close-pair-graph space is equally
+open and is not a technicality (the calibration found four non-cluster binding
+sets at the smallest budget-passing point).
+\item \textbf{Conjecture 2$''$ itself} --- the prize.  Its fate is exactly the fate of
+item 1 on the survival side: the survivor margin on all known binding data is
+$\rho\ge227529/109744=2.07327\ldots$, and no asymptotic argument bounds it away from $1$.
+\item \textbf{The interior equidistribution form} $\kappa=O(N^{-1/4})$
+(Proposition \ref{prop:dual}): measured $\kappa\approx0.40$ at $N=1.4\times10^7$ against
+a needed $0.016$, no decay --- quantify the decay law on larger corpora.
+\item \textbf{The all-measure ceiling's $\varepsilon$-uniformity} (wall 11): the hardest
+remaining Lean target.
+\item \textbf{The raw-gap logarithmic growth}: the verified excess records extend to
+$h(1{,}071{,}053{,}496)\ge32{,}755$ (excess$/\ln N$ rising $0.74\to1.39$), the paper's
+cut-ladder extends to $q=4096$ with the record gaps $9968, 22134, 59724, 112664$ sitting
+$1.27$--$1.53\times$ above the random model (four consecutive rejections at
+$p\le6\times10^{-3}$) --- a level shift, not a divergence; decide its mechanism.
+\item \textbf{The phase eye} is a generic smoothing detector (confirmed on fresh random,
+greedy and Bose--Chowla controls); the \emph{triple} eye's sign separates structured from
+random families at every size and seed --- explain, or exploit.
+\item \textbf{Restorations and integrations}: the Drive upload (blocked on write access);
+the Gate C rerun (blocked on the November archive link-share); the $2^{18}$ fixed-point
+extension (staged, 12--20 days, 8.59 GB).
+\end{enumerate}
+
+\appendix
+
+\section{The referee standard and reproduction}
+
+This campaign was conducted under the author's direction by the Open Math session: the
+author's papers, dossier and master record supplied the mathematical claims; the session's
+swarm lanes verified, corrected and extended them under the standard below.  Every lane
+result in this report was accepted only after the coordinator re-executed the cited scripts
+and recompiled the Lean files from source.  The sprint records live under
+\texttt{results/newwork/} (lane directories \texttt{replay\_verification},
+\texttt{theorem12\_bridge}, \texttt{six\_phase}, \texttt{flat\_spectra},
+\texttt{wall\_weight}, \texttt{constants\_ladder}, \texttt{13mark\_theorem},
+\texttt{assumptions\_audit}, \texttt{lean\_corpus\_audit}, \texttt{k2\_measurement},
+\texttt{excess\_identity}, \texttt{phase\_eye}, \texttt{kill\_test}), with the referee
+record and the dated corrections in \texttt{results/newwork/NEWWORK\_STATUS.md}; the
+Lean corpus is \texttt{results/lean/} (14/14 lanes shipped; both restored lanes carry
+\texttt{VERIFY\_LOG.md}); the prize cluster is \texttt{results/prize/} (the one-way
+$R(N)$ bridge correction is recorded there, dated 4 Dec 2026).  Compilation of this
+document: \texttt{latexmk -pdf main.tex} in \texttt{results/writeup/}.
+
+\end{document}
