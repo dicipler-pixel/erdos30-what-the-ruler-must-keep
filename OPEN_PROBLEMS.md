@@ -48,3 +48,7 @@ The full list, with context, is in the paper (Section 13 of v5, `archive/private
    **Open:** referee the barrier proof; find a non-smoothing method under it — this is
    the exponent question of item 1 from the other side.
    (`submissions/openmath-coordinator-window-ledger-review/`)
+
+---
+
+**Erratum to the merged m* corrections (#40).** The committed C1 detector still accepts an in-place qualification of the cited sentence, and the repair control counts a late crash as a caught repair (`submissions/openmath-mstar-corrections/ERRATUM.md`).

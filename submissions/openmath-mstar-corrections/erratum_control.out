@@ -1,0 +1,27 @@
+MSTAR_ERRATUM_CONTROL_02
+==============================================================================
+v1 must miss the two holes; v2 must catch both.
+
+1. in-place C1 qualifications
+  qualifier ' when the ruler pool is nonempty'
+    v1: exit 0, 9 of 9, RESULT: PASS
+    v2: exit 1, 8 of 9, RESULT: FAIL, C1 DEFECT PRESENT: False
+  qualifier ' if the pool is nonempty'
+    v1: exit 0, 9 of 9, RESULT: PASS
+    v2: exit 1, 8 of 9, RESULT: FAIL, C1 DEFECT PRESENT: False
+  qualifier ' for a nonempty ruler pool'
+    v1: exit 0, 9 of 9, RESULT: PASS
+    v2: exit 1, 8 of 9, RESULT: FAIL, C1 DEFECT PRESENT: False
+  qualifier ', except when the pool is empty'
+    v1: exit 0, 9 of 9, RESULT: PASS
+    v2: exit 1, 8 of 9, RESULT: FAIL, C1 DEFECT PRESENT: False
+
+2. late crash after the count line
+  v1 repair_control.py: exit 0, RESULT: PASS
+  v2 repair_control_v2.py: exit 1, RESULT: FAIL
+
+==============================================================================
+holes demonstrated: 2, failures: 0
+RESULT: PASS
+PASS means v1 still misses the qualified-C1 mutation and the late
+crash, and v2 catches both.

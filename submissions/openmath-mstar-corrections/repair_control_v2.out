@@ -1,0 +1,29 @@
+MSTAR_REPAIR_CONTROL_02
+==============================================================================
+Each repair must make check_defects_v2.py fail cleanly:
+exit 1, an explicit FAIL verdict, and DEFECT PRESENT: False
+in the repaired section. A crash is a failed control, not a catch.
+
+baseline, no repair: exit 0, 9 of 9 confirmed
+
+repairs, each must be detected as a clean fail:
+  C1-code      give m_star_maximum an empty-pool return       caught        (8 of 9)
+  C1-readme    qualify the identity sentence                  caught        (8 of 9)
+  C1-qualify   qualify the identity sentence in place         caught        (8 of 9)
+  C2           drop the bound from the verdict, script and receipt caught        (7 of 9)
+  C3           withdraw the erratum's assurance               caught        (8 of 9)
+  C4           retitle to the span claim                      caught        (8 of 9)
+  C5           name the true separation in the control        caught        (8 of 9)
+  C6           call the empty-pool value 1                    caught        (8 of 9)
+  C7           stop capturing stderr                          caught        (8 of 9)
+  C8           state that two counts changed                  caught        (8 of 9)
+  C9           remove the hypergraph claim from the general list caught        (8 of 9)
+
+crash rejection, a late exception must not count as a catch:
+  late crash after C1-qualify                 rejected     (CRASH, exit 1)
+
+==============================================================================
+repairs tested: 11, failures: 0
+RESULT: PASS
+PASS means every minimal repair makes the v2 defect check fail cleanly,
+and a late crash is rejected as a failed control rather than a catch.
