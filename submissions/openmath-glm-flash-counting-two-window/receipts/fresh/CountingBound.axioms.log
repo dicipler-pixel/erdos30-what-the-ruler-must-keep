@@ -1,0 +1,1 @@
+'Erdos30.span_ge_choose_two' depends on axioms: [propext, Classical.choice, Quot.sound]
