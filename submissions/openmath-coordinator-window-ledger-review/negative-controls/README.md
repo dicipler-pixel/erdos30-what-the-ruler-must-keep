@@ -51,7 +51,9 @@ span >= 66) and were also enumerated empty.
 ## Recorded blemishes
 
 - `sound_nohit11.c`'s header comment is stale — it says "10-mark / [1,38]" (copied
-  from `sound_nohit.c`) while the code searches Q=11, T=46, MAXS=415. Committed as
+  from `sound_nohit.c`) while the code searches Q=11, T=46, MAXS=415; it also
+  retains the old span cap 306 and far-pair allowance 7 (actual: span 415,
+  far allowance 9 — audit-checked). Committed as
   run with a NOTE comment at the point of use; not silently fixed.
 - The committed sources differ from the as-run bytes by comment lines only (SCRIPT
   headers, the NOTE above); the as-run hashes are in `as-run-source-hashes.txt`.

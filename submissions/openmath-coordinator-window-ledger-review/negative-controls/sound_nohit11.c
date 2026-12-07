@@ -1,5 +1,4 @@
 // SCRIPT: SOUND_NOHIT11
-// SCRIPT: SOUND_NOHIT11
 /* Sound no-hit search: does a 10-mark Golomb ruler cover [1,38]?
    Sound caps: single near-cluster (proven: 2 components give <= C(9,2)=36 < 38 close
    pairs; a singleton gives <= L_max(9)=28) => every gap <= 38; gaps distinct (Sidon)
