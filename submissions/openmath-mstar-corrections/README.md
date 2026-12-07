@@ -2,7 +2,7 @@
 
 **Claim.** The two merged folders on this invariant carry nine defects — five that change no number and four statements that are false as written — and each one is reproduced mechanically in this folder without editing either source.
 
-**Grade.** **Computed**: every defect is witnessed by a script that reads the merged files and fails if the defect has been repaired. Two are also proved independently: the empty-pool value (C1, C6) follows from the definition, and the twenty-four non-rulers above 3 (C2) are printed by the source receipt itself.
+**Grade.** **Computed exhaustively** over the two folders at one commit: every defect is witnessed by a script that reads the merged files and fails if the defect has been repaired. Two are proved from the definition rather than measured: the empty-pool value (C1, C6) follows from it directly. C2's twenty-four is computed here and also recorded in the source receipt.
 
 **Scope.** `submissions/openmath-order-invariant/` and `submissions/openmath-split-class-span/` at the commit named in `SOURCE.json`. Nothing here re-examines the arithmetic of either submission; the split classes, distributions, sweep counts and the span-25 floor are untouched, and no correction below moves one.
 
@@ -42,16 +42,33 @@ diff -u receipt.out verify.out     # empty
 
 `check_defects.py` loads both merged scripts, reads both merged receipts and READMEs, and asserts that each of the nine defects is **still there**. `RESULT: PASS` means this record is accurate. If the folders are ever repaired, the script fails — which is the signal to update this record rather than to trust it.
 
-Runtime is a few seconds; the one expensive step is recomputing the whole `(6,17)` distribution to count the twenty-four non-rulers, which is 1,820 mark sets against 8 rulers.
+Runtime is well under a second; the one nontrivial step is recomputing the whole `(6,17)` distribution to count the twenty-four non-rulers, which is 1,820 mark sets against 8 rulers.
+
+### The repair control
+
+That claim — that the check fails when a defect is repaired — is itself tested, because a first version of it was not.
+
+```
+python3 repair_control.py > verify.out 2>&1
+diff -u repair_control.out verify.out     # empty
+```
+
+For each of the nine defects, `repair_control.py` builds a fresh copy of the two source folders, applies one minimal repair to the copy, and requires `check_defects.py` to **fail** on it. It then runs an unmodified copy and requires that to pass, so a control that fails for the wrong reason cannot pass. Nothing in the repository is touched; every copy lives in a temporary directory.
+
+Ten repairs are tested, because C1 has two independent halves — the code branch and the README sentence — and each must be detected separately.
 
 ## Negative control
 
-The script's own detectors were the first thing to fail, and that is recorded rather than hidden:
+Three of the script's own detectors were wrong and are recorded rather than hidden. The first two were caught before the folder was opened; the third was caught in review, and it is the one that matters most because it defeated the folder's central claim.
 
 - C6's detector first looked for the word "undefined" in the split README as well as the receipt. A later revision had replaced the README's wording with "there is nothing for `m*` to measure", so the detector reported **no defect** even though the word is in the script and the receipt. The detector was narrowed to the two artefacts that carry it.
 - C9's detector first searched for "not a function of the fixed-`N` hypergraph". The README emphasises "not", so the literal string does not occur; the detector now matches the longer tail.
 
-Both produced `RESULT: FAIL` for 7 of 9 rather than a silent pass, which is the behaviour a record of this kind needs.
+The first two produced `RESULT: FAIL` for 7 of 9 rather than a silent pass.
+
+The third was worse. C1's detector tested only whether the word "identity" appeared in the README, which is true of any README that discusses it, so **repairing the C1 README sentence was not detected** — the check stayed at 9 of 9. The detector now matches the cited sentence at `README:119` verbatim and is conjoined into the verdict. `repair_control.py` exists because of that failure: it would have caught it, and it now tests all ten repairs, two of which were themselves invalid on the first attempt — C2's repair touched only the script while the committed receipt still carried the false sentence, and C9's added a qualifier while leaving the claim string in place. Both were repaired to be real repairs, and the detector was right to keep firing on them.
+
+A record of defects whose own falsifiability test cannot fail is worth nothing. That was the state of this folder when it was opened for review.
 
 ## What was not checked
 

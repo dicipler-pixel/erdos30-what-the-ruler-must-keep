@@ -56,11 +56,15 @@ def main():
         raised = "no exception"
     except ValueError as exc:
         raised = f"ValueError: {exc}"
-    claims_general = "general" in oi_readme[:200] or "identity" in oi_readme
+    # The README:119 sentence. This is read, not merely mentioned: an earlier
+    # version tested only for the word "identity", which is present in any README
+    # that discusses it, so repairing the prose went undetected.
+    CLAIM = "The identity is proved in general"
+    claims_general = CLAIM in oi_readme
     print(f"    at (3,2) the ruler pool is empty; the definition gives m* = {literal}")
     print(f"    order_invariant.m_star_maximum raises: {raised}")
-    print(f"    README still presents the identity as general: {claims_general}")
-    c1 = literal == 1 and "ValueError" in raised
+    print(f"    README still carries {CLAIM!r}: {claims_general}")
+    c1 = literal == 1 and "ValueError" in raised and claims_general
     found += c1
     print(f"    DEFECT PRESENT: {c1}")
 

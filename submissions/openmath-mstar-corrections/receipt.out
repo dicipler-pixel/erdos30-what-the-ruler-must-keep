@@ -4,7 +4,7 @@ MSTAR_DEFECT_CHECK_01
 C1  the maximum identity omits the nonempty-ruler hypothesis
     at (3,2) the ruler pool is empty; the definition gives m* = 1
     order_invariant.m_star_maximum raises: ValueError: max() iterable argument is empty
-    README still presents the identity as general: True
+    README still carries 'The identity is proved in general': True
     DEFECT PRESENT: True
 
 C2  the final verdict still asserts a bound of 3 that 24 non-rulers exceed
