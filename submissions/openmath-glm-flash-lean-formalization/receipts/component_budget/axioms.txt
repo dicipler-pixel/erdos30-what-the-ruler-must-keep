@@ -1,0 +1,48 @@
+== lean -o ComponentBudget.olean ComponentBudget.lean ==
+olean exit: 0
+
+== LEAN_PATH=$PWD:$LEAN_PATH lean AxiomsCheck.lean ==
+'ComponentBudget.IsSidonOn' does not depend on any axioms
+'ComponentBudget.gap' does not depend on any axioms
+'ComponentBudget.longGapIdx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.shortGapIdx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.closePairGraph' depends on axioms: [propext]
+'ComponentBudget.gap_pos' depends on axioms: [propext, Quot.sound]
+'ComponentBudget.gap_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.choose_two_succ' depends on axioms: [propext]
+'ComponentBudget.choose_two_card_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.card_succ_choose_two_le_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.add_sum_range_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.component_budget_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.sameRun' does not depend on any axioms
+'ComponentBudget.longBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.sameRun_refl' depends on axioms: [propext, Quot.sound]
+'ComponentBudget.sameRun_symm' depends on axioms: [propext, Quot.sound]
+'ComponentBudget.sameRun_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.mk_adj_succ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.adj_imp_sameRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.walk_sameRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.reachable_imp_sameRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.walk_of_gap_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.sameRun_iff_reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.longBelow_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.filter_long_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.longBelow_eq_of_sameRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.sameRun_of_longBelow_eq_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.sameRun_of_longBelow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.exists_longBelow_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.card_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.IsBindingSidon' does not depend on any axioms
+'ComponentBudget.component_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.kill_four_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.kill_32_131' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.kill_32_140' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.kill_36_177' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.kill_36_179' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.kill_38_203' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.kill_40_213' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.kill_38_191' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.kill_40_229' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.kill_42_241' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.counting_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit status: 0

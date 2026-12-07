@@ -1,0 +1,5 @@
+MirrorParity rc=0 (11s)
+ComponentBudget rc=0 (9s)
+CountingBound rc=0 (14s)
+TwoWindow rc=0 (17s)
+PrizeWindow rc=0 (17s)

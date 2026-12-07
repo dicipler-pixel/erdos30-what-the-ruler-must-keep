@@ -1,0 +1,59 @@
+# Axiom receipt — PrizeWindow.lean (swarm smxde2z05, member m4, lane d3 = LB2)
+
+Environment: Lean 4.35.0, Mathlib v4.35.0 through the preset LEAN_PATH.
+Build: `lean PrizeWindow.lean` directly (standalone `import Mathlib`, no lake build,
+no dependency on the repo's lake package).
+
+Regenerate:
+    cp PrizeWindow.lean .scratch/Receipt.lean
+    # append one `#print axioms Erdos30PrizeWindow.<name>` per exported theorem
+    lean .scratch/Receipt.lean
+
+Hard standard: no `sorry`, no `native_decide`, no custom axioms.  Every exported
+theorem below depends only on `[propext, Classical.choice, Quot.sound]` or fewer.
+`Classical.choice` enters only through `noncomputable` data definitions (`prizeU`,
+`x`) and Mathlib's real-number API; nothing is assumed.  Kernel `decide` is used
+only for the concrete integer instances of section 8 (census windows) — `decide`,
+not `native_decide`.
+
+Counts: 38 exported theorems, 38 receipts (verified: no theorem depends on anything
+outside the three standard axioms).
+
+'Erdos30PrizeWindow.lo_eq' depends on axioms: [propext, Quot.sound]
+'Erdos30PrizeWindow.hi_eq' depends on axioms: [propext]
+'Erdos30PrizeWindow.inWindow_iff' depends on axioms: [propext, Quot.sound]
+'Erdos30PrizeWindow.window_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.window_le_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.window_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.window_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.no_tie' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.odd_two_mul_sub_one' depends on axioms: [propext, Quot.sound]
+'Erdos30PrizeWindow.odd_two_mul_add_one' depends on axioms: [propext]
+'Erdos30PrizeWindow.no_tie_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.no_tie_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.sqrt8_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.x_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.sqrt8_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.rpow_three_quarters_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.x_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.inWindow_iff_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.no_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.exists_window_of_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.prizeU_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.prizeU_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.prizeU_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.prizeU_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.prizeU_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.round_halfopen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.round_exists_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.prize_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.prize_window_iff_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.prize_window_round' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.prize_window_main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.census_u16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.census_u19' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.census_u22' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.census_u28' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.census_u32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.census_u131' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30PrizeWindow.census_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
