@@ -144,7 +144,7 @@ hypotheses.  Translation invariance and a numerical multiplier theorem do not
 themselves prove Singer-completeness.
 
 That additional bridge genuinely is available for these particular orders,
-but it must be cited correctly.  Huang--Schmidt's Result 11 proves the
+but it must be cited correctly.  Huang--Schmidt's Result 11 records Hall's
 classification for orders at most 16 and order 32; their introduction cites
 Bruck's *Quadratic Extensions of Cyclic Planes* for order 64; and their
 Theorem 28 proves every cyclic projective plane of order 128 is desarguesian.

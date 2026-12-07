@@ -92,8 +92,10 @@ assert best_generic == 40 and neg_arg_generic == -4
 assert best_actual == 41 and neg_arg_actual == -6
 assert bound(25, generic, 6) == 40 and bound(25, labelled, 6) == Fraction(803, 20)
 assert A11[4] == 10 < generic(5) == 11
-print(f"CAP MONOTONICITY: A_j<=1+C(j,2); at q=25 generic caps max B={best_generic}, "
-      f"actual small caps max B={best_actual}, at M={-neg_arg_actual} exact B={best_actual}")
+print(f"CAP MONOTONICITY: A_j<=1+C(j,2); at q=25 max-ceiling(generic)={best_generic}, "
+      f"max-ceiling(actual)={best_actual}")
+print("CAP EXACT FRACTIONS: at M=6 exact B(generic)=800/20=40 and "
+      f"B(actual)={bound(25, labelled, 6)}, with exact ceiling(actual)=41")
 print("CONDITIONAL ONLY: Lam(h)>=c*h^2 is still sufficient for the weaker "
       "max B(M)<=1.5q+O(sqrt(q)); no unconditional 1/3 coefficient is claimed")
 
@@ -119,6 +121,7 @@ print(f"MEASURED RANGE: source integer table has ratio outside [1.41,1.72] at L=
 for m, expected_minimum in [(2, 10), (3, 18), (4, 44), (5, 76), (6, 185), (7, 464)]:
     q, v, marks = singer_set(m)
     assert check_planar(marks, v) and len(marks) == q+1
+    assert {(2*x) % v for x in marks} == set(marks)
     for offset in (1, 5, v-1, v//2):
         moved = sorted((x+offset) % v for x in marks)
         assert sorted(g for _, g in dial_gaps(moved, v)) == sorted(g for _, g in dial_gaps(marks, v))

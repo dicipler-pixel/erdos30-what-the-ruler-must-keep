@@ -1,5 +1,6 @@
 {
   "audited_commit": "a594fe1e2e20cefdc32d66147af738b817aeb2c5",
+  "audited_branch_context": "commit available from the openmath-kimi branch history, not from current main",
   "audited_folders": [
     "submissions/kimi-arc-rank-dilates-reviewed/README.md (Theorem B)",
     "submissions/kimi-labelled-staircase-reviewed/README.md (R2 and measured-ratio statements)",
@@ -45,7 +46,7 @@
     "title": "Uniqueness of Some Cyclic Projective Planes",
     "authors": ["Yiwei Huang", "Bernhard Schmidt"],
     "url": "https://personal.ntu.edu.sg/bernhard/Publications/pub/Singer.pdf",
-    "reads": "Abstract; Result 11 (orders at most 16 and order 32); Theorem 28 (orders at most 37 and orders 125,128); introduction lines 84-100 citing Bruck for 49,64,81 and separating the historical survey from the new results",
+    "reads": "Abstract; Result 11, explicitly quoting Hall (orders at most 16 and order 32); Theorem 28 (orders at most 37 and orders 125,128); introduction lines 84-100 citing Bruck for 49,64,81 and separating the historical survey from the new results",
     "purpose": "separate exact citation for Singer-completeness at q=128 (Theorem 28), plus the source of the Bruck classification cited here at q=64; not a claim that numerical multiplier existence alone gives this conclusion or that general Singer-completeness is established at other orders"
   },
   "raw_data_policy": "Only small code, text receipts and JSON provenance are shipped. The external PDF, root archives, result caches, .ultramath data and duplicate results trees are not submission inputs or files."

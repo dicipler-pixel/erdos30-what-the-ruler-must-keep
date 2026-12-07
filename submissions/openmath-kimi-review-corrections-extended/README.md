@@ -7,6 +7,9 @@ required for future packages.  Original delivered files are unchanged.
 The exact counterexamples, repaired statements and source distinctions are in
 `CORRECTIONS.md`.  The source pins and the external reference used only to
 bound the scope of Singer-completeness are in `SOURCE.json`.
+The audited commit `a594fe1e2e20cefdc32d66147af738b817aeb2c5` is
+available from the `openmath-kimi` branch history, not from the `main` tree
+used as this submission's base; comparisons are made against that exact commit.
 
 ## What is proved and what is computed
 
@@ -18,7 +21,7 @@ bound the scope of Singer-completeness are in `SOURCE.json`.
   generated Singer sets at `q=4,8,16,32,64` for the support definitions, and
   at `q=128` as well for the orbit-minimum control.  Every cutoff for the two
   explicit full-run words at `q=16,32` is checked literally.
-- **Exact arithmetic, not a new global theorem:** at `q=25`, integer-ceiling
+- **Computed exhaustively at `q=25`:** integer-ceiling
   maxima are 40 with generic caps and 41 with the established small caps.
   A uniform quadratic lower bound for `Lam` makes a weaker leading conclusion
   possible; it is not proved here.  The stronger old ceiling argument must
@@ -26,10 +29,10 @@ bound the scope of Singer-completeness are in `SOURCE.json`.
 - **Measured table correction, checked with integers:** six lengths below 47
   fall outside the old stated ratio range.  No growth or asymptotic inference
   is made.
-- **Scope correction:** the orbit minima `10,18,44,76,185,464` are computed
+- **Recorded from another run (cited external classification):** the orbit minima `10,18,44,76,185,464` are computed
   exactly, but no claim is made here that every cyclic planar difference set
   is a Singer dilate without naming a separate completeness theorem.
-  Result 11 supplies the bridge through 16 and 32, Bruck is cited for 64,
+  Hall's Result 11 is quoted for the bridge through 16 and 32, Bruck is cited for 64,
   and Huang--Schmidt Theorem 28 supplies it at 128.  With those external
   classifications the same numbers are all-planar floors.
 - **Recorded, not newly replayed:** expensive labelled-cover exclusions,
@@ -56,6 +59,9 @@ review, not an optimizer or solver status claim.  Every raw Singer set is
 literally checked for directed-difference planarity and doubling invariance.
 
 ### Negative controls
+
+Run `sh replay.sh`.  Its receipt lines `FULL RUN q=16` and `FULL RUN q=32`
+make the boundary cases explicit: `T=153/561` versus `T=154/562`.
 
 `T=153` and `T=561` pass at the boundary while `T=154` and `T=562` refute the
 old full-run clause; the proper-run rank corollary still has both cases.
