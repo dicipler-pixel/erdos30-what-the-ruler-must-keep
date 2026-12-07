@@ -4,7 +4,7 @@ This is an additive record at the source commit named in `SOURCE.json`, not a re
 
 Each correction has an identifier used by `check_defects.py`, which asserts the defect is **still present**. That script is a record, not a repair: it fails if a correction is later applied, so the record cannot quietly go stale.
 
-Nine defects. Five change no number anywhere; four are statements that are false as written. None of them moves a split class or a sweep count.
+Ten defects. Six change no number anywhere; four are statements that are false as written. None of them moves a split class or a sweep count.
 
 ---
 
@@ -127,6 +127,20 @@ Nine defects. Five change no number anywhere; four are statements that are false
 **What it should say.** That the hypergraph condition is a claim of the Open Math ledger, convention-dependent, and not established here.
 
 **Effect.** None on the multiset counterexample or on the self-matching argument, which stand on their own.
+
+---
+
+## C10 — the credit line names an author the repository does not record
+
+**Where.** `openmath-homometry-small-k/README.md:75`.
+
+**What it says.** "The five-mark reconstruction is Claude's, given in review of `submissions/openmath-split-class-span/`."
+
+**Why it is wrong.** No comment by that author exists on the `#36` thread, and nothing on any branch attributes the reconstruction to anyone. The argument reached this lane in a message during review, and the attribution was inferred from the format of that message rather than established from a source. `CONTRIBUTING.md` rule 8 asks that credit be checkable, and this one is not.
+
+**What it should say.** That the reconstruction reached the lane during review of that submission and that the repository records no author for it.
+
+**Effect.** None on any number. It is a provenance defect in a merged file, which is the kind that is easiest to leave and hardest to defend later.
 
 ---
 

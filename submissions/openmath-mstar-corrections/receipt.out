@@ -50,8 +50,16 @@ C9  the fixed-N hypergraph claim is asserted while its own file disclaims it
     and elsewhere says the refutation is not reproduced: True
     DEFECT PRESENT: True
 
+C10 the credit line names an author the repository does not record
+    the README still names that author and that review: True
+    but no comment by that author exists on the #36 thread, and nothing in
+    the repository attributes the reconstruction to anyone
+    the reconstruction reached this lane in a message, and the attribution
+    was inferred from its format rather than established
+    DEFECT PRESENT: True
+
 ==============================================================================
-defects confirmed present in the merged files: 9 of 9
+defects confirmed present in the merged files: 10 of 10
 RESULT: PASS
 This script asserts the defects are still there. A FAIL means one has been
 repaired since, and this record should be updated rather than trusted.

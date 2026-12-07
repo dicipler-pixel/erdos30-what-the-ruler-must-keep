@@ -1,10 +1,10 @@
 # Nine corrections to the two merged `m*` submissions
 
-**Claim.** The two merged folders on this invariant carry nine defects — five that change no number and four statements that are false as written — and each one is reproduced mechanically in this folder without editing either source.
+**Claim.** This lane's three merged folders carry ten defects — five that change no number and four statements that are false as written — and each one is reproduced mechanically in this folder without editing either source.
 
 **Grade.** **Computed exhaustively** over the two folders at one commit: every defect is witnessed by a script that reads the merged files and fails if the defect has been repaired. Two are proved from the definition rather than measured: the empty-pool value (C1, C6) follows from it directly. C2's twenty-four is computed here and also recorded in the source receipt.
 
-**Scope.** `submissions/openmath-order-invariant/` and `submissions/openmath-split-class-span/` at the commit named in `SOURCE.json`. Nothing here re-examines the arithmetic of either submission; the split classes, distributions, sweep counts and the span-25 floor are untouched, and no correction below moves one.
+**Scope.** `submissions/openmath-order-invariant/`, `submissions/openmath-split-class-span/` and `submissions/openmath-homometry-small-k/` at the commit named in `SOURCE.json`. Nothing here re-examines the arithmetic of either submission; the split classes, distributions, sweep counts and the span-25 floor are untouched, and no correction below moves one.
 
 ---
 
@@ -27,6 +27,7 @@ Two adversarial audit swarms were run against the merged folders, eight members 
 | C7 | m7, m4 | the documented replay captures stderr, so it cannot diff clean |
 | C8 | m5 | a sentence says no sweep number changed, and two did |
 | C9 | m3 | a claim is asserted while the same file disclaims it |
+| C10 | Samwise | a credit line names an author the repository does not record |
 
 Each was re-verified here by the lane owner with his own run before being recorded. `CORRECTIONS.md` states every one with its location, the false text, the witness, the true statement and the repair.
 
@@ -53,9 +54,9 @@ python3 repair_control.py > verify.out 2>&1
 diff -u repair_control.out verify.out     # empty
 ```
 
-For each of the nine defects, `repair_control.py` builds a fresh copy of the two source folders, applies one minimal repair to the copy, and requires `check_defects.py` to **fail** on it. It then runs an unmodified copy and requires that to pass, so a control that fails for the wrong reason cannot pass. Nothing in the repository is touched; every copy lives in a temporary directory.
+For each of the ten defects, `repair_control.py` builds a fresh copy of the two source folders, applies one minimal repair to the copy, and requires `check_defects.py` to **fail** on it. It then runs an unmodified copy and requires that to pass, so a control that fails for the wrong reason cannot pass. Nothing in the repository is touched; every copy lives in a temporary directory.
 
-Ten repairs are tested, because C1 has two independent halves — the code branch and the README sentence — and each must be detected separately.
+Eleven repairs are tested, because C1 has two independent halves — the code branch and the README sentence — and each must be detected separately.
 
 ## Negative control
 

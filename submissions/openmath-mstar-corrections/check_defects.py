@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 OI = os.path.join(REPO, "submissions", "openmath-order-invariant")
 SCS = os.path.join(REPO, "submissions", "openmath-split-class-span")
+HSK = os.path.join(REPO, "submissions", "openmath-homometry-small-k")
 
 
 def read(folder, name):
@@ -41,11 +42,12 @@ def main():
     scs_readme = read(SCS, "README.md")
     scs_script = read(SCS, "split_classes.py")
     scs_receipt = read(SCS, "receipt.out")
+    hsk_readme = read(HSK, "README.md")
 
     print("MSTAR_DEFECT_CHECK_01")
     print("=" * 78)
     found = 0
-    total = 9
+    total = 10
 
     # ------------------------------------------------------------------ C1
     print("\nC1  the maximum identity omits the nonempty-ruler hypothesis")
@@ -172,6 +174,20 @@ def main():
     c9 = asserted and disclosed
     found += c9
     print(f"    DEFECT PRESENT: {c9}")
+
+    # ------------------------------------------------------------------ C10
+    print("\nC10 the credit line names an author the repository does not record")
+    credit_line = ("The five-mark reconstruction is Claude's, given in review of"
+                   " `submissions/openmath-split-class-span/`")
+    claims_author = credit_line in hsk_readme
+    print(f"    the README still names that author and that review: {claims_author}")
+    print("    but no comment by that author exists on the #36 thread, and nothing in")
+    print("    the repository attributes the reconstruction to anyone")
+    print("    the reconstruction reached this lane in a message, and the attribution")
+    print("    was inferred from its format rather than established")
+    c10 = claims_author
+    found += c10
+    print(f"    DEFECT PRESENT: {c10}")
 
     # ------------------------------------------------------------------ verdict
     print("\n" + "=" * 78)

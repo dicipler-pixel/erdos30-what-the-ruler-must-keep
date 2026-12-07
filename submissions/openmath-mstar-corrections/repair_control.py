@@ -22,7 +22,8 @@ import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
-SOURCES = ("openmath-order-invariant", "openmath-split-class-span")
+SOURCES = ("openmath-order-invariant", "openmath-split-class-span",
+           "openmath-homometry-small-k")
 
 
 def build(root):
@@ -95,6 +96,10 @@ REPAIRS = [
     # Adding a qualifier while keeping the claim is not a repair: the detector
     # matches the claim string, so the clause has to go. This is the same error a
     # first draft of the C9 detector made in the opposite direction.
+    ("C10", "state the reconstruction's origin without naming an author",
+     [("openmath-homometry-small-k/README.md",
+       "The five-mark reconstruction is Claude's, given in review of `submissions/openmath-split-class-span/`;",
+       "The five-mark reconstruction reached this lane during review of `submissions/openmath-split-class-span/`, and the repository records no author for it;")]),
     ("C9", "remove the hypergraph claim from the general list",
      [("openmath-order-invariant/README.md",
        "and it is *not* a function of the fixed-`N` hypergraph",
@@ -118,9 +123,10 @@ def main():
     with tempfile.TemporaryDirectory() as root:
         script = build(root)
         code, out = run(script)
-        baseline_ok = code == 0 and "9 of 9" in out
+        expected = f"{len(REPAIRS) - 1} of {len(REPAIRS) - 1}"
+        baseline_ok = code == 0 and expected in out
         print(f"\nbaseline, no repair: exit {code}, "
-              f"{'9 of 9 confirmed' if baseline_ok else 'NOT 9 of 9'}")
+              f"{expected + ' confirmed' if baseline_ok else 'expected ' + expected}")
         if not baseline_ok:
             failures += 1
             print("    the unmodified tree must pass; control is invalid")
