@@ -1,0 +1,9 @@
+./run_replay.sh: line 5: 4167241 Killed                     lean TheoremD.lean > receipts/TheoremD.compile.log 2>&1
+
+real	7m55.160s
+user	2m6.516s
+sys	0m8.766s
+
+real	9m40.902s
+user	2m6.525s
+sys	0m8.778s

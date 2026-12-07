@@ -1,0 +1,4 @@
+TheoremD rc=0 (first attempt rc=137: resource-killed under 3-swarm load; solo re-run green)
+LagDeficit rc=0
+negative control rc=1 (must be nonzero: the false statement must fail)
+verify_theoremD rc=0
