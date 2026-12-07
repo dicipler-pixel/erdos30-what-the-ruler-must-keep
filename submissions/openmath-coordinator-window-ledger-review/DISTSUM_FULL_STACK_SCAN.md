@@ -134,8 +134,12 @@ theorem (no distance-sum refinement can reach non-cluster shapes).
 - **W is fixed by the two end blocks alone** (a middle mark can enter neither end
   profile inside j < u; verified against the full ledger definition on census sets).
   Consequences at the recorded design points: the jammed-end design's ρ is independent
-  of its middle, and the audited minimum over 4-mark ends is 42912541/95959776 = 0.4472
-  (recorded 0.9308 is one end choice); the c=5 frontier over audited 10-mark ends is
+  of its middle, and the audited minimum over 4-mark ends was first given as
+  42912541/95959776 = 0.4472 — CORRECTED by the completion swarm (d7): that figure
+  doubles the unique single-end minimum and is unattainable, because both ends would
+  then carry the difference set {1,2,3,4,6,7}, repeating six differences and breaking
+  Sidon. The exact Sidon-compatible minimum over 4-mark end pairs (disjoint difference
+  sets, at {0,1,4,10}/{604,612,617,619}) is 114237665/191919552 = 0.595237; the c=5 frontier over audited 10-mark ends is
   39303808758/222755497433 = 0.1764 at end {0,1,3,8,14,18,30,39,58,918} (recorded
   0.2313 at (10,24,24,24,10)). Both verified by the coordinator's direct profile
   computation from the definition.

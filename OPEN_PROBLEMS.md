@@ -35,8 +35,9 @@ The full list, with context, is in the paper (Section 13 of v5, `archive/private
    of $[1,918]$ into $(45,276,276,276,45)$ with cross-Sidon placement ($c = 5$ designs,
    85 candidates, $\rho = 0.2313$ at the recorded design and $0.1764$ over audited
    end-block choices — $W$ is fixed by the two end blocks alone), and the jammed-end
-   18-mark middle at $k = 26$ ($\rho = 0.9308$ at the recorded ends; end-block minimum
-   $0.4472$) covering 119 of 131 values while dodging 12 prescribed holes. Audit
+   18-mark middle at $k = 26$ ($\rho = 0.9308$ at the recorded ends; Sidon-compatible
+   end-pair minimum $0.5952$ — the first-audited $0.4472$ is unattainable, see
+   DISTSUM UPDATE 5's correction) covering 119 of 131 values while dodging 12 prescribed holes. Audit
    scoping: a binding jammed-end middle must supply all of $[31,131]$ (101 consecutive
    values, against a corpus cover of 90 at $q = 18$), so that direction is conditional
    on $L_{\max}(18) \ge 101$. Either constructed refutes the one-window conjecture;
