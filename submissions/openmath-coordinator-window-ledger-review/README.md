@@ -7,7 +7,7 @@ all nine listed four-clique targets), the certified cover maximal
 L_max(4..11) = 6, 9, 13, 18, 21, 28, 37, 45 (the 0.78·C(q,2) line attained at
 q = 10, 11), the sliding-count O(q^{5/3}) bound (checked end-to-end), the census
 corrections (54/64/68/76/60 binding sets for k = 8..12; minima unchanged, margin
-ρ ≥ 2.0733), the method-closure theorem (no distance-sum refinement can reach
+ρ ≥ 227529/109744 = 2.07327…), the method-closure theorem (no distance-sum refinement can reach
 non-cluster shapes), and two live kill directions (jammed-end family from k = 26,
 ρ = 0.9308; c = 5 clique designs from k = 92, ρ = 0.2313), conditional on explicit
 Golomb partition constructions that are not exhibited.

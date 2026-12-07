@@ -29,7 +29,7 @@ The full list, with context, is in the paper (Section 13 of v5, `archive/private
    binding census at $k \le 12$ is complete by the staircase cap (the certified cover
    maximum caps the span outright): $54/64/68/76/60$ binding sets for $k = 8..12$,
    per-$k$ minima $\rho = 2.4228/2.0733/2.4360/2.3635/2.3159$ — the recorded margin
-   $\rho \ge 2.0733$ survives the cap-free census. **Open:** the census at $k \ge 13$;
+   $\rho \ge 227529/109744 = 2.07327\ldots$ survives the cap-free census. **Open:** the census at $k \ge 13$;
    and the two live kill directions at the prize window — the 5-way Golomb partition
    of $[1,918]$ into $(45,276,276,276,45)$ with cross-Sidon placement ($c = 5$ designs,
    85 candidates, $\rho$ down to $0.2313$), and the jammed-end 18-mark middle at

@@ -69,7 +69,7 @@ $L=O(q^{5/3})$, here checked end-to-end); and the design's operative requirement
 $u^*\ge1.06\,q^{3/2}$, is met with margin by rulers never optimised for cover.  The kill
 test's counting side is sharpened twice over (the component budget and the
 distinct-gap refinement kill 8,156 of 8,308 four-clique designs), the binding census is
-corrected again (54/64/68/76/60 for $k=8..12$; minima and the margin $\rho\ge2.0733$
+corrected again (54/64/68/76/60 for $k=8..12$; minima and the margin $\rho\ge227529/109744=2.07327\ldots$
 unchanged), and the distance-sum method is \emph{proved} incapable of reaching the
 non-cluster space.  The referee swarms' decisive finding is that the kill test is
 \emph{live}: 85 five-clique designs ($\rho$ as low as $0.2313$) and a jammed-end design
@@ -646,9 +646,11 @@ the counts as then recorded were \textbf{54/64/68} for $k=8,9,10$ and \textbf{10
 $k=11$, with
 binding spans reaching 86 ($k=10$) and 90 ($k=11$, four sets \emph{at} the earlier box
 edge) --- interim subtotals; the widening recorded next revises them.  \textbf{The minima are unchanged} through every widening, so the survivor
-margin $\rho\ge2.0733$ on binding data stands at $k\le11$.  The $k=12$ extension
-(18 sets, min $\rho=4743/2048=2.3159$ at span 92) has been widened (spans 101--252
-exhaustive): it finds \textbf{42 further binding sets} (spans 106--153), every one
+margin $\rho\ge227529/109744=2.07327\ldots$ (the $k=9$ minimum itself) on binding data stands at $k\le11$.  The $k=12$ extension
+(18 sets, min $\rho=4743/2048=2.3159$ at span 92) has been widened (the campaign's box
+ran spans 101--252; completeness rests on the staircase cap 162 proved below, and the
+committed per-span census receipt re-enumerates the whole range): it finds \textbf{42
+further binding sets} (spans 106--153), every one
 re-verified Sidon and binding, none with $\rho$ below the margin (minimum over the
 widened population $\rho=3.5435$; the $k=12$ minimum remains the boxed
 $2.3159$).  The same completion was run for $k=9,10,11$: the $k=9$ and $k=10$ boxes
@@ -659,7 +661,8 @@ alone; the found maximum span is 117).  The corrected per-$k$ totals are therefo
 $54/64/68/76/60$ binding sets for $k=8..12$ (the $k=11$ count is the original ten
 plus 66 from the widening; the $k=12$ count is the boxed 18 plus the widened 42),
 with per-$k$ minima $\rho = 2.4228,\,2.0733,\,2.4360,\,2.3635,\,2.3159$ --- every one
-above the margin.
+at or above the margin (the $k=9$ minimum \emph{equals} it: the margin is
+$227529/109744 = 2.07327\ldots$, of which $2.0733$ is the rounded decimal).
 
 \begin{proof}[Census completeness (the staircase cap)]
 The enumeration is complete \emph{by proof}, not by search alone: a binding set covers
@@ -677,7 +680,7 @@ span-by-span replays are Claude's and Samwise's, on this pull request and the
 $L_{\max}(4..11)$ ladder of \S\ref{sec:cover}.)
 \end{proof}
 
-\textbf{The margin $\rho\ge2.0733$ therefore survives the complete binding census at
+\textbf{The margin $\rho\ge227529/109744=2.07327\ldots$ therefore survives the complete binding census at
 $k\le12$, by proof and by exhaustive replay.}  Also corrected: $\abar$ is not
 $\approx1$ at the prize window --- $\abar=ku/T\approx1.06\sqrt k$ ranges over
 $[2.07,2.54]$ at $k=8$ up to $[13.45,38.37]$ at $k=1000$ --- and ``the binding regime is
@@ -1179,7 +1182,7 @@ open and is not a technicality (the calibration found four non-cluster binding
 sets at the smallest budget-passing point).
 \item \textbf{Conjecture 2$''$ itself} --- the prize.  Its fate is exactly the fate of
 item 1 on the survival side: the survivor margin on all known binding data is
-$\rho\ge2.0733$, and no asymptotic argument bounds it away from $1$.
+$\rho\ge227529/109744=2.07327\ldots$, and no asymptotic argument bounds it away from $1$.
 \item \textbf{The interior equidistribution form} $\kappa=O(N^{-1/4})$
 (Proposition \ref{prop:dual}): measured $\kappa\approx0.40$ at $N=1.4\times10^7$ against
 a needed $0.016$, no decay --- quantify the decay law on larger corpora.

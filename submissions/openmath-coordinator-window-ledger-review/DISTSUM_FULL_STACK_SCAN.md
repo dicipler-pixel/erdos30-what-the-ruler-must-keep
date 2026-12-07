@@ -80,10 +80,12 @@ census2 (k=8/9 exact reproductions; NOTE — the binary segfaults mid-enumeratio
 k=10/L=115, five partial sets recovered from its output file, all verifying), m6's
 bindsearch run per-span over the full range (68/10 reproduced exactly, exit 0), and the
 coordinator's independent Python (validated on the k=8 census = 54). Minima unchanged;
-**the margin ρ ≥ 2.0733 stands at k ≤ 11**. m6's k=12 extension (18 sets, min
+**the margin ρ ≥ 227529/109744 = 2.07327… stands at k ≤ 11**. m6's k=12 extension (18 sets, min
 ρ = 4743/2048 = 2.3159) was boxed at span ≤ 100 and needed widening to the k=12 L1 range
 (~140) before the k=12 floor could be trusted — the k=10/11 pattern puts binding sets near the
-top of the range. That widening is **done**: spans 101–162 exhaustive, 42 further binding
+top of the range. That widening is **done**: the campaign's box ran spans 101–252 and the
+referee's independent replay covered spans 12–162 (the staircase cap makes 162 sufficient);
+42 further binding
 sets (spans 106–153), every one re-verified Sidon and binding, none below the margin
 (minimum over the widened population ρ = 3.5435; the k=12 minimum remains the boxed
 2.3159 at span 92). The completed k=12 census is 60 sets at spans 85–153, capped at 162
