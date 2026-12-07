@@ -13,7 +13,7 @@ first = check.load(32)
 assert first[0] == 1057 and len(first[1]) == 33 and len(first[2]) == 90
 
 fields[4] = '1'
-target = BUILD.parent / 'data_q32.txt'
+target = BUILD / 'data_q32.txt'
 target.write_text(' '.join(fields) + '\n')
 original_root = check.ROOT
 check.ROOT = BUILD.parent
