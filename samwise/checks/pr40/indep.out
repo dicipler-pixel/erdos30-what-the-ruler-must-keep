@@ -1,0 +1,7 @@
+C1 (3,2): sets [(0, 1, 2)] rulers [] m* values {1: 1}
+C6 (4,5): sets 6 rulers 0 m* values {1: 6}
+C2 (6,17): sets 1820 rulers 8 distribution [(1, 1490), (2, 246), (3, 52), (4, 20), (5, 4), (None, 8)]
+C2 non-rulers with m* > 3: 24
+C2 first-difference levels between distinct rulers: [1, 2, 3]
+C5 (0, 1, 4, 10, 12, 17) sidon True mult(3) 1 max mult 1 missing from 1..17 [14, 15]
+C5 (0, 1, 4, 10, 15, 17) sidon True mult(3) 1 max mult 1 missing from 1..17 [8, 12]

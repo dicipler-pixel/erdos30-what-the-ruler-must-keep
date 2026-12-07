@@ -1,0 +1,11 @@
+C0-unpatched: exit=0 defects confirmed present in the merged files: 9 of 9 RESULT: PASS 
+C1-code: exit=1 defects confirmed present in the merged files: 8 of 9 RESULT: FAIL 
+C1-readme-only: exit=0 defects confirmed present in the merged files: 9 of 9 RESULT: PASS 
+C2: exit=1 defects confirmed present in the merged files: 7 of 9 RESULT: FAIL 
+C3: exit=1 defects confirmed present in the merged files: 8 of 9 RESULT: FAIL 
+C4: exit=1 defects confirmed present in the merged files: 8 of 9 RESULT: FAIL 
+C5: exit=1 defects confirmed present in the merged files: 8 of 9 RESULT: FAIL 
+C6: exit=1 defects confirmed present in the merged files: 8 of 9 RESULT: FAIL 
+C7: exit=1 defects confirmed present in the merged files: 8 of 9 RESULT: FAIL 
+C8: exit=1 defects confirmed present in the merged files: 8 of 9 RESULT: FAIL 
+C9: exit=1 defects confirmed present in the merged files: 8 of 9 RESULT: FAIL 
