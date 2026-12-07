@@ -1,0 +1,37 @@
+HOMOMETRY_SMALL_K_01
+==============================================================================
+
+(1) the two identities the reconstruction rests on
+    five marks, spans to 60: 487,635 sets
+      sum of all ten distances = 4D + 2(c-a):        0 failures
+      second largest = D-a in the orientation a+c<=D: 0 failures
+    four marks, spans to 80: 82,160 sets
+      sum of all six distances = 3D + (c-a):         0 failures
+      second largest rule:                            0 failures
+
+(2) the reconstruction inverts the distance map
+    (for each set, every set the reconstruction returns from that multiset)
+    four marks, spans to 80: 82,160 sets, 0 not reconstructed, 0 reconstructed as something other than the set or its mirror
+    five marks, spans to 60: 487,635 sets, 0 not reconstructed, 0 reconstructed as something other than the set or its mirror
+
+(3) m* is reflection invariant, so a mirror pair never splits
+    k=6 at spans 17,25 and k=7 at spans 25,29: 153,230 sets, 0 where m* differs under reflection
+
+(4) what this settles
+    Four and five marks: every homometry class is a set and its mirror.
+    A mirror pair carries equal m*, so no class splits at k <= 5, at any
+    span -- the reconstruction above is a proof, not a search, and the
+    ranges here only check the arithmetic of the proof.
+
+(5) negative controls
+    'the four-mark pair (0, 1, 3, 5) and (0, 2, 4, 5) are homometric and not mirrors': rejected (homometric True, mirror True)
+    'the reconstruction recovers (0, 1, 4, 10, 12)': accepted
+    'the impossible multiset [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] reconstructs to a set': rejected (0 candidates)
+    'a six-mark multiset fed to the five-mark reconstruction yields a set': rejected (15 differences: True, candidates: 0)
+    controls passed: 4 of 4
+
+==============================================================================
+RESULT: PASS
+Four and five marks are determined by their difference multiset up to
+reflection, so no homometry class splits below six marks at any span.
+The open case is six marks above span 60.
