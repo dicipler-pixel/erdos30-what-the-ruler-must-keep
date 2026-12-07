@@ -1,0 +1,56 @@
+PASS: both C++ radix guards reject the old rank-20 overflow case
+raw PASS mode=generic k=17 cap=27 sum=267 profile=[1, 2, 3, 6, 11, 12, 13, 15, 17, 19, 21, 22, 23, 24, 25, 26, 27]
+raw PASS mode=generic k=17 cap=28 sum=275 profile=[1, 2, 4, 7, 11, 13, 14, 15, 17, 19, 21, 22, 23, 25, 26, 27, 28]
+raw PASS mode=labelled11 k=17 cap=28 sum=270 profile=[1, 2, 4, 7, 9, 11, 13, 14, 18, 19, 21, 22, 23, 25, 26, 27, 28]
+raw PASS mode=labelled11 k=17 cap=29 sum=283 profile=[1, 2, 4, 7, 9, 13, 14, 17, 18, 19, 21, 23, 25, 26, 27, 28, 29]
+raw PASS mode=generic k=33 cap=53 sum=1032 profile=[1, 2, 3, 6, 11, 12, 13, 19, 21, 22, 23, 24, 25, 26, 31, 33, 35, 37, 38, 39, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53]
+raw PASS mode=generic k=33 cap=54 sum=1060 profile=[1, 2, 4, 7, 11, 13, 19, 21, 22, 23, 25, 26, 27, 29, 31, 33, 35, 37, 38, 39, 41, 42, 43, 44, 45, 46, 47, 49, 50, 51, 52, 53, 54]
+raw PASS mode=labelled11 k=33 cap=54 sum=1051 profile=[1, 2, 4, 5, 10, 13, 19, 20, 21, 23, 25, 26, 27, 29, 31, 33, 35, 37, 38, 39, 40, 41, 42, 43, 45, 46, 47, 49, 50, 51, 52, 53, 54]
+raw PASS mode=labelled11 k=33 cap=55 sum=1077 profile=[1, 2, 4, 5, 10, 13, 19, 20, 21, 23, 25, 26, 27, 31, 33, 35, 37, 38, 39, 40, 41, 42, 43, 45, 46, 47, 49, 50, 51, 52, 53, 54, 55]
+raw PASS mode=labelled12 k=33 cap=54 sum=1051 profile=[1, 2, 4, 5, 10, 13, 19, 20, 21, 23, 25, 26, 27, 29, 31, 33, 35, 37, 38, 39, 40, 41, 42, 43, 45, 46, 47, 49, 50, 51, 52, 53, 54]
+raw PASS mode=labelled12 k=33 cap=55 sum=1077 profile=[1, 2, 4, 5, 10, 13, 19, 20, 21, 23, 25, 26, 27, 31, 33, 35, 37, 38, 39, 40, 41, 42, 43, 45, 46, 47, 49, 50, 51, 52, 53, 54, 55]
+negative-control PASS old generic k=17 cap=28 violates [(5, 10)]
+negative-control PASS old generic k=33 cap=54 violates [(5, 10)]
+# Independent Python DP at all three reported orders
+python-DP PASS k=5 mode=generic cap=7 max=19
+python-DP PASS k=5 mode=generic cap=8 max=22
+python-DP PASS k=5 mode=labelled11 cap=7 max=19
+python-DP PASS k=5 mode=labelled11 cap=8 max=22
+python-DP PASS k=9 mode=generic cap=14 max=69
+python-DP PASS k=9 mode=generic cap=15 max=76
+python-DP PASS k=9 mode=labelled11 cap=14 max=69
+python-DP PASS k=9 mode=labelled11 cap=15 max=76
+python-DP PASS k=17 mode=generic cap=27 max=267
+python-DP PASS k=17 mode=generic cap=28 max=275
+python-DP PASS k=17 mode=labelled11 cap=28 max=270
+python-DP PASS k=17 mode=labelled11 cap=29 max=283
+python-DP PASS k=33 mode=generic cap=53 max=1032
+python-DP PASS k=33 mode=generic cap=54 max=1060
+python-DP PASS k=33 mode=labelled11 cap=53 max=1021
+python-DP PASS k=33 mode=labelled11 cap=54 max=1051
+python-DP PASS k=33 mode=labelled11 cap=55 max=1077
+python-DP PASS k=65 mode=generic cap=106 max=4154
+python-DP PASS k=65 mode=generic cap=107 max=4217
+python-DP PASS k=65 mode=labelled11 cap=106 max=4129
+python-DP PASS k=65 mode=labelled11 cap=107 max=4181
+# Literal checks of the independently printed k=65 C++ profiles
+raw65 PASS mode=generic cap=106 sum=4154 size=65
+raw65 PASS mode=generic cap=107 sum=4217 size=65
+raw65 PASS mode=labelled11 cap=106 sum=4129 size=65
+raw65 PASS mode=labelled11 cap=107 sum=4181 size=65
+raw65 PASS mode=labelled12 cap=106 sum=4129 size=65
+raw65 PASS mode=labelled12 cap=107 sum=4181 size=65
+# Full all-prefix enumeration, independent of every DP
+exhaustive PASS mode=generic k=3 cap=4 max=7 profile=[1, 2, 4]
+exhaustive PASS mode=generic k=4 cap=6 max=12 profile=[1, 2, 3, 6]
+exhaustive PASS mode=generic k=5 cap=8 max=22 profile=[1, 2, 4, 7, 8]
+exhaustive PASS mode=generic k=5 cap=10 max=23 profile=[1, 2, 4, 7, 9]
+exhaustive PASS mode=labelled11 k=3 cap=4 max=7 profile=[1, 2, 4]
+exhaustive PASS mode=labelled11 k=4 cap=6 max=12 profile=[1, 2, 3, 6]
+exhaustive PASS mode=labelled11 k=5 cap=8 max=22 profile=[1, 2, 4, 7, 8]
+exhaustive PASS mode=labelled11 k=5 cap=10 max=23 profile=[1, 2, 4, 7, 9]
+exhaustive-vs-C++ PASS on all 8 small cases
+planted-corruption PASS: altered rank/closure profile rejected
+third original-state representation PASS: all six exact maxima and feasibility statuses agree
+ALL JOIN VERIFICATION CHECKS PASSED
+PASS: exact labelled-cap + halving-prefix join replay
