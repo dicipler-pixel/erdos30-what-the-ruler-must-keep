@@ -200,3 +200,21 @@ gaps first forced there.** f(48..60) = 12, f(61) = 13, f(62) = 14.
   claimed for L ≥ 63. The lane's finiteness lemmas (gap bound: an (n−1)-gap cover
   survives removal of any gap > L, so every search is over gaps ≤ L; pair census:
   exactly C(n+1,2)−L blocks exceed L) are recorded in its NOTES.md.
+
+## UPDATE 8 (7 Dec, early): the first k = 13 binding census (partial; smxcl9k9u m3, coordinator-verified)
+
+The angles swarm's ANGLE 2 lane ran an own-enumerator census of 13-mark binding sets at
+the prize window over **spans 106..136 (exhaustive, exact span)**: 54 binding sets —
+4 at span 121, 48 at span 133, 2 at span 135, zero elsewhere in the range. Minimum
+ρ = 960731/263640 = 3.644102 at span 121 (marks 0,2,12,16,27,34,35,40,71,92,101,118,121;
+mirror ties) — **1.758× the recorded margin; no k = 13 set below 227529/109744 in the
+probed spans.** Validation: the enumerator reproduces the committed k = 8, 9, 10
+censuses per-span and set-for-set (coordinator spot-checked span 35 set-for-set); its
+exact checker re-verifies all 322 committed sets and the five recorded minima.
+Cross-lane facts: the L = 49 staircase witness is itself a k = 13 binding set at span
+133 (ρ = 1857/350 = 5.306) — span 133 is where staircase witnesses and the largest
+k = 13 population coincide — and all 60 k = 12 binding sets are insertion-saturated
+(no extra mark at the same span keeps Sidon; coordinator spot-checked two sets).
+Scope: spans ≥ 137 not run; ≤ 105 rests on the cited optimal-ruler length
+G(13) = 106, not re-verified. The k = 13 census is pushed, not settled; its span
+range is bounded by 78..223 (DISTSUM UPDATE 4).
