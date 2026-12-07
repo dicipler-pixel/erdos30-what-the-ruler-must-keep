@@ -1,0 +1,13 @@
+k=5 M=7 mode=labelled11 rows=4 J=19 target=21 states_end=20
+k=5 M=8 mode=labelled11 rows=4 J=22 target=21 states_end=21
+k=9 M=14 mode=labelled11 rows=6 J=69 target=73 states_end=170
+k=9 M=15 mode=labelled11 rows=6 J=76 target=73 states_end=304
+k=17 M=27 mode=generic rows=7 J=267 target=273 states_end=2897
+k=17 M=28 mode=generic rows=7 J=275 target=273 states_end=2965
+k=17 M=28 mode=labelled11 rows=8 J=270 target=273 states_end=6159
+k=17 M=29 mode=labelled11 rows=9 J=283 target=273 states_end=7381
+k=33 M=53 mode=generic rows=10 J=1032 target=1057 states_end=174184
+k=33 M=54 mode=generic rows=10 J=1060 target=1057 states_end=179896
+k=33 M=53 mode=labelled11 rows=11 J=1021 target=1057 states_end=426960
+k=33 M=54 mode=labelled11 rows=11 J=1051 target=1057 states_end=442210
+k=33 M=55 mode=labelled11 rows=11 J=1077 target=1057 states_end=505942
