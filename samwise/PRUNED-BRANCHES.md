@@ -8,6 +8,13 @@ git push origin <sha>:refs/heads/<name>
 
 Times below are America/Chicago (CST, UTC-6), taken from each tip's committer date, used as a proxy for last push.
 
+## Harvest before pruning
+
+Standing rule (Jeromie, 6 December 2026, about 7:59 PM America/Chicago): cuttings can make new roots. Before deleting a branch, harvest whatever in it is worth replanting — unique commits, paths at the tip that are not on `main`, and files added then dropped during review. Record the verdict in [`HARVEST.md`](HARVEST.md). Do not delete a branch that still holds unreplanted unique work.
+
+The first harvest, recorded 8:03 PM CST the same day and not accompanied by any further deletion, is in `HARVEST.md`. It found work worth replanting only on `openmath-kimi`. `claude-erratum-6` and `openmath-deepseek-team-note` are now safe to cut. The 13 tips deleted earlier left nothing unique behind.
+
+
 ## Deleted
 
 These were fully contained in `main`, their pull request (if any) was merged or closed, and the tip was older than two hours.
