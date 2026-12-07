@@ -28,7 +28,9 @@ the search path first — the `lean -o` step above. Every other module is
 standalone.)
 
 Expected: exit 0 on every module; `#print axioms` on the exported theorems gives
-exactly `[propext, Classical.choice, Quot.sound]` (the per-module certificates,
+only standard axioms — exactly `[propext, Classical.choice, Quot.sound]` for
+eleven modules, `[propext, Quot.sound]` for K2's eight theorems, and no axioms
+at all for KillArithmetic's nine decide-proofs (the per-module certificates,
 including the six-of-eight split on K2, are in `../axioms/`). Timings on the
 reference VM (4 cores): TheoremD ≈ 70 s, TheoremA ≈ 20 s, the rest ≤ 5 s.
 
