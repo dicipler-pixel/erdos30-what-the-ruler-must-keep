@@ -1,0 +1,258 @@
+supplied positive control: L=49, gaps=12, pairs=78, first_missing=50, runs=((0, 2, 6, 24, 29, 40, 43, 55, 68, 75, 76, 85, 133),)
+1: run=0 indices=9,10 marks=75,76
+2: run=0 indices=0,1 marks=0,2
+3: run=0 indices=5,6 marks=40,43
+4: run=0 indices=1,2 marks=2,6
+5: run=0 indices=3,4 marks=24,29
+6: run=0 indices=0,2 marks=0,6
+7: run=0 indices=8,9 marks=68,75
+8: run=0 indices=8,10 marks=68,76
+9: run=0 indices=10,11 marks=76,85
+10: run=0 indices=9,11 marks=75,85
+11: run=0 indices=4,5 marks=29,40
+12: run=0 indices=6,7 marks=43,55
+13: run=0 indices=7,8 marks=55,68
+14: run=0 indices=4,6 marks=29,43
+15: run=0 indices=5,7 marks=40,55
+16: run=0 indices=3,5 marks=24,40
+17: run=0 indices=8,11 marks=68,85
+18: run=0 indices=2,3 marks=6,24
+19: run=0 indices=3,6 marks=24,43
+20: run=0 indices=7,9 marks=55,75
+21: run=0 indices=7,10 marks=55,76
+22: run=0 indices=1,3 marks=2,24
+23: run=0 indices=2,4 marks=6,29
+24: run=0 indices=0,3 marks=0,24
+25: run=0 indices=6,8 marks=43,68
+26: run=0 indices=4,7 marks=29,55
+27: run=0 indices=1,4 marks=2,29
+28: run=0 indices=5,8 marks=40,68
+29: run=0 indices=0,4 marks=0,29
+30: run=0 indices=7,11 marks=55,85
+31: run=0 indices=3,7 marks=24,55
+32: run=0 indices=6,9 marks=43,75
+33: run=0 indices=6,10 marks=43,76
+34: run=0 indices=2,5 marks=6,40
+35: run=0 indices=5,9 marks=40,75
+36: run=0 indices=5,10 marks=40,76
+37: run=0 indices=2,6 marks=6,43
+38: run=0 indices=1,5 marks=2,40
+39: run=0 indices=4,8 marks=29,68
+40: run=0 indices=0,5 marks=0,40
+41: run=0 indices=1,6 marks=2,43
+42: run=0 indices=6,11 marks=43,85
+43: run=0 indices=0,6 marks=0,43
+44: run=0 indices=3,8 marks=24,68
+45: run=0 indices=5,11 marks=40,85
+46: run=0 indices=4,9 marks=29,75
+47: run=0 indices=4,10 marks=29,76
+48: run=0 indices=11,12 marks=85,133
+49: run=0 indices=2,7 marks=6,55
+50 through 56: L=56, gaps=12, pairs=78, first_missing=57, runs=((0, 48, 50, 54, 72, 77, 88, 91, 103, 116, 123, 124, 133),)
+1: run=0 indices=10,11 marks=123,124
+2: run=0 indices=1,2 marks=48,50
+3: run=0 indices=6,7 marks=88,91
+4: run=0 indices=2,3 marks=50,54
+5: run=0 indices=4,5 marks=72,77
+6: run=0 indices=1,3 marks=48,54
+7: run=0 indices=9,10 marks=116,123
+8: run=0 indices=9,11 marks=116,124
+9: run=0 indices=11,12 marks=124,133
+10: run=0 indices=10,12 marks=123,133
+11: run=0 indices=5,6 marks=77,88
+12: run=0 indices=7,8 marks=91,103
+13: run=0 indices=8,9 marks=103,116
+14: run=0 indices=5,7 marks=77,91
+15: run=0 indices=6,8 marks=88,103
+16: run=0 indices=4,6 marks=72,88
+17: run=0 indices=9,12 marks=116,133
+18: run=0 indices=3,4 marks=54,72
+19: run=0 indices=4,7 marks=72,91
+20: run=0 indices=8,10 marks=103,123
+21: run=0 indices=8,11 marks=103,124
+22: run=0 indices=2,4 marks=50,72
+23: run=0 indices=3,5 marks=54,77
+24: run=0 indices=1,4 marks=48,72
+25: run=0 indices=7,9 marks=91,116
+26: run=0 indices=5,8 marks=77,103
+27: run=0 indices=2,5 marks=50,77
+28: run=0 indices=6,9 marks=88,116
+29: run=0 indices=1,5 marks=48,77
+30: run=0 indices=8,12 marks=103,133
+31: run=0 indices=4,8 marks=72,103
+32: run=0 indices=7,10 marks=91,123
+33: run=0 indices=7,11 marks=91,124
+34: run=0 indices=3,6 marks=54,88
+35: run=0 indices=6,10 marks=88,123
+36: run=0 indices=6,11 marks=88,124
+37: run=0 indices=3,7 marks=54,91
+38: run=0 indices=2,6 marks=50,88
+39: run=0 indices=5,9 marks=77,116
+40: run=0 indices=1,6 marks=48,88
+41: run=0 indices=2,7 marks=50,91
+42: run=0 indices=7,12 marks=91,133
+43: run=0 indices=1,7 marks=48,91
+44: run=0 indices=4,9 marks=72,116
+45: run=0 indices=6,12 marks=88,133
+46: run=0 indices=5,10 marks=77,123
+47: run=0 indices=5,11 marks=77,124
+48: run=0 indices=0,1 marks=0,48
+49: run=0 indices=3,8 marks=54,103
+50: run=0 indices=0,2 marks=0,50
+51: run=0 indices=4,10 marks=72,123
+52: run=0 indices=4,11 marks=72,124
+53: run=0 indices=2,8 marks=50,103
+54: run=0 indices=0,3 marks=0,54
+55: run=0 indices=1,8 marks=48,103
+56: run=0 indices=5,12 marks=77,133
+57 through 60: L=60, gaps=12, pairs=78, first_missing=61, runs=((0, 35, 36, 44, 54, 59, 66, 87, 91, 93, 104, 107, 133),)
+1: run=0 indices=1,2 marks=35,36
+2: run=0 indices=8,9 marks=91,93
+3: run=0 indices=10,11 marks=104,107
+4: run=0 indices=7,8 marks=87,91
+5: run=0 indices=4,5 marks=54,59
+6: run=0 indices=7,9 marks=87,93
+7: run=0 indices=5,6 marks=59,66
+8: run=0 indices=2,3 marks=36,44
+9: run=0 indices=1,3 marks=35,44
+10: run=0 indices=3,4 marks=44,54
+11: run=0 indices=9,10 marks=93,104
+12: run=0 indices=4,6 marks=54,66
+13: run=0 indices=8,10 marks=91,104
+14: run=0 indices=9,11 marks=93,107
+15: run=0 indices=3,5 marks=44,59
+16: run=0 indices=8,11 marks=91,107
+17: run=0 indices=7,10 marks=87,104
+18: run=0 indices=2,4 marks=36,54
+19: run=0 indices=1,4 marks=35,54
+20: run=0 indices=7,11 marks=87,107
+21: run=0 indices=6,7 marks=66,87
+22: run=0 indices=3,6 marks=44,66
+23: run=0 indices=2,5 marks=36,59
+24: run=0 indices=1,5 marks=35,59
+25: run=0 indices=6,8 marks=66,91
+26: run=0 indices=11,12 marks=107,133
+27: run=0 indices=6,9 marks=66,93
+28: run=0 indices=5,7 marks=59,87
+29: run=0 indices=10,12 marks=104,133
+30: run=0 indices=2,6 marks=36,66
+31: run=0 indices=1,6 marks=35,66
+32: run=0 indices=5,8 marks=59,91
+33: run=0 indices=4,7 marks=54,87
+34: run=0 indices=5,9 marks=59,93
+35: run=0 indices=0,1 marks=0,35
+36: run=0 indices=0,2 marks=0,36
+37: run=0 indices=4,8 marks=54,91
+38: run=0 indices=6,10 marks=66,104
+39: run=0 indices=4,9 marks=54,93
+40: run=0 indices=9,12 marks=93,133
+41: run=0 indices=6,11 marks=66,107
+42: run=0 indices=8,12 marks=91,133
+43: run=0 indices=3,7 marks=44,87
+44: run=0 indices=0,3 marks=0,44
+45: run=0 indices=5,10 marks=59,104
+46: run=0 indices=7,12 marks=87,133
+47: run=0 indices=3,8 marks=44,91
+48: run=0 indices=5,11 marks=59,107
+49: run=0 indices=3,9 marks=44,93
+50: run=0 indices=4,10 marks=54,104
+51: run=0 indices=2,7 marks=36,87
+52: run=0 indices=1,7 marks=35,87
+53: run=0 indices=4,11 marks=54,107
+54: run=0 indices=0,4 marks=0,54
+55: run=0 indices=2,8 marks=36,91
+56: run=0 indices=1,8 marks=35,91
+57: run=0 indices=2,9 marks=36,93
+58: run=0 indices=1,9 marks=35,93
+59: run=0 indices=0,5 marks=0,59
+60: run=0 indices=3,10 marks=44,104
+13-gap cover: L=61, gaps=13, pairs=79, first_missing=None, runs=((0, 35, 36, 44, 54, 59, 66, 87, 91, 93, 104, 107, 133), (0, 61))
+1: run=0 indices=1,2 marks=35,36
+2: run=0 indices=8,9 marks=91,93
+3: run=0 indices=10,11 marks=104,107
+4: run=0 indices=7,8 marks=87,91
+5: run=0 indices=4,5 marks=54,59
+6: run=0 indices=7,9 marks=87,93
+7: run=0 indices=5,6 marks=59,66
+8: run=0 indices=2,3 marks=36,44
+9: run=0 indices=1,3 marks=35,44
+10: run=0 indices=3,4 marks=44,54
+11: run=0 indices=9,10 marks=93,104
+12: run=0 indices=4,6 marks=54,66
+13: run=0 indices=8,10 marks=91,104
+14: run=0 indices=9,11 marks=93,107
+15: run=0 indices=3,5 marks=44,59
+16: run=0 indices=8,11 marks=91,107
+17: run=0 indices=7,10 marks=87,104
+18: run=0 indices=2,4 marks=36,54
+19: run=0 indices=1,4 marks=35,54
+20: run=0 indices=7,11 marks=87,107
+21: run=0 indices=6,7 marks=66,87
+22: run=0 indices=3,6 marks=44,66
+23: run=0 indices=2,5 marks=36,59
+24: run=0 indices=1,5 marks=35,59
+25: run=0 indices=6,8 marks=66,91
+26: run=0 indices=11,12 marks=107,133
+27: run=0 indices=6,9 marks=66,93
+28: run=0 indices=5,7 marks=59,87
+29: run=0 indices=10,12 marks=104,133
+30: run=0 indices=2,6 marks=36,66
+31: run=0 indices=1,6 marks=35,66
+32: run=0 indices=5,8 marks=59,91
+33: run=0 indices=4,7 marks=54,87
+34: run=0 indices=5,9 marks=59,93
+35: run=0 indices=0,1 marks=0,35
+36: run=0 indices=0,2 marks=0,36
+37: run=0 indices=4,8 marks=54,91
+38: run=0 indices=6,10 marks=66,104
+39: run=0 indices=4,9 marks=54,93
+40: run=0 indices=9,12 marks=93,133
+41: run=0 indices=6,11 marks=66,107
+42: run=0 indices=8,12 marks=91,133
+43: run=0 indices=3,7 marks=44,87
+44: run=0 indices=0,3 marks=0,44
+45: run=0 indices=5,10 marks=59,104
+46: run=0 indices=7,12 marks=87,133
+47: run=0 indices=3,8 marks=44,91
+48: run=0 indices=5,11 marks=59,107
+49: run=0 indices=3,9 marks=44,93
+50: run=0 indices=4,10 marks=54,104
+51: run=0 indices=2,7 marks=36,87
+52: run=0 indices=1,7 marks=35,87
+53: run=0 indices=4,11 marks=54,107
+54: run=0 indices=0,4 marks=0,54
+55: run=0 indices=2,8 marks=36,91
+56: run=0 indices=1,8 marks=35,91
+57: run=0 indices=2,9 marks=36,93
+58: run=0 indices=1,9 marks=35,93
+59: run=0 indices=0,5 marks=0,59
+60: run=0 indices=3,10 marks=44,104
+61: run=1 indices=0,1 marks=0,61
+repeats above cutoff control: L=4, gaps=4, pairs=10, first_missing=None, runs=((0, 1, 5, 7, 10),)
+1: run=0 indices=0,1 marks=0,1
+2: run=0 indices=2,3 marks=5,7
+3: run=0 indices=3,4 marks=7,10
+4: run=0 indices=1,2 marks=1,5
+L=48, gaps=10, capacity survivors=[((10,), 55)]
+L=48, gaps=11, capacity survivors=[((9, 2), 48), ((10, 1), 56), ((11,), 66)]
+L=50, gaps=12, capacity survivors=[((9, 3), 51), ((10, 1, 1), 57), ((10, 2), 58), ((11, 1), 67), ((12,), 78)]
+L=61, gaps=12, capacity survivors=[((11, 1), 67), ((12,), 78)]
+q=128: cap 210 rejected (49361 < 49539 at scale 3)
+  cap 211: 129 entries, sum 16513, target 16513 (exact-sum)
+  controls: lower-cap readback and missing-half witness rejected
+q=256: cap 417 rejected (262721 < 263172 at scale 4)
+  cap 418: 257 entries, sum 65793, target 65793 (exact-sum)
+  controls: lower-cap readback and missing-half witness rejected
+q=512 control: triangular cap 828 rejected (1049822 < 1050628 at scale 4)
+q=512: cap 828 rejected (524573 < 525314 at scale 2)
+  cap 829: 513 entries, sum 262760, target 262657 (threshold only)
+  controls: lower-cap readback and missing-half witness rejected
+q=128: rank 13 is 45 <= 61 at cap 211, sum=16513
+q=256: rank 13 is 51 <= 61 at cap 418, sum=65793
+q=512: rank 13 is 51 <= 61 at cap 829, sum=262760
+run 0: 0 46 64 65 68 77 88 94 102 104 109 137 184
+L=49 split=12 min=1 position=2 exists=1 nodes=8136589
+run 0: 0 35 36 44 54 59 66 87 91 93 104 107 133
+L=57 split=12 min=1 position=1 exists=1 nodes=32375516
+run 0: 0 26 29 40 42 46 67 74 79 89 97 98 133
+L=60 split=12 first=26 exists=1 nodes=10418020

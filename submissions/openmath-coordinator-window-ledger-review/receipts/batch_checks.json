@@ -1,0 +1,30 @@
+{
+ "m4_flagship": {
+  "mu": NaN,
+  "M": NaN,
+  "lam": NaN
+ },
+ "m4_K240": {
+  "fired": 0,
+  "false_fires": 0,
+  "max_lam_nonempty": NaN
+ },
+ "m4_K640": {
+  "fired": 0,
+  "false_fires": 0,
+  "max_lam_nonempty": NaN
+ },
+ "m3_P_3196": 0.3660928470168021,
+ "m3_P_3199": 0.36833517847918434,
+ "m7_identity": true,
+ "m7_flat_dev": 4.76837158203125e-06,
+ "m5_injective": 9728,
+ "m5_min_margin_exact": 1.8662115162649463e-06,
+ "m6_symdiff": 1026,
+ "max_N0": {
+  "val": 8992,
+  "u": 23781,
+  "at_26979": 8992,
+  "at_23781": 8992
+ }
+}
