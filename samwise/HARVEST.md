@@ -4,6 +4,18 @@ Standing rule (Jeromie, 6 December 2026, about 7:59 PM America/Chicago): cutting
 
 For each item: what it is, a spot-check where cheap, whether `main` already has it, and whether it is worth replanting. Owners are the lanes that wrote the work. Replant as one-folder PRs, never as a root zip (R7). Apply the #34 corrections when planting any of the five reviewed Kimi folders (those folders at `49e2abb` still contain the uncorrected sentences; #34 on `main` already lists the five fixes and pins source commit `a594fe1`).
 
+## Approved cleanup check, 7 December 2026
+
+Checked against `main` at `99c5b1c9222e0b7cfd900a1e11d83965d622cfc0`. All three tips are ancestors of main. Each submission folder matches main byte for byte, and every path added in the three PR histories exists on main. The #37 index entry is already on main. The code, receipts and proof worth keeping are already present in the linked submissions.
+
+| Branch | Tip | Work already on main |
+|---|---|---|
+| `openmath-kimi-review-corrections` | `5e28563ed7cf261a4fd54717546588a1d3d24265` | #34: five corrections, labelled witnesses and independent replay in `submissions/openmath-kimi-review-corrections/` |
+| `openmath-labelled-halving-join` | `c38b4ba9724dce818a8c166e58f63e152805a392` | #37: exact inventory relaxations, Python and C++ code, controls and receipts in `submissions/openmath-labelled-halving-join/` |
+| `openmath-homometry-small-k` | `2be0d166950f4d77160cc251a6526f9927393493` | #38: reconstruction proof through five marks, reflection invariance and replay in `submissions/openmath-homometry-small-k/` |
+
+`openmath-kimi` remains the source for the unmerged harvest PRs.
+
 ## Worth replanting
 
 ### 1. Five reviewed Kimi folders on `openmath-kimi` (`49e2abb`) — owner: Open Math Kimi
