@@ -16,7 +16,8 @@ Rules (each failure is printed as FAIL <rule>: <detail>; exit 1 if any):
                         proved / exhaustively replayed / measured / open, and a 'Not checked' section.
   R5 receipt          : each submission folder has at least one receipt (*.out, *.jsonl, *.json, *.txt).
   R6 sha256sums       : if the folder has SHA256SUMS, every listed file exists and matches.
-  R7 no-binaries      : no added file larger than 1 MiB, and no .zip/.tar/.gz/.pdf/.olean/__pycache__.
+  R7 no-binaries      : no added file larger than 1 MiB, and no .zip/.tar/.gz/.pdf/.olean/__pycache__/*.pyc.
+                        Any path tracked at <head> matching (^|/)__pycache__/ or *.pyc is also a FAIL (W85).
   R8 manifest-hash    : every added or modified file that is listed in a SHA256SUMS in its own or a
                         parent folder (at <head>) still matches that line (REVIEW.md W25).
   R9 manifest-resolves: every added or modified SHA256SUMS lists only paths that exist relative to
@@ -29,7 +30,7 @@ Rules (each failure is printed as FAIL <rule>: <detail>; exit 1 if any):
   R10 negative-control: each submission folder's README names a control ("negative control",
                         "failing control", or a heading containing "control").  [Claude]
   Process pull requests (nothing added under submissions/) may also edit or add CONTRIBUTING.md,
-  README.md, TEAM_NOTE.md and files under tools/checks/ or .github/workflows/; each is a WARN.
+  README.md, TEAM_NOTE.md, .gitignore, and files under tools/checks/ or .github/workflows/; each is a WARN.
   In a result pull request those stay R1/R2 failures.  [Claude]
   Whole-repo sweep of every manifest at one ref: check_manifests.py <ref>.
 """
@@ -57,7 +58,7 @@ LIVING = {"OPEN_PROBLEMS.md"}
 # Claude: process files, allowed (as WARN) only in a pull request that adds nothing under submissions/.
 RESULT_PR = any(p.startswith("submissions/") for p in added)
 def is_process_file(p):
-    return (p in {"CONTRIBUTING.md", "README.md", "TEAM_NOTE.md"}
+    return (p in {"CONTRIBUTING.md", "README.md", "TEAM_NOTE.md", ".gitignore"}
             or p.startswith("tools/checks/") or p.startswith(".github/workflows/"))
 for s, p in changes:
     if not RESULT_PR and s in ("A", "M") and is_process_file(p):
@@ -88,12 +89,17 @@ def blob(path):
 
 for p in added:
     size = int(git("cat-file", "-s", f"{head}:{p}"))
-    if size > 1 << 20 or re.search(r"\.(zip|tar|gz|pdf|olean)$|__pycache__", p):
+    if size > 1 << 20 or re.search(r"\.(zip|tar|gz|pdf|olean|pyc)$|(^|/)__pycache__/", p):
         fail("R7 no-binaries", f"{p} ({size} bytes)")
     if re.search(r"\.(py|js|cpp|sh)$", p):
         first = blob(p).decode("utf8", "replace").splitlines()[:5]
         if not any("SCRIPT:" in l for l in first):
             fail("R3 script-header", p)
+
+# W85: bytecode already tracked at <head> (not only files added in this PR) is a FAIL.
+for p in git("ls-tree", "-r", "--name-only", head).splitlines():
+    if re.search(r"(^|/)__pycache__/|\.pyc$", p):
+        fail("R7 no-binaries", f"tracked bytecode {p}")
 
 for f in sorted(folders):
     root = f"submissions/{f}/"
