@@ -450,3 +450,9 @@ The `## Negative control` section of `openmath-mstar-corrections` says that two 
 ## W90: a receipt calls a rounded value "exact", and a note claims the receipt holds the fractions (PR #41, seen 6 Dec 20:55 CST, head `2d974c8`)
 `receipts/corrections.out` prints "at M=6 exact B=41". Exact B(6) with the actual caps is 803/20 = 40.15, and 41 is its ceiling. The script only `assert`s `Fraction(803, 20)` and never prints it. `ROLE_SWAP.md` says "the receipt now retains the exact rational 800/20 and 803/20 values before rounding", and no receipt contains either string. The folder's own §2 says the exact expression must be kept apart from its ceiling. Once merged, rule 1 freezes the receipt.
 **Rule:** (a) a receipt line may use "exact" only for a value printed as an integer or reduced fraction equal to the computed `Fraction`. A ceiling or floor must be labelled "ceiling"/"floor". (b) Every value that a README, ROLE_SWAP, CORRECTIONS or PR body says a receipt "retains", "prints", "records" or "keeps" must occur literally in a file under the folder's receipts. Check (replayer): grep each such quoted value in `receipts/`, and grep receipts for `exact [A-Za-z_]*=` and compare with the asserted fraction. Either miss is CHANGES NEEDED. Control: `2d974c8` FAILs on both "exact B=41" and "800/20".
+
+## W91
+
+**Weed (#40, 7 Dec 2026):** a CHANGES NEEDED record arrived 10 s after a READY on the same head; the update-branch follow-up said "no new comments" and the PR merged with two blocking items open.
+**Rule:** immediately before `gh pr merge` (and before every follow-up READY), re-list the thread and refuse to merge if any comment newer than the READY record starts with `Verdict: CHANGES NEEDED` or names an unresolved item at any head in the READY chain. Latest verdict across all heads in the chain wins; a CHANGES NEEDED on an ancestor head blocks until a later record resolves each item.
+
