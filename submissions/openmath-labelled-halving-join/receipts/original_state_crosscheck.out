@@ -1,0 +1,6 @@
+k=17 M=27 status=target_infeasible value=262 target=273
+k=17 M=28 status=target_infeasible value=270 target=273
+k=17 M=29 status=target_feasible value=283 target=273
+k=33 M=53 status=target_infeasible value=1021 target=1057
+k=33 M=54 status=target_infeasible value=1051 target=1057
+k=33 M=55 status=target_feasible value=1077 target=1057

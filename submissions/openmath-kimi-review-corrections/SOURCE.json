@@ -1,0 +1,16 @@
+{
+  "source_commit": "a594fe1e2e20cefdc32d66147af738b817aeb2c5",
+  "source_folders": [
+    "submissions/kimi-addressed-exclusion-reviewed/",
+    "submissions/kimi-arc-rank-dilates-reviewed/",
+    "submissions/kimi-halving-rank-small-reviewed/",
+    "submissions/kimi-labelled-staircase-reviewed/",
+    "submissions/kimi-singer-zero-address-reviewed/"
+  ],
+  "fixture_path": "fixtures/labelled_witnesses.json",
+  "fixture_git_blob": "bfbbed91f27d3473f1f63dc6418cc231f23f8a39",
+  "fixture_record_count": 22,
+  "fixture_source_path": "submissions/kimi-labelled-staircase-reviewed/witnesses.json",
+  "fixture_source_command": "git show a594fe1e2e20cefdc32d66147af738b817aeb2c5:submissions/kimi-labelled-staircase-reviewed/witnesses.json",
+  "origin": "Independent code from full-review direction d8 (member m5), repackaged with self-contained fixture paths; no original delivered file overwritten."
+}

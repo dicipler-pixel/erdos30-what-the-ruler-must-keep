@@ -1,0 +1,53 @@
+{
+  "audited_commit": "a594fe1e2e20cefdc32d66147af738b817aeb2c5",
+  "audited_branch_context": "commit available from the openmath-kimi branch history, not from current main",
+  "audited_folders": [
+    "submissions/kimi-arc-rank-dilates-reviewed/README.md (Theorem B)",
+    "submissions/kimi-labelled-staircase-reviewed/README.md (R2 and measured-ratio statements)",
+    "submissions/kimi-singer-zero-address-reviewed/README.md (address-family prose)",
+    "submissions/kimi-singer-zero-address-reviewed/addrmap.c (Gstar_nonzero versus Goff_star)"
+  ],
+  "comparison_sources": [
+    {
+      "commit": "8b9b8459fb8081fbe7bc075dc6b03e82d4e5dd48",
+      "path": "submissions/openmath-kimi-review-corrections/",
+      "use": "the earlier five additive corrections and the literal multiplier-orbit census; original files not overwritten"
+    },
+    {
+      "commit": "c38b4ba9724dce818a8c166e58f63e152805a392",
+      "path": "submissions/openmath-labelled-halving-join/",
+      "use": "replay-discipline warnings W81/W82 from its independent PR 37 review, not a changed numerical result"
+    },
+    {
+      "commit": "c858ca2e13c995e5b6f13e17412a24d32afc1d8c",
+      "path": "submissions/kimi-ranked-halving-k129/",
+      "use": "cap-210 and labelled-211 evidence is explicitly outside the scope of these corrections"
+    }
+  ],
+  "adversarial_report_origins": [
+    ".ultramath/smxcl5vo0/m7/REPORT.md (full-run, cap-selection and measured-ratio findings)",
+    ".ultramath/smxcl5vo0/m3/REPORT.md (signed/full-unit and Gstar_nonzero findings; the local census and the separate Bruck/Huang--Schmidt classification bridge are incorporated with their scope explicit)"
+  ],
+  "independent_local_replay": {
+    "full_run_scripts_rerun": [
+      ".ultramath/smxcl5vo0/m7/thmB_counterexample.py",
+      ".ultramath/smxcl5vo0/m7/q25_refute.py",
+      ".ultramath/smxcl5vo0/m7/ceiling_audit.py",
+      ".ultramath/smxcl5vo0/m7/r4_ratio.py"
+    ],
+    "address_and_orbit_scripts_rerun": [
+      ".ultramath/smxcl5vo0/m3/work/addrmap_audit.py",
+      ".ultramath/smxcl5vo0/m3/work/allplanar_floor.py",
+      ".ultramath/smxcl5vo0/m3/work/distinct_dials.py"
+    ],
+    "note": "The submission replays its own fresh outputs into _build/; it does not invoke or depend on these report paths."
+  },
+  "external_scope_reference": {
+    "title": "Uniqueness of Some Cyclic Projective Planes",
+    "authors": ["Yiwei Huang", "Bernhard Schmidt"],
+    "url": "https://personal.ntu.edu.sg/bernhard/Publications/pub/Singer.pdf",
+    "reads": "Abstract; Result 11, explicitly quoting Hall (orders at most 16 and order 32); Theorem 28 (orders at most 37 and orders 125,128); introduction lines 84-100 citing Bruck for 49,64,81 and separating the historical survey from the new results",
+    "purpose": "separate exact citation for Singer-completeness at q=128 (Theorem 28), plus the source of the Bruck classification cited here at q=64; not a claim that numerical multiplier existence alone gives this conclusion or that general Singer-completeness is established at other orders"
+  },
+  "raw_data_policy": "Only small code, text receipts and JSON provenance are shipped. The external PDF, root archives, result caches, .ultramath data and duplicate results trees are not submission inputs or files."
+}

@@ -1,0 +1,120 @@
+# The four-clique frontier after the full filter stack (4 Dec 2026, coordinator)
+
+Extends the PI's distance-sum obstruction (main.tex, thm:distsum). All design points
+with $32\le k\le48$, $131\le u\le700$, $\sum b_i=k$, $\sum\binom{b_i}{2}=u-1$
+(8,308 points), exact prize windows $(8u^2\mp8u+2)^2\le81N^3<(8u^2\pm8u+2)^2$:
+
+| filter stage | alive |
+|---|---|
+| distance-sum (PI) alone | 6,516 |
+| + COT & O'Bryant diameter floors, span budget $\sum G(b_i)+3u\le N_{\max}-1$, clique-feasibility $G(b_i)\le u-1$, mod-4 law | **3,447** |
+
+of which **2,548 hinge on $G(b)$ for $b\ge29$** (certified lower bound $\binom b2$ only —
+exact OGR is known to $b=28$; the true $G(29)=623$-scale values would kill most of these,
+e.g. $(29,1,1,1)$ at $u=407$ needs a 29-block of span $\le406=\binom{29}2$, i.e. a perfect
+29-ruler, impossible for $b\ge5$). **899 points survive with all-exact $G$** — the honest
+four-clique live set under present knowledge. Structure of the survivors: degenerate
+cluster shapes dominate (blocks with 1–3 marks carrying few distances; the close-pair
+graph is a 2-clique union + isolates in many cases), and $u$ runs up to $\approx700$
+with the distance-sum margins shrinking (e.g. $(14,13,3,2)$ at $u=174$: bound 15,806
+against required 15,051 — a 5% margin).
+
+Next stage: exact ledger $\rho$ on the survivors (reusing the `smx90fmq2/m2` scan
+machinery), which decides liveness; then the survivors are the precise four-clique open
+set. Script: `.scratch/referee_20261204/full_stack_scan.py`;
+machine-readable output: `fourclique_live_after_full_stack.json` (same directory).
+
+Conventions: $G(b)$ exact from the published OGR table ($b\le28$, cross-checked against
+the record corpus with 0 mismatches); for $b>28$ only the trivial Sidon lower bound
+$\binom b2$ is used — best-known spans are UPPER bounds and were deliberately not used
+to kill. All filters are one-sided (no false kills).
+
+## UPDATE (4 Dec, later): the component budget (m8, swarm smx9dqfi0, accepted)
+
+m8's shape-universal theorem: a binding Sidon set whose close-pair graph has c
+components satisfies C(k−c+1,2) + (c−1)u + C(c−1,2) ≤ N−1 (the k−1 consecutive
+gaps are pairwise distinct; c−1 of them exceed t = u−1 hence are ≥ u and distinct;
+the k−c intra-component gaps are distinct positive integers). Strictly stronger
+than the span budget. Verified on all nine previously listed four-clique targets:
+**8/9 die** (all but (36,213), which survives with margin 8). Added to the scan:
+the four-clique live set is now **2,906 points** (1,274 with all-exact G; 1,632
+flagged on G(b) for b ≥ 29). Two corrections to the earlier table in this file:
+the earlier "899 all-exact" figure was a miscount of the flag stage (the flag
+counter ran before the later filters); and the c=4 frontier at k=32 is first
+feasible at **u=182** (not 181). The calibration provenance is also pinned: the
+"calibration four" non-cluster binding sets are at the prize window (k=7, N=26,
+u=12) — exhaustive all-subsets gives exactly 4, ρ = 9203/3552 (×2) and
+24511/7104 (×2), reflections, each one non-complete component — while
+(59, 2912, 198) is the Job-text half-window calibration gate (u = round(½N^{3/4});
+OPENMATH_NOTES line 422), a different object. Machine-readable:
+`fourclique_live_v3.json` (referee directory).
+
+## UPDATE 2 (4 Dec, evening): the refined filter (m2, smx9dqfi0, accepted)
+
+The campaign's own Lemma A gap identity, plugged into the distance-sum filter
+(B(m,s) = ⌊m²/4⌋s − D(m), span floors s_i ≥ C(m_i,2)), kills **8,156 of 8,308**
+four-clique design points — 151 surviving multisets, 145 after parity, tightest
+slack exactly 0 at (16,16,9,2), u=278. Reproduced independently by the
+coordinator's own implementation (kill count to the digit). Three errata to the
+dossier confirmed and fixed in the paper: two k labels in the thm:distsum table
+((5,14,14,5) is k=38, (6,14,14,6) is k=40 — transcription error, bounds
+unaffected); (40,229) is alive under the simple bound via (14,14,10,2)
+(26,170 ≥ 26,106) and dies under the refinement; Lemma A was proved but never
+used in its own filter. New corollary: c ≥ ⌈k²/(2u−2+k)⌉ — at the calibration
+pin (59,198): c ≥ 8, four cliques need u ≥ 407. And the structural limit:
+the single-run non-cluster profile satisfies every distance-sum necessary
+condition with margins 15×–86× (k=32..200) — **no refinement of this identity
+can exclude a non-cluster shape**; the open kill needs ordinal/label-theoretic
+mechanisms. All three results accepted into the record (m2, m8 of smx9dqfi0).
+
+## UPDATE 3 (4 Dec, night): the binding census corrected (m3/m6/m1 of smx9dqfi0, accepted)
+
+The accepted k=10 binding count (18) was span-cap-truncated at 66; the census as then
+recorded was
+**54/64/68/10 binding sets for k = 8/9/10/11** (moving-window convention, N = span+1),
+with binding spans reaching 86 (k=10) and 90 (k=11) — **interim subtotals**: the later
+widening (the paper's census section and OPEN_PROBLEMS.md item 8) revises the per-k
+totals to **54/64/68/76/60 binding sets for k = 8..12**, complete by the staircase caps,
+with binding spans max 50/60/86/117/153. Verified by three paths: m3's
+census2 (k=8/9 exact reproductions; NOTE — the binary segfaults mid-enumeration at
+k=10/L=115, five partial sets recovered from its output file, all verifying), m6's
+bindsearch run per-span over the full range (68/10 reproduced exactly, exit 0), and the
+coordinator's independent Python (validated on the k=8 census = 54). Minima unchanged;
+**the margin ρ ≥ 227529/109744 = 2.07327… stands at k ≤ 11**. m6's k=12 extension (18 sets, min
+ρ = 4743/2048 = 2.3159) was boxed at span ≤ 100 and needed widening to the k=12 L1 range
+(~140) before the k=12 floor could be trusted — the k=10/11 pattern puts binding sets near the
+top of the range. That widening is **done**: the campaign's box ran spans 101–252 and the
+referee's independent replay covered spans 12–162 (the staircase cap makes 162 sufficient);
+42 further binding
+sets (spans 106–153), every one re-verified Sidon and binding, none below the margin
+(minimum over the widened population ρ = 3.5435; the k=12 minimum remains the boxed
+2.3159 at span 92). The completed k=12 census is 60 sets at spans 85–153, capped at 162
+by the staircase. The swarm's other accepted results:
+the component budget (8/9 targets killed), the refined distance-sum filter (8,156/8,308),
+the c=5 live region (85 candidate designs, ρ down to 0.2313, bit-exact verified), the
+jammed-end envelope corrected to first-kill-capable at k=26, and the method-closure
+theorem (no distance-sum refinement can reach non-cluster shapes).
+
+## UPDATE 4 (6 Dec, night): audit-swarm refinements to the formula layer (smxcl9k9u m4, coordinator-verified)
+
+- **Prize window is an exact integer condition, not an approximation.** With w = 2u−1 odd,
+  (8u²−8u+2)² = 4w⁴ and (8u²+8u+2)² = 4(w+2)⁴, so the window is 4w⁴ ≤ 81N³ < 4(w+2)⁴,
+  i.e. exactly u−½ ≤ (3/√8)N^{3/4} < u+½. Ties are impossible (they would force
+  3·v₂(N) = 2), so every rounding convention agrees with the inequality at every N —
+  verified to N ≤ 10¹⁰ by exact window tiling (33,541,020 windows, 0 failures), with
+  float-safety margins ≥ 1.79e-10 relative at N ≤ 10¹⁰.
+- **Cap formula and tightness.** cap(k) = max{s : u(s+1) ≤ L_max(k)+1} reproduces the
+  recorded caps 57/83/119/153/162 exactly, and each is tight (u(cap)−1 = L_max(k)).
+  Consequence: the census closure 54/64/68/76/60 is complete over ALL spans. For k = 13
+  (L_max(13) ≥ 49 by the L=49 witness, ≤ C(13,2) = 78 unconditionally) the binding census
+  is a finite search over spans 78..315, and ≤ 78..171 once L_max(13) = 49 is proved.
+- **Sliding-count corrections.** The recorded closed form (3+2√2)m^{5/3} − 2m + 2 carries
+  a weakening (σ ≤ (1+1/√2)m^{5/6}); the exact optimal constant of the underlying
+  optimization is 18·2^{−5/3} = 5.669645 (lane-computed; derivation in the lane's report,
+  independent re-derivation pending — flagged, not yet adopted into the paper). The 0.78
+  crossover of the recorded closed form is q₀ = 3326, not 3335 (coordinator-verified at
+  40 digits; the paper sentence is corrected). All three sliding-count identities were
+  re-verified exactly on the m=13/L=49, m=12/L=47 and m=10/L=29 rulers; the bound
+  dominates the certified L_max(4..12) by 6.60–8.79×.
+- **Independent ρ recheck.** The audit lane's own ρ implementation reproduces all five
+  recorded census minima exactly on all 322 committed lines, each at its recorded span.
