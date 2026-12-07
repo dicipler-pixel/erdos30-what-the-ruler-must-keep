@@ -1,0 +1,12 @@
+{
+  "follows": "submissions/openmath-mstar-corrections/",
+  "merged_at": "f90d3738c9dc046bf2d57d0a2a25dd45d4085b97",
+  "origin": "Samwise's post-merge record on #40 at f52bd70, plus the discovery that the C10 correction never reached main: #40 was merged at f52bd70, which predates the commit that added C10.",
+  "carries": [
+    "the C1 detector fix: pin the complete unqualified sentence, not its prefix",
+    "the repair-control fix: require exit 1, an explicit RESULT: FAIL line, and a drop in the true count",
+    "a crash-rejection control",
+    "C10 itself, which is not on main"
+  ],
+  "note": "The merged folder is not edited. This is a new folder, per rule 1."
+}
