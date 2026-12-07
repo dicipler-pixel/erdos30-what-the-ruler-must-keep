@@ -174,3 +174,29 @@ theorem (no distance-sum refinement can reach non-cluster shapes).
   exactly (54/64, 0 mismatches; coordinator re-ran `scoreall 8 35 16`: min over all
   sets = 2.422808 at the recorded argmin marks). k = 12 all-sets: infeasible in
   budget, no claim made.
+
+## UPDATE 7 (7 Dec, early): the staircase frontier moves to L = 62 (smxcl9k9u m1, witness coordinator-verified)
+
+The audit swarm's ANGLE 1 lane corrected its own stale brief (the merged
+`submissions/dot-staircase-50` already had the relaxed staircase exact through L = 61)
+and worked the live frontier: **the relaxed staircase is exact through L = 62, with 14
+gaps first forced there.** f(48..60) = 12, f(61) = 13, f(62) = 14.
+
+- **Witness (coordinator-verified in exact integers):** gaps
+  35,1,8,10,5,7,21,4,2,11,3,26,61,62 (one run, 15 marks, span 256) supply every length
+  1..62 exactly once; the only repeated block sums are 87 and 107, both above the
+  cutoff (free under the relaxed definition). 13 gaps attain 61 via the merged folder's
+  witness, so the forcing points are now (m, L) = ..., (12, 48), (13, 61), (14, 62).
+- **Exclusions (lane-executed, receipts committed):** the capacity lemma leaves exactly
+  four viable 13-gap run splits at L = 62 — [13], [12,1], [11,2], [11,1,1]
+  (coordinator re-enumerated all partitions of 13: no fifth split reaches capacity 62).
+  All four are excluded by exhaustive shard searches over gaps ≤ 62 with all 50
+  first-gap shards complete and two agreeing prune sets: no 11-gap run reaches 59
+  labels of [1,62] (3.04e9 nodes; 3.55e9 on the second prune set), no 12-gap run
+  reaches 61 (3.55e9) or 62 (2.60e9), and no 13-gap run covers 62 (4.74e10 nodes).
+- **Scope:** single engine, two prune sets — the staircase folder's own standard is two
+  independent implementations per step, so an independent second-method replay of the
+  L = 62 exclusion is pending before this step is cited at that standard. Nothing is
+  claimed for L ≥ 63. The lane's finiteness lemmas (gap bound: an (n−1)-gap cover
+  survives removal of any gap > L, so every search is over gaps ≤ L; pair census:
+  exactly C(n+1,2)−L blocks exceed L) are recorded in its NOTES.md.
