@@ -79,7 +79,13 @@ def win (t : ℤ) : Finset ℤ := A.filter (fun x => t ≤ x ∧ x ≤ t + (u : 
 /-- The window count `a_t = #(A ∩ [t, t+u−1])`. -/
 def act (t : ℤ) : ℕ := (win A u t).card
 
-/-- The window set: all `t` with `A ∩ [t, t+u−1] ≠ ∅`, i.e. `[min A − (u−1), max A] ∩ ℤ`. -/
+/-- The window set: a superset of all `t` with `A ∩ [t, t+u−1] ≠ ∅`, i.e.
+`[min A − (u−1), max A] ∩ ℤ`.  Every window meeting `A` has its start here, and the
+interval may also contain starts whose window is empty (e.g. `A = {0,100}`, `u = 1`,
+`t = 50`); an empty window contributes `0` to the sums below, so the identities are
+unaffected.  Correction record: the earlier docstring called this interval *exactly*
+the set of window starts meeting `A`, which is false without a gap hypothesis
+(statement-audit finding, swarm `smxde2yq7` m4). -/
 def starts (hA : A.Nonempty) : Finset ℤ :=
   Finset.Icc (A.min' hA - ((u : ℤ) - 1)) (A.max' hA)
 

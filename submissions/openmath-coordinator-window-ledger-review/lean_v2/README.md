@@ -29,11 +29,24 @@ M4Check needs Foundation's olean first: `lean -o Foundation.olean Foundation.lea
 then `LEAN_PATH=$PWD:$LEAN_PATH lean M4Check.lean`. Expected: exit 0 everywhere;
 the axiom certificates in `../axioms/` are the expected outputs, unchanged.
 
-**Negative control.** The typechecker remains the control: the modules' own
-`#print axioms` lines pin the axiom content, and the header-integrity lane's
-byte-assertion plus content-identical axiom regeneration shows the revision
-changed nothing the checker watches. A corrupted module (statement or proof edit)
-fails compilation and would diverge from the committed certificates.
+**Negative control.** `run_replay_v2.sh` is an **asserting** replay: it requires
+`lean` to be installed, requires all thirteen builds to exit 0 with axiom output
+and no `sorryAx`, requires the negative control
+(`negative_control_BROKEN.lean`, the false `¬ Monotone (deficit L)`) to FAIL with
+a compile error, and exits nonzero the moment any requirement is missed — it
+exits 0 with no Lean installed only in the sense that it cannot: the missing-lean
+case is a required failure. Fresh outputs land in scratch first and are copied to
+`receipts/fresh/` only after every requirement holds (a full green run is
+committed). The committed certificates in `../axioms/` remain the pin: a corrupted
+module (statement or proof edit) fails compilation and diverges from them.
+
+**Docstring correction shipped here.** `TheoremD.lean`'s docstring called `starts`
+"exactly the set of window starts meeting A" — false without a gap hypothesis
+(A={0,100}, u=1, t=50 is an empty window in the interval; statement-audit finding,
+swarm `smxde2yq7` m4). This revision resolves it: the docstring now states the
+superset characterization with the counterexample and the correction record, the
+recompile is green (rc=0, axiom output unchanged, `receipts/TheoremD.lean_v2_fixed.log`),
+and the delivered `../lean/TheoremD.lean` stays byte-identical to main.
 
 **What was not checked.** No `lake build` (no writable Mathlib in the VM); the
 replay path is `lean` against `LEAN_PATH`. `lakefile.lean` and
