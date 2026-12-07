@@ -1,4 +1,4 @@
-SPLIT_SPAN_RUN_01
+SPLIT_SPAN_RUN_02
 ==============================================================================
 
 (1) the least span carrying a genuine ruler, k = 4..12
@@ -29,6 +29,11 @@ k=5 D<=10: NO RULER  nodes=66
 k=5 D<=11: RULER EXISTS  nodes=11  witness: 0 1 4 9 11 
 
 (3) split classes, exhaustive over every mark set with both endpoints fixed
+    Every one of the five (k,D) below carries at least one genuine ruler, so
+    m* is measured against a nonempty pool in every row. Below the first ruler
+    span the pool is empty and no class can split; that is argued in the
+    README, and the first ruler span itself is censused here rather than
+    assumed: (8,34) and (9,44) carry 2 rulers each and no split.
 
 SUMMARY k=7 D=25 sets=42504 rulers=10 multiclasses=21248 splits=1
 SUMMARY k=8 D=34 sets=1107568 rulers=2 multiclasses=553491 splits=0
@@ -67,23 +72,11 @@ SPLIT k=8 D=35 size=4 values: 1 2
         MARKS 0 10 17 19 28 29 36 38 45  mstar=2
         MARKS 0 7 9 16 17 26 28 35 45  mstar=2
 
-(6) Lean certificate: the (7,25) split, kernel-checked
-    Building Cert.olean first, because CertNegative imports it.
-    Cert.lean accepted
-
-(7) Lean negative control: four false propositions must be rejected
-    rejected, as required:
-      CertNegative.lean:9:62: error: Tactic `native_decide` evaluated that the proposition
-        mstar 7 25 [0, 3, 7, 10, 15, 16, 25] = some 1
-      is false
-      CertNegative.lean:12:62: error: Tactic `native_decide` evaluated that the proposition
-    (a nonzero exit here is the expected outcome)
-
 ==============================================================================
 RESULT: PASS
 Least spans 6, 11, 17, 25, 34, 44, 55, 72, 85 at k = 4..12, each with an
 exhaustive negative below it and an explicit ruler at it.
 No split class at (8,34) or (9,44); one at (8,35) and 237 at (9,45), so the
 least split span is 35 at eight marks and 45 at nine.
-The (7,25) split carries a Lean-checked proof term; four false variants are
-rejected by the kernel.
+This receipt does not cover the Lean certificate or its controls: they are
+run_lean.sh, with its own receipt, and no line here certifies them.

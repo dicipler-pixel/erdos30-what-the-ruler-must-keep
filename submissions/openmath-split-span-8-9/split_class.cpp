@@ -39,6 +39,12 @@ bool isRuler(const uint8_t* g){
 }
 
 int mstar(const uint8_t* g){
+    // No genuine ruler at this (k,D): no ruler agrees with any record at any level,
+    // so the lane's convention gives m* = 1 for every set. The empty loop below would
+    // otherwise return 0, which is not a level. Both conventions agree on every set
+    // when the pool is nonempty, and no census run here has an empty pool, so this
+    // line changes no printed number; it keeps the code with the definition.
+    if (rulers.empty()) return 1;
     int best = 0;
     for (const auto& B : rulers){
         int lam = INT_MAX;

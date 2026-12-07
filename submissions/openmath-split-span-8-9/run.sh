@@ -1,19 +1,31 @@
 #!/bin/sh
-# SCRIPT: SPLIT_SPAN_RUN_01
+# SCRIPT: SPLIT_SPAN_RUN_02
 #
-# Rebuilds and reruns everything in this folder, in order. The committed
+# The C++ half of this folder: rebuild, then rerun every census. The committed
 # receipt.out is this script's output, so a rerun diffs clean.
 #
 #   sh run.sh > verify.out 2>&1
 #   diff -u receipt.out verify.out
 #
-# Requires g++ and, for the last two sections, lean with Mathlib on LEAN_PATH
-# (this environment sets it; elsewhere use `lake env lean`).
+# Requires g++ and nothing else. The Lean certificate and its controls are in
+# run_lean.sh, kept separate so this replay works on a machine with no Lean;
+# run_k13.sh is the thirteen-mark row, kept separate because it takes about twelve
+# minutes.
+#
+# What changed from SPLIT_SPAN_RUN_01, and why:
+#   * the two Lean sections moved to run_lean.sh. In this script any nonzero exit
+#     from Lean counted as "rejected, as required", so a missing module or a
+#     missing tool passed as a successful negative control (#45 review, item 1).
+#     run_lean.sh requires the expected diagnostic for each case and fails on a
+#     missing toolchain, a mismatched toolchain, a missing Mathlib or a crash.
+#   * the first (8,35) class is now emitted with `grep -m 1 -A4`, which does not
+#     write into a closed pipe. `grep -A4 | head -5` could print
+#     "grep: write error: Broken pipe" into the captured receipt (#45 item 4).
 
 set -e
 cd "$(dirname "$0")"
 
-echo "SPLIT_SPAN_RUN_01"
+echo "SPLIT_SPAN_RUN_02"
 echo "=============================================================================="
 
 g++ -O3 -std=c++17 least_span.cpp  -o least_span   2>/dev/null
@@ -39,6 +51,11 @@ echo "    and must not when they do not. L(5)=11 is the smallest case with slack
 
 echo
 echo "(3) split classes, exhaustive over every mark set with both endpoints fixed"
+echo "    Every one of the five (k,D) below carries at least one genuine ruler, so"
+echo "    m* is measured against a nonempty pool in every row. Below the first ruler"
+echo "    span the pool is empty and no class can split; that is argued in the"
+echo "    README, and the first ruler span itself is censused here rather than"
+echo "    assumed: (8,34) and (9,44) carry 2 rulers each and no split."
 echo
 for pair in "7 25" "8 34" "8 35" "9 44" "9 45"; do
   set -- $pair
@@ -61,7 +78,7 @@ if diff -q k9_45.out derived_9_45.tmp > /dev/null; then
   echo "    k9_45.out reproduced byte for byte"
 else
   echo "    MISMATCH: the committed listing does not match a fresh run"
-  diff -u k9_45.out derived_9_45.tmp | head -20
+  diff -u k9_45.out derived_9_45.tmp | sed -n '1,20p'
   rm -f derived_9_45.tmp
   exit 1
 fi
@@ -70,30 +87,10 @@ echo "    distinct class sizes: $(grep '^SPLIT' k9_45.out | sed 's/.*size=\([0-9
 echo "    distinct value sets:  $(grep '^SPLIT' k9_45.out | sed 's/.*values://' | sort -u | tr '\n' ' ')"
 echo "    sha256: $(sha256sum k9_45.out | cut -d' ' -f1)"
 echo "    first and last class:"
-grep -A4 '^SPLIT' k9_45.out | head -5 | sed 's/^/      /'
+grep -m 1 -A4 '^SPLIT' k9_45.out | sed 's/^/      /'
 echo "      ..."
 grep -A4 '^SPLIT' k9_45.out | tail -5 | sed 's/^/      /'
 rm -f derived_9_45.tmp
-
-echo
-echo "(6) Lean certificate: the (7,25) split, kernel-checked"
-echo "    Building Cert.olean first, because CertNegative imports it."
-cd lean
-LEAN_PATH=".:${LEAN_PATH}" lean -o Cert.olean Cert.lean
-echo "    Cert.lean accepted"
-echo
-echo "(7) Lean negative control: four false propositions must be rejected"
-if LEAN_PATH=".:${LEAN_PATH}" lean CertNegative.lean > neg.tmp 2>&1; then
-  echo "    REJECTION FAILED: the false propositions were accepted"
-  rm -f neg.tmp
-  exit 1
-else
-  echo "    rejected, as required:"
-  sed -n 's/^/      /p' neg.tmp | head -4
-  rm -f neg.tmp
-fi
-echo "    (a nonzero exit here is the expected outcome)"
-cd ..
 
 echo
 echo "=============================================================================="
@@ -102,5 +99,5 @@ echo "Least spans 6, 11, 17, 25, 34, 44, 55, 72, 85 at k = 4..12, each with an"
 echo "exhaustive negative below it and an explicit ruler at it."
 echo "No split class at (8,34) or (9,44); one at (8,35) and 237 at (9,45), so the"
 echo "least split span is 35 at eight marks and 45 at nine."
-echo "The (7,25) split carries a Lean-checked proof term; four false variants are"
-echo "rejected by the kernel."
+echo "This receipt does not cover the Lean certificate or its controls: they are"
+echo "run_lean.sh, with its own receipt, and no line here certifies them."

@@ -1,4 +1,4 @@
-SPLIT_SPAN_K13_01
+SPLIT_SPAN_K13_02
 ==============================================================================
 
 L(13): no ruler at span 105 or below, one at 106
@@ -6,11 +6,13 @@ L(13): no ruler at span 105 or below, one at 106
 k=13 D<=105: NO RULER  nodes=5759734473
 k=13 D<=106: RULER EXISTS  nodes=730974175  witness: 0 2 5 25 37 43 59 70 85 89 98 99 106 
 
-the witness, checked independently:
-  0 2 5 25 37 43 59 70 85 89 98 99 106  -- 13 marks, 78 differences, all distinct
+the witness, checked by least_span --check rather than asserted:
+  0 2 5 25 37 43 59 70 85 89 98 99 106
+RULER CHECK k=13 D=106: 13 marks, 78 differences, 78 distinct -- VALID
 
 ==============================================================================
 RESULT: PASS
 L(13) = 106. The lower half is an exhaustive negative over 5,759,734,473
-search nodes; the upper half is the explicit ruler above. This agrees with
-a(13) = 106 in OEIS A003022, which was not consulted when the search ran.
+search nodes; the upper half is the ruler above, and --check confirms 13 marks,
+78 differences, all distinct. This agrees with a(13) = 106 in OEIS A003022,
+which was not consulted when the search ran.
