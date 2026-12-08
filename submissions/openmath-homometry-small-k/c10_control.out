@@ -1,6 +1,6 @@
 C10_CONTROL_01
 ==============================================================================
-Eight cases on the C10 detector. Cases 4-7 die after the exit declaration,
+Ten cases on the C10 detector. Cases 4-7 die after the exit declaration,
 so `exit-only` and `previous` both misread them; only `current` does not.
 
   case                                        exit  exit-only previous  current 
@@ -13,18 +13,23 @@ so `exit-only` and `previous` both misread them; only `current` does not.
   5. os._exit(3) after the EXIT line             3  caught    no        no       
   6. SIGABRT after the EXIT line                -6  caught    no        no       
   7. SIGKILL after the EXIT line                -9  caught    no        no       
-  8. warning only, footer and exit code intact     1  caught    caught    no       
+  8. warnings quoting both lines in full         1  caught    caught    no       
 
 9. a checker that never detects anything, on the merged text
    exit 1, clean pass False   (must be False, or case 1 tests nothing)
 
+10. the reviewer's transcript, as a literal (exit 1, empty stderr,
+    CHECK COMPLETE second-to-last, EXIT: 1 last, both markers only quoted)
+    substring rule says caught: True   current rule says caught: False
+
 ==============================================================================
-cases: 9, failures: 0
+cases: 10, failures: 0
 RESULT: PASS
-A catch requires exit 1, empty stderr, a RESULT: FAIL line, the
-standalone verdict line `C10  VERDICT: DEFECT PRESENT: False`, CHECK
-COMPLETE second-to-last and EXIT: 1 last. Cases 3-8 each die or drift
-after the verdict was printed; only the current rule rejects all of them.
+A catch requires exit 1, empty stderr, exactly one RESULT: FAIL line in
+the footer, exactly one `C10  VERDICT: DEFECT PRESENT: False` line in the
+section, CHECK COMPLETE second-to-last and EXIT: 1 last. Cases 3-8 each die
+or drift after the verdict was printed; only the current rule rejects all of
+them, and only it rejects case 8, whose warnings quote both lines in full.
 The limit: a process that declares the right exit code and then dies with
 that code and empty stderr is indistinguishable from a clean exit, and no
 harness of this shape can tell them apart.

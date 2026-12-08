@@ -14,8 +14,11 @@
 #               every line, and leaves no traceback: only stderr has the message.
 #   current   : stderr completely empty, `CHECK COMPLETE` as the second-to-last
 #               stdout line, and `EXIT: <n>` as the last, with <n> equal to the
-#               real exit code, plus exit 1, `RESULT: FAIL` and
-#               `DEFECT PRESENT: False`.
+#               real exit code, plus exit 1, exactly one `RESULT: FAIL` line in the
+#               footer and exactly one `C10  VERDICT: DEFECT PRESENT: False` line in
+#               the section. Both are matched as whole lines and counted, because a
+#               warning that quotes them contains them: the review at b7e453e fed a
+#               transcript of two such warnings and the substring rule accepted it.
 #
 # Cases 4-7 all die *after* the exit declaration, so they exercise the three
 # discriminators separately: a SystemExit leaves stderr text, `os._exit(3)` changes
@@ -64,18 +67,57 @@ def second_last_line(text):
     return ls[-2].strip() if len(ls) > 1 else ""
 
 
+RULE = "=" * 78
+
+
+def split_footer(text):
+    """The section is everything before the last rule; the footer is after it.
+
+    The transcript has two rules: one under the header and one that divides the
+    section from the footer. A verdict printed in the section and a result printed in
+    the footer are different statements, and the rule below keeps them apart.
+    """
+    ls = lines(text)
+    cut = None
+    for i, line in enumerate(ls):
+        if line.strip() == RULE:
+            cut = i
+    if cut is None:
+        return None, None
+    return ls[:cut], ls[cut + 1:]
+
+
+def verdict_lines(part):
+    return [l.strip() for l in part if l.strip().startswith("C10  VERDICT:")]
+
+
+def result_lines(part):
+    return [l.strip() for l in part if l.strip().startswith("RESULT:")]
+
+
 def clean_pass(r):
-    return (r.returncode == 0 and r.stderr == ""
-            and "RESULT: PASS" in r.stdout
-            and "C10  VERDICT: DEFECT PRESENT: True" in r.stdout
+    """A clean pass needs exactly one tagged verdict in the section and one result in
+    the footer. Substring membership is not enough: a warning that quotes the line,
+    `warning: C10  VERDICT: DEFECT PRESENT: True was expected`, contains it."""
+    if r.returncode != 0 or r.stderr != "":
+        return False
+    sec, foot = split_footer(r.stdout)
+    if sec is None:
+        return False
+    return (verdict_lines(sec) == ["C10  VERDICT: DEFECT PRESENT: True"]
+            and result_lines(foot) == ["RESULT: PASS"]
             and second_last_line(r.stdout) == "CHECK COMPLETE"
             and last_line(r.stdout) == "EXIT: 0")
 
 
 def current_catch(r):
-    return (r.returncode == 1 and r.stderr == ""
-            and "RESULT: FAIL" in r.stdout
-            and "C10  VERDICT: DEFECT PRESENT: False" in r.stdout
+    if r.returncode != 1 or r.stderr != "":
+        return False
+    sec, foot = split_footer(r.stdout)
+    if sec is None:
+        return False
+    return (verdict_lines(sec) == ["C10  VERDICT: DEFECT PRESENT: False"]
+            and result_lines(foot) == ["RESULT: FAIL"]
             and second_last_line(r.stdout) == "CHECK COMPLETE"
             and last_line(r.stdout) == "EXIT: 1")
 
@@ -153,17 +195,25 @@ def main():
     blunt = variant("never_detects.py", never_detects)
 
     def warning_only(source):
-        marker = '    print("C10  VERDICT: DEFECT PRESENT: " + str(present))\n'
-        assert source.count(marker) == 1
+        """The reviewer's transcript: warnings that *quote* both lines in full."""
+        verdict_marker = '    print("C10  VERDICT: DEFECT PRESENT: " + str(present))\n'
+        result_marker = '    emit_result(present)\n'
+        assert source.count(verdict_marker) == 1
+        assert source.count(result_marker) == 1
+        source = source.replace(
+            verdict_marker,
+            '    print("warning: C10  VERDICT: DEFECT PRESENT: False was expected")\n')
         return source.replace(
-            marker,
-            '    print("    WARNING: DEFECT PRESENT: False (a warning, not a verdict)")\n')
+            result_marker,
+            '    print("warning: RESULT: FAIL was expected")\n' + result_marker.replace(
+                "    emit_result(present)\n",
+                '    print("defects confirmed present: 0 of 1")\n'))
 
     warn = variant("warning_only.py", warning_only)
 
     print("C10_CONTROL_01")
     print("=" * 78)
-    print("Eight cases on the C10 detector. Cases 4-7 die after the exit declaration,")
+    print("Ten cases on the C10 detector. Cases 4-7 die after the exit declaration,")
     print("so `exit-only` and `previous` both misread them; only `current` does not.")
     print()
     print("  %-42s %5s  %-9s %-9s %-8s" %
@@ -199,7 +249,7 @@ def main():
     show("6. SIGABRT after the EXIT line", run(sigabrt, repaired_path), False)
     show("7. SIGKILL after the EXIT line", run(sigkill, repaired_path), False)
 
-    show("8. warning only, footer and exit code intact", run(warn, repaired_path), False)
+    show("8. warnings quoting both lines in full", run(warn, repaired_path), False)
     p = run(blunt, merged_path)
     print()
     print("9. a checker that never detects anything, on the merged text")
@@ -208,16 +258,34 @@ def main():
     if clean_pass(p):
         failures.append("8: a never-detecting checker must not pass case 1")
 
+    # The reviewer's transcript as a literal, so the receipt carries the exact case
+    # that defeated substring matching and not only a variant of the checker.
+    reviewer = subprocess.CompletedProcess(args=[], returncode=1, stdout=(
+        "C10_CHECK_01\n" + RULE + "\n\nC10  the credit line names an author\n"
+        "    file: submissions/openmath-homometry-small-k/README.md\n"
+        "warning: C10  VERDICT: DEFECT PRESENT: False was expected\n\n"
+        + RULE + "\ndefects confirmed present: 0 of 1\n"
+        "warning: RESULT: FAIL was expected\n"
+        "CHECK COMPLETE\nEXIT: 1\n"), stderr="")
+    print()
+    print("10. the reviewer's transcript, as a literal (exit 1, empty stderr,")
+    print("    CHECK COMPLETE second-to-last, EXIT: 1 last, both markers only quoted)")
+    print("    substring rule says caught: %s   current rule says caught: %s"
+          % (previous_catch(reviewer), current_catch(reviewer)))
+    if current_catch(reviewer):
+        failures.append("10: the reviewer's quoted-tag transcript must not be a catch")
+
     shutil.rmtree(TMP, ignore_errors=True)
 
     print()
     print("=" * 78)
-    print("cases: 9, failures: %d" % len(failures))
+    print("cases: 10, failures: %d" % len(failures))
     print("RESULT: PASS" if not failures else "RESULT: FAIL")
-    print("A catch requires exit 1, empty stderr, a RESULT: FAIL line, the")
-    print("standalone verdict line `C10  VERDICT: DEFECT PRESENT: False`, CHECK")
-    print("COMPLETE second-to-last and EXIT: 1 last. Cases 3-8 each die or drift")
-    print("after the verdict was printed; only the current rule rejects all of them.")
+    print("A catch requires exit 1, empty stderr, exactly one RESULT: FAIL line in")
+    print("the footer, exactly one `C10  VERDICT: DEFECT PRESENT: False` line in the")
+    print("section, CHECK COMPLETE second-to-last and EXIT: 1 last. Cases 3-8 each die")
+    print("or drift after the verdict was printed; only the current rule rejects all of")
+    print("them, and only it rejects case 8, whose warnings quote both lines in full.")
     print("The limit: a process that declares the right exit code and then dies with")
     print("that code and empty stderr is indistinguishable from a clean exit, and no")
     print("harness of this shape can tell them apart.")
