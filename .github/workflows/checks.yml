@@ -45,7 +45,8 @@ jobs:
           BASE: origin/${{ github.base_ref }}
         run: |
           set -euo pipefail
-          if git cat-file -e "$BASE:tools/checks/run_rules.sh" 2>/dev/null; then
+          entry=$(git ls-tree "$BASE" -- tools/checks/run_rules.sh)
+          if [ -n "$entry" ]; then
             git show "$BASE:tools/checks/run_rules.sh" > "$RUNNER_TEMP/run_rules.sh"
             bash "$RUNNER_TEMP/run_rules.sh" "$BASE" HEAD
           else

@@ -36,7 +36,8 @@ else
   [ "$ran" -gt 0 ] || echo "SKIP: tools/checks/rules/ on $BASE has no rule_*.py yet"
 fi
 
-if git cat-file -e "$BASE:tools/checks/check_pr_body.py" 2>/dev/null; then
+entry=$(git ls-tree "$BASE" -- tools/checks/check_pr_body.py)
+if [ -n "$entry" ]; then
   git show "$BASE:tools/checks/check_pr_body.py" > "$tmp/check_pr_body.py"
   PR_BODY="${PR_BODY-}" python3 "$tmp/check_pr_body.py" || status=1
 else

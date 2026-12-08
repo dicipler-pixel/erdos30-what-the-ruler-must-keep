@@ -61,4 +61,31 @@ d="$work/h"; newrepo "$d"; withrule "$d" rule_ok.py "$GOOD"
 expect "extraction error (unknown base ref) fails the job" nonzero "" "$d" no-such-ref
 d="$work/i"; newrepo "$d"; mkdir -p "$d/tools/checks/rules"; cp "$lib" "$d/tools/checks/rules/_lib.py"; git -C "$d" add -A; git -C "$d" commit -qm lib
 expect "rules directory with no rule_*.py: logged SKIP, exit 0" 0 "has no rule_\*.py yet" "$d" main
+# Keep the tree entry intact while making the referenced blob unavailable.
+with_missing_blob() {
+  mkdir -p "$1/tools/checks"
+  printf 'print("must never run")\n' > "$1/$2"
+  git -C "$1" add -A
+  git -C "$1" commit -qm broken-object
+  local blob
+  blob=$(git -C "$1" rev-parse "HEAD:$2")
+  rm "$1/.git/objects/${blob:0:2}/${blob:2}"
+  [ -n "$(git -C "$1" ls-tree HEAD -- "$2")" ]
+}
+d="$work/j"; newrepo "$d"
+with_missing_blob "$d" tools/checks/check_pr_body.py || exit 1
+expect "tracked author checker with missing blob fails" nonzero "fatal:" "$d" main
+d="$work/k"; newrepo "$d"
+with_missing_blob "$d" tools/checks/run_rules.sh || exit 1
+awk '/name: extra rules and PR-body check/{step=1} step && /^        run: \|/{body=1; next}
+     body && /^          /{print substr($0, 11); next} body{exit}' \
+  "$here/../../.github/workflows/checks.yml" > "$work/workflow.sh"
+[ -s "$work/workflow.sh" ] || exit 1
+mkdir -p "$work/workflow-temp"
+if (cd "$d" && BASE=main RUNNER_TEMP="$work/workflow-temp" bash "$work/workflow.sh") > "$work/w.out" 2>&1 ||
+   ! grep -q 'fatal:' "$work/w.out" || grep -q 'SKIP:' "$work/w.out"; then
+  echo "FAIL workflow guard for tracked runner with missing blob"; cat "$work/w.out"; bad=1
+else
+  echo "ok   workflow guard for tracked runner with missing blob"
+fi
 [ "$bad" = 0 ] && echo "PASS run_rules.sh control" || { echo "run_rules.sh control: failures above"; exit 1; }
