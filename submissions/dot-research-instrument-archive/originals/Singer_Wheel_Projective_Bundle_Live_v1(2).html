@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Singer Wheel | Jeromie Beasley</title>
+<style>
+:root{color-scheme:dark;--bg:#061017;--panel:#0b1d28;--edge:#284553;--ink:#eef8fa;--muted:#a9c5d3;--gold:#ffce7d;--aqua:#77f0cf;--rose:#ffa3bf}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top left,#193c49,var(--bg) 55%);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{margin:auto;max-width:1400px;padding:28px clamp(14px,4vw,60px)}header small,.eyebrow{color:var(--gold);letter-spacing:.15em;text-transform:uppercase;font:700 12px ui-monospace,monospace}h1{font-size:clamp(42px,7vw,94px);line-height:1;letter-spacing:-.065em;margin:.1em 0 .18em}h2{font-size:24px;margin:.2em 0}.sub,p{color:var(--muted);margin:.35em 0 1em}.sub{font-size:1.13em}nav,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:7px}button,select{font:inherit;color:var(--ink);background:#112736;border:1px solid var(--edge);padding:7px 11px;border-radius:8px;cursor:pointer}button:focus-visible,select:focus-visible{outline:2px solid var(--gold)}button[aria-selected=true]{background:#19393a;color:var(--aqua);border-color:var(--aqua)}.stage{border:1px solid var(--edge);border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 45% 25%,#14303b,#07151d 70%);margin-top:12px}svg{display:block;width:100%;height:auto}svg text{font-family:system-ui,sans-serif}.controls{padding:12px 14px;border-top:1px solid var(--edge);background:#0a1b25}label{color:var(--muted);font-weight:600}output{color:var(--gold);font:700 16px ui-monospace,monospace}input[type=range]{width:clamp(105px,23vw,310px);accent-color:var(--aqua)}.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.card{padding:12px 15px;border:1px solid var(--edge);border-radius:12px;background:#0b1e28}.card p{margin:4px 0}.metric{color:var(--gold);font-weight:700}.mono,code{font-family:ui-monospace,monospace}.note{color:var(--muted);font-size:.92em}details{padding:9px 0;border-top:1px solid var(--edge)}summary{cursor:pointer}a{color:#8fd8ff}footer{padding-top:10px;color:var(--muted);font-size:.85em}@media(max-width:600px){.cards{grid-template-columns:1fr}.controls{padding:8px;gap:5px}.controls button,button,select{padding:6px 8px;font-size:.88rem}.sub{font-size:1em}}
+</style></head>
+<body><main>
+<header><small>JEROMIE BEASLEY / ORDERED GEOMETRY IN MOTION</small><h1>The Singer Wheel</h1><p class="sub">The wheel doesn’t draw the projective plane. It gives the plane a clock. Follow the same fibers as two clocks meet them in different orders.</p></header>
+<nav id="tabs" aria-label="Views"></nav>
+<section class="stage"><svg id="view" viewBox="0 0 1180 582" role="img" aria-label="Live cyclic order and projective fiber comparison"></svg><div id="controls" class="controls"></div></section>
+<div id="details" class="cards"></div>
+<p class="note" id="note"></p>
+<details><summary>What the arcs really represent</summary><p>Use GF(q³) as a three-dimensional vector space over GF(q). A projective point is a one-dimensional subspace. The generator g indexes these points by [gʲ], j modulo v = q²+q+1. D is the line Tr(x)=0. Its translates are all the lines. Distinct lines intersect once, so every nonzero difference appears once in D as an ordered pair.</p><p>With the pivot fixed at [1], the address d on a u-wheel is [g^(u⁻¹d)]. The color is the line through [1] and that point. If d = u(t−s) with s,t on D, that line is the translate −s+D. Its nonzero addresses are exactly the forward distances from mark us. Its first arrival is therefore the gap to that mark’s next neighbor. The q+1 colors are actual lines, but their positions in the drawing are not Euclidean angles.</p></details>
+<details><summary>Phase, gauge and the aperture</summary><p>The normalized Fourier phase at j is Pⱼ. On the frequency graph an edge i→j carries Pⱼ₋ᵢ. The triangular loop carries a normalized bispectrum entry. Taking j unit steps and returning directly gives Lⱼ=P₁ʲ·conj(Pⱼ). At window address a, the phase that enters the bound is (P₁ exp(2πia/v))ʲ conj(Lⱼ). The first term in parentheses stays the same under a common translation of marks and window. A dilation relabels the graph; keeping the readout fixed is what lets it distinguish the dilates.</p><p>In the aperture view, the moving result is a numerical evaluation of the Selberg–Vaaler majorant using the indexed loop ladder. At K=466 the displayed interval endpoints come from the fixed-point verification receipt. The blue/orange spectra in the project are not substituted metrics, and no IQGT or universal gap bound is claimed.</p></details>
+<footer>Finite fixtures only · Offline and self-contained · @d1c1pler</footer>
+</main>
+<script>
+"use strict";
+const fixtures={2:{poly:0xb,u:[1,3],r:3},16:{poly:0x1053,u:[29,11],r:46},512:{poly:0x8000027,u:[1229,515],r:3196}};
+const ok=(x,m)=>{if(!x)throw new Error(m)};
+const gcd=(x,y)=>y?gcd(y,x%y):x;
+function model(q){
+ const {poly,u,r}=fixtures[q],v=q*q+q+1,n=3*Math.log2(q),mod=x=>(x%v+v)%v;
+ function m(a,b){let z=0;while(b){if(b&1)z^=a;b>>>=1;a<<=1;if(a&(1<<n))a^=poly;}return z;}
+ function pow(a,b){let z=1;while(b){if(b&1)z=m(z,a);b>>>=1;a=m(a,a);}return z;}
+ const P=new Uint32Array(v);P[0]=1;
+ for(let j=1;j<v;j++)P[j]=m(P[j-1],2);
+ const D=[];for(let e=0;e<v;e++)if(!(P[e]^pow(P[e],q)^pow(P[e],q*q)))D.push(e);
+ ok(D.length===q+1,'mark count');
+ const inv=u=>{for(let j=1;j<v;j++)if(j*u%v===1)return j;throw Error('unit')};
+ const hs=pow(2,q-1);
+ const baseTags=D.map(s=>pow(hs,q*q*s%v));
+ const make=u=>{
+  const sU=D.map(j=>j*u%v),S=sU.slice().sort((x,y)=>x-y),colorAt=new Int16Array(v).fill(-1),points=[],first=[];
+  for(let i=0;i<D.length;i++){const A=sU.filter((_,j)=>i!==j).map(t=>mod(t-sU[i])).sort((x,y)=>x-y);
+   points[i]=A;first[i]=A[0];
+   for(const d of A){ok(colorAt[d]===-1,'duplicate directed distance');colorAt[d]=i;}}
+  ok(colorAt.filter(x=>x>=0).length===v-1,'coverage');
+  for(let i=0;i<D.length;i++)ok(first[i]===Math.min(...S.filter(t=>t!==sU[i]).map(t=>mod(t-sU[i]))),'gap mismatch');
+  const iU=inv(u);
+  for(let x=1;x<v;x+=(q===512?317:1)){const y=P[x*iU%v],tag=pow(pow(y,q)^y,q-1);
+   ok(tag===baseTags[colorAt[x]],'line tag mismatch');}
+  const G=Math.max(...first),last=first.indexOf(G),anchor=sU[colorAt[1]],signed=S.map(x=>mod(x-anchor+(v-1)/2)-(v-1)/2).sort((x,y)=>x-y);
+  return {u,iU,first,G,last,points,colorAt,S,sU,anchor,signed};
+ };
+ const pair=u.map(make);
+ return {q,v,r,D,mod,pair,baseTags,make,poly};
+}
+const cache=new Map();const get=q=>{if(!cache.has(q))cache.set(q,model(q));return cache.get(q)};
+const add=([a,b],[c,d])=>[a+c,b+d],prod=([a,b],[c,d])=>[a*c-b*d,a*d+b*c],bar=([a,b])=>[a,-b],E=t=>[Math.cos(t),Math.sin(t)],scale=([a,b],x)=>[a*x,b*x];
+function phaseFixture(M,U,at) {
+ const {v,q,r}=M,S=U.S,f=[[1,0]],L=[[1,0],[1,0]],phaseAt=E(2*Math.PI*at/v);
+ for(let j=1;j<=466;j++)f[j]=scale(S.reduce((sum,x)=>add(sum,E(-2*Math.PI*j*x/v)),[0,0]),1/Math.sqrt(q));
+ const z=prod(f[1],phaseAt),angles=[z],zPow=[[1,0],z];
+ for(let j=2;j<=466;j++){L[j]=prod(L[j-1],prod(prod(f[j-1],f[1]),bar(f[j])));zPow[j]=prod(zPow[j-1],z);angles[j-1]=prod(zPow[j],bar(L[j]));}
+ const J=S.filter(x=>M.mod(x-at)<r).length;
+ function roof(K) {
+  const m=K+1;let val=S.length*(r/v+1/m);
+  for(let j=1;j<=K;j++){const x=j/m,w=(m-j)/(m*m),d=((1-x)/Math.tan(Math.PI*x)+1/Math.PI)/m;
+   const A=E(Math.PI*j/v),B=E(-2*Math.PI*j*(r-.5)/v);
+   const c=add(scale(add(A,B),w/2),prod([0,d/2],add(B,scale(A,-1))));
+   val+=2*Math.sqrt(q)*prod(bar(c),angles[j-1])[0];
+  }return val;
+ }
+ return {at,J,roof,L,f,angles};
+}
+let F=null;function phases(){
+ if(F)return F;
+ const M=get(512),raw=M.pair.map((U,i)=>phaseFixture(M,U,i===0?261662:261264));
+ const known=[13.36275360705,.99890682344];
+ raw.forEach((x,i)=>ok(Math.abs(x.roof(466)-known[i])<1e-9,'roof mismatch'));
+ return F={raw,known};
+}
+function checks(){
+ for(const q of [2,16,512]){const M=get(q);for(const U of M.pair){
+  ok(U.points.every(P=>P.length===q),'fiber multiplicity');
+  const rr=M.r, J=new Uint8Array(M.v);let cells=0;
+  for(const x of U.S)J[x]=1;
+  let n=0,c=0;for(let j=0;j<rr;j++)c+=J[j];
+  for(let a=0;a<M.v;a++){if(c===0)n++;c+=J[(a+rr)%M.v]-J[a];}
+  cells=U.first.reduce((a,g)=>a+Math.max(0,g-rr),0);ok(n===cells,'empty count');
+  }
+ }
+ const M=get(512);ok(M.pair[0].G===2229&&M.pair[1].G===3612,'gap fixture');
+ ok(M.pair[0].signed.filter(t=>Math.abs(t)<=2012).join()==="0,1,2012","signed slice control");
+ ok(M.pair[1].signed.filter(t=>Math.abs(t)<=2012).join()==="0,1","signed slice witness");
+ const p=phases();ok(p.raw[0].J===13&&p.raw[1].J===0,'occupancy');
+ return {q16:get(16).pair.map(x=>[x.u,x.G]),q512:M.pair.map(x=>[x.u,x.G,x.first.reduce((a,g)=>a+Math.max(0,g-M.r),0)]),roof:p.raw.map(x=>x.roof(466))};
+}
+if(typeof document==='undefined')console.log(JSON.stringify(checks()));
+else {
+const $=s=>document.querySelector(s),fmt=n=>Number(n).toLocaleString('en-US');
+const hue=i=>(i*137.508+158)%360,C=i=>'hsl('+hue(i)+',79%,67%)';
+const gold='#ffce7d',ink='#eff9fb',mut='#a9c5d3',dim='#2b4b5c',aqua='#77f0cf',rose='#ffa3bf';
+const txt=(x,y,s,{size=22,c=ink,w=500,a='start'}={})=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'" font-weight="'+w+'" text-anchor="'+a+'">'+s+'</text>';
+const ln=(x,y,u,v,c,w=2,op=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+op+'" stroke-linecap="round"/>';
+const dot=(x,y,r,c,op=1,attrs='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+op+'" '+attrs+'/>';
+const box=(x,y,w,h,c,op=1)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="10" opacity="'+op+'"/>';
+const path=(d,c,w,op=1)=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" opacity="'+op+'" stroke-linecap="round" fill="none"/>';
+const polar=(x,y,R,t)=>[x+R*Math.sin(t),y-R*Math.cos(t)];
+function arc(x,y,R,a,b,c,w,op=1){if(b-a<1e-10)return '';const A=polar(x,y,R,a),B=polar(x,y,R,b);return path('M'+A.join(',')+'A'+R+','+R+' 0 '+((b-a)>Math.PI?1:0)+' 1 '+B.join(','),c,w,op)}
+let M=get(16),d=0,i=0,mode=0,r=M.r,timer=0,playing=false,side=1,band=466,loopStep=7,clip=2011;
+const max=()=>Math.max(...M.pair.map(x=>x.G));
+const inspected=()=>Math.max(1,Math.min(M.v-1,d));
+const current=p=>p.colorAt[inspected()];
+const empty=p=>p.first.reduce((s,g)=>s+Math.max(0,g-r),0);
+const give=(html,cards,note)=>{$('#view').innerHTML=html;$('#details').innerHTML=cards;$('#note').textContent=note;
+ $('#view').querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>{i=+el.dataset.i;const select=$('#fiber');if(select)select.value=i;paint();});};
+function card(title,body){return '<div class="card"><span class="eyebrow">'+title+'</span>'+body+'</div>';}
+function paintWheel(){
+ let z=txt(46,46,'01 / PROJECTIVE INCIDENCE, READ AS TIME',{size:15,c:gold,w:750})+txt(46,85,'One pivot. The same lines. Two visitation orders.',{size:35,w:735});
+ for(let n=0;n<2;n++){
+  const U=M.pair[n],x=n?890:290,y=252,R=114,v=M.v;const F=U.points[i],cur=current(U);
+  z+=txt(x,122,'Multiplier u = '+U.u,{a:'middle',size:23,w:720});
+  z+=dot(x,y,R+7,'#132d3a')+dot(x,y,R-2,'#0b1b24')+arc(x,y,R+16,0,Math.min(2*Math.PI-.0001,2*Math.PI*d/v),gold,4,.75);
+  z+=ln(x,y-R-7,x,y-R-23,gold,3);
+  z+=txt(x+20,y-R-7,'0',{a:'middle',size:14,c:gold});
+  if(v<=300){for(let t=1;t<v;t++){const xx=polar(x,y,R,(2*Math.PI*t)/v),c=U.colorAt[t],mark=t<=d;
+   z+=dot(...xx,c===i?4:(v<=22?4:2.35),C(c),mark||c===i?.95:.25,'data-i="'+c+'" style="cursor:pointer"');}}
+  else {for(let j=0;j<U.S.length;j++){const xx=polar(x,y,R,(2*Math.PI*U.S[j])/v);z+=dot(...xx,1.15,'#5b8598',.55);}}
+  for(const d0 of F){const t=d0*2*Math.PI/v,xx=polar(x,y,R,t);z+=ln(x,y,xx[0],xx[1],C(i),v<=300?1.7:.65,d0<=d?.82:(v<=300?.30:.16));if(v>300)z+=dot(...xx,1.5,C(i),.65);}
+  z+=dot(x,y,9,C(i))+txt(x,y+29,'[1]',{a:'middle',size:16,c:ink,w:680});
+  if(d>0){const xx=polar(x,y,R,2*Math.PI*d/v);z+=dot(...xx,6,gold)+txt(x,y+51,'Point [g^'+(d*U.iU%v)+']',{a:'middle',size:14,c:mut})+txt(x,y+70,'Current line: s = '+M.D[cur],{a:'middle',size:13,c:mut});}
+  const lx=n?685:85,w=410,Y=431,ds=G=>lx+(G/max())*w;
+  z+=txt(lx,394,'First arrivals on the clock',{size:19,w:700})+txt(lx+w,394,'zoomed scale',{a:'end',size:14,c:mut});
+  z+=ln(lx,Y,lx+w,Y,dim,4)+ln(lx,Y,ds(d),Y,gold,2,.7);
+  for(let j=0;j<U.first.length;j++){const t=U.first[j],ix=ds(t), sel=j===i;
+   z+=ln(ix,Y-(sel?17:9),ix,Y+(sel?17:9),C(j),sel?3:1.8,t<=d||sel?.9:.25);}
+  z+=dot(ds(U.first[i]),Y,7,C(i),1,'data-i="'+i+'"');
+  z+=txt(lx,Y+42,'0',{c:mut,size:16})+txt(lx+w,Y+42,fmt(max()),{c:mut,size:16,a:'end'});
+  const seen=U.first.filter(y=>y<=d).length;
+  z+=txt(x,517,fmt(seen)+' / '+fmt(M.q+1)+' fibers seen',{a:'middle',size:25,c:d>=U.G?aqua:ink,w:730});
+  z+=txt(x,550,'Last first arrival = '+fmt(U.G),{a:'middle',size:18,c:gold,w:650});
+ }
+ const sy=218;z+=ln(510,sy,666,sy,C(i),2,.7)+dot(588,sy,8,C(i))+txt(588,194,'SAME FIBER',{a:'middle',size:13,c:C(i),w:750})+txt(588,248,'s = '+M.D[i],{a:'middle',size:20,c:ink,w:700});
+ give(z,M.pair.map(U=>card('u = '+U.u+' / SELECTED FIBER','<p>Underlying line <span class="mono">D − '+M.D[i]+'</span> · '+M.q+' nonpivot addresses · first at <b class="metric">'+fmt(U.first[i])+'</b></p><p class="mono">d: '+U.points[i].slice(0,10).map(fmt).join(', ')+(M.q>10?' …':'')+'</p>')).join(''),'Dark ticks have not been passed. The colored rays show one selected combinatorial line, not directions in an ordinary Euclidean plane. The lower strip magnifies the first-arrival range. At q = 512, faint wheel ticks are the marked Singer line; the exact fiber data are in the strip and readout.');
+}
+function paintGap(){
+ let z=txt(46,46,'02 / FIRST ARRIVAL BECOMES A GAP',{size:15,c:gold,w:750})+txt(46,85,'The first hit is the next dot.',{size:35,w:735});
+ const limit=Math.max(M.pair[0].first[i],M.pair[1].first[i],r)*1.10, X=x=>120+900*x/limit;
+ for(let j=0;j<2;j++){
+  const U=M.pair[j],y=207+j*206,G=U.first[i],s=U.sU[i],t=M.mod(s+G),fit=Math.max(G-r,0),J=U.points[i].filter(n=>n<=r).length;
+  z+=txt(120,y-74,'u = '+U.u+'  ·  consecutive marks '+fmt(s)+' → '+fmt(t),{size:24,w:720,c:j?aqua:rose});
+  z+=ln(X(0),y,X(limit),y,dim,4)+ln(X(0),y,X(G),y,C(i),7,.55);
+  z+=box(X(0),y-19,X(r)-X(0),38,fit?aqua:rose,.22)+dot(X(0),y,8,ink);
+  for(const t0 of U.points[i].filter(t=>t<=limit))z+=dot(X(t0),y,t0===G?9:4,t0===G?gold:C(i));
+  z+=txt(X(G),y+43,'next dot +'+fmt(G),{size:19,c:gold,a:'middle',w:720})+txt(X(r)/2+X(0)/2,y-27,'window covers offsets 1…'+fmt(r),{size:15,c:mut,a:'middle'});
+  z+=txt(120,y+77,fit?'Fits · '+fmt(fit)+' empty starts in this gap':'Hits '+J+' '+(J===1?'mark':'marks')+' from this start',{size:18,w:650,c:fit?aqua:rose});
+ }
+ z+=txt(590,548,'Matching colors carry the same underlying projective line in both reads.',{size:18,a:'middle',c:mut});
+ give(z,M.pair.map(U=>card('ALL GAPS / u = '+U.u,'<p>Selected gap <b>'+fmt(U.first[i])+'</b> · largest gap <b>'+fmt(U.G)+'</b></p><p><b class="metric">'+fmt(empty(U))+'</b> empty starts on the whole ring at width <b>'+fmt(r)+'</b></p>')).join(''),'The gap from this mark to its next neighbor has g−1 unmarked sites. A window of r integer sites has max(g−r, 0) possible empty starts in that gap. Add this over the fibers for the exact whole-ring count.');
+}
+function paintPhase(){
+ const P=phases(),j=loopStep;let z=txt(46,46,'03 / THE FREQUENCY CONNECTION',{size:15,c:gold,w:750})+txt(46,85,'Walk the triangle. Carry its phase forward.',{size:34,w:735});
+ const theta=w=>Math.atan2(w[1],w[0]);
+ for(let n=0;n<2;n++){
+   const f=P.raw[n],X=n*585,col=n?aqua:rose;
+   const triangle=prod(prod(f.f[j-1],f.f[1]),bar(f.f[j]));
+   const x0=68+X,y0=362,x1=171+X,y1=174,x2=276+X,y2=362;
+   z+=txt(X+67,133,'u = '+get(512).pair[n].u,{size:23,w:720,c:col});
+   function arr(x,y,a,b){const t=Math.atan2(b-y,a-x); const edx=a-13*Math.cos(t),edy=b-13*Math.sin(t);return ln(x,y,edx,edy,col,2)+path('M'+(edx-10*Math.cos(t-.45))+','+(edy-10*Math.sin(t-.45))+'L'+edx+','+edy+'L'+(edx-10*Math.cos(t+.45))+','+(edy-10*Math.sin(t+.45)),col,2);}
+   z+=arr(x0,y0,x1,y1)+arr(x1,y1,x2,y2)+arr(x2,y2,x0,y0);
+   z+=dot(x0,y0,10,col)+dot(x1,y1,10,col)+dot(x2,y2,10,col);
+   z+=txt(x0,y0+34,'0',{a:'middle',size:20})+txt(x1,y1-22,''+(j-1),{a:'middle',size:20})+txt(x2,y2+34,''+j,{a:'middle',size:20});
+   z+=txt(x0+34,y0-106,'P'+(j-1),{size:14,a:'end',c:mut})+txt(x2-35,y0-107,'P1',{size:14,c:mut})+txt(x1,y0-16,'conjugate P'+j,{size:14,a:'middle',c:mut});
+   const cx=432+X,cy=284,R=79;
+   z+=dot(cx,cy,R,dim,.5)+dot(cx,cy,R-2,'#081720')+ln(cx-R,cy,cx+R,cy,dim,1)+ln(cx,cy-R,cx,cy+R,dim,1);
+   const a=theta(f.L[j]),b=theta(f.angles[j-1]);
+   z+=ln(cx,cy,cx+R*.83*Math.cos(a),cy-R*.83*Math.sin(a),gold,5)+ln(cx,cy,cx+R*.93*Math.cos(b),cy-R*.93*Math.sin(b),col,4)+dot(cx,cy,4,ink);
+   z+=txt(cx,cy+115,'Gold: loop ladder',{a:'middle',size:17,c:gold,w:720})+txt(cx,cy+140,'Color: window phase',{a:'middle',size:17,c:col,w:720});
+   z+=txt(X+294,479,'Triangle turn '+theta(triangle).toFixed(3)+' rad',{a:'middle',size:19,c:mut});
+ }
+ z+=txt(590,549,'Fixed magnitude. Indexed turns. The window supplies the frame.',{a:'middle',size:22,c:gold,w:710});
+ give(z,P.raw.map((p,n)=>card('u = '+get(512).pair[n].u+' / FREQUENCY '+j,'<p>Loop ladder phase <b>'+theta(p.L[j]).toFixed(5)+' rad</b> · window phase <b>'+theta(p.angles[j-1]).toFixed(5)+' rad</b>.</p>')).join(''),'The current triangle compares 0 → j−1 → j with the direct route. Its residual phase updates the ladder at j. The window hand is the term that feeds the bound in the next view.');
+}
+function paintAperture(){
+ const {raw,known}=phases(),p=raw[side],bound=band===466?known[side]:p.roof(band),R=Math.max(1.12,bound*1.10,p.J*1.10),y=x=>471-205*x/R;
+ let z=txt(46,46,'04 / SAME DATA, ANOTHER APERTURE',{size:15,c:gold,w:750})+txt(46,85,'Keep the indexed phase. Aim the upper bound.',{size:35,w:735});
+ const W=get(512);
+ for(let j=0;j<2;j++){
+  const U=W.pair[j],row=150+j*42,c=j?aqua:rose;
+  z+=txt(62,row+6,'u = '+U.u,{size:16,c,w:700})+ln(230,row,1115,row,dim,2);
+  z+=dot(663,row,6,c)+txt(663,row-12,'0, 1',{a:'middle',c:mut,size:12});
+  if(clip===2012&&j===0)z+=dot(1115,row,8,gold)+txt(1115,row-12,'+2,012',{a:'end',c:gold,size:15,w:720});
+ }
+ z+=txt(62,238,'Side clip: ±'+fmt(clip)+'  ·  this is not the occupancy window below',{size:16,c:mut});
+ z+=ln(97,471,1090,471,dim,3)+path('M97 '+y(1)+' L1090 '+y(1),gold,1.8,.70);
+ z+=txt(100,y(1)-8,'threshold: one dot',{size:16,c:gold,w:700});
+ z+=box(443,y(bound),134,Math.max(1,471-y(bound)), '#88bcfc',.63)+txt(510,y(bound)-12,band===466?bound.toFixed(11):bound.toFixed(6),{a:'middle',c:'#a6cdff',size:25,w:720});
+ if(p.J)z+=box(701,y(p.J),134,471-y(p.J),rose,.53);else z+=dot(768,471,7,aqua);
+ z+=txt(768,y(p.J)-11,p.J,{a:'middle',c:p.J?rose:aqua,size:25,w:720});
+ z+=txt(510,507,'Upper bound',{a:'middle',size:17,c:mut})+txt(768,507,'Raw count',{a:'middle',size:17,c:mut});
+ z+=txt(590,554,band===466?(side?'CERTIFIED EMPTY · bound < 1':'OCCUPIED CONTROL · matched anchor offset'):'NUMERICAL PREVIEW · pinned certified band is 466',{a:'middle',size:20,c:side?aqua:rose,w:750});
+ give(z,card('SAME RELATIVE START','<p>Both width-3,196 windows begin at <b>+32,706</b> after their own pinned adjacent pair.</p>')+card('INDEXED LOOP LADDER','<p><b class="metric">'+band+'</b> positive bands · '+(band===466?'verified interval endpoint':'numerical preview')+'</p>'),'The dashed threshold is about the count, not about whether the image looks dark. The upper bound uses the indexed Fourier phases recovered from the triangle loops.');
+}
+const paint=()=>[paintWheel,paintGap,paintPhase,paintAperture][mode]();
+function cancel(){playing=false;cancelAnimationFrame(timer);}
+function changeQ(q){cancel();M=get(q);d=0;r=M.r;i=M.pair[1].last;renderControls();paint();}
+function renderControls(){
+ document.querySelectorAll('[data-mode]').forEach(e=>e.setAttribute('aria-selected',+e.dataset.mode===mode));
+ const controls=$('#controls');
+ let s='';
+ if(mode<2){
+   const qM=[2,16,512].map(q=>'<option value="'+q+'" '+(q===M.q?'selected':'')+'>'+q+'</option>').join('');
+   s+='<label for=order>Field order q</label><select id=order>'+qM+'</select>';
+   s+='<label for=fiber>Fiber</label><select id=fiber>'+M.D.map((s,j)=>'<option value="'+j+'" '+(j===i?'selected':'')+'>start '+s+'</option>').join('')+'</select>';
+ }
+ if(mode===0)s+='<button id=play>Play sweep</button><button id=reset>Reset</button><button id=width>Jump to test width</button><label for=arg>Distance d</label><input id=arg type=range min=0 max='+max()+' value='+d+'><output id=n>'+fmt(d)+'</output>';
+ if(mode===1)s+='<label for=arg>Window width r</label><input id=arg type=range min=1 max='+Math.max(max()+1,M.r)+' value='+r+'><output id=n>'+fmt(r)+'</output><button id=last>Pick the late fiber</button>';
+ if(mode===2)s+='<label for=arg>Frequency j</label><input id=arg type=range min=2 max=466 value='+loopStep+'><output id=n>'+loopStep+'</output>';
+ if(mode===3)s+='<label for=arg>Bands K</label><input id=arg type=range min=1 max=466 value='+band+'><output id=n>'+band+'</output><button id=known>Go to 466</button><button id=side>'+(side?'Show occupied control':'Show empty witness')+'</button><button id=reveal>'+(clip===2011?'Reveal +2,012':'Hide +2,012')+'</button>';
+ controls.innerHTML=s;
+ if(mode<2){$('#order').onchange=e=>changeQ(+e.target.value);$('#fiber').onchange=e=>{i=+e.target.value;paint();};}
+ $('#arg').oninput=e=>{cancel();const x=+e.target.value;if(mode===0)d=x;if(mode===1)r=x;if(mode===2)loopStep=x;if(mode===3)band=x;$('#n').textContent=fmt(x);paint();};
+ if(mode===0){$('#play').onclick=()=>{if(playing){cancel();$('#play').textContent='Play sweep';return;}if(d>=max())d=0;
+   playing=true;$('#play').textContent='Pause';const start=d,t=performance.now();let lastFrame=-Infinity;
+   function step(now){if(!playing)return;if(now-lastFrame<34){timer=requestAnimationFrame(step);return;}lastFrame=now;d=Math.min(max(),start+Math.floor((max()-start)*(now-t)/7000));$('#n').textContent=fmt(d);$('#arg').value=d;paint();if(d<max())timer=requestAnimationFrame(step);else{playing=false;$('#play').textContent='Replay sweep';}}
+   timer=requestAnimationFrame(step);};$('#width').onclick=()=>{cancel();d=Math.min(max(),r);renderControls();paint();};$('#reset').onclick=()=>{cancel();d=0;renderControls();paint();};}
+ if(mode===1)$('#last').onclick=()=>{i=M.pair[1].last;renderControls();paint();};
+ if(mode===3){$('#known').onclick=()=>{band=466;renderControls();paint();};$('#side').onclick=()=>{side=1-side;renderControls();paint();};$('#reveal').onclick=()=>{clip=clip===2011?2012:2011;renderControls();paint();};}
+}
+$('#tabs').innerHTML=['01 Sweep the fibers','02 Open the gap','03 Walk the phase loop','04 Prove it empty'].map((s,j)=>'<button type=button data-mode='+j+'>'+s+'</button>').join('');
+document.querySelectorAll('[data-mode]').forEach(e=>e.onclick=()=>{cancel();mode=+e.dataset.mode;renderControls();paint();});
+i=M.pair[1].last;renderControls();paint();
+}
+</script></body></html>
