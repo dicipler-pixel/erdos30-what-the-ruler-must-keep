@@ -34,7 +34,7 @@ Rules (each failure is printed as FAIL <rule>: <detail>; exit 1 if any):
   In a result pull request those stay R1/R2 failures.  [Claude]
   Whole-repo sweep of every manifest at one ref: check_manifests.py <ref>.
 """
-import hashlib, re, subprocess, sys
+import hashlib, os, re, subprocess, sys
 
 base, head = sys.argv[1], sys.argv[2]
 
@@ -97,7 +97,8 @@ for p in added:
             fail("R3 script-header", p)
 
 # W85: bytecode already tracked at <head> (not only files added in this PR) is a FAIL.
-for p in git("ls-tree", "-r", "--name-only", head).splitlines():
+for path in git("ls-tree", "-rz", "--name-only", head, text=False).split(b"\0")[:-1]:
+    p = os.fsdecode(path)
     if re.search(r"(^|/)__pycache__/|\.pyc$", p):
         fail("R7 no-binaries", f"tracked bytecode {p}")
 
