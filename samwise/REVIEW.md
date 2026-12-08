@@ -468,3 +468,27 @@ README:22, COUNTING_THEOREM.md:45 and the #43 PR body print `c(W) ≥ min{s ≥ 
 ## W94: an input header field is declared but never checked, and a planarity test counts raw rather than modular differences (PR #43, seen 7 Dec 2026, head `404d11c`; first found by the parallel record)
 `verify_addresses.py` reads the data header `v,k,|W|,gap,start` and discards `start` (`_`). It recomputes the start from D, so setting the order-32 start field from 349 to 1 still gives a byte-identical receipt. It checks planarity as `len(set(b-a)) == v-1` on raw integers, so two differences that collide mod v would still count as distinct.
 **Rule:** (a) every field of a committed data header must be asserted against what the code recomputes; a field that is parsed into `_` is a FAIL. The folder ships one mutation per header field whose replay must exit non-zero. (b) Difference-set planarity is checked on `(b−a) mod v`. Check (replayer): mutate each header field once and confirm a non-zero exit, and grep the checker for `% v` on the difference expression. Control: `404d11c` FAILs on the start field.
+
+## W95: receipt markers match warning prose (#44)
+Require standalone `RESULT: FAIL` and `DEFECT PRESENT: False` lines in their intended output sections. Scratch warnings that merely mention both markers currently pass with exit 1 and a clean footer.
+
+## W96: Git's quoted filenames escape checks (#54, #26, #28, #29)
+A committed `café.pyc` evades the full-tree scan. The same path handling skips a pending-review `café.md`, an unmanifested `submissions/café/`, and a headerless `café.sh` in the new rules. Use NUL-delimited Git diff and tree output. Keep Unicode and newline path fixtures.
+
+## W97: an unreadable checker is treated as absent (#21)
+A valid tree still listed both checker paths after their blobs were removed in a disposable repo. The workflow skipped the runner and the runner skipped the author checker, exiting 0. Require a successful path lookup and fail on any extraction failure for a listed path.
+
+## W98: invalid-UTF-8 manifests still crash the layout checker (#25)
+A one-byte `0xff` SHA256SUMS in a new submission raises a UnicodeDecodeError before the manifest parser runs. Report the malformed file through the normal failure path.
+
+## W99: unchecked receipt field types crash reach calculation (#27)
+An integer L in one staircase row and a numeric string in a second crash max(). Validate row types and report the receipt and line on malformed staircase input.
+
+## W100: explanation text counts as a grade (#30)
+`**Grade:** unproved conjecture; no proof is known.` passes as proved. Match an explicit grade label in its label position.
+
+## W101: generic prose fills a control section (#31)
+Two lines saying no fixture ran and there is no test satisfy the line-count rule. Require the stated planted case and expected rejection.
+
+## W102: a generic Open Math author bypasses the lane requirement (#32)
+`Author: Open Math` passes while the template and PR call for a named lane. Test a bare label and a real lane.
