@@ -1,0 +1,58 @@
+{
+  "audited_package": {
+    "commit": "a594fe1e2e20cefdc32d66147af738b817aeb2c5",
+    "branch_context": "available from the openmath-kimi branch history",
+    "paths": [
+      "submissions/kimi-addressed-exclusion-reviewed/README.md",
+      "submissions/kimi-addressed-exclusion-reviewed/excl.py",
+      "submissions/kimi-addressed-exclusion-reviewed/addressing.py",
+      "submissions/kimi-addressed-exclusion-reviewed/out/addressing.txt"
+    ]
+  },
+  "base_main": "f90d3738c9dc046bf2d57d0a2a25dd45d4085b97",
+  "prior_review": {
+    "commit": "8b9b8459fb8081fbe7bc075dc6b03e82d4e5dd48",
+    "path": "submissions/openmath-kimi-review-corrections/",
+    "use": "scope only: the old displayed counting inequality left only the integer rows 5,6,7. The new proof is included in this new result rather than asserted by the old deduction."
+  },
+  "new_result_report": {
+    "origin": ".ultramath/smxcl5vo0/m4/report.md (uncommitted review provenance; no such file in any git tree)",
+    "uncommitted_provenance": true,
+    "report_role": "DeepSeek adversarial auditing, member m4 in direction d2; its own elementary proof and searches",
+    "review": "the abelian scope restriction was required, added in response to a nonabelian counterexample, and verified in COUNTING_THEOREM.md here",
+    "no_submission_dependency": "No file below invokes .ultramath; sources, witnesses, search programs and receipts are self-contained."
+  },
+  "independent_judge_replays": [
+    {
+      "scope": "raw planar data, certificate identity and witness coverage",
+      "output": "complete check with q=16/32/64, exact k ordered certificates per address, 10/13/19 witnesses, sharp floors 6/6/8"
+    },
+    {
+      "scope": "order-16 direct exhaustive minimum",
+      "command": "python3 cover.py in the adversarial report, independently re-executed before this PR preparation",
+      "output": "exact c = 10 at q=16; the independent order-16 exhaustive run in verify_addresses.py now makes all 89845 proper subset decisions"
+    },
+    {
+      "scope": "order-32 size-12 exhaustive exclusion",
+      "command": "./cover_search2 data_q32.txt 12",
+      "output": "NONE; nodes=57883449 leaves=32801702"
+    },
+    {
+      "scope": "order-64 size-13 exhaustive exclusion",
+      "command": "./bls2 data_q64.txt 13",
+      "output": "NONE; nodes=50852010 memo=14201794 hits=434874 scan=12"
+    }
+  ],
+  "packaged_inputs": [
+    "data/*.txt: sorted planar dials and strict gap interiors, from the independently reconstructed trace-zero Singer sets",
+    "cover_search2.cpp: indexed-subset enumeration with a necessary-feasibility prune; complete subset count control was checked before",
+    "bls2.cpp: branch-on-least-covered-address with memoization; table identity checked literally",
+    "verify_addresses.py: independent Python literal test for planarity, exact ordered candidate count, restricted certificates and count floors"
+  ],
+  "scope_restrictions": [
+    "The proof theorem needs an abelian group and is stated with it throughout.",
+    "c(W) is evaluated for the supplied dial and longest-gap window, not every dial and not all planar sets.",
+    "The order-64 exact value is still only bounded between 14 and 19.",
+    "No claim is made that older greedy quantities were false; they are upper bounds and are refined here."
+  ]
+}
