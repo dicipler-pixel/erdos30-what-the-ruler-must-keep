@@ -91,21 +91,64 @@ def analyse(case):
                     N = set().union(*[edges.get(d, set()) for d in S])
                     if len(N) < len(S): bad = (S, sorted(N)); break
                 if bad: break
-        return ok, bad, len(edges)
+        return ok, bad, len(rel)
     h1, bad1, ne = hall(rel)
     h2, bad2, nef = hall(rel_f)
-    weak = None
-    for a in A:
-        real = {d for p, d in distances(case, a) if d <= L}
-        if set(missing) <= real: weak = a; break
-    strong = None
+    # (4) and (5): report the best any single vector does, not the first failure.
+    cov_best, cov_at, once_best, once_at = -1, None, -1, None
     for a in A:
         cnt = Counter(d for p, d in distances(case, a) if d <= L)
-        if all(cnt[d] == 1 for d in range(1, L + 1)): strong = a; break
+        cov = sum(1 for d in missing if cnt[d] >= 1)
+        if cov > cov_best:
+            cov_best, cov_at = cov, a
+        once = sum(1 for d in range(1, L + 1) if cnt[d] == 1)
+        if once > once_best:
+            once_best, once_at = once, a
+    weak = cov_at if cov_best == len(missing) else None
+    strong = once_at if once_best == L else None
     return dict(L=L, u=case["u"], nvars=len(case["vars"]), nvec=len(A),
                 forced=sorted(forced), missing=missing, edges=ne, edges_f=nef,
                 count=ne >= len(missing), hall1=h1, bad1=bad1, hall2=h2, bad2=bad2,
-                weak=weak, strong=strong)
+                weak=weak, strong=strong, cov_best=cov_best, cov_at=cov_at,
+                once_best=once_best, once_at=once_at)
+
+
+def clause_free_m8():
+    """m8 read without its closedness clause: a fresh run may be adjoined.
+
+    The three declared runs at x = y = L + 1 realise exactly 2..10, so the fresh
+    one-mark runs [1], [11], [12], [13], [14], [15] supply the rest, each label exactly
+    once. This is why the clause is part of the case, and it is computed here rather
+    than asserted in prose.
+    """
+    L = 15
+    runs = [[2, 6, L + 1], [3, 7, L + 1], [4, 5]] + [[d] for d in (1, 11, 12, 13, 14, 15)]
+    cnt = Counter()
+    for r in runs:
+        m = marks(r)
+        for i in range(len(m)):
+            for j in range(i + 1, len(m)):
+                if m[j] - m[i] <= L:
+                    cnt[m[j] - m[i]] += 1
+    return runs, cnt
+
+
+def controls():
+    """Negative controls: the folder must reject on each, or it is not checking."""
+    ok = True
+    c = {"id": "ctl-count", "L": 6, "u": 7, "runs": [[1], [1]], "vars": [], "cons": []}
+    r = analyse(c)
+    good = not r["count"]
+    print("  control 1  count-only rejects a two-run fixture with labels 2..6 unrealisable: %s"
+          % ("as required" if good else "WRONG"))
+    ok = ok and good
+    m2 = [x for x in CASES if x["id"] == "m2"][0]
+    r2 = analyse(m2)
+    good = r2["hall1"] and not r2["hall2"]
+    print("  control 2  raw Hall accepts m2 and the duplicate filter then rejects it: %s"
+          % ("as required" if good else "WRONG"))
+    ok = ok and good
+    return ok
 
 
 def main():
@@ -125,22 +168,31 @@ def main():
         print("  (3) Hall after local dup  : %s  (%d edges after filtering)"
               % ("accept" if r["hall2"] else "REJECT", r["edges_f"]))
         if not r["hall2"]: print("      deficient Hall set: %s, neighbours %s" % r["bad2"])
-        print("  (4) weak joint coverage   : %s" % ("accept" if r["weak"] else "REJECT"))
+        print("  (4) weak joint coverage   : %s  (max simultaneous coverage %d of %d missing)"
+              % ("accept" if r["weak"] else "REJECT", r["cov_best"], len(r["missing"])))
         if not r["weak"]:
-            ever = set()
-            for a in vectors(case):
-                ever |= {d for p, d in distances(case, a) if d <= r["L"]}
-            print("      labels no assignment realises: %s" % sorted(set(r["missing"]) - ever))
-        print("  (5) strong exactly-once   : %s" % ("accept" if r["strong"] else "REJECT"))
+            cnt = Counter(d for p, d in distances(case, r["cov_at"]) if d <= r["L"])
+            print("      best vector %s covers %s and misses %s"
+                  % (r["cov_at"], sorted(d for d in r["missing"] if cnt[d] >= 1),
+                     sorted(d for d in r["missing"] if cnt[d] == 0)))
+        print("  (5) strong exactly-once   : %s  (max labels realised exactly once: %d of %d)"
+              % ("accept" if r["strong"] else "REJECT", r["once_best"], r["L"]))
         if not r["strong"]:
-            for a in vectors(case):
-                cnt = Counter(d for p, d in distances(case, a) if d <= r["L"])
-                miss = [d for d in range(1, r["L"] + 1) if cnt[d] == 0]
-                rep = {d: n for d, n in cnt.items() if n > 1}
-                if miss and not rep: pass
-                if rep or miss:
-                    print("      witness at %s: missing %s, repeated %s" % (a, miss, rep))
-                    break
+            cnt = Counter(d for p, d in distances(case, r["once_at"]) if d <= r["L"])
+            print("      best vector %s: missing %s, repeated %s"
+                  % (r["once_at"], [d for d in range(1, r["L"] + 1) if cnt[d] == 0],
+                     {d: n for d, n in sorted(cnt.items()) if n > 1}))
+    print()
+    print("-- m8 read without its closedness clause: a fresh run may be adjoined --")
+    runs, cnt = clause_free_m8()
+    exact = all(cnt[d] == 1 for d in range(1, 16))
+    print("   runs %s" % runs)
+    print("   every label 1..15 realised exactly once: %s" % exact)
+    if not exact:
+        print("   WRONG: the clause-free reading should complete the branch")
+    print()
+    print("-- negative controls --")
+    controls_ok = controls()
     print()
     print("=" * 78)
     print("%-4s %-3s %-6s %-6s %-6s %-6s %-6s" % ("case", "L", "(1)", "(2)", "(3)", "(4)", "(5)"))
@@ -150,7 +202,9 @@ def main():
             "acc" if r["count"] else "REJ", "acc" if r["hall1"] else "REJ",
             "acc" if r["hall2"] else "REJ", "acc" if r["weak"] else "REJ",
             "acc" if r["strong"] else "REJ"))
+    return controls_ok
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    sys.exit(0 if main() else 1)

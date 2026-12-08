@@ -29,8 +29,32 @@ missing label, so a rejection is branch-local by construction.
 | m5 | 12 | 13 | `[12,3,t1,4,13,t2,5,13,6,13,7]` | free `t1,t2` |
 | m6 | 7 | 8 | `[z,2] [4,w] [6]` | free `z,w` |
 | m7 | 5 | 6 | `[1,g1,g2,3] [5]` | `{g1,g2}={2,4}` |
-| m8 | 15 | 16 | `[2,6,x] [3,7,y] [4,5]` | free `x,y` |
+| m8 | 15 | 16 | `[2,6,x] [3,7,y] [4,5]` | free `x,y`, **under the closedness clause** (§ "m8's clause") |
 | m4 | 15 | 16 | `[4,5,x] [6,7,y] [1,2]` | free `x,y` |
+
+## m8's clause: the case is a clause-enforced variant, and the clause-free reading is reported too
+
+m8 is the one case here that is not clause-free, and the folder says so rather than freezing
+the runs and leaving the reader to guess. Its clause, from the member's own `case.json`:
+
+> The staircase at cutoff L = 15 consists of exactly the runs A = (2,6,x), B = (3,7,y),
+> C = (4,5) and **no others**; x and y are the only unplaced gaps.
+
+Everything this folder computes for m8 is computed under that clause: the admissibility space
+is the two unplaced gaps of the three declared runs, and no run may be added. Without it the
+branch is completable, which is why the clause is part of the case and not decoration.
+`check.py` prints the clause-free reading as well, so both readings are in the receipt:
+
+```
+-- m8 read without its closedness clause: a fresh run may be adjoined --
+   runs [[2, 6, 16], [3, 7, 16], [4, 5], [1], [11], [12], [13], [14], [15]]
+   every label 1..15 realised exactly once: True
+```
+
+Under the clause, m8 rejects at (3), (4) and (5) as the table says. Clause-free, x = y = 16
+together with the six fresh one-mark runs realises every label exactly once, so (5) would
+accept. The other seven cases are clause-free: their verdicts do not change under either
+reading, because their run sets are the whole branch.
 
 ## The five verdicts
 
@@ -96,10 +120,25 @@ while every other case in this folder rests on the sentinel `L+1`.
 
 ```
 cd submissions/openmath-deepseek-swarm-cases
+mkdir -p _build
 python3 check.py > _build/verify.out 2>&1 && diff -u receipt.out _build/verify.out
 ```
 
-One command, standard library only, no state outside `_build/`.
+Three lines, standard library only, no state outside `_build/`; the first is there because a
+redirect into a directory that does not exist yet is a shell error, not a replay. `check.py`
+exits 0 only if both negative controls pass, so a run that prints the table and fails a control
+still fails the command.
+
+## Negative control
+
+`check.py` runs two, and the exit code depends on them:
+
+- **control 1** feeds the same verdict logic a two-run fixture whose labels 2..6 are unrealisable,
+  and requires count-only to REJECT. A checker that accepts everything fails here.
+- **control 2** requires raw Hall to accept m2 and the duplicate filter to reject it. If the
+  filter became vacuous — the failure mode that would make (3) useless — this fires.
+
+Both print `as required` in `receipt.out`, and `check.py` exits 1 if either does not.
 
 ## What was not checked
 
