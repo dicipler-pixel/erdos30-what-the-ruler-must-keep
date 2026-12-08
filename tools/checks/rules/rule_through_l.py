@@ -37,22 +37,32 @@ def historical(text):
 
 def reaches(c):
     reach = {}
+    issues = []
     for p in c.tree("submissions"):
         if p.endswith("/receipt.jsonl"):
             ls = []
-            for line in (c.text(p) or "").splitlines():
+            for number, line in enumerate((c.text(p) or "").splitlines(), 1):
+                if not line.strip():
+                    continue
                 try:
                     d = json.loads(line)
                 except ValueError:
+                    issues.append(f"{p}:{number}: invalid JSON; fix the receipt row.")
                     continue
-                if isinstance(d, dict) and "L" in d and "min" in d:
-                    ls.append(d["L"])
+                if not isinstance(d, dict) or not {"L", "min"}.intersection(d):
+                    continue
+                if any(type(d.get(key)) is not int or d[key] < 0 for key in ("L", "min")):
+                    issues.append(f"{p}:{number}: expected nonnegative integer L and min; fix the staircase receipt row.")
+                    continue
+                ls.append(d["L"])
             if ls:
                 reach[p.rsplit("/", 1)[0]] = max(ls)
-    return reach
+    return reach, issues
 
 def rule(c):
-    reach = reaches(c)
+    reach, issues = reaches(c)
+    for issue in issues:
+        yield "FAIL", issue
     if not reach:
         return
     top = max(reach.values())
