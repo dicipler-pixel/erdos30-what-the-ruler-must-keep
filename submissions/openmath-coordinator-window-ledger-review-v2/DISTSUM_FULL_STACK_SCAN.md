@@ -376,3 +376,15 @@ unaffected. The spot-199 direct re-run has completed: sols=0 (17,447,028,570
 nodes, k=13, Lmax=199, U=55, farLim=23), so KA1's emptiness of 191..199 is
 corroborated at its top span by a second, independent tool; **the k=13 census
 stands complete with no caveats.**
+
+### UPDATE 11 correction (8 Dec, from the independent re-audit swarm smxf9m59d RC2)
+
+Theorem 2's span-200 case was receipted by the "580-candidate L56 enumeration",
+but L56.py as run loops S = 201..205 — the receipt does not cover span 200
+(the same shift exists in L55b.py, 196..200 vs claimed 195..199, which this
+review's prose inherited). Span 200's emptiness stands independently: KA1's
+one-component run at U = 56 is full coverage (no admissible component split at
+U ≥ 48 per the recorded component lemma), and the re-audit's exact replay gives
+116 candidates / 0 admissible at S = 200 (580 = 5×116). The consolidated export
+(negative-controls/census_output_k13.txt) carries the corrected citation and
+Erratum 2 in its header. No census conclusion changes.

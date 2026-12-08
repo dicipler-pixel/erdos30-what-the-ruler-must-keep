@@ -58,6 +58,18 @@
 # 137 (witness 0,2,26,60,81,92,95,99,100,112,122,128,137); NOTHING below the margin
 # 227529/109744 = 2.0732705 anywhere in 106..223; 173..223 all empty.
 #
+# ERRATUM 2 (recorded 8 Dec, from the independent re-audit swarm smxf9m59d RC2).
+# The KB-cap "580-candidate L56 enumeration" receipt loops S = 201..205
+# (L56.py line 9), not the claimed 200..204 — so as first shipped, span 200's
+# EXCLUDED-BY-THEOREM citation was mis-shifted. Span 200's emptiness survives
+# independently: KA1's one-component run at U=56 is full coverage (the recorded
+# component lemma leaves no admissible split at U >= 48), and the re-audit's own
+# exact replay gives 116 candidates / 0 admissible at S=200 (580 = 5x116). The
+# same shift exists in L55b.py (range(196,201) vs claimed 195..199; 825 = 5x165);
+# this export's 195..199 rows cite only KA1 and were never affected. Node
+# convention: span 121's 1.587e9 counts all records including 3 duplicated retry
+# classes (110 unique first-gap classes); deduplicated traversal is 1.339e9.
+#
 #   span   U=u-1  sets  min-rho               nodes         status | method | source
 
 # NOTE ON THE CHECKS THAT ARE NOT EVIDENCE OF COVERAGE: mirror parity (every
@@ -166,7 +178,7 @@
    197     55     0  -                    see transcript EXCLUDED-BY-METHOD | one-component + component arguments + residual 11-mark exclusions (KA1) | enum_onecomp/bindsearch | smxczwa7u/m1 transcripts; spot199_bindsearch2.log
    198     55     0  -                    see transcript EXCLUDED-BY-METHOD | one-component + component arguments + residual 11-mark exclusions (KA1) | enum_onecomp/bindsearch | smxczwa7u/m1 transcripts; spot199_bindsearch2.log
    199     55     0  -                    see transcript SPOT-CHECKED + EXCLUDED-BY-METHOD | direct bindsearch 17.45e9 nodes sols=0 + KA1 onecomp/component arguments | enum_onecomp/bindsearch | smxczwa7u/m1 transcripts; spot199_bindsearch2.log
-   200     56     0  -                    302423880     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | KB-cap Theorem 2 (case table + 580-candidate L56 enumeration) + KA1 onecomp COMPLETE | L56.py | smxczwaad/m3; enum_onecomp | smxczwa7u/m1
+   200     56     0  -                    302423880     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | KB-cap Theorem 2 case table + independent 116-candidate replay at S=200 (0 admissible; the as-run L56.py covered 201..205 — shift recorded) + KA1 onecomp COMPLETE | L56.py (201..205) + re-audit replay (200) | smxczwaad/m3; smxf9m59d/m3; enum_onecomp | smxczwa7u/m1
    201     56     0  -                    302380565     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | KB-cap Theorem 2 (case table + 580-candidate L56 enumeration) + KA1 onecomp COMPLETE | L56.py | smxczwaad/m3; enum_onecomp | smxczwa7u/m1
    202     56     0  -                    303375830     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | KB-cap Theorem 2 (case table + 580-candidate L56 enumeration) + KA1 onecomp COMPLETE | L56.py | smxczwaad/m3; enum_onecomp | smxczwa7u/m1
    203     56     0  -                    303268111     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | KB-cap Theorem 2 (case table + 580-candidate L56 enumeration) + KA1 onecomp COMPLETE | L56.py | smxczwaad/m3; enum_onecomp | smxczwa7u/m1
