@@ -2,7 +2,8 @@
 
 **Claim.** The least span carrying a genuine ruler is 6, 11, 17, 25, 34, 44, 55, 72, 85, 106 at four to thirteen marks. No homometry class splits at eight marks below span 35 or at nine marks below span 45; one class splits at span 35 and 237 at span 45. The (7,25) split carries a kernel-checked Lean proof term, and seven false propositions about this lane are rejected by the kernel, each paired with the true statement it negates and accepted in the same run.
 
-**Grade.** **Computed exhaustively** for every number here: each least span is an exhaustive negative below it plus an explicit ruler at it, and each split count is an exhaustive enumeration of every mark set at that order and span. **Proved** for the Lean theorem, which is checked by the Lean kernel rather than by a script.
+**Grade.** **Computed exhaustively** for every number here: each least span is an exhaustive negative below it plus an explicit ruler at it, and each split count is an exhaustive enumeration of every mark set at that order and span. **Proved** for the Lean theorem, checked by the Lean kernel from `propext`, `Classical.choice` and `Quot.sound` together with `native_decide`'s trusted-evaluation axiom. `#print axioms Marks.split_at_25` returns exactly
+`[propext, Classical.choice, Quot.sound, split_at_25._native.native_decide.ax_1_1]`: no `sorryAx`, no `admit`, and no axiom of this project. The fourth entry is the whole caveat — `native_decide` means the kernel trusts the compiled evaluator for one closed proposition, so "Proved" here means kernel-checked modulo that evaluation, not a proof from the three standard axioms alone.
 
 **Scope.** Integer mark sets `0 = A[0] < … < A[k−1] = D` with both endpoints fixed. Least spans for k = 4..13. Split classes for k = 7 at span 25, k = 8 at spans 34 and 35, k = 9 at spans 44 and 45. Nothing is claimed for k = 10 and above on the split question, and nothing at all is claimed about `h(N)`.
 
@@ -80,7 +81,7 @@ row stands on its own exhaustive negative and its own witness.
         delta A = delta B ∧ isRuler A = false ∧ isRuler B = false ∧
         mstar 7 25 A = some 2 ∧ mstar 7 25 B = some 1
 
-by `native_decide`. That is the central witness of this whole lane — two homometric non-rulers with different `m*` — carrying a proof term rather than a script's word. The same file machine-checks the reflection-orbit structure of all four seven-mark split classes.
+by `native_decide`. That is the central witness of this whole lane — two homometric non-rulers with different `m*` — carrying a proof term rather than a script's word. The term is checked from the three standard axioms plus `native_decide`'s trusted evaluation, as the Grade says. The same file machine-checks the reflection-orbit structure of all four seven-mark split classes.
 
 ### The seven controls
 
@@ -151,13 +152,42 @@ All three committed receipts are their script's output and reproduce byte for by
 - **Independence of the least-span table from the swarm.** The nine through thirteen values were first reported by a swarm member; they are recomputed here from scratch by a different method with an explicit witness at each order, so the numbers stand on this folder's code, not on that report.
 - **The Lean half, on a machine without Lean.** `run.sh` no longer touches Lean at all, and its `RESULT: PASS` says nothing about `Cert.lean`, `Split7.lean` or the seven controls. That verdict is `receipt_lean.out`, and it needs the pinned toolchain and Mathlib.
 - **Mathlib's commit.** It is recorded in "The Lean configuration" but not machine-checked: a compiled `.olean` does not carry its source commit, so section 1 of `run_lean.sh` verifies the Lean version and that Mathlib imports, and stops there.
-- **`lean/Split7.lean`.** It is committed but no script runs it, and nothing in this folder rests on it. Its theorem — that no span below 25 splits at seven marks, so the least split span there is exactly 25 — follows from the census at (7,25) together with the empty-pool argument above, both of which are covered by `receipt.out`. See the note below.
+- **`lean/Split7.lean` and `lean/Split7_fast.lean`.** Both are committed and no script in this
+  folder runs either, and nothing here rests on them. `Split7.lean` does not terminate; `Split7_fast.lean`
+  states the same theorem and checks in 15.2 s on the pinned toolchain. See the note below. Its theorem — that no span below 25 splits at seven marks, so the least split span there is exactly 25 — follows from the census at (7,25) together with the empty-pool argument above, both of which are covered by `receipt.out`. See the note below.
 
-### A note on `lean/Split7.lean`
+### A note on `lean/Split7.lean` and `lean/Split7_fast.lean`
 
-`Split7.lean` states that no span below 25 splits at seven marks, so the least split span at that order is exactly 25, and proves it by `native_decide` over every mark set up to span 24. It is committed and it is **not** part of any replay. `Cert.olean` builds in 13 s, and `lean Split7.lean` was then run three times at limits of ten, ten and fifteen minutes and once with a four-hour limit that was reached and killed; none of them terminated. So no receipt in this folder contains its output and no claim here rests on it.
+`Split7.lean` states that no span below 25 splits at seven marks, so the least split span at that
+order is exactly 25, and proves it by `native_decide` over every mark set up to span 24. It is
+committed and it is **not** part of any replay. `Cert.olean` builds in 13 s, and `lean Split7.lean`
+was run three times at limits of ten, ten and fifteen minutes and once with a four-hour limit that
+was reached and killed; none of them terminated.
 
-Nothing is lost by that, because the statement follows from two things that *are* in the receipts. `least_span 7 24` reports NO RULER exhaustively (`receipt.out`, section 1), the span-25 census reports one split class (`receipt.out`, section 3), and the empty-pool argument above supplies the step between them. What the Lean file adds is a kernel check of that composition, not a new fact.
+The reason is in the statement, not in the mathematics. The second conjunct is written
+
+```lean
+∀ D ∈ List.range 25, ∀ A ∈ marksets 7 D, mstarR (rulers 7 D) D A = some 1
+```
+
+and `rulers 7 D` sits *inside* the binder over `A`, so evaluating it recomputes
+`(marksets 7 D).filter isRuler` — a full pass over all `C(D-1,5)` mark sets — once per `A`. There
+are `C(24,6) = 134,596` mark sets in range, so the work is quadratic: about `1.1 × 10^9` mark-set
+tests at `D = 24` alone. Measured here: the statement alone elaborates in 12 s, the file is killed
+at 150 s, and the same proposition evaluated as a plain `#eval` is killed at 600 s — so this is the
+evaluator, not the kernel re-checking a `native_decide` term.
+
+`Split7_fast.lean` states the same theorem verbatim and proves the second conjunct by rewriting
+`rulers 7 D` to `[]` with the first conjunct first, which makes the remaining scan linear.
+`LEAN_PATH=".:$LEAN_PATH" lean Split7_fast.lean` exits 0 in 15.2 s here, on Lean 4.35.0 and the
+Mathlib this folder pins. It is committed as a separate file rather than as an edit of `Split7.lean`,
+and it is not wired into `run_lean.sh`, so `receipt_lean.out` is unchanged.
+
+Nothing is lost by keeping either file out of the receipt, because the statement follows from two
+things that *are* in it. `least_span 7 24` reports NO RULER exhaustively (`receipt.out`, section 1),
+the span-25 census reports one split class (`receipt.out`, section 3), and the empty-pool argument
+above supplies the step between them. What the Lean files add is a kernel check of that composition,
+not a new fact.
 
 ## Credit
 
