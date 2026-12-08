@@ -70,6 +70,17 @@
 # convention: span 121's 1.587e9 counts all records including 3 duplicated retry
 # classes (110 unique first-gap classes); deduplicated traversal is 1.339e9.
 #
+# ERRATUM 4 (recorded 8 Dec, re-audit RC3). Mode provenance of the 173..190
+# assist runs: the driver sets no ONECOMP variable, the recorded span-137 log
+# carries all 6 witnesses (plain-mode output; the two 47-gap mirror witnesses
+# are exactly what ONECOMP=1 omits — fresh restricted run: 4 solutions,
+# 1261121838 nodes), and the fresh restricted span-173 run (808961538 nodes)
+# does not match the shipped log (2845217597). So the assist ran PLAIN mode:
+# the 173..190 zeros are full-range exhaustive (stronger than the restricted
+# marking first shipped, here upgraded), and the 'validated 6/6' behavioral
+# check was plain-mode validation. Restricted-mode validation of this binary
+# is NOT established; spans 174..190 modes were not freshly re-run (RC3).
+#
 # ERRATUM 3 (recorded 8 Dec, same re-audit, RC4). Node-count corrections:
 # span 146 was 3514000000 in v1 but the raw per-task sum is 3411542781
 # (material, not rounding — v1 inherited a transcription slip); spans
@@ -160,24 +171,24 @@
    170     49     0  -                    see transcript EXCLUDED-BY-METHOD | [13] + [12,1] + component-pattern exclusions | enum_plain/enum_onecomp/enum_res*.c | smxdcna2d/m6 spans{,_oc}/s170/
    171     49     0  -                    see transcript EXCLUDED-BY-METHOD | [13] + [12,1] + component-pattern exclusions | enum_plain/enum_onecomp/enum_res*.c | smxdcna2d/m6 spans{,_oc}/s171/
    172     50     0  -                    see transcript EXCLUDED-BY-METHOD | [13] + [12,1] + component-pattern exclusions | enum_plain/enum_onecomp/enum_res*.c | smxdcna2d/m6 spans{,_oc}/s172/
-   173     50     0  -                    2845217597    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_173.log
-   174     50     0  -                    2949966831    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_174.log
-   175     50     0  -                    2974742883    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_175.log
-   176     50     0  -                    3080543515    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_176.log
-   177     51     0  -                    2855134728    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_177.log
-   178     51     0  -                    2948646228    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_178.log
-   179     51     0  -                    2979905163    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_179.log
-   180     51     0  -                    3074956905    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_180.log
-   181     52     0  -                    2834208941    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_181.log
-   182     52     0  -                    2912079610    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_182.log
-   183     52     0  -                    2939273276    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_183.log
-   184     52     0  -                    3013827892    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_184.log
-   185     52     0  -                    3039736308    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_185.log
-   186     53     0  -                    2622715888    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_186.log
-   187     53     0  -                    2632609867    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_187.log
-   188     53     0  -                    2681285052    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_188.log
-   189     53     0  -                    2693324960    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_189.log
-   190     53     0  -                    2739559591    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_190.log
+   173     50     0  -                    2845217597    ENUMERATED-EXHAUSTIVE | plain-mode full-range enumeration, rc=0 (mode provenance per Erratum 4) | enum_onecomp | .scratch/k13assist onecomp_span_173.log
+   174     50     0  -                    2949966831    ENUMERATED-EXHAUSTIVE | plain-mode full-range enumeration, rc=0 (mode provenance per Erratum 4) | enum_onecomp | .scratch/k13assist onecomp_span_174.log
+   175     50     0  -                    2974742883    ENUMERATED-EXHAUSTIVE | plain-mode full-range enumeration, rc=0 (mode provenance per Erratum 4) | enum_onecomp | .scratch/k13assist onecomp_span_175.log
+   176     50     0  -                    3080543515    ENUMERATED-EXHAUSTIVE | plain-mode full-range enumeration, rc=0 (mode provenance per Erratum 4) | enum_onecomp | .scratch/k13assist onecomp_span_176.log
+   177     51     0  -                    2855134728    ENUMERATED-EXHAUSTIVE | plain-mode full-range enumeration, rc=0 (mode provenance per Erratum 4) | enum_onecomp | .scratch/k13assist onecomp_span_177.log
+   178     51     0  -                    2948646228    ENUMERATED-EXHAUSTIVE | plain-mode full-range enumeration, rc=0 (mode provenance per Erratum 4) | enum_onecomp | .scratch/k13assist onecomp_span_178.log
+   179     51     0  -                    2979905163    ENUMERATED-EXHAUSTIVE | plain-mode full-range enumeration, rc=0 (mode provenance per Erratum 4) | enum_onecomp | .scratch/k13assist onecomp_span_179.log
+   180     51     0  -                    3074956905    ENUMERATED-EXHAUSTIVE | plain-mode full-range enumeration, rc=0 (mode provenance per Erratum 4) | enum_onecomp | .scratch/k13assist onecomp_span_180.log
+   181     52     0  -                    2834208941    ENUMERATED-EXHAUSTIVE | plain-mode full-range enumeration, rc=0 (mode provenance per Erratum 4) | enum_onecomp | .scratch/k13assist onecomp_span_181.log
+   182     52     0  -                    2912079610    ENUMERATED-EXHAUSTIVE | plain-mode full-range enumeration, rc=0 (mode provenance per Erratum 4) | enum_onecomp | .scratch/k13assist onecomp_span_182.log
+   183     52     0  -                    2939273276    ENUMERATED-EXHAUSTIVE | plain-mode full-range enumeration, rc=0 (mode provenance per Erratum 4) | enum_onecomp | .scratch/k13assist onecomp_span_183.log
+   184     52     0  -                    3013827892    ENUMERATED-EXHAUSTIVE | plain-mode full-range enumeration, rc=0 (mode provenance per Erratum 4) | enum_onecomp | .scratch/k13assist onecomp_span_184.log
+   185     52     0  -                    3039736308    ENUMERATED-EXHAUSTIVE | plain-mode full-range enumeration, rc=0 (mode provenance per Erratum 4) | enum_onecomp | .scratch/k13assist onecomp_span_185.log
+   186     53     0  -                    2622715888    ENUMERATED-EXHAUSTIVE | plain-mode full-range enumeration, rc=0 (mode provenance per Erratum 4) | enum_onecomp | .scratch/k13assist onecomp_span_186.log
+   187     53     0  -                    2632609867    ENUMERATED-EXHAUSTIVE | plain-mode full-range enumeration, rc=0 (mode provenance per Erratum 4) | enum_onecomp | .scratch/k13assist onecomp_span_187.log
+   188     53     0  -                    2681285052    ENUMERATED-EXHAUSTIVE | plain-mode full-range enumeration, rc=0 (mode provenance per Erratum 4) | enum_onecomp | .scratch/k13assist onecomp_span_188.log
+   189     53     0  -                    2693324960    ENUMERATED-EXHAUSTIVE | plain-mode full-range enumeration, rc=0 (mode provenance per Erratum 4) | enum_onecomp | .scratch/k13assist onecomp_span_189.log
+   190     53     0  -                    2739559591    ENUMERATED-EXHAUSTIVE | plain-mode full-range enumeration, rc=0 (mode provenance per Erratum 4) | enum_onecomp | .scratch/k13assist onecomp_span_190.log
    191     54     0  -                    see transcript EXCLUDED-BY-METHOD | one-component + component arguments + residual 11-mark exclusions (KA1) | enum_onecomp/bindsearch | smxczwa7u/m1 transcripts; spot199_bindsearch2.log
    192     54     0  -                    see transcript EXCLUDED-BY-METHOD | one-component + component arguments + residual 11-mark exclusions (KA1) | enum_onecomp/bindsearch | smxczwa7u/m1 transcripts; spot199_bindsearch2.log
    193     54     0  -                    see transcript EXCLUDED-BY-METHOD | one-component + component arguments + residual 11-mark exclusions (KA1) | enum_onecomp/bindsearch | smxczwa7u/m1 transcripts; spot199_bindsearch2.log
