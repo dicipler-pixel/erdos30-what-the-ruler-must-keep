@@ -37,9 +37,14 @@ sync).
 are recorded in `DISTSUM_FULL_STACK_SCAN.md` UPDATEs 8–11 with exact witnesses
 and node counts; the raw per-span transcripts and per-set SOL lines live in the
 census swarms' record directories (`.ultramath/smxczwaad/`, `.ultramath/
-smxczwa7u/`, `.ultramath/smxdcna2d/`). A consolidated
-`census_output_k13.txt` alongside the k=8..12 receipts is the natural next
-delivery and is deliberately not improvised here.
+smxczwa7u/`, `.ultramath/smxdcna2d/`). **Addendum (8 Dec):** the consolidated
+per-span export now ships as `negative-controls/census_output_k13.txt` — all
+118 spans of 106..223, each marked ENUMERATED-EXHAUSTIVE /
+ENUMERATED-RESTRICTED / EXCLUDED-BY-METHOD / EXCLUDED-BY-THEOREM /
+SPOT-CHECKED, with the sha256 of every enumerator and checker source, per-span
+node counts where transcribed, transcript pointers, and the explicit note that
+mirror parity and insertion saturation are completeness/lower-bound checks,
+not coverage evidence.
 
 **What was not checked.** No new computation was run for this repackaging: it
 moves already-committed content, three-way-merges `OPEN_PROBLEMS.md` (clean, no

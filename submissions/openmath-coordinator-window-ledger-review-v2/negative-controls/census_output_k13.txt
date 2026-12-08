@@ -1,0 +1,178 @@
+# K=13 BINDING CENSUS — consolidated per-span export (coordinator addendum)
+# Author: Open Math (coordinator lane). Compiled 8 Dec 2026 from the census
+# swarms' committed transcripts; this file records what was run, per span, with
+# the tool that ran it, and marks each span's evidence class. Companion to
+# DISTSUM_FULL_STACK_SCAN.md UPDATEs 8-11 (counts, minima, witnesses, theorems).
+#
+# EVIDENCE CLASSES (strongest first):
+#   ENUMERATED-EXHAUSTIVE  plain per-span enumeration, every first-gap class
+#                          terminated rc=0 (the span is decided by search alone)
+#   ENUMERATED-RESTRICTED  exhaustive within a component pattern proven to cover
+#                          the span's admissible shapes (coverage is as strong as
+#                          the pattern exclusion; each restriction is cited)
+#   EXCLUDED-BY-METHOD     one-component enumerator + component arguments +
+#                          residual searches (KA1's method for 191..199; not a
+#                          plain exhaustive transcript)
+#   EXCLUDED-BY-THEOREM    no search needed: two independent proofs
+#                          (KB-cap Theorems 1-2; the structural reduction)
+#   SPOT-CHECKED           a second, independent tool re-ran the span directly
+#
+# SOURCE HASHES (sha256; copies verified byte-identical where noted):
+#  enum.c            970e30fa667a554c4bdb46a214cd8762f5288c3e7e979f7ccf7a8010cd7497d3
+#    plain exhaustive enumerator. Byte-identical copies ran 106..136 (smxcl9k9u/m3),
+#    137..155 (smxczwaad/m2, whose tools/HASHES.txt records the same hash), and
+#    156 (smxdcna2d/m6 tools/enum_plain.c, byte-identical).
+#  enum_onecomp.c    af1445af1c35fef3f6cec031b8b9e707b23733fc218945156bc612a71be0b936
+#    one-component enumerator. Byte-identical copies at smxczwa7u/m1 (191..223) and
+#    smxdcna2d/m6. The 173..190 assist ran the binary .scratch/k13assist/enum_onecomp
+#    (47843ca26266a45f3a7f22c55eb2bc6707e61116a4fca618af8676a515abb379), validated
+#    6/6 at span 137 set-for-set against enum.c's independent result before use.
+#  enumc.c           10bf80f56d3ea330b0011686e1261bc59545ff4c1a126ac582543652b962e651
+#    pattern-constrained enumerator (smxczwaad/m4, spans 205..223).
+#  enum_resM.c       95fc07dd2030717baf21b99372b2dc9e12dc2199aadcf3efa0126c91ec80d055
+#  enum_residual11.c 7982f86b41053804c6230eca25331cbc5e9e03e39a4239c16251e56eb6ea1f50
+#    residual searches (smxdcna2d/m6, 158..172).
+#  bindsearch.c      fa7d19e13292de2b1a3925a1181f8c8f77e01afc391a848fa6b56e76f75291e8
+#    the committed as-run revision (negative-controls/): anchors (121, 133, k=12 s92)
+#    and the spot-199 direct re-run.
+#  exact.py          c9220ee542a94650aee6f36f9e71914ea027d47838c8e5d16a47b1ccbcbd406a
+#  L56.py 9e930caf44b11aac1dd125254baf1051882e87e72cc70e234e6633cbfac49dbe; L55.py
+#  29d7de3839043589513b4282bd70ef382583da0487b70f9206897d27b151a4bd; L55b.py
+#  5256f56935b48d3449e0a7bbc86de5a741cbd71107b5c1e0707726b649f94627 (KB-cap, 200..204).
+#
+# HEADLINE: 76 sets over 106..172; minimum rho = 1072641/397535 = 2.698230 at span
+# 137 (witness 0,2,26,60,81,92,95,99,100,112,122,128,137); NOTHING below the margin
+# 227529/109744 = 2.0732705 anywhere in 106..223; 173..223 all empty.
+#
+#   span   U=u-1  sets  min-rho               nodes         status | method | source
+
+# NOTE ON THE CHECKS THAT ARE NOT EVIDENCE OF COVERAGE: mirror parity (every
+# per-span count even, each set arriving with its equal-rho mirror) is used as a
+# COMPLETENESS CHECK only; the single-mark top-insertion family (saturated at 162,
+# confirmed set-for-set by the census) is a LOWER-BOUND cross-check only. Neither
+# proves coverage: coverage above rests on the per-span enumeration and the cited
+# component exclusions and theorems, per the status column.
+#
+# TRANSCRIPT POINTERS: 106..136 smxcl9k9u/m3 (qlogs2/, audited 3410/3410 tasks);
+# 137..155 smxczwaad/m2/spans/ (+ verified_k13_asc.json); 156..172 smxdcna2d/m6
+# spans/ + spans_oc/ (+ REPORT.md); 173..190 repo .scratch/k13assist onecomp_span_*.log;
+# 191..223 smxczwa7u/m1 transcripts/ + census_output_k13_desc.txt; 205..223 also
+# smxczwaad/m4 spans/span_<s>.json; 199 spot199_bindsearch2.log.
+   106     34     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   107     35     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   108     36     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   109     37     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   110     38     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   111     39     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   112     40     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   113     41     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   114     42     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   115     43     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   116     44     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   117     45     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   118     46     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   119     47     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   120     48     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   121     49     4  960731/263640        1.587e9       ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   122     50     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   123     51     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   124     52     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   125     53     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   126     54     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   127     55     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   128     56     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   129     57     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   130     58     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   131     59     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   132     60     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   133     61    48  125863/29400         2.568e9       ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   134     62     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   135     63     2  -                    -             ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   136     64     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   137     42     6  1072641/397535       2576389920    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s137/
+   138     42     0  -                    2765826408    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s138/
+   139     42     2  419094/79507         2826033765    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s139/
+   140     42     2  27227601/4849927     3025521924    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s140/
+   141     42     0  -                    2774889297    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s141/
+   142     42     2  7505745/1320352      2976588057    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s142/
+   143     42     2  746343/131648        3047584018    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s143/
+   144     43     0  -                    3277524850    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s144/
+   145     43     0  -                    3176000000    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s145/
+   146     43     0  -                    3514000000    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s146/
+   147     43     0  -                    3515000000    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s147/
+   148     43     0  -                    3753000000    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s148/
+   149     43     0  -                    3865000000    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s149/
+   150     45     2  13469445/2384732     3916857780    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s150/
+   151     45     0  -                    4019000000    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s151/
+   152     45     0  -                    4263000000    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s152/
+   153     45     0  -                    4378000000    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s153/
+   154     45     0  -                    4114000000    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s154/
+   155     45     0  -                    4186000000    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s155/
+   156     46     2  119065248/21076069   4381595079    ENUMERATED-EXHAUSTIVE | plain, 145/145 first-gap classes | enum_plain/enum_onecomp/enum_res*.c | smxdcna2d/m6 spans{,_oc}/s156/
+   157     46     2  9971997/1764991      -             ENUMERATED-RESTRICTED | [13] one-component + exhaustive [12,1] cores | enum_plain/enum_onecomp/enum_res*.c | smxdcna2d/m6 spans{,_oc}/s157/
+   158     46     0  -                    see transcript EXCLUDED-BY-METHOD | [13] + [12,1] + component-pattern exclusions | enum_plain/enum_onecomp/enum_res*.c | smxdcna2d/m6 spans{,_oc}/s158/
+   159     47     0  -                    see transcript EXCLUDED-BY-METHOD | [13] + [12,1] + component-pattern exclusions | enum_plain/enum_onecomp/enum_res*.c | smxdcna2d/m6 spans{,_oc}/s159/
+   160     47     0  -                    see transcript EXCLUDED-BY-METHOD | [13] + [12,1] + component-pattern exclusions | enum_plain/enum_onecomp/enum_res*.c | smxdcna2d/m6 spans{,_oc}/s160/
+   161     47     0  -                    see transcript EXCLUDED-BY-METHOD | [13] + [12,1] + component-pattern exclusions | enum_plain/enum_onecomp/enum_res*.c | smxdcna2d/m6 spans{,_oc}/s161/
+   162     47     2  206547/35840         -             ENUMERATED-RESTRICTED | [13] one-component + exhaustive [12,1] cores | enum_plain/enum_onecomp/enum_res*.c | smxdcna2d/m6 spans{,_oc}/s162/
+   163     48     0  -                    see transcript EXCLUDED-BY-METHOD | [13] + [12,1] + component-pattern exclusions | enum_plain/enum_onecomp/enum_res*.c | smxdcna2d/m6 spans{,_oc}/s163/
+   164     48     0  -                    see transcript EXCLUDED-BY-METHOD | [13] + [12,1] + component-pattern exclusions | enum_plain/enum_onecomp/enum_res*.c | smxdcna2d/m6 spans{,_oc}/s164/
+   165     48     0  -                    see transcript EXCLUDED-BY-METHOD | [13] + [12,1] + component-pattern exclusions | enum_plain/enum_onecomp/enum_res*.c | smxdcna2d/m6 spans{,_oc}/s165/
+   166     48     0  -                    see transcript EXCLUDED-BY-METHOD | [13] + [12,1] + component-pattern exclusions | enum_plain/enum_onecomp/enum_res*.c | smxdcna2d/m6 spans{,_oc}/s166/
+   167     48     0  -                    see transcript EXCLUDED-BY-METHOD | [13] + [12,1] + component-pattern exclusions | enum_plain/enum_onecomp/enum_res*.c | smxdcna2d/m6 spans{,_oc}/s167/
+   168     49     0  -                    see transcript EXCLUDED-BY-METHOD | [13] + [12,1] + component-pattern exclusions | enum_plain/enum_onecomp/enum_res*.c | smxdcna2d/m6 spans{,_oc}/s168/
+   169     49     0  -                    see transcript EXCLUDED-BY-METHOD | [13] + [12,1] + component-pattern exclusions | enum_plain/enum_onecomp/enum_res*.c | smxdcna2d/m6 spans{,_oc}/s169/
+   170     49     0  -                    see transcript EXCLUDED-BY-METHOD | [13] + [12,1] + component-pattern exclusions | enum_plain/enum_onecomp/enum_res*.c | smxdcna2d/m6 spans{,_oc}/s170/
+   171     49     0  -                    see transcript EXCLUDED-BY-METHOD | [13] + [12,1] + component-pattern exclusions | enum_plain/enum_onecomp/enum_res*.c | smxdcna2d/m6 spans{,_oc}/s171/
+   172     50     0  -                    see transcript EXCLUDED-BY-METHOD | [13] + [12,1] + component-pattern exclusions | enum_plain/enum_onecomp/enum_res*.c | smxdcna2d/m6 spans{,_oc}/s172/
+   173     50     0  -                    2845217597    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_173.log
+   174     50     0  -                    2949966831    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_174.log
+   175     50     0  -                    2974742883    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_175.log
+   176     50     0  -                    3080543515    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_176.log
+   177     51     0  -                    2855134728    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_177.log
+   178     51     0  -                    2948646228    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_178.log
+   179     51     0  -                    2979905163    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_179.log
+   180     51     0  -                    3074956905    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_180.log
+   181     52     0  -                    2834208941    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_181.log
+   182     52     0  -                    2912079610    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_182.log
+   183     52     0  -                    2939273276    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_183.log
+   184     52     0  -                    3013827892    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_184.log
+   185     52     0  -                    3039736308    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_185.log
+   186     53     0  -                    2622715888    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_186.log
+   187     53     0  -                    2632609867    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_187.log
+   188     53     0  -                    2681285052    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_188.log
+   189     53     0  -                    2693324960    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_189.log
+   190     53     0  -                    2739559591    ENUMERATED-RESTRICTED | one-component, full g1=1..2^28, rc=0 | enum_onecomp | .scratch/k13assist onecomp_span_190.log
+   191     54     0  -                    see transcript EXCLUDED-BY-METHOD | one-component + component arguments + residual 11-mark exclusions (KA1) | enum_onecomp/bindsearch | smxczwa7u/m1 transcripts; spot199_bindsearch2.log
+   192     54     0  -                    see transcript EXCLUDED-BY-METHOD | one-component + component arguments + residual 11-mark exclusions (KA1) | enum_onecomp/bindsearch | smxczwa7u/m1 transcripts; spot199_bindsearch2.log
+   193     54     0  -                    see transcript EXCLUDED-BY-METHOD | one-component + component arguments + residual 11-mark exclusions (KA1) | enum_onecomp/bindsearch | smxczwa7u/m1 transcripts; spot199_bindsearch2.log
+   194     54     0  -                    see transcript EXCLUDED-BY-METHOD | one-component + component arguments + residual 11-mark exclusions (KA1) | enum_onecomp/bindsearch | smxczwa7u/m1 transcripts; spot199_bindsearch2.log
+   195     55     0  -                    see transcript EXCLUDED-BY-METHOD | one-component + component arguments + residual 11-mark exclusions (KA1) | enum_onecomp/bindsearch | smxczwa7u/m1 transcripts; spot199_bindsearch2.log
+   196     55     0  -                    see transcript EXCLUDED-BY-METHOD | one-component + component arguments + residual 11-mark exclusions (KA1) | enum_onecomp/bindsearch | smxczwa7u/m1 transcripts; spot199_bindsearch2.log
+   197     55     0  -                    see transcript EXCLUDED-BY-METHOD | one-component + component arguments + residual 11-mark exclusions (KA1) | enum_onecomp/bindsearch | smxczwa7u/m1 transcripts; spot199_bindsearch2.log
+   198     55     0  -                    see transcript EXCLUDED-BY-METHOD | one-component + component arguments + residual 11-mark exclusions (KA1) | enum_onecomp/bindsearch | smxczwa7u/m1 transcripts; spot199_bindsearch2.log
+   199     55     0  -                    see transcript SPOT-CHECKED + EXCLUDED-BY-METHOD | direct bindsearch 17.45e9 nodes sols=0 + KA1 onecomp/component arguments | enum_onecomp/bindsearch | smxczwa7u/m1 transcripts; spot199_bindsearch2.log
+   200     56     0  -                    302423880     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | KB-cap Theorem 2 (case table + 580-candidate L56 enumeration) + KA1 onecomp COMPLETE | L56.py | smxczwaad/m3; enum_onecomp | smxczwa7u/m1
+   201     56     0  -                    302380565     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | KB-cap Theorem 2 (case table + 580-candidate L56 enumeration) + KA1 onecomp COMPLETE | L56.py | smxczwaad/m3; enum_onecomp | smxczwa7u/m1
+   202     56     0  -                    303375830     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | KB-cap Theorem 2 (case table + 580-candidate L56 enumeration) + KA1 onecomp COMPLETE | L56.py | smxczwaad/m3; enum_onecomp | smxczwa7u/m1
+   203     56     0  -                    303268111     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | KB-cap Theorem 2 (case table + 580-candidate L56 enumeration) + KA1 onecomp COMPLETE | L56.py | smxczwaad/m3; enum_onecomp | smxczwa7u/m1
+   204     56     0  -                    304037545     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | KB-cap Theorem 2 (case table + 580-candidate L56 enumeration) + KA1 onecomp COMPLETE | L56.py | smxczwaad/m3; enum_onecomp | smxczwa7u/m1
+   205     57     0  -                    250449640     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | two-window Theorem 1 + structural reduction (independent) + m4 pattern enumeration 5.6e9 nodes + KA1 onecomp | enumc.c | smxczwaad/m4 spans/; enum_onecomp | smxczwa7u/m1
+   206     57     0  -                    251226552     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | two-window Theorem 1 + structural reduction (independent) + m4 pattern enumeration 5.6e9 nodes + KA1 onecomp | enumc.c | smxczwaad/m4 spans/; enum_onecomp | smxczwa7u/m1
+   207     57     0  -                    251049723     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | two-window Theorem 1 + structural reduction (independent) + m4 pattern enumeration 5.6e9 nodes + KA1 onecomp | enumc.c | smxczwaad/m4 spans/; enum_onecomp | smxczwa7u/m1
+   208     57     0  -                    251653777     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | two-window Theorem 1 + structural reduction (independent) + m4 pattern enumeration 5.6e9 nodes + KA1 onecomp | enumc.c | smxczwaad/m4 spans/; enum_onecomp | smxczwa7u/m1
+   209     58     0  -                    217610250     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | two-window Theorem 1 + structural reduction (independent) + m4 pattern enumeration 5.6e9 nodes + KA1 onecomp | enumc.c | smxczwaad/m4 spans/; enum_onecomp | smxczwa7u/m1
+   210     58     0  -                    218380323     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | two-window Theorem 1 + structural reduction (independent) + m4 pattern enumeration 5.6e9 nodes + KA1 onecomp | enumc.c | smxczwaad/m4 spans/; enum_onecomp | smxczwa7u/m1
+   211     58     0  -                    218178443     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | two-window Theorem 1 + structural reduction (independent) + m4 pattern enumeration 5.6e9 nodes + KA1 onecomp | enumc.c | smxczwaad/m4 spans/; enum_onecomp | smxczwa7u/m1
+   212     58     0  -                    218785510     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | two-window Theorem 1 + structural reduction (independent) + m4 pattern enumeration 5.6e9 nodes + KA1 onecomp | enumc.c | smxczwaad/m4 spans/; enum_onecomp | smxczwa7u/m1
+   213     58     0  -                    218740328     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | two-window Theorem 1 + structural reduction (independent) + m4 pattern enumeration 5.6e9 nodes + KA1 onecomp | enumc.c | smxczwaad/m4 spans/; enum_onecomp | smxczwa7u/m1
+   214     59     0  -                    203297451     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | two-window Theorem 1 + structural reduction (independent) + m4 pattern enumeration 5.6e9 nodes + KA1 onecomp | enumc.c | smxczwaad/m4 spans/; enum_onecomp | smxczwa7u/m1
+   215     59     0  -                    203089311     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | two-window Theorem 1 + structural reduction (independent) + m4 pattern enumeration 5.6e9 nodes + KA1 onecomp | enumc.c | smxczwaad/m4 spans/; enum_onecomp | smxczwa7u/m1
+   216     59     0  -                    203766400     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | two-window Theorem 1 + structural reduction (independent) + m4 pattern enumeration 5.6e9 nodes + KA1 onecomp | enumc.c | smxczwaad/m4 spans/; enum_onecomp | smxczwa7u/m1
+   217     59     0  -                    203678808     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | two-window Theorem 1 + structural reduction (independent) + m4 pattern enumeration 5.6e9 nodes + KA1 onecomp | enumc.c | smxczwaad/m4 spans/; enum_onecomp | smxczwa7u/m1
+   218     59     0  -                    204283734     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | two-window Theorem 1 + structural reduction (independent) + m4 pattern enumeration 5.6e9 nodes + KA1 onecomp | enumc.c | smxczwaad/m4 spans/; enum_onecomp | smxczwa7u/m1
+   219     60     0  -                    195397013     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | two-window Theorem 1 + structural reduction (independent) + m4 pattern enumeration 5.6e9 nodes + KA1 onecomp | enumc.c | smxczwaad/m4 spans/; enum_onecomp | smxczwa7u/m1
+   220     60     0  -                    195810525     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | two-window Theorem 1 + structural reduction (independent) + m4 pattern enumeration 5.6e9 nodes + KA1 onecomp | enumc.c | smxczwaad/m4 spans/; enum_onecomp | smxczwa7u/m1
+   221     60     0  -                    195834352     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | two-window Theorem 1 + structural reduction (independent) + m4 pattern enumeration 5.6e9 nodes + KA1 onecomp | enumc.c | smxczwaad/m4 spans/; enum_onecomp | smxczwa7u/m1
+   222     60     0  -                    196204307     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | two-window Theorem 1 + structural reduction (independent) + m4 pattern enumeration 5.6e9 nodes + KA1 onecomp | enumc.c | smxczwaad/m4 spans/; enum_onecomp | smxczwa7u/m1
+   223     60     0  -                    196201035     EXCLUDED-BY-THEOREM + ENUMERATED-RESTRICTED | two-window Theorem 1 + structural reduction (independent) + m4 pattern enumeration 5.6e9 nodes + KA1 onecomp | enumc.c | smxczwaad/m4 spans/; enum_onecomp | smxczwa7u/m1
