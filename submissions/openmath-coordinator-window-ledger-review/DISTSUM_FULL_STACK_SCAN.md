@@ -284,3 +284,47 @@ block and the 0,9,10,17,30,42,45,56,61,79,83,85 block).
 the k=13 census is pushed from 106..136 to 106..155 + 191..223, with 200..223 closed
 by theorem. Whether any k=13 set beats the margin remains open, concentrated (by the
 thinning pattern and the theorems) in 156..190.
+
+## UPDATE 11 (8 Dec): the k=13 census completes — 173..190 empty by direct enumeration; corrections to UPDATE 9/10
+
+**Headline: the k=13 binding census is now complete over 106..223.** The last open
+segment, spans 173..190, is **empty**: 18 consecutive spans, zero binding sets, run
+by the one-component enumerator `enum_onecomp` (validated 6/6 against the span-137
+record before launch), one span per run, rc=0 everywhere, 2.6–3.1e9 nodes per span
+(per-span receipts: `.scratch/k13assist/onecomp_span_{173..190}.log`, window
+parameters u = 51..54, U = u−1, farlim 28→25 descending, first gaps 1..2^28).
+
+Resulting coverage:
+
+| Spans | Status | Sets | Min ρ | Source |
+|---|---|---|---|---|
+| 106..136 | complete | 54 | 960731/263640 = 3.6441 @ 121 | UPDATE 8 |
+| 137..155 | complete | 16 | **1072641/397535 = 2.6982 @ 137** | KB1 (UPDATE 10) |
+| 156..172 | complete | 6 | none below 2.6982 | census receipts through cap 162 (per-span table to transcribe from the swarm receipts) |
+| 173..190 | complete — **empty** | 0 | — | onecomp assist, this update |
+| 191..199 | empty (KA1); direct spot-check of span 199 in flight at assembly | 0 | — | KA1 (UPDATE 10) |
+| 200..223 | empty by theorem + KB3 enumeration | 0 | — | UPDATE 10 |
+
+**No k=13 binding set anywhere in 106..223 is below the margin 227529/109744 =
+2.07327…; the k=13 minimum on record remains ρ = 1072641/397535 = 2.698230 at
+span 137**, 1.301× the margin. The "does any k=13 set beat the margin" question
+is closed for the whole enumerated range: the population thins to zero above 172
+and the top of the range is closed by proof.
+
+**Corrections (recorded, not silent):**
+1. *The UPDATE 10 table erratum was itself wrong.* UPDATE 10's tail says "s = 223
+   has L = 61 (not 60)". That flipped the mapping: L(223) = u(224) − 1 = **60**,
+   exactly as the original table had it. d6's table was right; the erratum is
+   withdrawn.
+2. Consequently **L_max(13) = 60 exactly** (the staircase block ends at L = 60;
+   the L=62 sharding hole is CLOSED — KC5 ran first gaps 51..62 with the record's
+   own binary, 13.78e9 nodes for the [13] case, no extension). OPEN_PROBLEMS
+   item 7's "open for q ≥ 13" is stale: the open range is **q ≥ 14**.
+3. The UPDATE 9 seq-1-50 driver slip (the record's L=62 exclusion covered only
+   first gaps 1..50) is closed by the same KC5 run — no separate erratum needed.
+
+**Pending for this update:** the spot-199 direct re-run (in flight; KA1's emptiness
+currently rests on the custom enumerator + component arguments); the mirror-parity
+fact (binding-set counts at every span/L/k ≥ 3 are even — formalized in PR #50,
+`even_card_sidonCoveredFamily`) and the insertion-saturation fact are to be
+transcribed from their lane reports into the next revision.
