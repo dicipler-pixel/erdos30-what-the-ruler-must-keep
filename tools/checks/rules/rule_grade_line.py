@@ -34,8 +34,8 @@ def vocabulary(c):
 def block(lines, vocab):
     g = []
     for i, l in enumerate(lines):
-        if OPENER.match(l):
-            g.append(l)
+        if opener := OPENER.match(l):
+            g.append(l[opener.end():])
             for l2 in lines[i + 1:]:
                 if not l2.strip() or l2.startswith("#"):
                     break
@@ -54,8 +54,9 @@ def rule(c):
             yield "FAIL", (f"{p} has no grade. Fix: add a line `**Grade:** {' / '.join(vocab)}` (one label per claim), "
                            f"or bold labelled paragraphs such as `**{vocab[0].capitalize()}:** ...`.")
             continue
-        text = " ".join(g)
-        if not any(re.search(r"\b(?:" + pat + r")\b", text, re.I) for pat in pats):
+        candidates = [re.sub(r"^\s*(?:[-+*]\s+)?[.:\s*_]*", "", line) for line in g]
+        if not any(re.match(r"(?:" + pat + r")\b", value, re.I)
+                   for value in candidates for pat in pats):
             yield "FAIL", (f"{p}: the grade uses none of: {', '.join(vocab)}. Fix: use those words "
                            f"('computed exhaustively' alone is the old wording; write 'exhaustively replayed').")
 
