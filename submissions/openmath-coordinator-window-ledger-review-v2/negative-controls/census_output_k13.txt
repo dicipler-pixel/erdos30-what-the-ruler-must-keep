@@ -70,6 +70,15 @@
 # convention: span 121's 1.587e9 counts all records including 3 duplicated retry
 # classes (110 unique first-gap classes); deduplicated traversal is 1.339e9.
 #
+# ERRATUM 3 (recorded 8 Dec, same re-audit, RC4). Node-count corrections:
+# span 146 was 3514000000 in v1 but the raw per-task sum is 3411542781
+# (material, not rounding — v1 inherited a transcription slip); spans
+# 145,147..149,151..155 carried unmarked roundings and now carry the exact
+# per-task sums (verified span-by-span against the raw logs); span 135's
+# min-rho 213001/40474 (both mirror twins) was omitted and is now listed.
+# The negative-controls README's stale 'k >= 13 open / no census receipt'
+# line is corrected in the same commit.
+#
 #   span   U=u-1  sets  min-rho               nodes         status | method | source
 
 # NOTE ON THE CHECKS THAT ARE NOT EVIDENCE OF COVERAGE: mirror parity (every
@@ -113,7 +122,7 @@
    132     41     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
    133     41    48  125863/29400         2.568e9       ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
    134     41     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
-   135     41     2  -                    -             ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
+   135     41     2  213001/40474          -             ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
    136     41     0  -                    see transcript ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes (3410 tasks, audited) | enum.c | smxcl9k9u/m3 qlogs2/
    137     42     6  1072641/397535       2576389920    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s137/
    138     42     0  -                    2765826408    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s138/
@@ -123,17 +132,17 @@
    142     43     2  7505745/1320352      2976588057    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s142/
    143     43     2  746343/131648        3047584018    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s143/
    144     43     0  -                    3277524850    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s144/
-   145     44     0  -                    3176000000    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s145/
-   146     44     0  -                    3514000000    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s146/
-   147     44     0  -                    3515000000    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s147/
-   148     44     0  -                    3753000000    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s148/
-   149     44     0  -                    3865000000    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s149/
+   145     44     0  -                    3176483367    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s145/
+   146     44     0  -                    3411542781    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s146/
+   147     44     0  -                    3514707726    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s147/
+   148     44     0  -                    3753125765    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s148/
+   149     44     0  -                    3864819864    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s149/
    150     45     2  13469445/2384732     3916857780    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s150/
-   151     45     0  -                    4019000000    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s151/
-   152     45     0  -                    4263000000    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s152/
-   153     45     0  -                    4378000000    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s153/
-   154     46     0  -                    4114000000    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s154/
-   155     46     0  -                    4186000000    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s155/
+   151     45     0  -                    4018555993    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s151/
+   152     45     0  -                    4262531051    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s152/
+   153     45     0  -                    4378019571    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s153/
+   154     46     0  -                    4114135847    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s154/
+   155     46     0  -                    4185623580    ENUMERATED-EXHAUSTIVE | plain, per-first-gap classes, all DONE | enum.c | smxczwaad/m2 spans/s155/
    156     46     2  119065248/21076069   4381595079    ENUMERATED-EXHAUSTIVE | plain, 145/145 first-gap classes | enum_plain/enum_onecomp/enum_res*.c | smxdcna2d/m6 spans{,_oc}/s156/
    157     46     2  9971997/1764991      -             ENUMERATED-RESTRICTED | [13] one-component + exhaustive [12,1] cores | enum_plain/enum_onecomp/enum_res*.c | smxdcna2d/m6 spans{,_oc}/s157/
    158     46     0  -                    see transcript EXCLUDED-BY-METHOD | [13] + [12,1] + component-pattern exclusions | enum_plain/enum_onecomp/enum_res*.c | smxdcna2d/m6 spans{,_oc}/s158/

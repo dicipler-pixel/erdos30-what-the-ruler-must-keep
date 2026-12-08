@@ -68,4 +68,4 @@ span >= 66) and were also enumerated empty.
   monolithic re-run (888 s, byte-identical DONE line) and audit lane AUDIT 2's
   per-initial-gap resumes (all 46 gaps freshly executed, subtotals summing exactly
   to the committed receipt).
-- k = 13 and above: open (see OPEN_PROBLEMS item 8); no census receipt exists.
+- k = 13: census COMPLETE (76 sets over spans 106..172; 173..223 empty; min rho 1072641/397535 at 137) — receipt census_output_k13.txt with per-span evidence classes. k = 14 and above: open (the staircase range q >= 14; see OPEN_PROBLEMS item 8 and DISTSUM UPDATE 11).
