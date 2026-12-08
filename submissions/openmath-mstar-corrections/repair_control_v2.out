@@ -5,6 +5,7 @@ exit 1, an explicit FAIL verdict, DEFECT PRESENT: False in the
 repaired section, CHECK COMPLETE, an empty stderr, and a final
 stdout line EXIT: 1 that equals the real exit code.
 A crash anywhere is a failed control, not a catch.
+warning-only baseline rejected
 
 baseline, no repair: exit 0, 9 of 9 confirmed
 
@@ -30,6 +31,11 @@ fatal exit after CHECK COMPLETE, must not count as a catch:
   fatal after sentinel: os._exit(3), no stderr     rejected     (CRASH, exit 3, stderr empty)
   fatal after sentinel: SIGABRT, no stderr         rejected     (CRASH, exit -6, stderr empty)
   fatal after sentinel: SIGKILL, no stderr         rejected     (CRASH, exit -9, stderr empty)
+
+transcript controls, warnings must not act as verdicts:
+  standalone markers                 caught
+  warning-only FAIL                  CRASH
+  warning-only defect                WRONG-SECTION
 
 ==============================================================================
 repairs tested: 11, failures: 0

@@ -24,6 +24,8 @@ Raised on #40 as `Verdict: CHANGES NEEDED at 5a940b5`, 10 seconds after a READY 
 
 **Corrected script.** `repair_control_v2.py` (new file). A catch requires a clean failure only: exit 1, an explicit `RESULT: FAIL` line, `DEFECT PRESENT: False` in the intended section, `CHECK COMPLETE`, a completely empty stderr, and a final stdout line `EXIT: 1`. `check_defects_v2.py` prints that line as its last act, carrying the exit code it will return, and the control matches it against the real exit code; nothing may follow it. A crash anywhere — before or after the FAIL line, or a fatal exit after `CHECK COMPLETE` — is a failed control, not a catch. That includes `raise SystemExit("fatal checker abort after sentinel")`, which exits 1 and writes plain text to stderr with no traceback, `os._exit(3)`, and `SIGABRT` or `SIGKILL`, which leave stderr empty. Review of `ff9b525` found that the earlier gate accepted the `SystemExit` case. It also tests the in-place C1 qualification from item 1, and it carries crash-before-FAIL, crash-after-FAIL and four fatal-after-sentinel rejection cases that must not be counted as a catch.
 
+The control matches whole result and defect lines in the appropriate section. Warning-only transcripts that merely quote the FAIL, PASS, or defect marker are rejected with the original clean footer still present.
+
 **Limit.** A process that has printed the exit declaration and then dies with exactly the declared code and an empty stderr is, from the outside, the same as a clean exit. The declaration is the checker's last statement before it returns, so nothing in the checker runs between the two.
 
 ## Recommended replay

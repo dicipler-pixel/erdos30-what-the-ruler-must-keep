@@ -215,6 +215,27 @@ def has_crash_text(*chunks):
     return False
 
 
+def has_result(out, expected):
+    results = [line.strip() for line in out.splitlines()
+               if line.strip().startswith("RESULT:")]
+    return results == [f"RESULT: {expected}"]
+
+
+def has_defect(out, defect_id, expected):
+    markers = [line.strip() for line in section_block(out, defect_id).splitlines()
+               if line.strip().startswith("DEFECT PRESENT:")]
+    return markers == [f"DEFECT PRESENT: {expected}"]
+
+
+def baseline_pass(code, out, err):
+    lines = out.splitlines()
+    return (code == 0 and err == "" and not has_crash_text(out, err)
+            and lines[-2:] == [SENTINEL, "EXIT: 0"]
+            and has_result(out, "PASS")
+            and "defects confirmed present in the merged files: 9 of 9" in lines
+            and all(has_defect(out, f"C{n}", True) for n in range(1, 10)))
+
+
 def classify(code, out, err, defect_id=None):
     # A proper catch is a clean, deliberate failure only:
     #   - stderr is completely empty;
@@ -239,12 +260,10 @@ def classify(code, out, err, defect_id=None):
         return False, "CRASH", count
     if len(lines) < 2 or lines[-2] != SENTINEL:
         return False, "CRASH", count
-    if code != 1 or "RESULT: FAIL" not in out:
+    if code != 1 or not has_result(out, "FAIL"):
         return False, "CRASH", count
-    if defect_id is not None:
-        block = section_block(out, defect_id)
-        if "DEFECT PRESENT: False" not in block:
-            return False, "WRONG-SECTION", count
+    if defect_id is not None and not has_defect(out, defect_id, False):
+        return False, "WRONG-SECTION", count
     return True, "caught", count
 
 
@@ -263,17 +282,13 @@ def main():
     with tempfile.TemporaryDirectory() as root:
         script = build(root)
         code, out, err = run(script)
-        lines = out.splitlines()
-        baseline_ok = (
-            code == 0
-            and "RESULT: PASS" in out
-            and "9 of 9" in out
-            and len(lines) >= 2
-            and lines[-1] == "EXIT: 0"
-            and lines[-2] == SENTINEL
-            and err == ""
-            and not has_crash_text(out, err)
-        )
+        baseline_ok = baseline_pass(code, out, err)
+        bad_pass = out.replace("RESULT: PASS", "warning: RESULT: PASS was expected")
+        if baseline_pass(code, bad_pass, err):
+            failures += 1
+            print("FAIL: warning-only baseline was accepted")
+        else:
+            print("warning-only baseline rejected")
         print(f"\nbaseline, no repair: exit {code}, "
               f"{'9 of 9 confirmed' if baseline_ok else 'NOT 9 of 9 PASS'}")
         if not baseline_ok:
@@ -330,6 +345,20 @@ def main():
                 print(f"  {label:<48} MISCOUNTED as caught ({count})")
             else:
                 print(f"  {label:<48} rejected     ({status}, exit {code}, {stderr_note})")
+
+    transcript = "C1  planted control\n    DEFECT PRESENT: False\nRESULT: FAIL\nCHECK COMPLETE\nEXIT: 1\n"
+    variants = (
+        ("standalone markers", transcript, True),
+        ("warning-only FAIL", transcript.replace("RESULT: FAIL", "warning: RESULT: FAIL was expected"), False),
+        ("warning-only defect", transcript.replace("DEFECT PRESENT: False",
+                                                   "warning: DEFECT PRESENT: False was expected"), False),
+    )
+    print("\ntranscript controls, warnings must not act as verdicts:")
+    for label, output, expected in variants:
+        caught, status, _ = classify(1, output, "", "C1-qualify")
+        print(f"  {label:<34} {status}")
+        if caught != expected:
+            failures += 1
 
     # ------------------------------------------------------------------ verdict
     print("\n" + "=" * 78)
