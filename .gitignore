@@ -1,0 +1,33 @@
+# W85: a replay that imports a sibling submissions/ folder writes
+# __pycache__/ into that folder. Without this file, `git add -A` from a
+# replayed tree can commit bytecode into a merged, manifest-pinned folder.
+# Receipts (*.out, *.json, *.jsonl, *.txt) and SHA256SUMS are not ignored.
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Lean build artifacts (source and lake-manifest.json stay tracked)
+.lake/
+*.olean
+
+# OS and editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+*.orig
+.idea/
+.vscode/
+*.code-workspace
+
+# Local Python environments and tool caches (not receipts)
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
