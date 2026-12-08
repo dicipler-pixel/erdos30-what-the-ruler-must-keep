@@ -69,7 +69,7 @@ assert q16384 == (root / "q16384_control.out").read_bytes()
 
 screen = lines("screen_trial.out")
 assert line_with("SCREEN_WORK", screen) == (
-    "SCREEN_WORK projections=1064961 sorted_inputs=1425409 "
+    "SCREEN_WORK projections=1425409 sorted_inputs=1425409 "
     "comparison_calls=23448332 reused_full_sorts=0"
 )
 assert line_with("DIRECT_WORK", screen) == (
@@ -77,6 +77,22 @@ assert line_with("DIRECT_WORK", screen) == (
 )
 assert line_with("SCREEN_STAGES", screen) == "SCREEN_STAGES 256 1024 4096 16384 32769"
 assert line_with("SCREEN_RETAINED", screen) == "SCREEN_RETAINED 64 64 64 1 0"
+assert line_with("SCREEN_PROJECTIONS_BY_STAGE", screen) == (
+    "SCREEN_PROJECTIONS_BY_STAGE 16384 65536 262144 1048576 32769"
+)
+stage_sizes = (256, 1024, 4096, 16384, 32769)
+stage_survivors = (64, 64, 64, 1, 0)
+actual_projections = (16384, 65536, 262144, 1048576, 32769)
+reached = len(units)       # Work is incurred on reaching a stage.
+previous_size = 0          # Survivors govern only whether there is a next stage.
+incremental_indices = 0    # Hypothetical cached-index work, not actual projections.
+for size, survivors, count in zip(stage_sizes, stage_survivors, actual_projections):
+    assert count == reached * size
+    incremental_indices += reached * (size - previous_size)
+    previous_size = size
+    reached = survivors    # Carry only dials that were not pruned here.
+assert incremental_indices == 1064961, incremental_indices
+assert sum(actual_projections) == 1425409
 assert line_with("SCREEN_NO_FALSE_NEGATIVE", screen) == (
     "SCREEN_NO_FALSE_NEGATIVE validation_targets=1200222,498115,498116 false_negatives=0 "
     "false_positives_by_target=0 false_positives_by_target=0 false_positives_by_target=0"

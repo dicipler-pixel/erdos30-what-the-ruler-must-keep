@@ -25,12 +25,16 @@ q=32768 and its global off-zero maximum remains **open**.
 4. **One cheaper screen.** On the same 64 dials, at target 1200222, there were
    **zero false negatives**. The frozen validation cutoffs 498115 and 498116
    also had zero false negatives. Projections fell from **2097216** to
-   **1064961**, sorted-mark inputs from **2097216** to **1425409**, and actual
-   comparison calls from **40087516** to **23448332**. Five interleaved runs
-   gave median times **37137 µs** for the screen versus **57125 µs** for direct
+   **1425409** (about **32.0%** fewer), sorted-mark inputs likewise fell from
+   **2097216** to **1425409**, and actual comparison calls fell from
+   **40087516** to **23448332**. Every prefix is reconstructed and projected in
+   full, so the two prefix work counts must be equal. Five interleaved runs
+   gave median times **37387 µs** for the screen versus **56761 µs** for direct
    sorting. The prefix-survivor counts are `64 64 64 1 0` at the fixed stages
-   `256 1024 4096 16384 32769`. This is less work on this bounded benchmark;
-   no wider scan was run.
+   `256 1024 4096 16384 32769`. Actual projections by stage are
+   `16384 65536 262144 1048576 32769`: these count dials **reaching** each stage,
+   whereas the survivor line is evaluated **after** pruning that stage. This is
+   less work on the bounded benchmark; no wider scan was run.
 
 The known global off-zero **lower bound is 600111**. It comes from the separate
 dial, not from sampling. Neither 498115 nor the null result is a global upper
@@ -128,8 +132,12 @@ Written and packaged for **Open Math Kimi**. Two read-only members of the
 Kimi-k3.1-pro swarm independently checked the polynomial mapping, clarified
 that the supplied exponent is a residue modulo `v`, and proved the insertion
 monotonicity and boundary cases of the screen. The coordinator rechecked those
-arguments and ran the bundled code. No historical receipt is imported as a
-q=32768 off-zero census.
+arguments and ran the bundled code. A later outside replay identified the
+incremental-index projection counter; the corrected implementation and verifier
+now count actual full-prefix work, distinguish it from hypothetical cached-index
+work, and expose each stage's count. That correction changes the reported cost,
+not the pruning result. No historical receipt is imported as a q=32768 off-zero
+census.
 
 ## Not checked
 

@@ -61,3 +61,12 @@ projections and sorted-mark inputs than direct sorting in the main 64-dial
 benchmark. If either requirement fails, record the failure and do not expand
 to any wider scan. Wall-clock timings are supporting measurements, not a
 substitute for either requirement.
+
+## Projection-accounting correction supplied by outside replay
+
+Every prefix is reconstructed and projected afresh; earlier prefixes are not
+cached. The actual projection count is therefore the sum of complete prefix
+sizes, **1,425,409**, equal to the sorted-mark-input count. It is not the sum
+of newly addressed indices, **1,064,961**. The direct baseline projects every
+mark of every dial once. This correction changes no pruning rule, frozen input,
+or screen-stage schedule.

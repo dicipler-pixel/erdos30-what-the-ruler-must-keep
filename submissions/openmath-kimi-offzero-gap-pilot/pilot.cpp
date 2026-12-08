@@ -185,7 +185,7 @@ void pilot(const vector<int>&D){
 }
 struct Trial {
     U projections=0,sort_inputs=0,comparison_calls=0,reused_full_sorts=0;
-    array<U,5>retained_at_stage{};
+    array<U,5>retained_at_stage{},projected_at_stage{};
     vector<unsigned char>retained;
     vector<int>full_off_value;
 };
@@ -194,12 +194,18 @@ Trial cheap_trial(const vector<int>&D,const vector<U>&units,int target){
     sort_comparisons=0;
     Trial t;t.retained.assign(units.size(),0);t.full_off_value.assign(units.size(),-1);
     for(size_t i=0;i<units.size();i++){
+      int previous_bound=V;
       for(int stage_index=0;stage_index<5;stage_index++){
         int size=stages[stage_index];
-        t.projections+=size-(stage_index?stages[stage_index-1]:0);
+        // sample constructs and projects the entire prefix afresh; earlier
+        // prefixes are not cached. Do not count only the new stride indices.
+        t.projections+=size;
+        t.projected_at_stage[stage_index]+=size;
         t.sort_inputs+=size;
         auto x=sample(D,units[i],size,true);
         int bound=bound_points(x);
+        assert(bound<=previous_bound);
+        previous_bound=bound;
         if(bound<target)break;
         t.retained_at_stage[stage_index]++;
         if(size==FULL){
@@ -275,6 +281,8 @@ void screen_trial(const vector<int>&D,int repetitions){
         <<" comparison_calls="<<direct_comparisons<<"\n";
     cout<<"SCREEN_STAGES 256 1024 4096 16384 32769\nSCREEN_RETAINED";
     for(U n:expected.retained_at_stage)cout<<" "<<n;
+    cout<<"\nSCREEN_PROJECTIONS_BY_STAGE";
+    for(U n:expected.projected_at_stage)cout<<" "<<n;
     cout<<"\n";
     cout<<"SCREEN_NO_FALSE_NEGATIVE validation_targets=1200222,498115,498116 false_negatives=0";
     for(auto counts:validation)cout<<" false_positives_by_target="<<counts.second;
