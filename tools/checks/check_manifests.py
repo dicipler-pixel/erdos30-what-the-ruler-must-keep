@@ -27,7 +27,11 @@ def is_manifest(path):
 
 def entries(man):
     out = []
-    for line in blob(man).decode("utf8", "replace").splitlines():
+    try:
+        text = blob(man).decode("utf-8")
+    except UnicodeDecodeError as exc:
+        return [(None, f"invalid UTF-8 at byte {exc.start}")]
+    for line in text.splitlines():
         if not line.strip():
             continue
         parts = line.split(None, 1)

@@ -87,8 +87,14 @@ def blob(path):
     return subprocess.run(["git", "show", f"{head}:{path}"], check=True, capture_output=True).stdout
 
 bad_lines = set()
-def manifest_entries(man, text):
+def manifest_entries(man, content):
     """(hash, name) pairs of one manifest; a line that is not '<sha256>  <name>' is a FAIL naming the fix, not a traceback."""
+    try:
+        text = content.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        fail("R6/R8/R9 manifest-line",
+             f"{man}: invalid UTF-8 at byte {exc.start}. Fix: regenerate the manifest with sha256sum.")
+        return []
     out = []
     for line in text.splitlines():
         if not line.strip():
@@ -135,7 +141,7 @@ for f in sorted(folders):
     if not any(re.search(r"\.(out|jsonl|json|txt)$", r) and r != "SHA256SUMS" for r in rel):
         fail("R5 receipt", f"{root} has no receipt file")
     if "SHA256SUMS" in rel:
-        for h, name in manifest_entries(root + "SHA256SUMS", blob(root + "SHA256SUMS").decode()):
+        for h, name in manifest_entries(root + "SHA256SUMS", blob(root + "SHA256SUMS")):
             try:
                 if hashlib.sha256(blob(root + name)).hexdigest() != h:
                     fail("R6 sha256sums", f"{name} hash differs")
@@ -151,11 +157,11 @@ for s_, p in changes:
         d = "/".join(parts[:i])
         man = (d + "/" if d else "") + "SHA256SUMS"
         try:
-            text = blob(man).decode("utf8", "replace")
+            content = blob(man)
         except subprocess.CalledProcessError:
             continue
         rel = "/".join(parts[i:])
-        for h, name in manifest_entries(man, text):
+        for h, name in manifest_entries(man, content):
             if name == rel and hashlib.sha256(blob(p)).hexdigest() != h:
                 fail("R8 manifest-hash", f"{p} differs from its line in {man}")
 
@@ -164,7 +170,7 @@ for s_, p in changes:
     if s_ == "D" or not is_manifest(p):
         continue
     d = p[: len(p) - len(p.split("/")[-1])]
-    for h, name in manifest_entries(p, blob(p).decode("utf8", "replace")):
+    for h, name in manifest_entries(p, blob(p)):
         try:
             if hashlib.sha256(blob(d + name)).hexdigest() != h:
                 fail("R9 manifest-resolves", f"{p}: {name} hash differs")
