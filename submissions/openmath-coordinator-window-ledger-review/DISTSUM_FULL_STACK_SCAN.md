@@ -302,7 +302,7 @@ Resulting coverage:
 | 137..155 | complete | 16 | **1072641/397535 = 2.6982 @ 137** | KB1 (UPDATE 10) |
 | 156..172 | complete | 6 | none below 2.6982 | census receipts through cap 162 (per-span table to transcribe from the swarm receipts) |
 | 173..190 | complete — **empty** | 0 | — | onecomp assist, this update |
-| 191..199 | empty (KA1); direct spot-check of span 199 in flight at assembly | 0 | — | KA1 (UPDATE 10) |
+| 191..199 | empty (KA1); span 199 spot-confirmed empty by direct bindsearch (17.45e9 nodes, rc=0) | 0 | — | KA1 (UPDATE 10) + spot-199 re-run |
 | 200..223 | empty by theorem + KB3 enumeration | 0 | — | UPDATE 10 |
 
 **No k=13 binding set anywhere in 106..223 is below the margin 227529/109744 =
@@ -323,8 +323,9 @@ and the top of the range is closed by proof.
 3. The UPDATE 9 seq-1-50 driver slip (the record's L=62 exclusion covered only
    first gaps 1..50) is closed by the same KC5 run — no separate erratum needed.
 
-**Pending for this update:** the spot-199 direct re-run (in flight; KA1's emptiness
-currently rests on the custom enumerator + component arguments); the mirror-parity
-fact (binding-set counts at every span/L/k ≥ 3 are even — formalized in PR #50,
+**Pending for this update:** the mirror-parity fact (binding-set counts at every span/L/k ≥ 3 are even — formalized in PR #50,
 `even_card_sidonCoveredFamily`) and the insertion-saturation fact are to be
-transcribed from their lane reports into the next revision.
+transcribed from their lane reports into the next revision. The spot-199 direct
+re-run has since completed: sols=0 (17,447,028,570 nodes, k=13, Lmax=199, U=55,
+farLim=23), so KA1's emptiness of 191..199 is corroborated at its top span by a
+second, independent tool; the k=13 census stands complete with no caveats.
