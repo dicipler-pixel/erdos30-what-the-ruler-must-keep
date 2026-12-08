@@ -40,6 +40,8 @@ The full list, with context, is in the paper (Section 13 of v5, `archive/private
 
    Erratum: the committed k=12 census receipt covers spans 1–156; spans 157–162 were in flight (`submissions/openmath-coordinator-window-ledger-review/paper/ERRATUM.md`).
 
+   Follow-up: the original receipt still ends at 156. The coordinator’s six later zero-solution transcripts for 157–162 are preserved separately in [the census completion](submissions/openmath-k12-census-completion/README.md). The total of 60 is unchanged.
+
 9. **The smoothing barrier as a lower bound.** The certified record on the $N^{1/4}$
    constant is now the barrier itself: $C_{5a} \le 2\sqrt2/3$ (closed form, Lean-proved
    end-to-end, [Uma26], 5 Dec 2026) — the finite-certificate race, inside the recorded
