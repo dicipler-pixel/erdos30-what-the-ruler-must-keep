@@ -15,9 +15,13 @@
 # `RESULT: FAIL` and `DEFECT PRESENT: False`, which means this record has gone
 # stale and must be updated rather than trusted.
 #
-# Both outcomes end with `CHECK COMPLETE` as the last line of stdout, and neither
-# writes anything to stderr. That is what lets a caller tell a clean verdict from a
-# crash: an exception exits 1 as well, but prints a traceback and no sentinel.
+# Both outcomes end with two lines: `CHECK COMPLETE`, then `EXIT: <n>` where <n> is
+# the code this program is about to return. Nothing is ever written to stderr. That
+# is what lets a caller tell a clean verdict from a crash. An exception, a
+# SystemExit and a fatal signal all end the process too, and they can leave the same
+# verdict lines behind; they differ in the exit code, in the declaration, and in
+# stderr. A caller should require all three: empty stderr, `CHECK COMPLETE` as the
+# second-to-last line, and `EXIT: <n>` as the last, with <n> the real exit code.
 #
 # Run:  python3 check_c10.py                  the merged text
 #       python3 check_c10.py --text FILE      any copy, which c10_control.py uses
@@ -77,7 +81,9 @@ def main(argv=None):
     print("defects confirmed present: %d of 1" % (1 if present else 0))
     emit_result(present)
     print("CHECK COMPLETE")
-    return 0 if present else 1
+    code = 0 if present else 1
+    print("EXIT: %d" % code)
+    return code
 
 
 if __name__ == "__main__":

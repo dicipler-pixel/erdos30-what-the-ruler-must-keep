@@ -1,21 +1,25 @@
 # SCRIPT: C10_CONTROL_01
 #
 # The negative control for check_c10.py, and for the rule that decides what counts
-# as a caught repair. Five cases, each run as its own process:
+# as a caught repair. Eight cases, each run as its own process.
 #
-#   1. the merged text, the real checker           -> a clean pass (exit 0, RESULT: PASS,
-#                                                     DEFECT PRESENT: True, sentinel last)
-#   2. the sentence repaired, the real checker     -> a clean failure, counted as a catch
-#   3. a crash before the RESULT line              -> NOT a catch
-#   4. a crash after the CHECK COMPLETE sentinel    -> NOT a catch
-#   5. a checker that never detects anything       -> must not pass case 1
+# The rule has to separate a deliberate `RESULT: FAIL` from a process that dies
+# after printing the same lines. Three rules are shown side by side:
 #
-# Cases 3 and 4 both exit 1, so an `exit code != 0` rule records them as catches.
-# They are crashes: they carry a traceback and, in case 3, no sentinel. The rule
-# used here requires exit exactly 1, a RESULT: FAIL line, DEFECT PRESENT: False,
-# CHECK COMPLETE as the last line of stdout, and no traceback on either stream.
-# The "naive" column below is printed so the difference is visible rather than
-# claimed.
+#   exit-only : `returncode != 0`. This is what the first version of this folder's
+#               harness used, and it counts every crash as a catch.
+#   previous  : exit 1, `RESULT: FAIL`, `DEFECT PRESENT: False`, `CHECK COMPLETE`
+#               somewhere in stdout, and no traceback. The review at df75325
+#               defeated it with `raise SystemExit("...")`, which exits 1, keeps
+#               every line, and leaves no traceback: only stderr has the message.
+#   current   : stderr completely empty, `CHECK COMPLETE` as the second-to-last
+#               stdout line, and `EXIT: <n>` as the last, with <n> equal to the
+#               real exit code, plus exit 1, `RESULT: FAIL` and
+#               `DEFECT PRESENT: False`.
+#
+# Cases 4-7 all die *after* the exit declaration, so they exercise the three
+# discriminators separately: a SystemExit leaves stderr text, `os._exit(3)` changes
+# the exit code, and a signal death gives a negative return code.
 #
 # Run:  python3 c10_control.py
 # Output committed beside this file as c10_control.out.
@@ -46,27 +50,45 @@ def run(script, target):
                           capture_output=True, text=True)
 
 
+def lines(text):
+    return (text or "").strip().splitlines()
+
+
 def last_line(text):
-    lines = text.strip().splitlines()
-    return lines[-1].strip() if lines else ""
+    ls = lines(text)
+    return ls[-1].strip() if ls else ""
+
+
+def second_last_line(text):
+    ls = lines(text)
+    return ls[-2].strip() if len(ls) > 1 else ""
 
 
 def clean_pass(r):
-    return (r.returncode == 0 and "RESULT: PASS" in r.stdout
+    return (r.returncode == 0 and r.stderr == ""
+            and "RESULT: PASS" in r.stdout
             and "DEFECT PRESENT: True" in r.stdout
-            and last_line(r.stdout) == "CHECK COMPLETE"
-            and TRACEBACK not in r.stdout and TRACEBACK not in r.stderr)
+            and second_last_line(r.stdout) == "CHECK COMPLETE"
+            and last_line(r.stdout) == "EXIT: 0")
 
 
-def strict_catch(r):
+def current_catch(r):
+    return (r.returncode == 1 and r.stderr == ""
+            and "RESULT: FAIL" in r.stdout
+            and "DEFECT PRESENT: False" in r.stdout
+            and second_last_line(r.stdout) == "CHECK COMPLETE"
+            and last_line(r.stdout) == "EXIT: 1")
+
+
+def previous_catch(r):
     return (r.returncode == 1
             and "RESULT: FAIL" in r.stdout
             and "DEFECT PRESENT: False" in r.stdout
-            and last_line(r.stdout) == "CHECK COMPLETE"
+            and "CHECK COMPLETE" in r.stdout
             and TRACEBACK not in r.stdout and TRACEBACK not in r.stderr)
 
 
-def naive_catch(r):
+def exit_only(r):
     return r.returncode != 0
 
 
@@ -97,99 +119,97 @@ def main():
         shutil.rmtree(TMP, ignore_errors=True)
         return 2
 
+    merged_path = write(os.path.join(TMP, "merged.md"), merged)
     repaired_path = write(os.path.join(TMP, "repaired.md"),
                           merged.replace(SENTENCE, CORRECTED))
-    merged_path = write(os.path.join(TMP, "merged.md"), merged)
 
     result_marker = "    emit_result(present)\n"
-    sentinel_marker = '    emit_result(present)\n    print("CHECK COMPLETE")\n'
+    exit_marker = '    print("EXIT: %d" % code)\n'
 
-    def crash_before(source):
+    def crash_before_result(source):
         assert source.count(result_marker) == 1
         return source.replace(
             result_marker,
             '    raise RuntimeError("crash before the RESULT line")\n' + result_marker)
 
-    def crash_after(source):
-        assert source.count(sentinel_marker) == 1
-        return source.replace(
-            sentinel_marker,
-            sentinel_marker + '    raise RuntimeError("crash after CHECK COMPLETE")\n')
+    def die_after_exit(source, snippet):
+        assert source.count(exit_marker) == 1
+        return source.replace(exit_marker, exit_marker + snippet)
 
     def never_detects(source):
         assert source.count("    present = SENTENCE in text\n") == 1
         return source.replace("    present = SENTENCE in text\n",
                               "    present = False\n    _ = text\n")
 
-    before = variant("crash_before.py", crash_before)
-    after = variant("crash_after.py", crash_after)
+    before = variant("crash_before_result.py", crash_before_result)
+    system_exit = variant("die_systemexit.py", lambda s: die_after_exit(
+        s, '    raise SystemExit("fatal checker abort after sentinel")\n'))
+    hard_exit = variant("die_os_exit.py", lambda s: die_after_exit(
+        s, "    os._exit(3)\n"))
+    sigabrt = variant("die_sigabrt.py", lambda s: die_after_exit(
+        s, "    import signal as _s\n    os.kill(os.getpid(), _s.SIGABRT)\n"))
+    sigkill = variant("die_sigkill.py", lambda s: die_after_exit(
+        s, "    import signal as _s\n    os.kill(os.getpid(), _s.SIGKILL)\n"))
     blunt = variant("never_detects.py", never_detects)
 
     print("C10_CONTROL_01")
     print("=" * 78)
-    print("Five cases on the C10 detector. Cases 3 and 4 exit 1, so an exit-code")
-    print("rule counts them as catches; they are crashes, not verdicts.")
+    print("Eight cases on the C10 detector. Cases 4-7 die after the exit declaration,")
+    print("so `exit-only` and `previous` both misread them; only `current` does not.")
     print()
+    print("  %-42s %5s  %-9s %-9s %-8s" %
+          ("case", "exit", "exit-only", "previous", "current"))
 
     failures = []
 
+    def show(label, r, want_catch, note=""):
+        print("  %-42s %5d  %-9s %-9s %-8s %s" % (
+            label, r.returncode,
+            "caught" if exit_only(r) else "no",
+            "caught" if previous_catch(r) else "no",
+            "caught" if current_catch(r) else "no",
+            note))
+        got = current_catch(r)
+        if got != want_catch:
+            failures.append(label)
+
+    print()
+    p = run(CHECKER, merged_path)
+    ok = clean_pass(p)
     print("1. the merged text, the real checker")
-    r = run(CHECKER, merged_path)
-    ok = clean_pass(r)
-    print("   exit %d, RESULT: PASS %s, DEFECT PRESENT: True %s, last line %r"
-          % (r.returncode, "RESULT: PASS" in r.stdout,
-             "DEFECT PRESENT: True" in r.stdout, last_line(r.stdout)))
-    print("   clean pass: %s   (must be True: the record still describes the tree)" % ok)
-    failures += [] if ok else ["1"]
+    print("   exit %d, stderr empty %s, last line %r, clean pass %s"
+          % (p.returncode, p.stderr == "", last_line(p.stdout), ok))
+    if not ok:
+        failures.append("1: the merged text must be a clean pass")
 
-    print()
-    print("2. the sentence repaired, the real checker")
-    r = run(CHECKER, repaired_path)
-    ok = strict_catch(r)
-    print("   exit %d, RESULT: FAIL %s, DEFECT PRESENT: False %s, last line %r, traceback %s"
-          % (r.returncode, "RESULT: FAIL" in r.stdout,
-             "DEFECT PRESENT: False" in r.stdout, last_line(r.stdout),
-             TRACEBACK in r.stdout or TRACEBACK in r.stderr))
-    print("   caught: %s   naive exit-code rule: %s   (both must be True)" % (ok, naive_catch(r)))
-    failures += [] if (ok and naive_catch(r)) else ["2"]
+    p = run(CHECKER, repaired_path)
+    show("2. the sentence repaired, real checker", p, True)
+    show("3. crash before the RESULT line", run(before, repaired_path), False)
+    show("4. SystemExit('...') after the EXIT line", run(system_exit, repaired_path), False)
+    show("5. os._exit(3) after the EXIT line", run(hard_exit, repaired_path), False)
+    show("6. SIGABRT after the EXIT line", run(sigabrt, repaired_path), False)
+    show("7. SIGKILL after the EXIT line", run(sigkill, repaired_path), False)
 
+    p = run(blunt, merged_path)
     print()
-    print("3. a crash before the RESULT line, repair applied")
-    r = run(before, repaired_path)
-    print("   exit %d, RESULT: FAIL %s, traceback %s"
-          % (r.returncode, "RESULT: FAIL" in r.stdout,
-             TRACEBACK in r.stdout or TRACEBACK in r.stderr))
-    print("   caught: %s   naive exit-code rule: %s   (must be False, True)"
-          % (strict_catch(r), naive_catch(r)))
-    failures += [] if (not strict_catch(r) and naive_catch(r)) else ["3"]
-
-    print()
-    print("4. a crash after the CHECK COMPLETE sentinel, repair applied")
-    r = run(after, repaired_path)
-    print("   exit %d, RESULT: FAIL %s, sentinel last %s, traceback %s"
-          % (r.returncode, "RESULT: FAIL" in r.stdout,
-             last_line(r.stdout) == "CHECK COMPLETE",
-             TRACEBACK in r.stdout or TRACEBACK in r.stderr))
-    print("   caught: %s   naive exit-code rule: %s   (must be False, True)"
-          % (strict_catch(r), naive_catch(r)))
-    failures += [] if (not strict_catch(r) and naive_catch(r)) else ["4"]
-
-    print()
-    print("5. a checker that never detects anything, on the merged text")
-    r = run(blunt, merged_path)
-    print("   exit %d, clean pass: %s   (must be False: a checker that always fails"
-          % (r.returncode, clean_pass(r)))
-    print("   must also fail case 1, which is what case 1 tests)")
-    failures += [] if not clean_pass(r) else ["5"]
+    print("8. a checker that never detects anything, on the merged text")
+    print("   exit %d, clean pass %s   (must be False, or case 1 tests nothing)"
+          % (p.returncode, clean_pass(p)))
+    if clean_pass(p):
+        failures.append("8: a never-detecting checker must not pass case 1")
 
     shutil.rmtree(TMP, ignore_errors=True)
 
     print()
     print("=" * 78)
-    print("cases: 5, failures: %d" % len(failures))
+    print("cases: 8, failures: %d" % len(failures))
     print("RESULT: PASS" if not failures else "RESULT: FAIL")
-    print("PASS means the real checker passes the merged text and catches the repair,")
-    print("and that neither crash and neither blunt checker is counted as a catch.")
+    print("A catch requires exit 1, empty stderr, RESULT: FAIL, DEFECT PRESENT:")
+    print("False, CHECK COMPLETE second-to-last and EXIT: 1 last. Cases 3-7 each")
+    print("die after the verdict was printed; only the current rule rejects all of")
+    print("them. The limit: a process that declares the right exit code and then")
+    print("dies with that code and empty stderr is indistinguishable from a clean")
+    print("exit, and no harness of this shape can tell them apart.")
     return 0 if not failures else 1
 
 

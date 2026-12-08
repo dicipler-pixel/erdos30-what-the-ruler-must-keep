@@ -16,19 +16,28 @@ The pack's own machinery (`check_defects.py`, its repair control, and the v2 scr
 
 ## The detector and its control
 
-`check_c10.py` requires the whole sentence and reports `DEFECT PRESENT: True` or `False`. While the sentence is in the README it exits 0 with `RESULT: PASS`; once the sentence is corrected it exits 1 with `RESULT: FAIL` and `DEFECT PRESENT: False`, which means this record has gone stale and must be updated rather than trusted. Both outcomes end with `CHECK COMPLETE` as the last line of stdout and write nothing to stderr, so a caller can tell a verdict from a crash. It tests the text and says so: the provenance above is a reading with a date, not part of the receipt.
+`check_c10.py` requires the whole sentence and reports `DEFECT PRESENT: True` or `False`. While the sentence is in the README it exits 0 with `RESULT: PASS`; once the sentence is corrected it exits 1 with `RESULT: FAIL` and `DEFECT PRESENT: False`, which means this record has gone stale and must be updated rather than trusted. It tests the text and says so: the provenance above is a reading with a date, not part of the receipt.
+
+Both outcomes end with two lines — `CHECK COMPLETE`, then `EXIT: <n>`, where `<n>` is the code the program is about to return — and nothing is ever written to stderr. A crash can leave the same verdict lines behind, so a caller needs all three of those signals to tell a verdict from a death, and the control below tests each of them separately.
 
 `c10_control.py` runs five cases, each as its own process:
 
-| case | expected | result |
-|---|---|---|
-| the merged text, the real checker | clean pass, exit 0 | pass |
-| the sentence corrected | caught: exit 1, `RESULT: FAIL`, `DEFECT PRESENT: False`, sentinel last, no traceback | caught |
-| a crash **before** the `RESULT` line | **not** a catch, although it exits 1 | not caught |
-| a crash **after** the final sentinel | **not** a catch, although it exits 1 with `RESULT: FAIL` and the sentinel printed | not caught |
-| a checker that never detects anything | must fail the first case too | fails it |
+| case | exit | exit-only rule | traceback rule | current rule |
+|---|---|---|---|---|
+| the merged text, the real checker | 0 | — | — | clean pass |
+| the sentence corrected | 1 | caught | caught | **caught** |
+| a crash **before** the `RESULT` line | 1 | caught | no | **not caught** |
+| `SystemExit("…")` **after** the exit declaration | 1 | caught | **caught** | **not caught** |
+| `os._exit(3)` after the exit declaration | 3 | caught | no | **not caught** |
+| `SIGABRT` after the exit declaration | −6 | caught | no | **not caught** |
+| `SIGKILL` after the exit declaration | −9 | caught | no | **not caught** |
+| a checker that never detects anything | 1 | — | — | must fail the first case |
 
-A catch requires all five of: exit exactly 1, a `RESULT: FAIL` line, `DEFECT PRESENT: False`, `CHECK COMPLETE` as the last stdout line, and no traceback on either stream. The control prints the naive exit-code rule beside the strict one, so the two crash rows show what the strict rule is for.
+A catch requires all six of: exit exactly 1; **stderr completely empty**; a `RESULT: FAIL` line; `DEFECT PRESENT: False`; `CHECK COMPLETE` as the **second-to-last** stdout line; and `EXIT: 1` as the last one, matching the real exit code.
+
+The middle column is why the rule exists in this shape. Under "exit 1, the right lines, and no traceback" — the rule this folder shipped at `df75325` — a `SystemExit("fatal checker abort after sentinel")` placed after the exit declaration exits 1, keeps every verdict line, and leaves no traceback: only stderr carries the message. It was counted as a caught repair. Empty stderr is what catches it; the exit declaration is what catches `os._exit` and the signals.
+
+**The stated limit.** A process that prints `EXIT: 1` and then dies with exit code 1 and empty stderr is indistinguishable from a clean failure, and no harness of this shape can tell them apart. What the control rules out is every death that changes the exit code, writes to stderr, or truncates the output.
 
 ## Replay
 
