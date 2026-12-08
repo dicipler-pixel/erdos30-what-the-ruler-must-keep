@@ -323,9 +323,56 @@ and the top of the range is closed by proof.
 3. The UPDATE 9 seq-1-50 driver slip (the record's L=62 exclusion covered only
    first gaps 1..50) is closed by the same KC5 run — no separate erratum needed.
 
-**Pending for this update:** the mirror-parity fact (binding-set counts at every span/L/k ≥ 3 are even — formalized in PR #50,
-`even_card_sidonCoveredFamily`) and the insertion-saturation fact are to be
-transcribed from their lane reports into the next revision. The spot-199 direct
-re-run has since completed: sols=0 (17,447,028,570 nodes, k=13, Lmax=199, U=55,
-farLim=23), so KA1's emptiness of 191..199 is corroborated at its top span by a
-second, independent tool; the k=13 census stands complete with no caveats.
+**Mirror parity (formalized in PR #50 at `c1c8bb5`; census-verified throughout).**
+LB1's Lean module proves no k-mark Sidon set with k ≥ 3 is invariant under the
+reflection x ↦ s − x (`not_isSidon_of_self_mirror`, with the bounds and span
+forms discharging the min = 0 normalization), so at every span s, every L and
+every k ≥ 3 the number of k-mark Sidon sets with min = 0, max = s is even
+(`even_card_sidonFamily`), and the same holds for the binding subfamily whose
+difference set covers [1, L] (`even_card_sidonCoveredFamily`) — **binding-set
+counts are even, period**. Reflection preserves span, Sidon-ness, coverage and
+W, so each mirror pair shares its exact ρ; k = 2 is the sharp exception
+(`sharp_k2`: {0, s} is self-mirror and Sidon, so k ≥ 3 cannot be lowered), and
+the smallest self-mirror 3-set {0, 1, 2} is not Sidon
+(`not_sidon_zero_one_two`). The census used this as a completeness check (the
+audit tooling flags an odd count as a missed set; it held on all 376 sets then
+on record — smxczwaad m1 finding f5) and it holds on the completed census:
+per-span counts 4/48/2 at 121/133/135, 6/0/2/2/0/2/2/0/0/0/0/0/2/0/0/0/0/0/0
+over 137..155, and 2/2/0/0/0/2/0…0 over 156..172 — every count even, every set
+arriving with its mirror at equal ρ (the record minimum 1072641/397535 is
+carried by both 0,2,26,60,81,92,95,99,100,112,122,128,137 and its mirror
+0,9,15,25,37,38,42,45,56,77,111,135,137).
+
+**Insertion saturation (the single-mark top-insertion family; smxczwaad m1
+findings f12/f13/f15, completed by the KC1 receipts).** Construction: from a
+known k=13 binding set, delete one mark and insert a new top mark s; if the
+result is Sidon and covers [1, u(s+1)−1] it is a genuine binding set at span s
+— proven lower bounds with explicit witnesses. Seeded with the 62 sets known
+at the time, the family predicts non-emptiness exactly at 137 (≥ 6), 139 (≥ 2),
+140, 142, 143, 150, 156, 157 and 162 — and **nothing above 162: the family is
+saturated there** (beyond 162 every insertion collides and breaks Sidon-ness).
+The completed census confirms it set-for-set: 137: 6 = 6; 139: 2 = 2; 140: 2
+and 142: 2 (each containing the predicted witness); 143: 2; 150: 2; and the six
+sets of 156..172 are exactly the predicted staircase-core insertions at tops
+156, 157, 162 — 0,2,6,24,29,40,43,55,68,75,76,85 + top, with ρ 119065248/21076069
+(156), 9971997/1764991 (157), 206547/35840 (162) — each with its mirror. Nothing
+outside the family appeared anywhere in 137..172. Two caveats recorded with it:
+(a) the judge's correction on the family's structure note — the staircase block
+binds only at tops 133, 135, 139, 156, 157, 162; the 142/143/150 sets are
+mirrors of the second block {0,9,10,17,30,42,45,56,61,79,83,85} (two distinct
+families, as UPDATE 10 records); (b) the saturation lesson (f13, phrasing
+corrected in f14): for a Sidon 13-mark set, binding at U is equivalent to every
+length 1..U being realised exactly once as a contiguous block sum of the 12
+gaps — a k=13 binding set is a 13-mark ruler of span s labelled through
+[1, U(s)]. U grows with s (42 at 137 → 60 at 223), so higher spans demand
+longer labelled staircases while Sidon-ness gets easier — the two effects
+oppose, and absence of an insertion witness above 162 was never evidence of
+emptiness there; the census settled 173..223 directly (empty). One structural
+note from KC1 worth keeping: the span-156 sets are (12,1)-type (last gap
+71 > U = 46), so the (12,1) family is live for U ≤ 47 (consistent with the
+certified L_max(12) = 47) — the "only (13), (2,11), (11,2) live" guidance holds
+only from U ≥ 48, i.e. spans ≥ 163 in this range, and the U ≥ 57 theorem is
+unaffected. The spot-199 direct re-run has completed: sols=0 (17,447,028,570
+nodes, k=13, Lmax=199, U=55, farLim=23), so KA1's emptiness of 191..199 is
+corroborated at its top span by a second, independent tool; **the k=13 census
+stands complete with no caveats.**
