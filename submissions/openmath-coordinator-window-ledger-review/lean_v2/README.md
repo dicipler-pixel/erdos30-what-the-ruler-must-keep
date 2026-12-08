@@ -23,22 +23,36 @@ spot-recompile from this folder: Bands rc=0, K2 rc=0 (`receipts/summary.txt`).
 
 **Replay.** With `LEAN_PATH` at a Mathlib v4.35.0 build:
 
-    lean Bands.lean && lean K2.lean && lean TheoremD.lean   # ... and so on for all 13
+    ./run_replay_v2.sh
 
-M4Check needs Foundation's olean first: `lean -o Foundation.olean Foundation.lean`,
-then `LEAN_PATH=$PWD:$LEAN_PATH lean M4Check.lean`. Expected: exit 0 everywhere;
-the axiom certificates in `../axioms/` are the expected outputs, unchanged.
+which builds all thirteen modules (M4Check against a scratch Foundation
+olean), requires every build to exit 0 with axiom output inside the exact
+allowlist (`[propext, Classical.choice, Quot.sound]` or fewer, no
+`sorryAx`), runs the exact-integer numerical replay of Theorem D
+(`verify_theoremD.py` over `record_witnesses.txt` — 22,812 cases,
+PASS 22812 / FAIL 0, receipt `receipts/verify_theoremD.log`), and runs the
+negative control below. Generated logs stay in a `mktemp` scratch: the
+tracked receipts are refreshed by explicit coordinator runs, never by the
+script. Expected: `REPLAY PASS`, rc=0, ~5 min.
 
-**Negative control.** `run_replay_v2.sh` is an **asserting** replay: it requires
-`lean` to be installed, requires all thirteen builds to exit 0 with axiom output
-and no `sorryAx`, requires the negative control
-(`negative_control_BROKEN.lean`, the false `¬ Monotone (deficit L)`) to FAIL with
-a compile error, and exits nonzero the moment any requirement is missed — it
-exits 0 with no Lean installed only in the sense that it cannot: the missing-lean
-case is a required failure. Fresh outputs land in scratch first and are copied to
-`receipts/fresh/` only after every requirement holds (a full green run is
-committed). The committed certificates in `../axioms/` remain the pin: a corrupted
-module (statement or proof edit) fails compilation and diverges from them.
+**Negative control.** The wrapper appends one false claim to an **unmodified**
+copy of `LagDeficit.lean`:
+
+    example : ¬ Monotone (LagDeficit.deficit {0, 1, 2}) :=
+      LagDeficit.deficit_mono {0, 1, 2}
+
+`deficit_mono` proves `Monotone (deficit L)`, so the false negation citing the
+theorem itself must be rejected at the type — and the wrapper requires exactly
+that: a compile error, a type mismatch, no unknown identifier, and no error
+anywhere inside the original 508 lines. (The earlier control sed-renamed the
+theorem, which left its `#print axioms` line dangling and produced a collateral
+unknown-identifier error; the append form has none — correction recorded.) The
+committed certificate is `receipts/fresh/negative_control.log`. The wrapper is
+**asserting**: it exits nonzero the moment any requirement is missed — it exits
+0 with no Lean installed only in the sense that it cannot: the missing-lean case
+is a required failure. The committed certificates in `../axioms/` remain the
+pin: a corrupted module (statement or proof edit) fails compilation and
+diverges from them.
 
 **Docstring correction shipped here.** `TheoremD.lean`'s docstring called `starts`
 "exactly the set of window starts meeting A" — false without a gap hypothesis

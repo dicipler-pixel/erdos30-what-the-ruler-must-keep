@@ -1,0 +1,10 @@
+exhaustive cases: 21642   sampled cases: 1170   total: 22812
+PASS: 22812   FAIL: 0
+
+-- readings quoted in BUILD_TRUE_R1.md 3.3/3.4 --
+sum_t C(a_t,3), u=2..31, R: [0, 0, 0, 0, 0, 0, 1, 2, 3, 4, 5, 6, 8, 10, 13, 17, 21, 27, 33, 41, 49, 60, 71, 84, 97, 110, 123, 136, 152, 168]
+sum_t C(a_t,3), u=2..31, S: [0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 4, 6, 8, 10, 13, 18, 23, 29, 35, 43, 51, 61, 71, 84, 97, 110, 123, 136, 152, 168]
+sum a_t^2 at u=12: R = 140  S = 140
+sum_t C(a_t,2) at u=12: R = 34  S = 34
+u in 2..31 where sum_t C(a_t,3) separates R,S: 12
+u in 2..31 where sum_t C(a_t,2) separates R,S: 0
