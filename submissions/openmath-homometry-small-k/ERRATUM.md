@@ -20,7 +20,7 @@ The pack's own machinery (`check_defects.py`, its repair control, and the v2 scr
 
 Both outcomes end with two lines — `CHECK COMPLETE`, then `EXIT: <n>`, where `<n>` is the code the program is about to return — and nothing is ever written to stderr. A crash can leave the same verdict lines behind, so a caller needs all three of those signals to tell a verdict from a death, and the control below tests each of them separately.
 
-`c10_control.py` runs five cases, each as its own process:
+`c10_control.py` runs eight cases, each as its own process:
 
 | case | exit | exit-only rule | traceback rule | current rule |
 |---|---|---|---|---|
