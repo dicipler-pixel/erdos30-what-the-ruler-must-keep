@@ -32,8 +32,9 @@ Both outcomes end with two lines — `CHECK COMPLETE`, then `EXIT: <n>`, where `
 | `SIGABRT` after the exit declaration | −6 | caught | no | **not caught** |
 | `SIGKILL` after the exit declaration | −9 | caught | no | **not caught** |
 | a checker that never detects anything | 1 | — | — | must fail the first case |
+| a warning-only transcript, footer and exit code intact | 1 | caught | **caught** | **not caught** |
 
-A catch requires all six of: exit exactly 1; **stderr completely empty**; a `RESULT: FAIL` line; `DEFECT PRESENT: False`; `CHECK COMPLETE` as the **second-to-last** stdout line; and `EXIT: 1` as the last one, matching the real exit code.
+A catch requires all six of: exit exactly 1; **stderr completely empty**; a `RESULT: FAIL` line; the **standalone, section-tagged verdict line** `C10  VERDICT: DEFECT PRESENT: False`; `CHECK COMPLETE` as the **second-to-last** stdout line; and `EXIT: 1` as the last one, matching the real exit code. The verdict must be that line: a bare `DEFECT PRESENT:` string elsewhere in the transcript is not a verdict, which is what case 8 of the control pins down.
 
 The middle column is why the rule exists in this shape. Under "exit 1, the right lines, and no traceback" — the rule this folder shipped at `df75325` — a `SystemExit("fatal checker abort after sentinel")` placed after the exit declaration exits 1, keeps every verdict line, and leaves no traceback: only stderr carries the message. It was counted as a caught repair. Empty stderr is what catches it; the exit declaration is what catches `os._exit` and the signals.
 

@@ -75,7 +75,10 @@ def main(argv=None):
     print("    credit line — why no such author is recorded anywhere — is in")
     print("    ERRATUM.md in this folder, which is a reading with its own date, not a")
     print("    mechanical check and not part of this receipt.")
-    print("    DEFECT PRESENT: " + str(present))
+    # The verdict is a standalone line, tagged with the section id, and it is the
+    # only line a caller may read as this section's verdict. A bare
+    # "DEFECT PRESENT:" string elsewhere in the transcript is not a verdict.
+    print("C10  VERDICT: DEFECT PRESENT: " + str(present))
     print()
     print("=" * 78)
     print("defects confirmed present: %d of 1" % (1 if present else 0))

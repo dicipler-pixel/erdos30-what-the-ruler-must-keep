@@ -8,7 +8,7 @@ C10  the credit line names an author the repository does not record
     credit line — why no such author is recorded anywhere — is in
     ERRATUM.md in this folder, which is a reading with its own date, not a
     mechanical check and not part of this receipt.
-    DEFECT PRESENT: True
+C10  VERDICT: DEFECT PRESENT: True
 
 ==============================================================================
 defects confirmed present: 1 of 1

@@ -67,7 +67,7 @@ def second_last_line(text):
 def clean_pass(r):
     return (r.returncode == 0 and r.stderr == ""
             and "RESULT: PASS" in r.stdout
-            and "DEFECT PRESENT: True" in r.stdout
+            and "C10  VERDICT: DEFECT PRESENT: True" in r.stdout
             and second_last_line(r.stdout) == "CHECK COMPLETE"
             and last_line(r.stdout) == "EXIT: 0")
 
@@ -75,7 +75,7 @@ def clean_pass(r):
 def current_catch(r):
     return (r.returncode == 1 and r.stderr == ""
             and "RESULT: FAIL" in r.stdout
-            and "DEFECT PRESENT: False" in r.stdout
+            and "C10  VERDICT: DEFECT PRESENT: False" in r.stdout
             and second_last_line(r.stdout) == "CHECK COMPLETE"
             and last_line(r.stdout) == "EXIT: 1")
 
@@ -152,6 +152,15 @@ def main():
         s, "    import signal as _s\n    os.kill(os.getpid(), _s.SIGKILL)\n"))
     blunt = variant("never_detects.py", never_detects)
 
+    def warning_only(source):
+        marker = '    print("C10  VERDICT: DEFECT PRESENT: " + str(present))\n'
+        assert source.count(marker) == 1
+        return source.replace(
+            marker,
+            '    print("    WARNING: DEFECT PRESENT: False (a warning, not a verdict)")\n')
+
+    warn = variant("warning_only.py", warning_only)
+
     print("C10_CONTROL_01")
     print("=" * 78)
     print("Eight cases on the C10 detector. Cases 4-7 die after the exit declaration,")
@@ -190,9 +199,10 @@ def main():
     show("6. SIGABRT after the EXIT line", run(sigabrt, repaired_path), False)
     show("7. SIGKILL after the EXIT line", run(sigkill, repaired_path), False)
 
+    show("8. warning only, footer and exit code intact", run(warn, repaired_path), False)
     p = run(blunt, merged_path)
     print()
-    print("8. a checker that never detects anything, on the merged text")
+    print("9. a checker that never detects anything, on the merged text")
     print("   exit %d, clean pass %s   (must be False, or case 1 tests nothing)"
           % (p.returncode, clean_pass(p)))
     if clean_pass(p):
@@ -202,14 +212,15 @@ def main():
 
     print()
     print("=" * 78)
-    print("cases: 8, failures: %d" % len(failures))
+    print("cases: 9, failures: %d" % len(failures))
     print("RESULT: PASS" if not failures else "RESULT: FAIL")
-    print("A catch requires exit 1, empty stderr, RESULT: FAIL, DEFECT PRESENT:")
-    print("False, CHECK COMPLETE second-to-last and EXIT: 1 last. Cases 3-7 each")
-    print("die after the verdict was printed; only the current rule rejects all of")
-    print("them. The limit: a process that declares the right exit code and then")
-    print("dies with that code and empty stderr is indistinguishable from a clean")
-    print("exit, and no harness of this shape can tell them apart.")
+    print("A catch requires exit 1, empty stderr, a RESULT: FAIL line, the")
+    print("standalone verdict line `C10  VERDICT: DEFECT PRESENT: False`, CHECK")
+    print("COMPLETE second-to-last and EXIT: 1 last. Cases 3-8 each die or drift")
+    print("after the verdict was printed; only the current rule rejects all of them.")
+    print("The limit: a process that declares the right exit code and then dies with")
+    print("that code and empty stderr is indistinguishable from a clean exit, and no")
+    print("harness of this shape can tell them apart.")
     return 0 if not failures else 1
 
 

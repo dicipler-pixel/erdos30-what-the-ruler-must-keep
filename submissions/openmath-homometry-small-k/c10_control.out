@@ -13,16 +13,18 @@ so `exit-only` and `previous` both misread them; only `current` does not.
   5. os._exit(3) after the EXIT line             3  caught    no        no       
   6. SIGABRT after the EXIT line                -6  caught    no        no       
   7. SIGKILL after the EXIT line                -9  caught    no        no       
+  8. warning only, footer and exit code intact     1  caught    caught    no       
 
-8. a checker that never detects anything, on the merged text
+9. a checker that never detects anything, on the merged text
    exit 1, clean pass False   (must be False, or case 1 tests nothing)
 
 ==============================================================================
-cases: 8, failures: 0
+cases: 9, failures: 0
 RESULT: PASS
-A catch requires exit 1, empty stderr, RESULT: FAIL, DEFECT PRESENT:
-False, CHECK COMPLETE second-to-last and EXIT: 1 last. Cases 3-7 each
-die after the verdict was printed; only the current rule rejects all of
-them. The limit: a process that declares the right exit code and then
-dies with that code and empty stderr is indistinguishable from a clean
-exit, and no harness of this shape can tell them apart.
+A catch requires exit 1, empty stderr, a RESULT: FAIL line, the
+standalone verdict line `C10  VERDICT: DEFECT PRESENT: False`, CHECK
+COMPLETE second-to-last and EXIT: 1 last. Cases 3-8 each die or drift
+after the verdict was printed; only the current rule rejects all of them.
+The limit: a process that declares the right exit code and then dies with
+that code and empty stderr is indistinguishable from a clean exit, and no
+harness of this shape can tell them apart.
