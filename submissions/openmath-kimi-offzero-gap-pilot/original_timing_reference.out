@@ -1,0 +1,6 @@
+field 20000000001b
+DEBUG generated=32769 first=4181 last=1073701624
+PILOT q=32768 frozen=64 survivors=0 pruned=64 exact_at_or_above_threshold=0
+COST screen_us=59126 baseline_sort_us=56753
+BEST unit=111 gap=498115 before=38481724 after=38979839 above_threshold=0
+NEGATIVE B_before=5 safe_bound=6 off_zero_after_adding_1=6 wrap_not_used=13

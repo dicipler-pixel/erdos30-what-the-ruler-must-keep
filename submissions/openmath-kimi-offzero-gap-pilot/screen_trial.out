@@ -1,0 +1,11 @@
+SCREEN_TRIAL dials=64 target=1200222 field_generation=excluded repetitions=5
+SCREEN_WORK projections=1064961 sorted_inputs=1425409 comparison_calls=23448332 reused_full_sorts=0
+DIRECT_WORK projections=2097216 sorted_inputs=2097216 comparison_calls=40087516
+SCREEN_STAGES 256 1024 4096 16384 32769
+SCREEN_RETAINED 64 64 64 1 0
+SCREEN_NO_FALSE_NEGATIVE validation_targets=1200222,498115,498116 false_negatives=0 false_positives_by_target=0 false_positives_by_target=0 false_positives_by_target=0
+POSITIVE_SCREEN keep_600111=1 exact_miss_600112=1 upper_bounds_are_not_exact=1
+SCREEN_MEDIAN_US 37137 DIRECT_MEDIAN_US 57125 SCREEN_TIMES_US 37722 36508 37812 37137 36792
+DIRECT_TIMES_US 57125 56165 57711 57289 56249
+SCREEN_STRICTLY_LESS_WORK=1 WIDER_SCAN=NOT_STARTED
+SCREEN_VERDICT=PASS_COST_AND_TIME STOP
