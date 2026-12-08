@@ -1,0 +1,104 @@
+==============================================================================
+case m1   L=6 u=7   variables 2, admissible vectors 49
+  forced labels : [3, 5]
+  missing labels: [1, 2, 4, 6]
+  (1) count-only            : accept  (4 edges vs 4 labels)
+  (2) raw Hall              : accept
+  (3) Hall after local dup  : accept  (4 edges after filtering)
+  (4) weak joint coverage   : REJECT
+      labels no assignment realises: []
+  (5) strong exactly-once   : REJECT
+      witness at {'g1': 1, 'g2': 1}: missing [2], repeated {1: 2}
+==============================================================================
+case m2   L=11 u=12   variables 2, admissible vectors 144
+  forced labels : [1, 2, 3, 4, 5, 6, 7, 10]
+  missing labels: [8, 9, 11]
+  (1) count-only            : accept  (3 edges vs 3 labels)
+  (2) raw Hall              : accept
+  (3) Hall after local dup  : REJECT  (3 edges after filtering)
+      deficient Hall set: (8, 9, 11), neighbours [(0, 2, 3), (1, 2, 3)]
+  (4) weak joint coverage   : REJECT
+      labels no assignment realises: []
+  (5) strong exactly-once   : REJECT
+      witness at {'tau': 1, 'sig': 1}: missing [9], repeated {7: 2, 1: 3}
+==============================================================================
+case m3   L=6 u=7   variables 2, admissible vectors 5
+  forced labels : [1, 2, 4, 6]
+  missing labels: [3, 5]
+  (1) count-only            : accept  (2 edges vs 2 labels)
+  (2) raw Hall              : accept
+  (3) Hall after local dup  : REJECT  (0 edges after filtering)
+      deficient Hall set: (3,), neighbours []
+  (4) weak joint coverage   : REJECT
+      labels no assignment realises: []
+  (5) strong exactly-once   : REJECT
+      witness at {'x': 1, 'y': 5}: missing [3], repeated {2: 2, 1: 2}
+==============================================================================
+case m5   L=12 u=13   variables 2, admissible vectors 169
+  forced labels : [3, 4, 5, 6, 7, 12]
+  missing labels: [1, 2, 8, 9, 10, 11]
+  (1) count-only            : accept  (6 edges vs 6 labels)
+  (2) raw Hall              : accept
+  (3) Hall after local dup  : REJECT  (4 edges after filtering)
+      deficient Hall set: (1,), neighbours []
+  (4) weak joint coverage   : REJECT
+      labels no assignment realises: []
+  (5) strong exactly-once   : REJECT
+      witness at {'t1': 1, 't2': 1}: missing [2, 9, 10, 11], repeated {4: 2, 1: 2, 5: 2, 6: 2}
+==============================================================================
+case m6   L=7 u=8   variables 2, admissible vectors 64
+  forced labels : [2, 4, 6]
+  missing labels: [1, 3, 5, 7]
+  (1) count-only            : accept  (4 edges vs 4 labels)
+  (2) raw Hall              : accept
+  (3) Hall after local dup  : accept  (4 edges after filtering)
+  (4) weak joint coverage   : REJECT
+      labels no assignment realises: []
+  (5) strong exactly-once   : REJECT
+      witness at {'z': 1, 'w': 1}: missing [7], repeated {1: 2}
+==============================================================================
+case m7   L=5 u=6   variables 2, admissible vectors 2
+  forced labels : [1, 3, 5]
+  missing labels: [2, 4]
+  (1) count-only            : accept  (2 edges vs 2 labels)
+  (2) raw Hall              : accept
+  (3) Hall after local dup  : REJECT  (0 edges after filtering)
+      deficient Hall set: (2,), neighbours []
+  (4) weak joint coverage   : accept
+  (5) strong exactly-once   : REJECT
+      witness at {'g1': 2, 'g2': 4}: missing [], repeated {3: 2}
+==============================================================================
+case m8   L=15 u=16   variables 2, admissible vectors 256
+  forced labels : [2, 3, 4, 5, 6, 7, 8, 9, 10]
+  missing labels: [1, 11, 12, 13, 14, 15]
+  (1) count-only            : accept  (6 edges vs 6 labels)
+  (2) raw Hall              : accept
+  (3) Hall after local dup  : REJECT  (5 edges after filtering)
+      deficient Hall set: (1,), neighbours []
+  (4) weak joint coverage   : REJECT
+      labels no assignment realises: []
+  (5) strong exactly-once   : REJECT
+      witness at {'x': 1, 'y': 1}: missing [12, 13, 14, 15], repeated {8: 2, 9: 2, 7: 2, 1: 2}
+==============================================================================
+case m4   L=15 u=16   variables 2, admissible vectors 256
+  forced labels : [1, 2, 3, 4, 5, 6, 7, 9, 13]
+  missing labels: [8, 10, 11, 12, 14, 15]
+  (1) count-only            : accept  (6 edges vs 6 labels)
+  (2) raw Hall              : accept
+  (3) Hall after local dup  : REJECT  (6 edges after filtering)
+      deficient Hall set: (8, 10, 11), neighbours [(0, 2, 3), (1, 2, 3)]
+  (4) weak joint coverage   : REJECT
+      labels no assignment realises: []
+  (5) strong exactly-once   : REJECT
+      witness at {'x': 1, 'y': 1}: missing [11, 12, 15], repeated {6: 2, 1: 3}
+
+==============================================================================
+case L   (1)    (2)    (3)    (4)    (5)   
+m1   6   acc    acc    acc    REJ    REJ   
+m2   11  acc    acc    REJ    REJ    REJ   
+m3   6   acc    acc    REJ    REJ    REJ   
+m5   12  acc    acc    REJ    REJ    REJ   
+m6   7   acc    acc    acc    REJ    REJ   
+m7   5   acc    acc    REJ    acc    REJ   
+m8   15  acc    acc    REJ    REJ    REJ   
+m4   15  acc    acc    REJ    REJ    REJ   
