@@ -320,9 +320,82 @@ lemma budget_thirteen (a b : ℕ) (ha : 2 ≤ a) (hb : 2 ≤ b) (hab : a + b ≤
   have h9 : 9 - (x + y) + (x + y) = 9 := Nat.sub_add_cancel hxy
   nlinarith
 
-/-- `NoCover12 c`: no 12-mark set realises every value `1..c`.  This is the committed
-certification `L_max(12) = 47`, i.e. `NoCover12 48`, used as an explicit hypothesis. -/
-def NoCover12 (c : ℕ) : Prop := ∀ B : Finset ℕ, B.card = 12 → ∃ v, 1 ≤ v ∧ v ≤ c ∧ ¬ Realises B v
+/-- `NoCover12 c`: no **Sidon** 12-mark set realises every value `1..c`.  This is the
+committed certification `L_max(12) = 47`, i.e. `NoCover12 48`, used as an explicit
+hypothesis.  The Sidon hypothesis is load-bearing: `{0,1,4,6,7,13,21,29,37,45,47,48}`
+covers all of `1..48` without being Sidon (see `unrestricted_NoCover12_48_false`). -/
+def NoCover12 (c : ℕ) : Prop :=
+  ∀ B : Finset ℕ, B.card = 12 → SidonMarks B → ∃ v, 1 ≤ v ∧ v ≤ c ∧ ¬ Realises B v
+
+/-- Sidon-ness is inherited under subsets: the pairwise differences of `s` are a
+sub-multiset of those of `A`.  This is what lets `no_binding_span_ge_205` hand
+`A.erase 0` and `A.erase S` to `NoCover12`. -/
+theorem sidonMarks_subset {A : Finset ℕ} (h : SidonMarks A) {s : Finset ℕ} (hs : s ⊆ A) :
+    SidonMarks s := by
+  intro a ha b hb c hc d hd hab hcd hdiff
+  exact h a (hs ha) b (hs hb) c (hs hc) d (hs hd) hab hcd hdiff
+
+/-- The 12-mark witness `{0,1,4,6,7,13,21,29,37,45,47,48}`: it covers every distance
+`1..48` while repeating distance 1 three times (1−0, 7−6, 48−47), so it is **not**
+Sidon.  Kept as a regression for the old, unrestricted `NoCover12` statement —
+`unrestricted_NoCover12_48_false` below shows that statement is false because of
+exactly this set. -/
+def coveringWitness12 : Finset ℕ :=
+  {0, 1, 4, 6, 7, 13, 21, 29, 37, 45, 47, 48}
+
+theorem coveringWitness12_card : coveringWitness12.card = 12 := by decide
+
+/-- The witness covers every distance `1..48` — decided on the 48 finitely many
+values against the finitely many pairs of the witness. -/
+theorem covers_Icc : ∀ v ∈ Finset.Icc 1 48, Realises coveringWitness12 v := by
+  intro v hv
+  obtain ⟨hv1, hv48⟩ := Finset.mem_Icc.mp hv
+  interval_cases v
+  all_goals (unfold Realises; decide)
+
+theorem covers_coveringWitness12 : Covers coveringWitness12 48 := fun v hv1 hv48 =>
+  covers_Icc v (Finset.mem_Icc.mpr ⟨hv1, hv48⟩)
+
+theorem coveringWitness12_notSidon : ¬ SidonMarks coveringWitness12 := by
+  intro hs
+  have h := hs (6 : ℕ) (by decide) (7 : ℕ) (by decide) (0 : ℕ) (by decide) (1 : ℕ)
+    (by decide) (by norm_num) (by norm_num) (by norm_num)
+  exact absurd h.1 (by norm_num)
+
+/-- The old, unrestricted `NoCover12 48` (no Sidon hypothesis) is **false**: the
+witness above covers all of `1..48`.  This is why `NoCover12` carries the `SidonMarks`
+hypothesis. -/
+def NoCover12_unrestricted (c : ℕ) : Prop :=
+  ∀ B : Finset ℕ, B.card = 12 → ∃ v, 1 ≤ v ∧ v ≤ c ∧ ¬ Realises B v
+
+theorem unrestricted_NoCover12_48_false : ¬ NoCover12_unrestricted 48 := by
+  intro h
+  obtain ⟨v, hv1, hv48, hvnot⟩ := h coveringWitness12 coveringWitness12_card
+  exact hvnot (covers_coveringWitness12 v hv1 hv48)
+
+/-- The window condition with `N ≥ 206` forces `3L < S = N − 1`: assuming `3L ≥ N − 1`
+gives `3(2L+1) ≥ 2N+1`, whose fourth power (`(3x)^4 = 81x^4`) against the lower window
+wall `4(2L+1)^4 ≤ 81N^3` yields `64N^4 ≤ 6561N^3`, i.e. `64N ≤ 6561`, i.e. `N ≤ 102` —
+contradicting `N ≥ 206`.  This discharges the `3L < S` hypothesis of
+`no_binding_span_ge_205` from the window condition alone. -/
+theorem window_3LtS {N L : ℕ} (hwin : IsWindow N L) (hN : 206 ≤ N) : 3 * L < N - 1 := by
+  by_contra h
+  push_neg at h
+  have hN1 : 1 ≤ N := by omega
+  have hB : 2 * N + 1 ≤ 3 * (2 * L + 1) := by omega
+  have hmono : (2 * N + 1) ^ 4 ≤ (3 * (2 * L + 1)) ^ 4 := Nat.pow_le_pow_left (by omega) 4
+  have hexp : (3 * (2 * L + 1)) ^ 4 = 81 * (2 * L + 1) ^ 4 := by ring
+  have h2N4 : (2 * N) ^ 4 = 16 * N ^ 4 := by ring
+  have h16 : 16 * N ^ 4 ≤ (2 * N + 1) ^ 4 := by
+    have hm := Nat.pow_le_pow_left (show 2 * N ≤ 2 * N + 1 by omega) 4
+    rwa [h2N4] at hm
+  have h1 : 324 * (2 * L + 1) ^ 4 ≤ 6561 * N ^ 3 := by linarith [hwin.1]
+  have h2 : 64 * N ^ 4 ≤ 324 * (2 * L + 1) ^ 4 := by linarith [hmono, hexp, h16]
+  have hcomb : 64 * N ^ 4 ≤ 6561 * N ^ 3 := by linarith [h1, h2]
+  have hN4 : 64 * N ^ 4 = (64 * N) * N ^ 3 := by ring
+  rw [hN4] at hcomb
+  have hle : 64 * N ≤ 6561 := Nat.le_of_mul_le_mul_right hcomb ((by positivity))
+  omega
 
 /-- **Theorem 1 of UPDATE 9** (the `a, b >= 2` case).  A binding 13-mark Sidon set whose
 span `S >= 205` and whose span exceeds three windows of length `L = u - 1` has at least two
@@ -367,8 +440,9 @@ theorem no_binding_span_ge_205
     (A : Finset ℕ) (S L : ℕ) (hA : A.Nonempty)
     (h0 : 0 ∈ A) (hS : A.max' hA = S) (hcard : A.card = 13)
     (hsidon : SidonMarks A) (hcov : Covers A L)
-    (hspan : 205 ≤ S) (hwin : IsWindow (S + 1) L) (h3L : 3 * L < S)
+    (hspan : 205 ≤ S) (hwin : IsWindow (S + 1) L)
     (h12 : NoCover12 48) : False := by
+  have h3L : 3 * L < S := window_3LtS hwin (by omega)
   have hL57 : 57 ≤ L := window_L_ge_57 (S + 1) L (by omega) hwin
   have hSmem : S ∈ A := by rw [← hS]; exact A.max'_mem hA
   have hSle : ∀ x ∈ A, x ≤ S := by
@@ -385,6 +459,7 @@ theorem no_binding_span_ge_205
         omega
       obtain ⟨v, hv1, hv48, hvnot⟩ := h12 (A.erase S) (by
         rw [Finset.card_erase_of_mem hSmem, hcard])
+        (sidonMarks_subset hsidon (Finset.erase_subset S A))
       obtain ⟨x, hx, y, hy, hxy, hdiff⟩ := hcov v hv1 (by omega)
       apply hvnot
       have hxne : x ≠ S := by
@@ -420,6 +495,7 @@ theorem no_binding_span_ge_205
       omega
     obtain ⟨v, hv1, hv48, hvnot⟩ := h12 (A.erase 0) (by
       rw [Finset.card_erase_of_mem h0, hcard])
+      (sidonMarks_subset hsidon (Finset.erase_subset 0 A))
     obtain ⟨x, hx, y, hy, hxy, hdiff⟩ := hcov v hv1 (by omega)
     apply hvnot
     have hyne : y ≠ 0 := by omega
@@ -469,7 +545,10 @@ theorem window_224 : IsWindow 224 60 := ⟨by decide, by decide⟩
 #print axioms window_L_ge_57
 #print axioms budget_thirteen
 #print axioms no_binding_span_ge_205_ends
+#print axioms window_3LtS
 #print axioms no_binding_span_ge_205
+#print axioms unrestricted_NoCover12_48_false
+#print axioms sidonMarks_subset
 #print axioms window_201
 #print axioms window_206
 #print axioms window_224
