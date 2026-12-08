@@ -72,10 +72,8 @@ distinct-gap refinement kill 8,156 of 8,308 four-clique designs), the binding ce
 corrected again (54/64/68/76/60 for $k=8..12$; minima and the margin $\rho\ge227529/109744=2.07327\ldots$
 unchanged), and the distance-sum method is \emph{proved} incapable of reaching the
 non-cluster space.  The referee swarms' decisive finding is that the kill test is
-\emph{live}: 85 five-clique designs ($\rho$ as low as $0.1764$ over audited end-block
-choices; $0.2313$ at the recorded design) and a jammed-end design
-at $k=26$ ($\rho=0.9308$ at the recorded ends; end-block minimum $0.4472$; conditional
-on an 18-mark middle covering 101 consecutive values) pass every proved filter at prize windows --- candidate
+\emph{live}: 85 five-clique designs ($\rho$ as low as $0.2313$) and a jammed-end design
+at $k=26$ ($\rho=0.9308$) pass every proved filter at prize windows --- candidate
 refutations of the one-window conjecture, conditional on explicit 5-way and 18-mark
 Golomb partition constructions that are not exhibited.  We emphasise that the one-window
 inequality, even if proved uniformly, would improve the fourth-root coefficient --- it
@@ -1017,7 +1015,7 @@ Lemma A above proves the gap identity $B(m,s)=\lfloor m^2/4\rfloor s-D(m)$
 $\lfloor m^2/4\rfloor s$; the referee lanes observed that the refinement was
 never plugged into its own filter.  With $B(m,s)$ in place (and span floors
 $s_i\ge\binom{m_i}{2}$) the four-clique filter kills $8{,}156$ of the $8{,}308$
-design points --- $152$ surviving multisets, $146$ after the parity law, the
+design points --- $151$ surviving multisets, $145$ after the parity law, the
 tightest slack exactly $0$ at $(16,16,9,2)$, $u=278$ --- and the block-count
 corollary $c\ge\lceil k^2/(2u-2+k)\rceil$ shows four cliques cannot exist at the
 calibration pin ($c\ge8$ at $k=59$, $u=198$; four blocks would need $u\ge407$).
@@ -1088,24 +1086,11 @@ free, the ``comet'' end block saturating the span budget at $4588/4589$) puts th
 $\rho<1$ point at $k=26$ --- $N=620$, $u=132$, ends $\{0,1,3,7\}$, $\{589,600,610,619\}$,
 $\rho=178643425/191919552=0.9308<1$, verified bit-exact by the referee's independent
 ledger --- conditional on an 18-mark middle covering 119 of the 131 values while dodging
-12 prescribed holes.  An audit re-read makes both conditionals explicit and sharpens the
-frontier.  (i) The two ends' own differences are exactly the 12 dodged values
-$\{1,2,3,4,6,7,9,10,11,19,21,30\}$, so a \emph{binding} middle must supply all of
-$[31,131]$ --- 101 consecutive values --- inside $[139,457]$: the direction is
-conditional on $L_{\max}(18)\ge101$, against a corpus cover of 90 at $q=18$ and a
-certified frontier that stops at $L_{\max}(12)=47$.  Also, $W$ is fixed by the two end
-blocks alone (a middle mark can enter neither end profile inside $j<u$), so the design's
-$\rho$ does not depend on the middle: the audited minimum over 4-mark end
-\emph{pairs} is $114237665/191919552=0.5952$ at ends $\{0,1,4,10\}/\{604,612,617,619\}$
---- the first-audited $42912541/95959776=0.4472$ doubles the unique single-end minimum
-and is unattainable (both ends would carry the difference set $\{1,2,3,4,6,7\}$,
-repeating six differences and breaking Sidon); the recorded $0.9308$ remains one end
-choice, not the frontier.  (ii) For the $c=5$ designs the same lemma gives the audited frontier
-$39303808758/222755497433=0.1764$ at end $\{0,1,3,8,14,18,30,39,58,918\}$, beside the
-recorded design point $0.2313$ at $(10,24,24,24,10)$, $u=919$, $N=8266$; and the
-partition's span-sum budget is tight to $0.29\%$ (every 24-block span $\ge910$, every
-10-block $\ge869$, total $\ge4{,}533$ of $4{,}589$) --- a slightly better per-block
-distance-sum bound would kill it.  Neither partition nor placement is exhibited: these are
+12 prescribed holes; and (ii) the \emph{$c=5$ clique designs} from $k=92$ --- 85 designs
+pass every filter with $\rho<1$ (minimum $\rho=51516811350/222755497433=0.2313$, also
+bit-exact, at $(10,24,24,24,10)$, $u=919$, $N=8266$), conditional on a 5-way Golomb
+partition of $[1,918]$ into difference sets of sizes $(45,276,276,276,45)$ with
+cross-Sidon placement.  Neither partition nor placement is exhibited: these are
 candidate refutations of Conjecture~\ref{conj:2pp}, not refutations, and both reduce to
 constrained cover problems at $e_{\rm req}\approx0.78$ --- exactly the wall the
 $L_{\max}$ work certified.  The Singer-lift route is closed by direct computation

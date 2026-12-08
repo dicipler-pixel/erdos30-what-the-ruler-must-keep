@@ -1,0 +1,902 @@
+# k=12 binding census — per-span exhaustive enumeration, exact-span protocol
+# Program: negative-controls/bindsearch.c (byte-identical copies compiled by every lane)
+# Protocol: per span s, ./bindsearch 12 s (u-1) 1000000 1 with Lmax = s, exactspan = 1;
+# u = the unique prize window with (8u^2-8u+2)^2 <= 81*(s+1)^3 < (8u^2+8u+2)^2 (exact integers).
+# Box runs (Lmax > s) are invalid and were not used.
+#
+# Provenance: spans 1..153 transcripts from swarm lane m3 (smx9dqfi0 -> smxc9ghpo lane 3,
+#   .ultramath/smxc9ghpo/m3/spans/span_*.log, checkpointed per span); spans 66..84 also run
+#   independently by the coordinator assist (identical node counts); spans 154..156 from the
+#   coordinator assist after the lane's processes were stopped at the swarm deadline;
+#   spans 157..162 completed after assembly (all sols=0, receipted below); the recorded
+#   maximum binding span is 153 and all 60 sets are at spans <= 153.
+#
+# Independent verifications of every set: swarm lane m2's exact-fraction auditor (smxc9ghpo),
+#   the coordinator's own exact-arithmetic checker (Sidon, binding, rho), and the audit swarm.
+
+===== SPAN 1 (m3) =====
+# span=1 N=2 u=2 U=1 exactspan=1
+# exact_window: 324 <= 648 < 2500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 1 1 10000000 1
+nodes=1 sols=0 (k=12 Lmax=1 U=1 farLim=65)
+===== SPAN 2 (m3) =====
+# span=2 N=3 u=2 U=1 exactspan=1
+# exact_window: 324 <= 2187 < 2500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 2 1 10000000 1
+nodes=1 sols=0 (k=12 Lmax=2 U=1 farLim=65)
+===== SPAN 3 (m3) =====
+# span=3 N=4 u=3 U=2 exactspan=1
+# exact_window: 2500 <= 5184 < 9604
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 3 2 10000000 1
+nodes=1 sols=0 (k=12 Lmax=3 U=2 farLim=64)
+===== SPAN 4 (m3) =====
+# span=4 N=5 u=4 U=3 exactspan=1
+# exact_window: 9604 <= 10125 < 26244
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 4 3 10000000 1
+nodes=1 sols=0 (k=12 Lmax=4 U=3 farLim=63)
+===== SPAN 5 (m3) =====
+# span=5 N=6 u=4 U=3 exactspan=1
+# exact_window: 9604 <= 17496 < 26244
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 5 3 10000000 1
+nodes=1 sols=0 (k=12 Lmax=5 U=3 farLim=63)
+===== SPAN 6 (m3) =====
+# span=6 N=7 u=5 U=4 exactspan=1
+# exact_window: 26244 <= 27783 < 58564
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 6 4 10000000 1
+nodes=1 sols=0 (k=12 Lmax=6 U=4 farLim=62)
+===== SPAN 7 (m3) =====
+# span=7 N=8 u=5 U=4 exactspan=1
+# exact_window: 26244 <= 41472 < 58564
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 7 4 10000000 1
+nodes=1 sols=0 (k=12 Lmax=7 U=4 farLim=62)
+===== SPAN 8 (m3) =====
+# span=8 N=9 u=6 U=5 exactspan=1
+# exact_window: 58564 <= 59049 < 114244
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 8 5 10000000 1
+nodes=1 sols=0 (k=12 Lmax=8 U=5 farLim=61)
+===== SPAN 9 (m3) =====
+# span=9 N=10 u=6 U=5 exactspan=1
+# exact_window: 58564 <= 81000 < 114244
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 9 5 10000000 1
+nodes=1 sols=0 (k=12 Lmax=9 U=5 farLim=61)
+===== SPAN 10 (m3) =====
+# span=10 N=11 u=6 U=5 exactspan=1
+# exact_window: 58564 <= 107811 < 114244
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 10 5 10000000 1
+nodes=1 sols=0 (k=12 Lmax=10 U=5 farLim=61)
+===== SPAN 11 (m3) =====
+# span=11 N=12 u=7 U=6 exactspan=1
+# exact_window: 114244 <= 139968 < 202500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 11 6 10000000 1
+nodes=2 sols=0 (k=12 Lmax=11 U=6 farLim=60)
+===== SPAN 12 (m3) =====
+# span=12 N=13 u=7 U=6 exactspan=1
+# exact_window: 114244 <= 177957 < 202500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 12 6 10000000 1
+nodes=5 sols=0 (k=12 Lmax=12 U=6 farLim=60)
+===== SPAN 13 (m3) =====
+# span=13 N=14 u=8 U=7 exactspan=1
+# exact_window: 202500 <= 222264 < 334084
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 13 7 10000000 1
+nodes=8 sols=0 (k=12 Lmax=13 U=7 farLim=59)
+===== SPAN 14 (m3) =====
+# span=14 N=15 u=8 U=7 exactspan=1
+# exact_window: 202500 <= 273375 < 334084
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 14 7 10000000 1
+nodes=15 sols=0 (k=12 Lmax=14 U=7 farLim=59)
+===== SPAN 15 (m3) =====
+# span=15 N=16 u=8 U=7 exactspan=1
+# exact_window: 202500 <= 331776 < 334084
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 15 7 10000000 1
+nodes=26 sols=0 (k=12 Lmax=15 U=7 farLim=59)
+===== SPAN 16 (m3) =====
+# span=16 N=17 u=9 U=8 exactspan=1
+# exact_window: 334084 <= 397953 < 521284
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 16 8 10000000 1
+nodes=41 sols=0 (k=12 Lmax=16 U=8 farLim=58)
+===== SPAN 17 (m3) =====
+# span=17 N=18 u=9 U=8 exactspan=1
+# exact_window: 334084 <= 472392 < 521284
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 17 8 10000000 1
+nodes=66 sols=0 (k=12 Lmax=17 U=8 farLim=58)
+===== SPAN 18 (m3) =====
+# span=18 N=19 u=10 U=9 exactspan=1
+# exact_window: 521284 <= 555579 < 777924
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 18 9 10000000 1
+nodes=95 sols=0 (k=12 Lmax=18 U=9 farLim=57)
+===== SPAN 19 (m3) =====
+# span=19 N=20 u=10 U=9 exactspan=1
+# exact_window: 521284 <= 648000 < 777924
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 19 9 10000000 1
+nodes=148 sols=0 (k=12 Lmax=19 U=9 farLim=57)
+===== SPAN 20 (m3) =====
+# span=20 N=21 u=10 U=9 exactspan=1
+# exact_window: 521284 <= 750141 < 777924
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 20 9 10000000 1
+nodes=221 sols=0 (k=12 Lmax=20 U=9 farLim=57)
+===== SPAN 21 (m3) =====
+# span=21 N=22 u=11 U=10 exactspan=1
+# exact_window: 777924 <= 862488 < 1119364
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 21 10 10000000 1
+nodes=319 sols=0 (k=12 Lmax=21 U=10 farLim=56)
+===== SPAN 22 (m3) =====
+# span=22 N=23 u=11 U=10 exactspan=1
+# exact_window: 777924 <= 985527 < 1119364
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 22 10 10000000 1
+nodes=449 sols=0 (k=12 Lmax=22 U=10 farLim=56)
+===== SPAN 23 (m3) =====
+# span=23 N=24 u=12 U=11 exactspan=1
+# exact_window: 1119364 <= 1119744 < 1562500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 23 11 10000000 1
+nodes=619 sols=0 (k=12 Lmax=23 U=11 farLim=55)
+===== SPAN 24 (m3) =====
+# span=24 N=25 u=12 U=11 exactspan=1
+# exact_window: 1119364 <= 1265625 < 1562500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 24 11 10000000 1
+nodes=853 sols=0 (k=12 Lmax=24 U=11 farLim=55)
+===== SPAN 25 (m3) =====
+# span=25 N=26 u=12 U=11 exactspan=1
+# exact_window: 1119364 <= 1423656 < 1562500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 25 11 10000000 1
+nodes=1148 sols=0 (k=12 Lmax=25 U=11 farLim=55)
+===== SPAN 26 (m3) =====
+# span=26 N=27 u=13 U=12 exactspan=1
+# exact_window: 1562500 <= 1594323 < 2125764
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 26 12 10000000 1
+nodes=1513 sols=0 (k=12 Lmax=26 U=12 farLim=54)
+===== SPAN 27 (m3) =====
+# span=27 N=28 u=13 U=12 exactspan=1
+# exact_window: 1562500 <= 1778112 < 2125764
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 27 12 10000000 1
+nodes=2060 sols=0 (k=12 Lmax=27 U=12 farLim=54)
+===== SPAN 28 (m3) =====
+# span=28 N=29 u=13 U=12 exactspan=1
+# exact_window: 1562500 <= 1975509 < 2125764
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 28 12 10000000 1
+nodes=2734 sols=0 (k=12 Lmax=28 U=12 farLim=54)
+===== SPAN 29 (m3) =====
+# span=29 N=30 u=14 U=13 exactspan=1
+# exact_window: 2125764 <= 2187000 < 2829124
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 29 13 10000000 1
+nodes=3482 sols=0 (k=12 Lmax=29 U=13 farLim=53)
+===== SPAN 30 (m3) =====
+# span=30 N=31 u=14 U=13 exactspan=1
+# exact_window: 2125764 <= 2413071 < 2829124
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 30 13 10000000 1
+nodes=4669 sols=0 (k=12 Lmax=30 U=13 farLim=53)
+===== SPAN 31 (m3) =====
+# span=31 N=32 u=14 U=13 exactspan=1
+# exact_window: 2125764 <= 2654208 < 2829124
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 31 13 10000000 1
+nodes=6027 sols=0 (k=12 Lmax=31 U=13 farLim=53)
+===== SPAN 32 (m3) =====
+# span=32 N=33 u=15 U=14 exactspan=1
+# exact_window: 2829124 <= 2910897 < 3694084
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 32 14 10000000 1
+nodes=7439 sols=0 (k=12 Lmax=32 U=14 farLim=52)
+===== SPAN 33 (m3) =====
+# span=33 N=34 u=15 U=14 exactspan=1
+# exact_window: 2829124 <= 3183624 < 3694084
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 33 14 10000000 1
+nodes=9709 sols=0 (k=12 Lmax=33 U=14 farLim=52)
+===== SPAN 34 (m3) =====
+# span=34 N=35 u=15 U=14 exactspan=1
+# exact_window: 2829124 <= 3472875 < 3694084
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 34 14 10000000 1
+nodes=12526 sols=0 (k=12 Lmax=34 U=14 farLim=52)
+===== SPAN 35 (m3) =====
+# span=35 N=36 u=16 U=15 exactspan=1
+# exact_window: 3694084 <= 3779136 < 4743684
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 35 15 10000000 1
+nodes=15208 sols=0 (k=12 Lmax=35 U=15 farLim=51)
+===== SPAN 36 (m3) =====
+# span=36 N=37 u=16 U=15 exactspan=1
+# exact_window: 3694084 <= 4102893 < 4743684
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 36 15 10000000 1
+nodes=19429 sols=0 (k=12 Lmax=36 U=15 farLim=51)
+===== SPAN 37 (m3) =====
+# span=37 N=38 u=16 U=15 exactspan=1
+# exact_window: 3694084 <= 4444632 < 4743684
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 37 15 10000000 1
+nodes=24443 sols=0 (k=12 Lmax=37 U=15 farLim=51)
+===== SPAN 38 (m3) =====
+# span=38 N=39 u=17 U=16 exactspan=1
+# exact_window: 4743684 <= 4804839 < 6002500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 38 16 10000000 1
+nodes=29370 sols=0 (k=12 Lmax=38 U=16 farLim=50)
+===== SPAN 39 (m3) =====
+# span=39 N=40 u=17 U=16 exactspan=1
+# exact_window: 4743684 <= 5184000 < 6002500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 39 16 10000000 1
+nodes=37120 sols=0 (k=12 Lmax=39 U=16 farLim=50)
+===== SPAN 40 (m3) =====
+# span=40 N=41 u=17 U=16 exactspan=1
+# exact_window: 4743684 <= 5582601 < 6002500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 40 16 10000000 1
+nodes=46376 sols=0 (k=12 Lmax=40 U=16 farLim=50)
+===== SPAN 41 (m3) =====
+# span=41 N=42 u=17 U=16 exactspan=1
+# exact_window: 4743684 <= 6001128 < 6002500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 41 16 10000000 1
+nodes=58003 sols=0 (k=12 Lmax=41 U=16 farLim=50)
+===== SPAN 42 (m3) =====
+# span=42 N=43 u=18 U=17 exactspan=1
+# exact_window: 6002500 <= 6440067 < 7496644
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 42 17 10000000 1
+nodes=68427 sols=0 (k=12 Lmax=42 U=17 farLim=49)
+===== SPAN 43 (m3) =====
+# span=43 N=44 u=18 U=17 exactspan=1
+# exact_window: 6002500 <= 6899904 < 7496644
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 43 17 10000000 1
+nodes=84315 sols=0 (k=12 Lmax=43 U=17 farLim=49)
+===== SPAN 44 (m3) =====
+# span=44 N=45 u=18 U=17 exactspan=1
+# exact_window: 6002500 <= 7381125 < 7496644
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 44 17 10000000 1
+nodes=105440 sols=0 (k=12 Lmax=44 U=17 farLim=49)
+===== SPAN 45 (m3) =====
+# span=45 N=46 u=19 U=18 exactspan=1
+# exact_window: 7496644 <= 7884216 < 9253764
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 45 18 10000000 1
+nodes=121904 sols=0 (k=12 Lmax=45 U=18 farLim=48)
+===== SPAN 46 (m3) =====
+# span=46 N=47 u=19 U=18 exactspan=1
+# exact_window: 7496644 <= 8409663 < 9253764
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 46 18 10000000 1
+nodes=149998 sols=0 (k=12 Lmax=46 U=18 farLim=48)
+===== SPAN 47 (m3) =====
+# span=47 N=48 u=19 U=18 exactspan=1
+# exact_window: 7496644 <= 8957952 < 9253764
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 47 18 10000000 1
+nodes=184352 sols=0 (k=12 Lmax=47 U=18 farLim=48)
+===== SPAN 48 (m3) =====
+# span=48 N=49 u=20 U=19 exactspan=1
+# exact_window: 9253764 <= 9529569 < 11303044
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 48 19 10000000 1
+nodes=212244 sols=0 (k=12 Lmax=48 U=19 farLim=47)
+===== SPAN 49 (m3) =====
+# span=49 N=50 u=20 U=19 exactspan=1
+# exact_window: 9253764 <= 10125000 < 11303044
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 49 19 10000000 1
+nodes=258597 sols=0 (k=12 Lmax=49 U=19 farLim=47)
+===== SPAN 50 (m3) =====
+# span=50 N=51 u=20 U=19 exactspan=1
+# exact_window: 9253764 <= 10744731 < 11303044
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 50 19 10000000 1
+nodes=318587 sols=0 (k=12 Lmax=50 U=19 farLim=47)
+===== SPAN 51 (m3) =====
+# span=51 N=52 u=21 U=20 exactspan=1
+# exact_window: 11303044 <= 11389248 < 13675204
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 51 20 10000000 1
+nodes=362010 sols=0 (k=12 Lmax=51 U=20 farLim=46)
+===== SPAN 52 (m3) =====
+# span=52 N=53 u=21 U=20 exactspan=1
+# exact_window: 11303044 <= 12059037 < 13675204
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 52 20 10000000 1
+nodes=439007 sols=0 (k=12 Lmax=52 U=20 farLim=46)
+===== SPAN 53 (m3) =====
+# span=53 N=54 u=21 U=20 exactspan=1
+# exact_window: 11303044 <= 12754584 < 13675204
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 53 20 10000000 1
+nodes=533320 sols=0 (k=12 Lmax=53 U=20 farLim=46)
+===== SPAN 54 (m3) =====
+# span=54 N=55 u=21 U=20 exactspan=1
+# exact_window: 11303044 <= 13476375 < 13675204
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 54 20 10000000 1
+nodes=647719 sols=0 (k=12 Lmax=54 U=20 farLim=46)
+===== SPAN 55 (m3) =====
+# span=55 N=56 u=22 U=21 exactspan=1
+# exact_window: 13675204 <= 14224896 < 16402500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 55 21 10000000 1
+nodes=734746 sols=0 (k=12 Lmax=55 U=21 farLim=45)
+===== SPAN 56 (m3) =====
+# span=56 N=57 u=22 U=21 exactspan=1
+# exact_window: 13675204 <= 15000633 < 16402500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 56 21 10000000 1
+nodes=890190 sols=0 (k=12 Lmax=56 U=21 farLim=45)
+===== SPAN 57 (m3) =====
+# span=57 N=58 u=22 U=21 exactspan=1
+# exact_window: 13675204 <= 15804072 < 16402500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 57 21 10000000 1
+nodes=1071484 sols=0 (k=12 Lmax=57 U=21 farLim=45)
+===== SPAN 58 (m3) =====
+# span=58 N=59 u=23 U=22 exactspan=1
+# exact_window: 16402500 <= 16635699 < 19518724
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 58 22 10000000 1
+nodes=1211056 sols=0 (k=12 Lmax=58 U=22 farLim=44)
+===== SPAN 59 (m3) =====
+# span=59 N=60 u=23 U=22 exactspan=1
+# exact_window: 16402500 <= 17496000 < 19518724
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 59 22 10000000 1
+nodes=1456294 sols=0 (k=12 Lmax=59 U=22 farLim=44)
+===== SPAN 60 (m3) =====
+# span=60 N=61 u=23 U=22 exactspan=1
+# exact_window: 16402500 <= 18385461 < 19518724
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 60 22 10000000 1
+nodes=1748051 sols=0 (k=12 Lmax=60 U=22 farLim=44)
+===== SPAN 61 (m3) =====
+# span=61 N=62 u=23 U=22 exactspan=1
+# exact_window: 16402500 <= 19304568 < 19518724
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 61 22 10000000 1
+nodes=2087947 sols=0 (k=12 Lmax=61 U=22 farLim=44)
+===== SPAN 62 (m3) =====
+# span=62 N=63 u=24 U=23 exactspan=1
+# exact_window: 19518724 <= 20253807 < 23059204
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 62 23 10000000 1
+nodes=2367584 sols=0 (k=12 Lmax=62 U=23 farLim=43)
+===== SPAN 63 (m3) =====
+# span=63 N=64 u=24 U=23 exactspan=1
+# exact_window: 19518724 <= 21233664 < 23059204
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 63 23 10000000 1
+nodes=2819508 sols=0 (k=12 Lmax=63 U=23 farLim=43)
+===== SPAN 64 (m3) =====
+# span=64 N=65 u=24 U=23 exactspan=1
+# exact_window: 19518724 <= 22244625 < 23059204
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 64 23 10000000 1
+nodes=3363975 sols=0 (k=12 Lmax=64 U=23 farLim=43)
+===== SPAN 65 (m3) =====
+# span=65 N=66 u=25 U=24 exactspan=1
+# exact_window: 23059204 <= 23287176 < 27060804
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 65 24 10000000 1
+nodes=3783853 sols=0 (k=12 Lmax=65 U=24 farLim=42)
+===== SPAN 66 (m3 (assist cross-check: identical nodes)) =====
+# span=66 N=67 u=25 U=24 exactspan=1
+# exact_window: 23059204 <= 24361803 < 27060804
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 66 24 10000000 1
+nodes=4508075 sols=0 (k=12 Lmax=66 U=24 farLim=42)
+===== SPAN 67 (m3 (assist cross-check: identical nodes)) =====
+# span=67 N=68 u=25 U=24 exactspan=1
+# exact_window: 23059204 <= 25468992 < 27060804
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 67 24 10000000 1
+nodes=5341587 sols=0 (k=12 Lmax=67 U=24 farLim=42)
+===== SPAN 68 (m3 (assist cross-check: identical nodes)) =====
+# span=68 N=69 u=25 U=24 exactspan=1
+# exact_window: 23059204 <= 26609229 < 27060804
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 68 24 10000000 1
+nodes=6324735 sols=0 (k=12 Lmax=68 U=24 farLim=42)
+===== SPAN 69 (m3 (assist cross-check: identical nodes)) =====
+# span=69 N=70 u=26 U=25 exactspan=1
+# exact_window: 27060804 <= 27783000 < 31561924
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 69 25 10000000 1
+nodes=7122358 sols=0 (k=12 Lmax=69 U=25 farLim=41)
+===== SPAN 70 (m3 (assist cross-check: identical nodes)) =====
+# span=70 N=71 u=26 U=25 exactspan=1
+# exact_window: 27060804 <= 28990791 < 31561924
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 70 25 10000000 1
+nodes=8443858 sols=0 (k=12 Lmax=70 U=25 farLim=41)
+===== SPAN 71 (m3 (assist cross-check: identical nodes)) =====
+# span=71 N=72 u=26 U=25 exactspan=1
+# exact_window: 27060804 <= 30233088 < 31561924
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 71 25 10000000 1
+nodes=9932029 sols=0 (k=12 Lmax=71 U=25 farLim=41)
+===== SPAN 72 (m3 (assist cross-check: identical nodes)) =====
+# span=72 N=73 u=26 U=25 exactspan=1
+# exact_window: 27060804 <= 31510377 < 31561924
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 72 25 10000000 1
+nodes=11813156 sols=0 (k=12 Lmax=72 U=25 farLim=41)
+===== SPAN 73 (m3 (assist cross-check: identical nodes)) =====
+# span=73 N=74 u=27 U=26 exactspan=1
+# exact_window: 31561924 <= 32823144 < 36602500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 73 26 10000000 1
+nodes=13153533 sols=0 (k=12 Lmax=73 U=26 farLim=40)
+===== SPAN 74 (m3 (assist cross-check: identical nodes)) =====
+# span=74 N=75 u=27 U=26 exactspan=1
+# exact_window: 31561924 <= 34171875 < 36602500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 74 26 10000000 1
+nodes=15489368 sols=0 (k=12 Lmax=74 U=26 farLim=40)
+===== SPAN 75 (m3 (assist cross-check: identical nodes)) =====
+# span=75 N=76 u=27 U=26 exactspan=1
+# exact_window: 31561924 <= 35557056 < 36602500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 75 26 10000000 1
+nodes=18302193 sols=0 (k=12 Lmax=75 U=26 farLim=40)
+===== SPAN 76 (m3 (assist cross-check: identical nodes)) =====
+# span=76 N=77 u=28 U=27 exactspan=1
+# exact_window: 36602500 <= 36979173 < 42224004
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 76 27 10000000 1
+nodes=20442689 sols=0 (k=12 Lmax=76 U=27 farLim=39)
+===== SPAN 77 (m3 (assist cross-check: identical nodes)) =====
+# span=77 N=78 u=28 U=27 exactspan=1
+# exact_window: 36602500 <= 38438712 < 42224004
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 77 27 10000000 1
+nodes=23921361 sols=0 (k=12 Lmax=77 U=27 farLim=39)
+===== SPAN 78 (m3 (assist cross-check: identical nodes)) =====
+# span=78 N=79 u=28 U=27 exactspan=1
+# exact_window: 36602500 <= 39936159 < 42224004
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 78 27 10000000 1
+nodes=28263969 sols=0 (k=12 Lmax=78 U=27 farLim=39)
+===== SPAN 79 (m3 (assist cross-check: identical nodes)) =====
+# span=79 N=80 u=28 U=27 exactspan=1
+# exact_window: 36602500 <= 41472000 < 42224004
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 79 27 10000000 1
+nodes=32848941 sols=0 (k=12 Lmax=79 U=27 farLim=39)
+===== SPAN 80 (m3 (assist cross-check: identical nodes)) =====
+# span=80 N=81 u=29 U=28 exactspan=1
+# exact_window: 42224004 <= 43046721 < 48469444
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 80 28 10000000 1
+nodes=36737704 sols=0 (k=12 Lmax=80 U=28 farLim=38)
+===== SPAN 81 (m3 (assist cross-check: identical nodes)) =====
+# span=81 N=82 u=29 U=28 exactspan=1
+# exact_window: 42224004 <= 44660808 < 48469444
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 81 28 10000000 1
+nodes=43129660 sols=0 (k=12 Lmax=81 U=28 farLim=38)
+===== SPAN 82 (m3 (assist cross-check: identical nodes)) =====
+# span=82 N=83 u=29 U=28 exactspan=1
+# exact_window: 42224004 <= 46314747 < 48469444
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 82 28 10000000 1
+nodes=50104188 sols=0 (k=12 Lmax=82 U=28 farLim=38)
+===== SPAN 83 (m3 (assist cross-check: identical nodes)) =====
+# span=83 N=84 u=29 U=28 exactspan=1
+# exact_window: 42224004 <= 48009024 < 48469444
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 83 28 10000000 1
+nodes=58232917 sols=0 (k=12 Lmax=83 U=28 farLim=38)
+===== SPAN 84 (m3 (assist cross-check: identical nodes)) =====
+# span=84 N=85 u=30 U=29 exactspan=1
+# exact_window: 48469444 <= 49744125 < 55383364
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 84 29 10000000 1
+nodes=65552368 sols=0 (k=12 Lmax=84 U=29 farLim=37)
+===== SPAN 85 (m3) =====
+# span=85 N=86 u=30 U=29 exactspan=1
+# exact_window: 48469444 <= 51520536 < 55383364
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 85 29 10000000 1
+SOL 0 2 6 24 29 40 43 55 68 75 76 85  span=85
+SOL 0 9 10 17 30 42 45 56 61 79 83 85  span=85
+nodes=75764567 sols=2 (k=12 Lmax=85 U=29 farLim=37)
+===== SPAN 86 (m3) =====
+# span=86 N=87 u=30 U=29 exactspan=1
+# exact_window: 48469444 <= 53338743 < 55383364
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 86 29 10000000 1
+nodes=87959749 sols=0 (k=12 Lmax=86 U=29 farLim=37)
+===== SPAN 87 (m3) =====
+# span=87 N=88 u=30 U=29 exactspan=1
+# exact_window: 48469444 <= 55199232 < 55383364
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 87 29 10000000 1
+nodes=102387191 sols=0 (k=12 Lmax=87 U=29 farLim=37)
+===== SPAN 88 (m3) =====
+# span=88 N=89 u=31 U=30 exactspan=1
+# exact_window: 55383364 <= 57102489 < 63011844
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 88 30 10000000 1
+nodes=113137628 sols=0 (k=12 Lmax=88 U=30 farLim=36)
+===== SPAN 89 (m3) =====
+# span=89 N=90 u=31 U=30 exactspan=1
+# exact_window: 55383364 <= 59049000 < 63011844
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 89 30 10000000 1
+nodes=130349742 sols=0 (k=12 Lmax=89 U=30 farLim=36)
+===== SPAN 90 (m3) =====
+# span=90 N=91 u=31 U=30 exactspan=1
+# exact_window: 55383364 <= 61039251 < 63011844
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 90 30 10000000 1
+SOL 0 4 18 26 35 37 38 62 67 77 83 90  span=90
+SOL 0 7 13 23 28 52 53 55 64 72 86 90  span=90
+nodes=151079195 sols=2 (k=12 Lmax=90 U=30 farLim=36)
+===== SPAN 91 (m3) =====
+# span=91 N=92 u=32 U=31 exactspan=1
+# exact_window: 63011844 <= 63073728 < 71402500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 91 31 10000000 1
+nodes=164881495 sols=0 (k=12 Lmax=91 U=31 farLim=35)
+===== SPAN 92 (m3) =====
+# span=92 N=93 u=32 U=31 exactspan=1
+# exact_window: 63011844 <= 65152917 < 71402500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 92 31 10000000 1
+SOL 0 1 15 25 45 52 58 61 63 80 84 92  span=92
+SOL 0 8 12 29 31 34 40 47 67 77 91 92  span=92
+nodes=188395404 sols=2 (k=12 Lmax=92 U=31 farLim=35)
+===== SPAN 93 (m3) =====
+# span=93 N=94 u=32 U=31 exactspan=1
+# exact_window: 63011844 <= 67277304 < 71402500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 93 31 10000000 1
+SOL 0 3 23 27 28 35 41 57 72 74 83 93  span=93
+SOL 0 10 19 21 36 52 58 65 66 70 90 93  span=93
+nodes=215491218 sols=2 (k=12 Lmax=93 U=31 farLim=35)
+===== SPAN 94 (m3) =====
+# span=94 N=95 u=32 U=31 exactspan=1
+# exact_window: 63011844 <= 69447375 < 71402500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 94 31 10000000 1
+SOL 0 1 16 21 24 49 51 58 62 68 80 94  span=94
+SOL 0 14 26 32 36 43 45 70 73 78 93 94  span=94
+nodes=245711593 sols=2 (k=12 Lmax=94 U=31 farLim=35)
+===== SPAN 95 (m3) =====
+# span=95 N=96 u=33 U=32 exactspan=1
+# exact_window: 71402500 <= 71663616 < 80604484
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 95 32 10000000 1
+nodes=256145326 sols=0 (k=12 Lmax=95 U=32 farLim=34)
+===== SPAN 96 (m3) =====
+# span=96 N=97 u=33 U=32 exactspan=1
+# exact_window: 71402500 <= 73926513 < 80604484
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 96 32 10000000 1
+SOL 0 4 18 20 21 30 43 49 54 81 89 96  span=96
+SOL 0 7 15 42 47 53 66 75 76 78 92 96  span=96
+nodes=288270194 sols=2 (k=12 Lmax=96 U=32 farLim=34)
+===== SPAN 97 (m3) =====
+# span=97 N=98 u=33 U=32 exactspan=1
+# exact_window: 71402500 <= 76236552 < 80604484
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 97 32 10000000 1
+nodes=322912825 sols=0 (k=12 Lmax=97 U=32 farLim=34)
+===== SPAN 98 (m3) =====
+# span=98 N=99 u=33 U=32 exactspan=1
+# exact_window: 71402500 <= 78594219 < 80604484
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 98 32 10000000 1
+SOL 0 1 5 12 15 31 33 39 56 76 85 98  span=98
+SOL 0 1 9 19 24 31 52 56 58 69 72 98  span=98
+SOL 0 13 22 42 59 65 67 83 86 93 97 98  span=98
+SOL 0 26 29 40 42 46 67 74 79 89 97 98  span=98
+nodes=361046769 sols=4 (k=12 Lmax=98 U=32 farLim=34)
+===== SPAN 99 (m3) =====
+# span=99 N=100 u=34 U=33 exactspan=1
+# exact_window: 80604484 <= 81000000 < 90668484
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 99 33 10000000 1
+SOL 0 12 15 16 41 48 54 59 68 76 78 99  span=99
+SOL 0 21 23 31 40 45 51 58 83 84 87 99  span=99
+nodes=374291208 sols=2 (k=12 Lmax=99 U=33 farLim=33)
+===== SPAN 100 (m3) =====
+# span=100 N=101 u=34 U=33 exactspan=1
+# exact_window: 80604484 <= 83454381 < 90668484
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 100 33 10000000 1
+nodes=416617451 sols=0 (k=12 Lmax=100 U=33 farLim=33)
+===== SPAN 101 (m3) =====
+# span=101 N=102 u=34 U=33 exactspan=1
+# exact_window: 80604484 <= 85957848 < 90668484
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 101 33 10000000 1
+nodes=461985663 sols=0 (k=12 Lmax=101 U=33 farLim=33)
+===== SPAN 102 (m3) =====
+# span=102 N=103 u=34 U=33 exactspan=1
+# exact_window: 80604484 <= 88510887 < 90668484
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 102 33 10000000 1
+nodes=512106080 sols=0 (k=12 Lmax=102 U=33 farLim=33)
+===== SPAN 103 (m3) =====
+# span=103 N=104 u=35 U=34 exactspan=1
+# exact_window: 90668484 <= 91113984 < 101646724
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 103 34 10000000 1
+nodes=534877021 sols=0 (k=12 Lmax=103 U=34 farLim=32)
+===== SPAN 104 (m3) =====
+# span=104 N=105 u=35 U=34 exactspan=1
+# exact_window: 90668484 <= 93767625 < 101646724
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 104 34 10000000 1
+nodes=590548168 sols=0 (k=12 Lmax=104 U=34 farLim=32)
+===== SPAN 105 (m3) =====
+# span=105 N=106 u=35 U=34 exactspan=1
+# exact_window: 90668484 <= 96472296 < 101646724
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 105 34 10000000 1
+nodes=649970285 sols=0 (k=12 Lmax=105 U=34 farLim=32)
+===== SPAN 106 (m3) =====
+# span=106 N=107 u=35 U=34 exactspan=1
+# exact_window: 90668484 <= 99228483 < 101646724
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 106 34 10000000 1
+SOL 0 9 15 22 23 26 42 47 76 78 88 106  span=106
+SOL 0 18 28 30 59 64 80 83 84 91 97 106  span=106
+nodes=714122647 sols=2 (k=12 Lmax=106 U=34 farLim=32)
+===== SPAN 107 (m3) =====
+# span=107 N=108 u=36 U=35 exactspan=1
+# exact_window: 101646724 <= 102036672 < 113592964
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 107 35 10000000 1
+nodes=687319049 sols=0 (k=12 Lmax=107 U=35 farLim=31)
+===== SPAN 108 (m3) =====
+# span=108 N=109 u=36 U=35 exactspan=1
+# exact_window: 101646724 <= 104897349 < 113592964
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 108 35 10000000 1
+nodes=745349525 sols=0 (k=12 Lmax=108 U=35 farLim=31)
+===== SPAN 109 (m3) =====
+# span=109 N=110 u=36 U=35 exactspan=1
+# exact_window: 101646724 <= 107811000 < 113592964
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 109 35 10000000 1
+nodes=805700178 sols=0 (k=12 Lmax=109 U=35 farLim=31)
+===== SPAN 110 (m3) =====
+# span=110 N=111 u=36 U=35 exactspan=1
+# exact_window: 101646724 <= 110778111 < 113592964
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 110 35 10000000 1
+SOL 0 3 8 22 29 31 35 46 47 80 100 110  span=110
+SOL 0 10 30 63 64 75 79 81 88 102 107 110  span=110
+nodes=869761114 sols=2 (k=12 Lmax=110 U=35 farLim=31)
+===== SPAN 111 (m3) =====
+# span=111 N=112 u=37 U=36 exactspan=1
+# exact_window: 113592964 <= 113799168 < 126562500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 111 36 10000000 1
+nodes=817930200 sols=0 (k=12 Lmax=111 U=36 farLim=30)
+===== SPAN 112 (m3) =====
+# span=112 N=113 u=37 U=36 exactspan=1
+# exact_window: 113592964 <= 116874657 < 126562500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 112 36 10000000 1
+nodes=876161408 sols=0 (k=12 Lmax=112 U=36 farLim=30)
+===== SPAN 113 (m3) =====
+# span=113 N=114 u=37 U=36 exactspan=1
+# exact_window: 113592964 <= 120005064 < 126562500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 113 36 10000000 1
+nodes=936478068 sols=0 (k=12 Lmax=113 U=36 farLim=30)
+===== SPAN 114 (m3) =====
+# span=114 N=115 u=37 U=36 exactspan=1
+# exact_window: 113592964 <= 123190875 < 126562500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 114 36 10000000 1
+nodes=999775603 sols=0 (k=12 Lmax=114 U=36 farLim=30)
+===== SPAN 115 (m3) =====
+# span=115 N=116 u=37 U=36 exactspan=1
+# exact_window: 113592964 <= 126432576 < 126562500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 115 36 10000000 1
+nodes=1065111759 sols=0 (k=12 Lmax=115 U=36 farLim=30)
+===== SPAN 116 (m3) =====
+# span=116 N=117 u=38 U=37 exactspan=1
+# exact_window: 126562500 <= 129730653 < 140612164
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 116 37 10000000 1
+nodes=991058142 sols=0 (k=12 Lmax=116 U=37 farLim=29)
+===== SPAN 117 (m3) =====
+# span=117 N=118 u=38 U=37 exactspan=1
+# exact_window: 126562500 <= 133085592 < 140612164
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 117 37 10000000 1
+nodes=1052603934 sols=0 (k=12 Lmax=117 U=37 farLim=29)
+===== SPAN 118 (m3) =====
+# span=118 N=119 u=38 U=37 exactspan=1
+# exact_window: 126562500 <= 136497879 < 140612164
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 118 37 10000000 1
+nodes=1117440746 sols=0 (k=12 Lmax=118 U=37 farLim=29)
+===== SPAN 119 (m3) =====
+# span=119 N=120 u=38 U=37 exactspan=1
+# exact_window: 126562500 <= 139968000 < 140612164
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 119 37 10000000 1
+nodes=1184229875 sols=0 (k=12 Lmax=119 U=37 farLim=29)
+===== SPAN 120 (m3) =====
+# span=120 N=121 u=39 U=38 exactspan=1
+# exact_window: 140612164 <= 143496441 < 155800324
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 120 38 10000000 1
+nodes=1174467050 sols=0 (k=12 Lmax=120 U=38 farLim=28)
+===== SPAN 121 (m3) =====
+# span=121 N=122 u=39 U=38 exactspan=1
+# exact_window: 140612164 <= 147083688 < 155800324
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 121 38 10000000 1
+nodes=1245336080 sols=0 (k=12 Lmax=121 U=38 farLim=28)
+===== SPAN 122 (m3) =====
+# span=122 N=123 u=39 U=38 exactspan=1
+# exact_window: 140612164 <= 150730227 < 155800324
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 122 38 10000000 1
+nodes=1319583364 sols=0 (k=12 Lmax=122 U=38 farLim=28)
+===== SPAN 123 (m3) =====
+# span=123 N=124 u=39 U=38 exactspan=1
+# exact_window: 140612164 <= 154436544 < 155800324
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 123 38 10000000 1
+nodes=1396712827 sols=0 (k=12 Lmax=123 U=38 farLim=28)
+===== SPAN 124 (m3) =====
+# span=124 N=125 u=40 U=39 exactspan=1
+# exact_window: 155800324 <= 158203125 < 172186884
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 124 39 10000000 1
+nodes=1430509754 sols=0 (k=12 Lmax=124 U=39 farLim=27)
+===== SPAN 125 (m3) =====
+# span=125 N=126 u=40 U=39 exactspan=1
+# exact_window: 155800324 <= 162030456 < 172186884
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 125 39 10000000 1
+nodes=1512030367 sols=0 (k=12 Lmax=125 U=39 farLim=27)
+===== SPAN 126 (m3) =====
+# span=126 N=127 u=40 U=39 exactspan=1
+# exact_window: 155800324 <= 165919023 < 172186884
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 126 39 10000000 1
+nodes=1596766217 sols=0 (k=12 Lmax=126 U=39 farLim=27)
+===== SPAN 127 (m3) =====
+# span=127 N=128 u=40 U=39 exactspan=1
+# exact_window: 155800324 <= 169869312 < 172186884
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 127 39 10000000 1
+nodes=1683776687 sols=0 (k=12 Lmax=127 U=39 farLim=27)
+===== SPAN 128 (m3) =====
+# span=128 N=129 u=41 U=40 exactspan=1
+# exact_window: 172186884 <= 173881809 < 189833284
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 128 40 10000000 1
+nodes=1426260896 sols=0 (k=12 Lmax=128 U=40 farLim=26)
+===== SPAN 129 (m3) =====
+# span=129 N=130 u=41 U=40 exactspan=1
+# exact_window: 172186884 <= 177957000 < 189833284
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 129 40 10000000 1
+nodes=1486760450 sols=0 (k=12 Lmax=129 U=40 farLim=26)
+===== SPAN 130 (m3) =====
+# span=130 N=131 u=41 U=40 exactspan=1
+# exact_window: 172186884 <= 182095371 < 189833284
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 130 40 10000000 1
+nodes=1548442165 sols=0 (k=12 Lmax=130 U=40 farLim=26)
+===== SPAN 131 (m3) =====
+# span=131 N=132 u=41 U=40 exactspan=1
+# exact_window: 172186884 <= 186297408 < 189833284
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 131 40 10000000 1
+SOL 0 11 20 26 27 45 48 50 58 62 91 131  span=131
+SOL 0 40 69 73 81 83 86 104 105 111 120 131  span=131
+nodes=1610754890 sols=2 (k=12 Lmax=131 U=40 farLim=26)
+===== SPAN 132 (m3) =====
+# span=132 N=133 u=42 U=41 exactspan=1
+# exact_window: 189833284 <= 190563597 < 208802500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 132 41 10000000 1
+nodes=1411377796 sols=0 (k=12 Lmax=132 U=41 farLim=25)
+===== SPAN 133 (m3) =====
+# span=133 N=134 u=42 U=41 exactspan=1
+# exact_window: 189833284 <= 194894424 < 208802500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 133 41 10000000 1
+nodes=1461648669 sols=0 (k=12 Lmax=133 U=41 farLim=25)
+===== SPAN 134 (m3) =====
+# span=134 N=135 u=42 U=41 exactspan=1
+# exact_window: 189833284 <= 199290375 < 208802500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 134 41 10000000 1
+nodes=1512978516 sols=0 (k=12 Lmax=134 U=41 farLim=25)
+===== SPAN 135 (m3) =====
+# span=135 N=136 u=42 U=41 exactspan=1
+# exact_window: 189833284 <= 203751936 < 208802500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 135 41 10000000 1
+nodes=1564764120 sols=0 (k=12 Lmax=135 U=41 farLim=25)
+===== SPAN 136 (m3) =====
+# span=136 N=137 u=42 U=41 exactspan=1
+# exact_window: 189833284 <= 208279593 < 208802500
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 136 41 10000000 1
+nodes=1617524659 sols=0 (k=12 Lmax=136 U=41 farLim=25)
+===== SPAN 137 (m3) =====
+# span=137 N=138 u=43 U=42 exactspan=1
+# exact_window: 208802500 <= 212873832 < 229159044
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 137 42 10000000 1
+SOL 0 18 19 22 31 42 48 56 58 63 91 137  span=137
+SOL 0 28 33 35 43 49 60 69 72 73 91 137  span=137
+SOL 0 46 64 65 68 77 88 94 102 104 109 137  span=137
+SOL 0 46 74 79 81 89 95 106 115 118 119 137  span=137
+nodes=1328477284 sols=4 (k=12 Lmax=137 U=42 farLim=24)
+===== SPAN 138 (m3) =====
+# span=138 N=139 u=43 U=42 exactspan=1
+# exact_window: 208802500 <= 217535139 < 229159044
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 138 42 10000000 1
+SOL 0 18 19 22 31 42 48 56 58 63 91 138  span=138
+SOL 0 47 75 80 82 90 96 107 116 119 120 138  span=138
+nodes=1368314332 sols=2 (k=12 Lmax=138 U=42 farLim=24)
+===== SPAN 139 (m3) =====
+# span=139 N=140 u=43 U=42 exactspan=1
+# exact_window: 208802500 <= 222264000 < 229159044
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 139 42 10000000 1
+nodes=1408440294 sols=0 (k=12 Lmax=139 U=42 farLim=24)
+===== SPAN 140 (m3) =====
+# span=140 N=141 u=43 U=42 exactspan=1
+# exact_window: 208802500 <= 227060901 < 229159044
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 140 42 10000000 1
+nodes=1449107048 sols=0 (k=12 Lmax=140 U=42 farLim=24)
+===== SPAN 141 (m3) =====
+# span=141 N=142 u=44 U=43 exactspan=1
+# exact_window: 229159044 <= 231926328 < 250968964
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 141 43 10000000 1
+SOL 0 18 19 22 31 42 48 56 58 63 91 141  span=141
+SOL 0 50 78 83 85 93 99 110 119 122 123 141  span=141
+nodes=1219258754 sols=2 (k=12 Lmax=141 U=43 farLim=23)
+===== SPAN 142 (m3) =====
+# span=142 N=143 u=44 U=43 exactspan=1
+# exact_window: 229159044 <= 236860767 < 250968964
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 142 43 10000000 1
+SOL 0 18 19 22 31 42 48 56 58 63 91 142  span=142
+SOL 0 51 79 84 86 94 100 111 120 123 124 142  span=142
+nodes=1251725868 sols=2 (k=12 Lmax=142 U=43 farLim=23)
+===== SPAN 143 (m3) =====
+# span=143 N=144 u=44 U=43 exactspan=1
+# exact_window: 229159044 <= 241864704 < 250968964
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 143 43 10000000 1
+SOL 0 18 19 22 31 42 48 56 58 63 91 143  span=143
+SOL 0 28 33 35 43 49 60 69 72 73 91 143  span=143
+SOL 0 52 70 71 74 83 94 100 108 110 115 143  span=143
+SOL 0 52 80 85 87 95 101 112 121 124 125 143  span=143
+nodes=1284388935 sols=4 (k=12 Lmax=143 U=43 farLim=23)
+===== SPAN 144 (m3) =====
+# span=144 N=145 u=44 U=43 exactspan=1
+# exact_window: 229159044 <= 246938625 < 250968964
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 144 43 10000000 1
+SOL 0 18 19 22 31 42 48 56 58 63 91 144  span=144
+SOL 0 53 81 86 88 96 102 113 122 125 126 144  span=144
+nodes=1317477206 sols=2 (k=12 Lmax=144 U=43 farLim=23)
+===== SPAN 145 (m3) =====
+# span=145 N=146 u=45 U=44 exactspan=1
+# exact_window: 250968964 <= 252083016 < 274299844
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 145 44 10000000 1
+SOL 0 18 19 22 31 42 48 56 58 63 91 145  span=145
+SOL 0 54 82 87 89 97 103 114 123 126 127 145  span=145
+nodes=1179745658 sols=2 (k=12 Lmax=145 U=44 farLim=22)
+===== SPAN 146 (m3) =====
+# span=146 N=147 u=45 U=44 exactspan=1
+# exact_window: 250968964 <= 257298363 < 274299844
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 146 44 10000000 1
+SOL 0 18 19 22 31 42 48 56 58 63 91 146  span=146
+SOL 0 55 83 88 90 98 104 115 124 127 128 146  span=146
+nodes=1210691410 sols=2 (k=12 Lmax=146 U=44 farLim=22)
+===== SPAN 147 (m3) =====
+# span=147 N=148 u=45 U=44 exactspan=1
+# exact_window: 250968964 <= 262585152 < 274299844
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 147 44 10000000 1
+nodes=1242063101 sols=0 (k=12 Lmax=147 U=44 farLim=22)
+===== SPAN 148 (m3) =====
+# span=148 N=149 u=45 U=44 exactspan=1
+# exact_window: 250968964 <= 267943869 < 274299844
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 148 44 10000000 1
+SOL 0 18 19 22 31 42 48 56 58 63 91 148  span=148
+SOL 0 28 33 35 43 49 60 69 72 73 91 148  span=148
+SOL 0 57 75 76 79 88 99 105 113 115 120 148  span=148
+SOL 0 57 85 90 92 100 106 117 126 129 130 148  span=148
+nodes=1273907859 sols=4 (k=12 Lmax=148 U=44 farLim=22)
+===== SPAN 149 (m3) =====
+# span=149 N=150 u=45 U=44 exactspan=1
+# exact_window: 250968964 <= 273375000 < 274299844
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 149 44 10000000 1
+nodes=1306201548 sols=0 (k=12 Lmax=149 U=44 farLim=22)
+===== SPAN 150 (m3) =====
+# span=150 N=151 u=46 U=45 exactspan=1
+# exact_window: 274299844 <= 278879031 < 299220804
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 150 45 10000000 1
+SOL 0 18 19 22 31 42 48 56 58 63 91 150  span=150
+SOL 0 28 33 35 43 49 60 69 72 73 91 150  span=150
+SOL 0 59 77 78 81 90 101 107 115 117 122 150  span=150
+SOL 0 59 87 92 94 102 108 119 128 131 132 150  span=150
+nodes=1304324518 sols=4 (k=12 Lmax=150 U=45 farLim=21)
+===== SPAN 151 (m3) =====
+# span=151 N=152 u=46 U=45 exactspan=1
+# exact_window: 274299844 <= 284456448 < 299220804
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 151 45 10000000 1
+nodes=1339350228 sols=0 (k=12 Lmax=151 U=45 farLim=21)
+===== SPAN 152 (m3) =====
+# span=152 N=153 u=46 U=45 exactspan=1
+# exact_window: 274299844 <= 290107737 < 299220804
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 152 45 10000000 1
+SOL 0 18 19 22 31 42 48 56 58 63 91 152  span=152
+SOL 0 28 33 35 43 49 60 69 72 73 91 152  span=152
+SOL 0 61 79 80 83 92 103 109 117 119 124 152  span=152
+SOL 0 61 89 94 96 104 110 121 130 133 134 152  span=152
+nodes=1375024199 sols=4 (k=12 Lmax=152 U=45 farLim=21)
+===== SPAN 153 (m3) =====
+# span=153 N=154 u=46 U=45 exactspan=1
+# exact_window: 274299844 <= 295833384 < 299220804
+# command: /workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/.ultramath/smxc9ghpo/m3/bindsearch 12 153 45 10000000 1
+SOL 0 18 19 22 31 42 48 56 58 63 91 153  span=153
+SOL 0 28 33 35 43 49 60 69 72 73 91 153  span=153
+SOL 0 62 80 81 84 93 104 110 118 120 125 153  span=153
+SOL 0 62 90 95 97 105 111 122 131 134 135 153  span=153
+nodes=1411216505 sols=4 (k=12 Lmax=153 U=45 farLim=21)
+===== SPAN 154 (coordinator assist) =====
+===== SPAN 154 START u=47 U=46 =====
+# exact_window: (8*47^2-8*47+2)^2 <= 81*155^3 < (8*47^2+8*47+2)^2
+# command: ./bindsearch 12 154 46 1000000 1
+nodes=1449554694 sols=0 (k=12 Lmax=154 U=46 farLim=20)
+# rc=0 ===== SPAN 154 END =====
+===== SPAN 155 (coordinator assist) =====
+===== SPAN 155 START u=47 U=46 =====
+# exact_window: (8*47^2-8*47+2)^2 <= 81*156^3 < (8*47^2+8*47+2)^2
+# command: ./bindsearch 12 155 46 1000000 1
+nodes=1486681572 sols=0 (k=12 Lmax=155 U=46 farLim=20)
+# rc=0 ===== SPAN 155 END =====
+===== SPAN 156 (coordinator assist) =====
+===== SPAN 156 START u=47 U=46 =====
+# exact_window: (8*47^2-8*47+2)^2 <= 81*157^3 < (8*47^2+8*47+2)^2
+# command: ./bindsearch 12 156 46 1000000 1
+nodes=1523979270 sols=0 (k=12 Lmax=156 U=46 farLim=20)
+# rc=0 ===== SPAN 156 END =====
+
+===== SPAN 157 (coordinator assist, completion run) =====
+===== SPAN 157 START u=47 U=46 =====
+# exact_window: (8*47^2-8*47+2)^2 <= 81*158^3 < (8*47^2+8*47+2)^2
+# command: ./bindsearch 12 157 46 1000000 1
+nodes=1561381117 sols=0 (k=12 Lmax=157 U=46 farLim=20)
+# rc=0 ===== SPAN 157 END =====
+===== SPAN 158 (coordinator assist, completion run) =====
+===== SPAN 158 START u=47 U=46 =====
+# exact_window: (8*47^2-8*47+2)^2 <= 81*159^3 < (8*47^2+8*47+2)^2
+# command: ./bindsearch 12 158 46 1000000 1
+nodes=1598908103 sols=0 (k=12 Lmax=158 U=46 farLim=20)
+# rc=0 ===== SPAN 158 END =====
+===== SPAN 159 (coordinator assist, completion run) =====
+===== SPAN 159 START u=48 U=47 =====
+# exact_window: (8*48^2-8*48+2)^2 <= 81*160^3 < (8*48^2+8*48+2)^2
+# command: ./bindsearch 12 159 47 1000000 1
+nodes=988447256 sols=0 (k=12 Lmax=159 U=47 farLim=19)
+# rc=0 ===== SPAN 159 END =====
+===== SPAN 160 (coordinator assist, completion run) =====
+===== SPAN 160 START u=48 U=47 =====
+# exact_window: (8*48^2-8*48+2)^2 <= 81*161^3 < (8*48^2+8*48+2)^2
+# command: ./bindsearch 12 160 47 1000000 1
+nodes=1002558760 sols=0 (k=12 Lmax=160 U=47 farLim=19)
+# rc=0 ===== SPAN 160 END =====
+===== SPAN 161 (coordinator assist, completion run) =====
+===== SPAN 161 START u=48 U=47 =====
+# exact_window: (8*48^2-8*48+2)^2 <= 81*162^3 < (8*48^2+8*48+2)^2
+# command: ./bindsearch 12 161 47 1000000 1
+nodes=1016651187 sols=0 (k=12 Lmax=161 U=47 farLim=19)
+# rc=0 ===== SPAN 161 END =====
+===== SPAN 162 (coordinator assist, completion run) =====
+===== SPAN 162 START u=48 U=47 =====
+# exact_window: (8*48^2-8*48+2)^2 <= 81*163^3 < (8*48^2+8*48+2)^2
+# command: ./bindsearch 12 162 47 1000000 1
+nodes=1030764746 sols=0 (k=12 Lmax=162 U=47 farLim=19)
+# rc=0 ===== SPAN 162 END =====
+
+# TOTAL: 60 binding sets, spans 85..153 (min rho 4743/2048 = 2.31591796875 at span 92),
+# none below the recorded margin 227529/109744; spans 1..162 all enumerated empty of
+# further sets (157..162: sols=0, completion runs), completing the receipt through the
+# staircase cap 162. k=12 spans 4..65 empty by the counting bound (66 distinct pairwise
+# differences need span >= 66) and enumerated empty.

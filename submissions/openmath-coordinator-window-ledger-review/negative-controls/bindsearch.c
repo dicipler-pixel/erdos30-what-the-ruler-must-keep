@@ -1,11 +1,5 @@
-// SCRIPT: BINDSEARCH
 /* Exhaustive search: all k-mark Sidon sets 0 = x0 < x1 < ... < x_{k-1} <= Lmax whose
  * difference set contains [1,U]  (i.e. "cover >= U"), for the kill test.
- *
- * Provenance note: this copy is byte-identical (modulo this header comment) to the
- * program originally authored in lane m6 of swarm smx9dqfi0 and compiled and run
- * by the census lanes m2/m3 of swarm smxc9ghpo and by the coordinator's assist
- * runs; the as-run source hash is recorded in as-run-source-hashes.txt.
  *
  * Pruning:
  *   P1 his differences distinct (bitmap)
