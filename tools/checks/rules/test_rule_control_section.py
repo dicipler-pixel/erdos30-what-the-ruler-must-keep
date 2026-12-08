@@ -118,6 +118,9 @@ CASES = [
     ("W62: 'Both controls refused; none of the 37 starts passes them.'", W62_INNOCENT, True),
     ("S1: 'No negative control was run.'", S1_DENIED, False),
     ("S2: '## Version control' heading only", S2_VERSION, False),
+    ("generic denial below heading", "## Negative control\nNo fixture was run.\nThere is currently no test.", False),
+    ("generic test prose lacks a specific case", "## Negative control\nThe test ran.\nThe program finally printed FAIL.", False),
+    ("planted case and expected rejection", "## Negative control\nChange the cutoff from 42 to 43.\nThe checker must reject the witness.", True),
     ("section body is the whole line 'None.'", S_NONE_LINE, False),
 ]
 

@@ -1,14 +1,9 @@
 # SCRIPT: rule_control_section.py
-"""R16 control-is-stated (REVIEW.md W38, W60, W62): a submission README states a negative control in a sentence or
-section that does not deny it. R10 accepts the phrase 'negative control' anywhere, so 'No negative control was
-run.' and '## Version control' both pass it. Accepted: a heading naming a control followed by two or more
-non-blank lines with no denial, or a sentence of 60+ characters that names a negative/failing control and does
-not deny it.
+"""R16: a negative-control statement identifies the case and its expected rejection.
 
-A denial is only: a whole line that is just 'none' or 'n/a'; 'none' / 'not run' / 'not included' as the control's own
-predicate (at most three plain words after 'control', no ; or . between, and never 'none of'); or an explicit 'no/without (negative|failing) control' form
-(the denial sits *before* the word, e.g. 'No negative control was run.'). A bare 'none' elsewhere in a real
-control section ('none of the 37 starts passes it') is not a denial (W60)."""
+The rule checks the documentation. It does not establish that the control ran.
+A control heading alone, generic prose, or an explicit denial is insufficient.
+"""
 import re
 
 HEAD = re.compile(r"^#{1,6}\s+(.*\bcontrols?\b.*)$", re.I)
@@ -27,10 +22,32 @@ DENY_NO = re.compile(
     r"\bno (negative |failing )?controls?\b|\bwithout (a )?(negative |failing )?control", re.I)
 
 
+NO_TEST = re.compile(
+    r"\bno\s+(?:(?:negative|failing)\s+)?(?:fixtures?|tests?|test\s+cases?)\b"
+    r"|\b(?:fixtures?|tests?)\b.{0,35}\b(?:not run|not performed|not present)\b",
+    re.I)
+CASE = re.compile(
+    r"\b(?:plant(?:ed)?|wrong|false|mutat\w*|shift\w*|occup\w*|"
+    r"duplicat\w*|repeat\w*|corrupt\w*|collision\w*|boundar\w*|damaged|"
+    r"known exclusions?|no-hit|no \d+-mark|counterexample\w*|"
+    r"span|degree|starts?|witness\w*|threshold|out.of.range|infeasible)\b"
+    r"|\b(?:mod-\d+|\d+[-–](?:label|mark))\b|(?:\d\s*[:=→≤<>])|(?:[:=→≤<>]\s*`?\d)",
+    re.I)
+REJECTION = re.compile(
+    r"\b(?:fail\w*|reject\w*|refus\w*|exclud\w*|exclusion\w*|"
+    r"violat\w*|refut\w*|mismatch\w*|detect\w*|"
+    r"found none|no-hit|no \d+-mark|none of .*passes|nonzero|exit [1-9]\d*)\b|→",
+    re.I)
+
+
+def describes_rejection(text):
+    return bool(CASE.search(text) and REJECTION.search(text))
+
+
 def denied(text):
     """True if `text` (one line or several) is a control denial, not an innocent 'none'."""
     for line in text.splitlines() or [text]:
-        if DENY_LINE.match(line) or DENY_NO.search(line) or DENY_AFTER.search(line):
+        if DENY_LINE.match(line) or DENY_NO.search(line) or DENY_AFTER.search(line) or NO_TEST.search(line):
             return True
     return False
 
@@ -46,9 +63,10 @@ def stated(lines):
                     break
                 if l2.strip():
                     body.append(l2)
-            if len(body) >= 2 and not any(denied(b) for b in body):
+            if not any(denied(b) for b in body) and describes_rejection(" ".join(body)):
                 return True
-        elif not l.startswith("#") and len(l) >= 60 and NAMES.search(l) and not denied(l):
+        elif (not l.startswith("#") and (NAMES.search(l) or re.search(r"\bplant(?:ed)?\b.*\bcontrol\b", l, re.I))
+              and not denied(l) and describes_rejection(l)):
             return True
     return False
 
