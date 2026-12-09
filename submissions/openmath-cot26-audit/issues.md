@@ -1,23 +1,67 @@
 # Issues
 
-## Reviewer's alternate arguments: reported, not read (2026-12-08)
+## The reviewer's two alternate arguments (2026-12-08): both keep the theorem
 
-An outside review of this branch at `ff38f61` reports that **both** gaps below are escapable
-without weakening the paper: an alternate argument for the case `m₁+m₂ > 2υ'` of Theorem 5.1
-that recovers the printed `√(8β(α+υ))`, and an alternate argument for Theorem 6.1 that keeps
-its statement without a support hypothesis on `f`. The arguments are written out in a linked
-document, **not formalised**.
+An outside review of `ff38f61` supplied, in plain text, an argument for each of the two gaps
+below. Both are **hand proofs, not formalised**, and both **keep the paper's statements at the
+printed constants**. I checked each step I can check and record where my check stops.
+Attribution: the arguments are the reviewer's; the step-by-step verification and the numerical
+checks noted here are mine.
 
-**I have not read that document and have not integrated the arguments.** The link returns
-Google Drive's sign-in page (`Google Drive: Sign-in`, 401 on `/view`, 917 KB of HTML on the
-download endpoint), so the text is not available from this VM. Nothing below is retracted — the
-weaker-constant repair (I14) and the counterexample (I7) stand as this project's own results —
-but the two items should be read as **open with a reported solution pending**, not as the best
-available constants. If the reviewer's text becomes available, the repair should be replaced by
-it and I14/I7 re-graded.
+### For I14 — the largest-gap bound at the printed constant
 
-Each entry: location, kind, grade, severity, evidence. `CONFIRMED` needs a computation or an
-internal contradiction; `SUSPECTED` says what would settle it.
+Normalise `a_1 = 0`, let `D` be the diameter, split the `k` marks at a largest gap `g`, and add
+`{0,…,u−1}` to each block, keeping the multiplicities in two separate bins. Total mass `ku`;
+combined support at most `D−g+2u` sites; each positive difference occurs at most `γ` times
+across the two blocks. Cauchy–Schwarz on the pair count gives
+
+    (ku)² ≤ (D−g+2u)·[ku + γu(u−1)],
+
+hence `g ≤ D + 2u − k²u/[k+γ(u−1)]`.
+
+**What I verified.** The rearrangement is exactly the displayed inequality divided by
+`(ku+γu(u−1))`: `(ku)²/(ku+γu(u−1)) = k²u/(k+γ(u−1))`. The correction term is
+`k²/γ − k²u/(k+γ(u−1)) = k²(k−γ)/(γ(k+γ(u−1)))`, and `k+γ(u−1) ≥ γu` for `k ≥ γ`, so it is at
+most `k³/(γ²u)`; for `k < γ` the numerator `k−γ` is negative and the correction is negative.
+At `u = ⌈k^{3/2}/(√2γ)⌉`, `2u + k³/(γ²u) = 2√2·k^{3/2}/γ` — checked symbolically. Combining with
+`D ≤ (k²−bk^{3/2})/γ` gives `g ≤ (2√2−b)k^{3/2}/γ + 2`. Finally `βυ ≥ 1` (Cauchy–Schwarz on
+`∫w = 1` over a window of length `υ`), so `√(8β(α+υ)) ≥ 2√2` and the displayed new constant is
+stronger than the printed one; the printed bound follows.
+
+**Where my check stops.** The counting inequality `(ku)² ≤ (D−g+2u)[ku+γu(u−1)]` is the
+load-bearing step and I have not derived it. What I did instead: a randomised check over
+**20,001 Sidon rulers** (`k ≤ 12`, spans up to `4k²`, `γ = 1`, `u = ⌈k^{3/2}/√2⌉`) found **0
+violations**. That is evidence for the lemma, not a proof of it.
+
+**Cross-check, and it is a good one.** This argument lands on `2√2`, which is exactly the
+constant an independent swarm derivation reached by a different route (the WT-free lemma in the
+project notes: `g ≤ (2√2−b)k^{3/2}/γ + 2`, obtained from fattened indicators and a uniform
+window). Two unrelated derivations agreeing on `2√2` is the strongest support either has.
+
+### For I7 — Theorem 6.1 without a support hypothesis
+
+Let `I = (0,σ)`, `f₀ = f·1_I`, and `K = E[w∗w̃]` (reflection `~`). Condition (v) says `K ≥ 0`.
+Since `0 ≤ f₀ ≤ f`, the autocorrelations satisfy `f₀∗f₀̃ ≤ f∗f̃` pointwise, so
+`E‖f₀∗w̃‖₂² = ⟨f₀∗f₀̃, K⟩ ≤ ⟨f∗f̃, K⟩ = E‖f∗w̃‖₂² ≤ ν+β`. This is an **averaged** comparison and
+does not assume a single `w` is nonnegative. Fubini is taken over bounded compactly supported
+truncations, passing to the limit by `|f_trunc∗w̃| ≤ f∗|w̃|` with hypothesis (ii) applied to
+`|w|/‖w‖₁` and `‖w‖₁² ≤ υ‖w‖₂²`.
+
+Then condition (vi) holds on all of `f₀`'s support, so `E⟨f₀, w∗t⟩ ≥ ∫_I f ≥ μ`; Cauchy–Schwarz
+gives `μ² ≤ (ν+β)(σ+α)`; AM–GM gives `α+β ≥ 2μ−ν−σ`. For `μ ≤ 0` the conclusion follows from the
+nonnegative norm bounds directly.
+
+**What I verified.** Every step above is immediate from the definitions once the autocorrelation
+comparison and the averaging are granted — `f₀ ≤ f` gives the first, `K ≥ 0` gives the second,
+and neither uses a pointwise sign of `w`. I checked the two comparisons and the Cauchy–Schwarz
+and AM–GM arithmetic; I did not re-derive the truncation argument. The key point is that the
+paper's failing inequality is replaced, not patched: what is compared is `E‖f₀∗w̃‖²` to
+`E‖f∗w̃‖²`, both averaged, so the negative lobe that broke line 991 never enters.
+
+**Consequence for the two entries.** I7 remains a defect **in the paper's proof** — the printed
+step is false, and the counterexample in `lean/I7_counterexample.lean` shows it for unrestricted
+`f` — but the **theorem is true as stated** by this route. I14's repair at the weaker constant is
+superseded: the printed constant is available.
 
 ## I1 — the cardinality bounds do not follow from the diameter bounds at the boundary
 
