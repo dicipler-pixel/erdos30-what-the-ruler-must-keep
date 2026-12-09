@@ -1,0 +1,7 @@
+wrote /workspace/nucleus/work/projects/p-b822acadbb554b2aba63f3d8b5fe05a2/repo/erdos30-what-the-ruler-must-keep/submissions/openmath-atlas-cards-213-216/atlas_cards_v5_additions_2026-12-08.json 4 cards
+parsed 211 cards; 206 expose a Carry/Check/Arrive block
+B213  grade=measured  carry=77 check=137 arrive=68 closed=132 OK
+B214  grade=measured  carry=81 check=106 arrive=107 closed=55 OK
+B215  grade=theorem   carry=68 check=172 arrive=74 closed=85 OK
+B216  grade=measured  carry=42 check=110 arrive=81 closed=79 OK
+cards with a missing schema field: 0
