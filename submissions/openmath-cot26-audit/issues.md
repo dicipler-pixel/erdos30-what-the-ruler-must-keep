@@ -1,5 +1,21 @@
 # Issues
 
+## Reviewer's alternate arguments: reported, not read (2026-12-08)
+
+An outside review of this branch at `ff38f61` reports that **both** gaps below are escapable
+without weakening the paper: an alternate argument for the case `m₁+m₂ > 2υ'` of Theorem 5.1
+that recovers the printed `√(8β(α+υ))`, and an alternate argument for Theorem 6.1 that keeps
+its statement without a support hypothesis on `f`. The arguments are written out in a linked
+document, **not formalised**.
+
+**I have not read that document and have not integrated the arguments.** The link returns
+Google Drive's sign-in page (`Google Drive: Sign-in`, 401 on `/view`, 917 KB of HTML on the
+download endpoint), so the text is not available from this VM. Nothing below is retracted — the
+weaker-constant repair (I14) and the counterexample (I7) stand as this project's own results —
+but the two items should be read as **open with a reported solution pending**, not as the best
+available constants. If the reviewer's text becomes available, the repair should be replaced by
+it and I14/I7 re-graded.
+
 Each entry: location, kind, grade, severity, evidence. `CONFIRMED` needs a computation or an
 internal contradiction; `SUSPECTED` says what would settle it.
 

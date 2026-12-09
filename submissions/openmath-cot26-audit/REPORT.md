@@ -1,6 +1,10 @@
 # Reproduction report: Carter–O'Bryant–Tao, arXiv:2610.36207v1
 
-**Status: audit complete; Lean coverage partial.** Six of six audit parts reported and every
+**Status: audit complete, with two items reported solved by an outside review I could not read.**
+The review of this branch reports alternate arguments that keep both theorem statements
+(including the printed largest-gap constant); the document is behind a Google sign-in, so
+those arguments are recorded as pending in `issues.md` and are not integrated or verified.
+**Lean coverage partial.** Six of six audit parts reported and every
 finding was re-checked here against `main.tex` or the primary source: 16 findings, I1–I16.
 Stage 4 (Lean) covers the two algebraic lemmas behind Corollary 1.1's second inequality, so
 2 of 16 owned results are formalized; there is no Lean development of the main theorem, the
