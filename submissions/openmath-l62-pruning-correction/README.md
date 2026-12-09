@@ -35,7 +35,8 @@ completion, because a matching is one witness among the many a completion may in
 ## Order dependence
 
 `recon24.cpp` runs all 24 orders of the four free gaps with the corrected rule. The spread is
-32,446 (order `1,11,0,12`) to 171,298 — a factor of five on identical inputs. Any claim about a
+**32,194** (order `11,1,0,12`) to **185,158** (order `12,0,1,11`), a factor of 5.75, and both are
+the minimum and maximum of `receipt_orders.out` rather than a recollection of an earlier run. Any claim about a
 node count or an "optimal rule" must name the order; a figure without one is not comparable.
 `receipt_orders.out` has the full 24-row table.
 
@@ -50,11 +51,22 @@ c++ -O2 -std=c++17 -o _build/addr addr_cut.cpp    && _build/addr > _build/addr.o
 
 `mkdir -p _build` first. Each run takes under two seconds.
 
-## Negative control
+## Negative controls
 
-`addr_cut.cpp -DADDRESSED=2` (label committed to its matched pair) reports 64 nodes and 0 clean
-completions against 7,146 for the sound rule, in `receipt_addr_baseline.out` and quoted above. A
+**At scale.** `addr_cut.cpp -DADDRESSED=2` (label committed to its matched pair) reports 64 nodes
+and 0 clean completions against 7,146 for the sound rule, in `receipt_addr_baseline.out`. A
 checker that accepted it would accept a search that has thrown away every answer.
+
+**Four marks, by hand.** `control_four_mark.py` is the smallest instance of the same failure.
+Marks `0, x, x+y, x+y+1` with `x,y` free in 1..4 and labels 1..3; the filtered relation is
+`{2: [(0,1),(1,2)], 3: [(0,1),(1,2),(1,3)]}`. The greedy matching `{3:(0,1), 2:(1,2)}` forces
+`x=3, y=2`, and that completion repeats a label, so **no clean completion induces it** — while
+`{2:(1,2), 3:(1,3)}` is induced by `(x,y)=(4,2)`. The failure is not that no matching works; it
+is that the chosen one need not. `receipt_control_four_mark.out` checks all four assertions.
+
+**Wall-clock stays out of the receipts.** `addr_cut.cpp` no longer prints `runtime_ms`: a timing
+in stdout makes a byte-for-byte comparison fail on a machine of a different speed, which is what
+the review at `087aa9c` found.
 
 ## Not checked
 

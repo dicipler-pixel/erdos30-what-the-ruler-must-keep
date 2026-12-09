@@ -80,6 +80,7 @@ int main(){
   dfs(g,0);
   auto t1=chrono::steady_clock::now();
   double ms=chrono::duration<double,milli>(t1-t0).count();
-  printf("ADDRESSED=%d nodes=%lld leaves=%lld exactly_once=%d runtime_ms=%.1f\n",ADDRESSED,NODES,LEAVES,FOUND,ms);
+  printf("ADDRESSED=%d nodes=%lld leaves=%lld exactly_once=%d\n",ADDRESSED,NODES,LEAVES,FOUND);
+  (void)ms;   // wall-clock stays out of the receipt: it would break the exact diff
   return 0;
 }
