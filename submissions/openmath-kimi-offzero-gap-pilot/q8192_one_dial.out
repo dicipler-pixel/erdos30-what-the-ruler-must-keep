@@ -1,0 +1,7 @@
+root=0x22416fddcc old_polynomial_at_root=0x0
+full_log=448388263665 exponent_mod_V=46322905 inverse_exponent=38152295
+old_unit=1664655 mapped_unit=20925234 certificate=pass
+MARK_COMPARISON count=8193 mismatches=0 sha_input=ordered_integers
+OLD gap=184060 screen=184060 before=44668203 after=44852263
+MAPPED_BASELINE gap=184060 screen=184060 before=44668203 after=44852263
+UNCHANGED_UNIT_NEGATIVE gap=68512 screen=68512 before=5424157 after=5492669
