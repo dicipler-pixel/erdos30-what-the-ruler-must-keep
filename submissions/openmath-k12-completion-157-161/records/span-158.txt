@@ -1,0 +1,6 @@
+===== SPAN 158 (coordinator assist, completion run) =====
+===== SPAN 158 START u=47 U=46 =====
+# exact_window: (8*47^2-8*47+2)^2 <= 81*159^3 < (8*47^2+8*47+2)^2
+# command: ./bindsearch 12 158 46 1000000 1
+nodes=1598908103 sols=0 (k=12 Lmax=158 U=46 farLim=20)
+# rc=0 ===== SPAN 158 END =====

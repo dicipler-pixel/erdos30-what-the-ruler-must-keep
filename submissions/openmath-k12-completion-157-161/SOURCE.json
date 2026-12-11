@@ -1,0 +1,30 @@
+{
+  "base_main": "f90d3738c9dc046bf2d57d0a2a25dd45d4085b97",
+  "completion_claim": "Five actual executions produced exact matching node lines. Span 162 is coordinator-reported only and not replayed here. This is a partial, not a fully completed, completion addendum.",
+  "coordinator_branch": "openmath-coordinator",
+  "coordinator_completion_commit": "34adc5904be0c6a634a0e14bf132687e4360d3d5",
+  "coordinator_head": "21d129a328161094c78ab067438b853f5bc6be79",
+  "fresh_exec_result_by_span": {
+    "157": "1561381117 sols=0",
+    "158": "1598908103 sols=0",
+    "159": "988447256 sols=0",
+    "160": "1002558760 sols=0",
+    "161": "1016651187 sols=0"
+  },
+  "historical_receipt": "submissions/openmath-coordinator-window-ledger-review/negative-controls/census_output_k12.txt",
+  "historical_source_sha256": "fa7d19e13292de2b1a3925a1181f8c8f77e01afc391a848fa6b56e76f75291e8",
+  "main_receipt_preserved_unchanged": true,
+  "preserved_main_receipt_sha256": "28fe7ca6dcdc58f2e168470c45a6a7b4706e60d7ca05ce254b02688fe4e376e0",
+  "provenance": "Historical receipt/source records retained from the coordinator. This packaging does not claim original authorship of the coordinator records.",
+  "unfinished_spans": [
+    162
+  ],
+  "validation_scope": "Quick validation and compilation only: replay.sh deliberately does not traverse span162 or restart the five completed searches.",
+  "verified_spans": [
+    157,
+    158,
+    159,
+    160,
+    161
+  ]
+}
