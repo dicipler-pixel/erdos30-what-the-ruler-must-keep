@@ -1,0 +1,23 @@
+{
+  "base_main": "f90d3738c9dc046bf2d57d0a2a25dd45d4085b97",
+  "coordinator_cap_commit": "4967a6deb9cfe8ac4936cedf48cc76bfa17e895b",
+  "coordinator_head": "21d129a328161094c78ab067438b853f5bc6be79",
+  "credit": "Existing coordinator and PR labels identify source provenance; this is a separately prepared audit and replay, not a reassignment of authorship or curator authority.",
+  "direct_formal_premise_defect": "TwoWindow.NoCover12 lacks SidonMarks, and the supplied 12-mark non-Sidon example covers every 1..48, so it contradicts that unrestricted proposition. The Sidon-restricted staircase evidence does not instantiate this definition.",
+  "independent_l56_reduction": "The derived endpoint analysis forces 11 rather than 10 marks, with both truncation gaps equal to 1 and diameter 56; this is new analysis, not the claimed original replay.",
+  "lean_source_sha256": "2c78c444f1ba8cb8048f7ebbea6fbb530e456bce7d0a68a45e3b93067e800527",
+  "not_claimed": [
+    "finished 580-case replay",
+    "complete k=13 cap 200 independent proof",
+    "completion of a Lake build or a new formal Sidon-restriction repair"
+  ],
+  "original_580_case_replay": "not recovered: no source file, complete finite candidate definition, source receipt, or exact command was supplied in the inspected commit/local artifacts.",
+  "pr48_two_window_commit": "d3340e1b62f3b3366db6d2553100525221e996bc",
+  "source_receipt_policy": "Only the coordinator prose is treated as a claim needing a proof. Source and receipt files are compared exactly; original cases and historical paper are not silently rewritten.",
+  "span223_window": 60,
+  "validation_scope": [
+    "counterexample pairs and coverage",
+    "24 case exact window table",
+    "conditional compilation of original TwoWindow.lean"
+  ]
+}

@@ -1,0 +1,7 @@
+B=[0, 1, 3, 6, 13, 20, 27, 34, 41, 45, 49, 50]
+cardinality=12
+diameter=50
+covers_1_through_50=True
+missing_1_through_48=[]
+distinct_positive_differences=50
+repeated_differences={1: 2, 3: 2, 4: 2, 5: 2, 7: 5, 14: 4, 21: 3, 28: 2, 44: 2, 49: 2}
