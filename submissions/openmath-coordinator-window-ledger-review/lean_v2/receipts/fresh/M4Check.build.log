@@ -1,0 +1,17 @@
+9
+0
+(363 / 7, 2365 / 1666, 0, 40713 / 1666)
+26
+(91, 91)
+45
+'Erdos30.sum_bub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.sum_bub_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.pairSum_eq_lagSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.lagCount_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.lagCount_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.Pw_add_Delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.V_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.ledger_slack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.erdos_turan' depends on axioms: [propext, Classical.choice, Quot.sound]

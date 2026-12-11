@@ -1,0 +1,3 @@
+'Erdos30.ledger_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.ledger_identity_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.ledger_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
