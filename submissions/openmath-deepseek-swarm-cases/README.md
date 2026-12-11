@@ -52,9 +52,10 @@ branch is completable, which is why the clause is part of the case and not decor
 ```
 
 Under the clause, m8 rejects at (3), (4) and (5) as the table says. Clause-free, x = y = 16
-together with the six fresh one-mark runs realises every label exactly once, so (5) would
-accept. The other seven cases are clause-free: their verdicts do not change under either
-reading, because their run sets are the whole branch.
+together with the six fresh single-gap runs realises every label exactly once, so (5) would
+accept. The other seven rows are scoped to their listed runs. With fresh runs allowed, their
+verdicts can change too. For example, m1 at `g1 = g2 = 7` has exactly the short
+labels 3 and 5, and appending the runs `[1], [2], [4], [6]` completes 1..6 exactly once.
 
 ## The five verdicts
 
@@ -126,25 +127,29 @@ python3 check.py > _build/verify.out 2>&1 && diff -u receipt.out _build/verify.o
 
 Three lines, standard library only, no state outside `_build/`; the first is there because a
 redirect into a directory that does not exist yet is a shell error, not a replay. `check.py`
-exits 0 only if both negative controls pass, so a run that prints the table and fails a control
+exits 0 only if the clause-free m8 witness and all three negative controls pass, so a run that prints the table and fails a control
 still fails the command.
 
 ## Negative control
 
-`check.py` runs two, and the exit code depends on them:
+`check.py` runs three, and the exit code depends on them:
 
 - **control 1** feeds the same verdict logic a two-run fixture whose labels 2..6 are unrealisable,
   and requires count-only to REJECT. A checker that accepts everything fails here.
 - **control 2** requires raw Hall to accept m2 and the duplicate filter to reject it. If the
   filter became vacuous — the failure mode that would make (3) useless — this fires.
 
-Both print `as required` in `receipt.out`, and `check.py` exits 1 if either does not.
+- **control 3** removes the final gap 15 from the clause-free m8 witness. The exact
+  completion check must reject that mutated witness.
+
+Each prints `as required` in `receipt.out`. A failing control or a failing headline
+m8 witness makes `check.py` exit 1.
 
 ## What was not checked
 
-- Any branch outside these eight fixed run sets, and any reading in which extra
-  runs may be added to a branch: the rejections are branch-local by the
-  definition of predicate 3 used here.
+- Branches outside these eight fixed run sets. The explicit m1 and m8
+  constructions illustrate what extra runs can change. No general classification
+  of extensions was attempted.
 - The internal consistency of the swarm members' own checkers; this folder
   recomputes every verdict from the run data rather than trusting their receipts.
 - The L = 62 ledger question, which is a separate result.

@@ -113,16 +113,16 @@ def analyse(case):
                 once_best=once_best, once_at=once_at)
 
 
-def clause_free_m8():
+def clause_free_m8(extra_gaps=(1, 11, 12, 13, 14, 15)):
     """m8 read without its closedness clause: a fresh run may be adjoined.
 
     The three declared runs at x = y = L + 1 realise exactly 2..10, so the fresh
-    one-mark runs [1], [11], [12], [13], [14], [15] supply the rest, each label exactly
+    single-gap runs [1], [11], [12], [13], [14], [15] supply the rest, each label exactly
     once. This is why the clause is part of the case, and it is computed here rather
     than asserted in prose.
     """
     L = 15
-    runs = [[2, 6, L + 1], [3, 7, L + 1], [4, 5]] + [[d] for d in (1, 11, 12, 13, 14, 15)]
+    runs = [[2, 6, L + 1], [3, 7, L + 1], [4, 5]] + [[d] for d in extra_gaps]
     cnt = Counter()
     for r in runs:
         m = marks(r)
@@ -131,6 +131,10 @@ def clause_free_m8():
                 if m[j] - m[i] <= L:
                     cnt[m[j] - m[i]] += 1
     return runs, cnt
+
+
+def exact_m8(counts):
+    return all(counts[d] == 1 for d in range(1, 16))
 
 
 def controls():
@@ -148,7 +152,11 @@ def controls():
     print("  control 2  raw Hall accepts m2 and the duplicate filter then rejects it: %s"
           % ("as required" if good else "WRONG"))
     ok = ok and good
-    return ok
+    _, missing_15 = clause_free_m8((1, 11, 12, 13, 14))
+    good = missing_15[15] == 0 and not exact_m8(missing_15)
+    print("  control 3  m8 clause-free witness without label 15 rejects: %s"
+          % ("as required" if good else "WRONG"))
+    return ok and good
 
 
 def main():
@@ -185,7 +193,7 @@ def main():
     print()
     print("-- m8 read without its closedness clause: a fresh run may be adjoined --")
     runs, cnt = clause_free_m8()
-    exact = all(cnt[d] == 1 for d in range(1, 16))
+    exact = exact_m8(cnt)
     print("   runs %s" % runs)
     print("   every label 1..15 realised exactly once: %s" % exact)
     if not exact:
@@ -202,7 +210,7 @@ def main():
             "acc" if r["count"] else "REJ", "acc" if r["hall1"] else "REJ",
             "acc" if r["hall2"] else "REJ", "acc" if r["weak"] else "REJ",
             "acc" if r["strong"] else "REJ"))
-    return controls_ok
+    return exact and controls_ok
 
 
 if __name__ == "__main__":

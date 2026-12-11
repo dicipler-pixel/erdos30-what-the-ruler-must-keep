@@ -99,6 +99,7 @@ case m4   L=15 u=16   variables 2, admissible vectors 256
 -- negative controls --
   control 1  count-only rejects a two-run fixture with labels 2..6 unrealisable: as required
   control 2  raw Hall accepts m2 and the duplicate filter then rejects it: as required
+  control 3  m8 clause-free witness without label 15 rejects: as required
 
 ==============================================================================
 case L   (1)    (2)    (3)    (4)    (5)   
