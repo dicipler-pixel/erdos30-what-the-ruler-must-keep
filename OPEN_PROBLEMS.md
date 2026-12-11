@@ -52,3 +52,7 @@ The full list, with context, is in the paper (Section 13 of v5, `archive/private
    **Open:** referee the barrier proof; find a non-smoothing method under it — this is
    the exponent question of item 1 from the other side.
    (`submissions/openmath-coordinator-window-ledger-review/`)
+
+---
+
+**Erratum to the merged m* corrections (#40).** The committed C1 detector still accepts an in-place qualification of the cited sentence, and the repair control counts a late crash as a caught repair. The only recommended replay is `check_defects_v2.py`, `repair_control_v2.py`, and `erratum_control.py`; the original `check_defects.py` and `repair_control.py` are kept unchanged as historical evidence and must not be run or copied as the checker (`submissions/openmath-mstar-corrections/ERRATUM.md`).

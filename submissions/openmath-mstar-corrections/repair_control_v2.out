@@ -1,0 +1,45 @@
+MSTAR_REPAIR_CONTROL_02
+==============================================================================
+Each repair must make check_defects_v2.py fail cleanly:
+exit 1, an explicit FAIL verdict, DEFECT PRESENT: False in the
+repaired section, CHECK COMPLETE, an empty stderr, and a final
+stdout line EXIT: 1 that equals the real exit code.
+A crash anywhere is a failed control, not a catch.
+warning-only baseline rejected
+
+baseline, no repair: exit 0, 9 of 9 confirmed
+
+repairs, each must be detected as a clean fail:
+  C1-code      give m_star_maximum an empty-pool return       caught        (8 of 9)
+  C1-readme    qualify the identity sentence                  caught        (8 of 9)
+  C1-qualify   qualify the identity sentence in place         caught        (8 of 9)
+  C2           drop the bound from the verdict, script and receipt caught        (7 of 9)
+  C3           withdraw the erratum's assurance               caught        (8 of 9)
+  C4           retitle to the span claim                      caught        (8 of 9)
+  C5           name the true separation in the control        caught        (8 of 9)
+  C6           call the empty-pool value 1                    caught        (8 of 9)
+  C7           stop capturing stderr                          caught        (8 of 9)
+  C8           state that two counts changed                  caught        (8 of 9)
+  C9           remove the hypergraph claim from the general list caught        (8 of 9)
+
+crash rejection, an exception must not count as a catch:
+  crash before FAIL after C1-qualify         rejected     (CRASH, exit 1)
+  crash after FAIL after C1-qualify          rejected     (CRASH, exit 1)
+
+fatal exit after CHECK COMPLETE, must not count as a catch:
+  fatal after sentinel: SystemExit(msg), stderr text rejected     (CRASH, exit 1, stderr text)
+  fatal after sentinel: os._exit(3), no stderr     rejected     (CRASH, exit 3, stderr empty)
+  fatal after sentinel: SIGABRT, no stderr         rejected     (CRASH, exit -6, stderr empty)
+  fatal after sentinel: SIGKILL, no stderr         rejected     (CRASH, exit -9, stderr empty)
+
+transcript controls, warnings must not act as verdicts:
+  standalone markers                 caught
+  warning-only FAIL                  CRASH
+  warning-only defect                WRONG-SECTION
+
+==============================================================================
+repairs tested: 11, failures: 0
+RESULT: PASS
+PASS means every minimal repair makes the v2 defect check fail cleanly,
+and a crash before or after the FAIL line, or a fatal exit after
+CHECK COMPLETE, is a failed control, not a catch.

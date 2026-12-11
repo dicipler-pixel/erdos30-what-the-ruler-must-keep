@@ -1,0 +1,47 @@
+MSTAR_ERRATUM_CONTROL_02
+==============================================================================
+v1 must miss the C1 qualifications and both crash placements;
+v2 must catch all of them.
+
+1. in-place C1 qualifications
+  qualifier ' when the ruler pool is nonempty'
+    v1: exit 0, 9 of 9, RESULT: PASS
+    v2: exit 1, 8 of 9, RESULT: FAIL, C1 DEFECT PRESENT: False
+  qualifier ' if the pool is nonempty'
+    v1: exit 0, 9 of 9, RESULT: PASS
+    v2: exit 1, 8 of 9, RESULT: FAIL, C1 DEFECT PRESENT: False
+  qualifier ' for a nonempty ruler pool'
+    v1: exit 0, 9 of 9, RESULT: PASS
+    v2: exit 1, 8 of 9, RESULT: FAIL, C1 DEFECT PRESENT: False
+  qualifier ', except when the pool is empty'
+    v1: exit 0, 9 of 9, RESULT: PASS
+    v2: exit 1, 8 of 9, RESULT: FAIL, C1 DEFECT PRESENT: False
+
+2. crash before the FAIL line
+  v1 repair_control.py: exit 0, RESULT: PASS
+  v2 repair_control_v2.py: exit 1, RESULT: FAIL
+
+3. crash after the FAIL line
+  v1 repair_control.py: exit 0, RESULT: PASS
+  v2 repair_control_v2.py: exit 1, RESULT: FAIL
+
+4. fatal exit after CHECK COMPLETE
+  SystemExit(msg), stderr text
+    v1 repair_control.py: exit 0, RESULT: PASS
+    v2 repair_control_v2.py: exit 1, RESULT: FAIL
+  os._exit(3), no stderr
+    v1 repair_control.py: exit 0, RESULT: PASS
+    v2 repair_control_v2.py: exit 1, RESULT: FAIL
+  SIGABRT, no stderr
+    v1 repair_control.py: exit 0, RESULT: PASS
+    v2 repair_control_v2.py: exit 1, RESULT: FAIL
+  SIGKILL, no stderr
+    v1 repair_control.py: exit 0, RESULT: PASS
+    v2 repair_control_v2.py: exit 1, RESULT: FAIL
+
+==============================================================================
+holes demonstrated: 4, failures: 0
+RESULT: PASS
+PASS means v1 still misses the qualified-C1 mutation, a crash
+before or after the FAIL line, and a fatal exit after CHECK COMPLETE
+(with or without stderr output), and v2 catches all four.
