@@ -152,15 +152,13 @@ All three committed receipts are their script's output and reproduce byte for by
 - **Independence of the least-span table from the swarm.** The nine through thirteen values were first reported by a swarm member; they are recomputed here from scratch by a different method with an explicit witness at each order, so the numbers stand on this folder's code, not on that report.
 - **The Lean half, on a machine without Lean.** `run.sh` no longer touches Lean at all, and its `RESULT: PASS` says nothing about `Cert.lean`, `Split7.lean` or the seven controls. That verdict is `receipt_lean.out`, and it needs the pinned toolchain and Mathlib.
 - **Mathlib's commit.** It is recorded in "The Lean configuration" but not machine-checked: a compiled `.olean` does not carry its source commit, so section 1 of `run_lean.sh` verifies the Lean version and that Mathlib imports, and stops there.
-- **`lean/Split7.lean` and `lean/Split7_fast.lean`.** Both are committed and no script in this
-  folder runs either, and nothing here rests on them. `Split7.lean` does not terminate; `Split7_fast.lean`
-  states the same theorem and checks in 15.2 s on the pinned toolchain. See the note below. Its theorem — that no span below 25 splits at seven marks, so the least split span there is exactly 25 — follows from the census at (7,25) together with the empty-pool argument above, both of which are covered by `receipt.out`. See the note below.
+- **`lean/Split7.lean`.** The original certificate did not finish within the recorded time limits. The separately replayed `lean/Split7_fast.lean` checks the same statement.
 
 ### A note on `lean/Split7.lean` and `lean/Split7_fast.lean`
 
 `Split7.lean` states that no span below 25 splits at seven marks, so the least split span at that
-order is exactly 25, and proves it by `native_decide` over every mark set up to span 24. It is
-committed and it is **not** part of any replay. `Cert.olean` builds in 13 s, and `lean Split7.lean`
+order is exactly 25. It calls `native_decide` over every mark set up to span 24. The original file is
+committed outside the automated replays. `Cert.olean` builds in 13 s, and `lean Split7.lean`
 was run three times at limits of ten, ten and fifteen minutes and once with a four-hour limit that
 was reached and killed; none of them terminated.
 
@@ -179,15 +177,22 @@ evaluator, not the kernel re-checking a `native_decide` term.
 
 `Split7_fast.lean` states the same theorem verbatim and proves the second conjunct by rewriting
 `rulers 7 D` to `[]` with the first conjunct first, which makes the remaining scan linear.
-`LEAN_PATH=".:$LEAN_PATH" lean Split7_fast.lean` exits 0 in 15.2 s here, on Lean 4.35.0 and the
-Mathlib this folder pins. It is committed as a separate file rather than as an edit of `Split7.lean`,
-and it is not wired into `run_lean.sh`, so `receipt_lean.out` is unchanged.
+From this folder, set `FOLDER=$PWD` and `MATHLIB_DIR` to the absolute path to
+the built, pinned Mathlib checkout. Run the standalone certificate from that checkout:
 
-Nothing is lost by keeping either file out of the receipt, because the statement follows from two
-things that *are* in it. `least_span 7 24` reports NO RULER exhaustively (`receipt.out`, section 1),
-the span-25 census reports one split class (`receipt.out`, section 3), and the empty-pool argument
-above supplies the step between them. What the Lean files add is a kernel check of that composition,
-not a new fact.
+```sh
+(cd "$MATHLIB_DIR" && lake env sh "$FOLDER/run_split7_fast.sh") > /tmp/split7-fast.out
+diff -u receipt_split7_fast.out /tmp/split7-fast.out
+```
+
+The script checks the Lean version and the Mathlib checkout's commit, builds the
+certificate in a temporary directory, and compares the theorem's axiom set to
+the expected list, including Lean's generated native decision axioms.
+`run_lean.sh` and its original receipt retain their original scope.
+
+The C++ census independently reports no ruler below 25 and a split at 25.
+The empty-pool argument above gives the separation at level 1 below 25.
+The fast Lean file checks this no-split statement with native decision.
 
 ## Credit
 
