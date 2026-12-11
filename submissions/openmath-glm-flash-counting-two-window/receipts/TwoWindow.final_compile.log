@@ -1,0 +1,70 @@
+TwoWindow.lean:187:47: warning: Variable name `h0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+TwoWindow.lean:188:5: warning: Variable name `hSle` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hSle
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+TwoWindow.lean:188:29: warning: Variable name `h3L` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h3L
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+TwoWindow.lean:230:45: warning: Variable name `hSle` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hSle
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+TwoWindow.lean:298:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+TwoWindow.lean:383:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+TwoWindow.lean:454:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+TwoWindow.lean:490:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'Erdos30.card_close_add_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.card_closePairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.card_farPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.farFamily_subset_farPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.card_farFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.card_midPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.far_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.window_L_ge_57' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.budget_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.no_binding_span_ge_205_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.window_3LtS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.no_binding_span_ge_205' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.unrestricted_NoCover12_48_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.sidonMarks_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.window_201' depends on axioms: [propext]
+'Erdos30.window_206' depends on axioms: [propext]
+'Erdos30.window_224' depends on axioms: [propext]
+rc=0

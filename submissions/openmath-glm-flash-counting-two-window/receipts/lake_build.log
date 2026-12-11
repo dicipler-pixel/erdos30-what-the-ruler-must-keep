@@ -1,0 +1,81 @@
+⚠ [9060/9062] Built CountingBound (14s)
+warning: CountingBound.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+info: CountingBound.lean:106:0: 'Erdos30.mem_diffSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CountingBound.lean:107:0: 'Erdos30.card_diffSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CountingBound.lean:108:0: 'Erdos30.diffSet_subset_Icc' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CountingBound.lean:109:0: 'Erdos30.span_ge_choose_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CountingBound.lean:110:0: 'Erdos30.cover_le_choose_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CountingBound.lean:111:0: 'Erdos30.span_ge_78' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: CountingBound.lean:112:0: 'Erdos30.cover_le_78' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [9061/9062] Built TwoWindow (15s)
+warning: TwoWindow.lean: imports `Mathlib` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: TwoWindow.lean:187:47: Variable name `h0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: TwoWindow.lean:188:5: Variable name `hSle` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hSle
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: TwoWindow.lean:188:29: Variable name `h3L` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h3L
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: TwoWindow.lean:230:45: Variable name `hSle` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hSle
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: TwoWindow.lean:298:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: TwoWindow.lean:383:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: TwoWindow.lean:454:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: TwoWindow.lean:490:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+info: TwoWindow.lean:538:0: 'Erdos30.card_close_add_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TwoWindow.lean:539:0: 'Erdos30.card_closePairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TwoWindow.lean:540:0: 'Erdos30.card_farPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TwoWindow.lean:541:0: 'Erdos30.farFamily_subset_farPairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TwoWindow.lean:542:0: 'Erdos30.card_farFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TwoWindow.lean:543:0: 'Erdos30.card_midPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TwoWindow.lean:544:0: 'Erdos30.far_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TwoWindow.lean:545:0: 'Erdos30.window_L_ge_57' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TwoWindow.lean:546:0: 'Erdos30.budget_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TwoWindow.lean:547:0: 'Erdos30.no_binding_span_ge_205_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TwoWindow.lean:548:0: 'Erdos30.window_3LtS' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TwoWindow.lean:549:0: 'Erdos30.no_binding_span_ge_205' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TwoWindow.lean:550:0: 'Erdos30.unrestricted_NoCover12_48_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TwoWindow.lean:551:0: 'Erdos30.sidonMarks_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: TwoWindow.lean:552:0: 'Erdos30.window_201' depends on axioms: [propext]
+info: TwoWindow.lean:553:0: 'Erdos30.window_206' depends on axioms: [propext]
+info: TwoWindow.lean:554:0: 'Erdos30.window_224' depends on axioms: [propext]
+Build completed successfully (9062 jobs).
