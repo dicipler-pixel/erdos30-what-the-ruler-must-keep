@@ -52,3 +52,7 @@ The full list, with context, is in the paper (Section 13 of v5, `archive/private
    **Open:** referee the barrier proof; find a non-smoothing method under it — this is
    the exponent question of item 1 from the other side.
    (`submissions/openmath-coordinator-window-ledger-review/`)
+
+---
+
+**Erratum C10: a merged credit line cites a review comment that does not exist.** `submissions/openmath-homometry-small-k/README.md:75` credits the five-mark reconstruction to a review of `submissions/openmath-split-class-span/` that carries no such comment. It is the tenth correction of the m\* pack, whose merged folder documents nine; the record, a detector for that sentence and an eight-case control are in `submissions/openmath-homometry-small-k/ERRATUM.md`, with their receipts beside it.
