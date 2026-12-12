@@ -1,0 +1,35 @@
+marks, before and after p=0,1,2: 32 [0, 0, 0, 0]
+marks, before and after p=0,1,2: 33 [0, 0, 0, 0]
+marks, before and after p=0,1,2: 34 [0, 0, 0, 0]
+marks, before and after p=0,1,2: 35 [0, 0, 0, 0]
+marks, before and after p=0,1,2: 36 [0, 0, 0, 0]
+marks, before and after p=0,1,2: 37 [0, 0, 0, 0]
+marks, before and after p=0,1,2: 38 [0, 0, 0, 0]
+marks, before and after p=0,1,2: 39 [1, 0, 0, 0]
+marks, before and after p=0,1,2: 40 [60, 4, 0, 0]
+marks, before and after p=0,1,2: 41 [375, 101, 16, 0]
+marks, before and after p=0,1,2: 42 [1267, 544, 250, 199]
+single cross pair (4, 4, 4, 4, 4, 5, 5) (2884, 3192)
+single cross pair (3, 4, 4, 4, 5, 5, 5) (2980, 3306)
+slot margins [0, 17, 0, 1, 0, 1, 10, 37, 76, 133]
+cutoff, guaranteed marks 8 4
+cutoff, guaranteed marks 16 7
+cutoff, guaranteed marks 32 12
+cutoff, guaranteed marks 62 21
+cutoff, guaranteed marks 64 22
+cutoff, guaranteed marks 120 40
+cutoff, guaranteed marks 122 41
+cutoff, guaranteed marks 124 42
+cutoff, guaranteed marks 126 42
+cutoff, guaranteed marks 128 43
+cutoff, guaranteed marks 200 66
+cutoff, guaranteed marks 248 81
+cutoff, guaranteed marks 256 84
+cutoff, guaranteed marks 512 167
+cutoff, guaranteed marks 1024 331
+cutoff, guaranteed marks 2000 646
+valid oriented small cases 1498 {1: 1350, 2: 126, 3: 22} with doubles 0
+PASS
+first actual test 9 [0, 5, 11, 20, 23, 27, 40, 61, 62, 83, 85, 105, 113, 133, 143, 163, 177]
+adjacent two-mark slots with all three tested cross distances short 11332
+COMPLETE

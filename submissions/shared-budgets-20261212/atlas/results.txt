@@ -1,0 +1,13 @@
+Before variance 39 32 7 (5, 5, 5, 5, 5, 5) 118096
+Relaxed survivor 40 32 8 (4, 4, 4, 4, 4, 5, 5) linear slack 98
+Relaxed survivor 40 32 8 (3, 4, 4, 4, 5, 5, 5) linear slack 60
+Relaxed survivor 40 32 8 (4, 4, 4, 4, 4, 4, 6) linear slack 20
+Relaxed survivor 40 32 8 (3, 4, 4, 4, 4, 5, 6) linear slack 12
+14 gaps, short labels 1..63 exactly once. Counts for labels 61 to 63 [(61, 1), (62, 1), (63, 1)]
+(4, 4, 4, 4, 4, 5, 5) 66
+(3, 4, 4, 4, 5, 5, 5) 28
+(4, 4, 4, 4, 4, 4, 6) -14
+(3, 4, 4, 4, 4, 5, 6) -20
+428 checked, 52 align, 376 reject (76 despite passing parity). { m: 513, v: 262657, big: 3612, cut: 2011, e: 35, o: 27, agree: 62 }
+run 0: 0 35 36 44 54 59 66 87 91 93 104 107 133
+L=57 split=12 min=1 position=1 exists=1 nodes=12700962

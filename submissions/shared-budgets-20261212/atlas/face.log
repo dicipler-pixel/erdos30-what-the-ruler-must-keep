@@ -1,0 +1,65 @@
+44 [
+  {
+    D: 34,
+    n: 2,
+    pairs: 0,
+    clear: 0,
+    basicLocked: 0,
+    allCornersDead: 0,
+    exemplars: []
+  },
+  {
+    D: 35,
+    n: 18,
+    pairs: 0,
+    clear: 0,
+    basicLocked: 0,
+    allCornersDead: 0,
+    exemplars: []
+  },
+  {
+    D: 36,
+    n: 28,
+    pairs: 4,
+    clear: 0,
+    basicLocked: 0,
+    allCornersDead: 0,
+    exemplars: []
+  },
+  {
+    D: 37,
+    n: 96,
+    pairs: 2,
+    clear: 0,
+    basicLocked: 0,
+    allCornersDead: 0,
+    exemplars: []
+  },
+  {
+    D: 38,
+    n: 182,
+    pairs: 22,
+    clear: 0,
+    basicLocked: 0,
+    allCornersDead: 0,
+    exemplars: []
+  },
+  {
+    D: 39,
+    n: 384,
+    pairs: 50,
+    clear: 0,
+    basicLocked: 0,
+    allCornersDead: 0,
+    exemplars: []
+  },
+  {
+    D: 40,
+    n: 758,
+    pairs: 188,
+    clear: 2,
+    basicLocked: 2,
+    allCornersDead: 2,
+    exemplars: [ [Array], [Array] ]
+  }
+]
