@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hotel Erdős | The Four-Cell Matrix</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1070px;padding:clamp(16px,4vw,52px);background:#10171c;color:#f0e6d5;font:16px/1.55 system-ui,sans-serif}h1{margin:0;font:clamp(36px,8vw,80px)/1.03 Georgia,serif}h2{font-size:1.4rem;margin:0 0 .2rem}h3{margin:.4rem 0}.tag{letter-spacing:.19em;color:#e4b776;text-transform:uppercase;font:700 .8rem system-ui;letter-spacing:.17em}.lead{max-width:70ch;color:#ded4c2}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 0}label{display:inline-flex;align-items:center;gap:7px}input,button{border:1px solid #789095;background:#18262c;color:#fff;padding:8px 10px;border-radius:5px;font:inherit}input{width:80px}button{cursor:pointer}button[aria-pressed="true"]{border-color:#f59484;background:#482d2a}table{width:100%;border-collapse:separate;border-spacing:8px;table-layout:fixed;margin:0 -8px}th{text-align:left}thead th{color:#d5ba8f}thead th:first-child{width:84px}td{vertical-align:top;background:#1a282e;border:1px solid #463f32;border-radius:10px;padding:16px;overflow-wrap:anywhere}td+td{border-color:#406868}.row{color:#afc9ca;font:600 1rem Georgia}.path{font:700 clamp(15px,2.6vw,25px)/1.4 ui-monospace,monospace;color:#b3e8dc}.num{font-size:clamp(24px,4vw,44px);color:#f4cb89;font-weight:700}.good,.bad{border:1px solid #4e8275;background:#1e322f;padding:11px 15px;border-radius:8px}.bad{border-color:#c57462;background:#3b2826}.small{font-size:.9rem;color:#dbcfba}details{margin:1.2rem 0}summary{cursor:pointer}code{color:#b3e8dc}footer{color:#b4ad9f;margin-top:2rem}@media(max-width:560px){thead th:first-child{width:33px}td{padding:9px}.row{font-size:.84rem}table{border-spacing:4px;margin:0 -4px}}
+</style>
+<header><p class="tag">Jeromie Beasley · Erdős #30 · zoom test</p><h1>Hotel Erdős</h1><h2>The four-cell matrix</h2>
+<p class="lead">At each scale, count the distances, then name the two marks that supply them. The two count cells can agree even when the address cells can’t belong to the same doubling-invariant dial.</p></header>
+<div class="controls"><label>Cutoff L <input id="L" type="number" min="1" max="512" value="62"></label><label>Distance d <input id="d" type="number" min="1" max="62" value="40"></label><button type="button" id="toggle" aria-pressed="false">Misalign only 2L</button><button type="button" id="reset">Reset example</button></div>
+<p id="status" class="good" aria-live="polite">Building the 513-mark Singer dial…</p>
+<table aria-label="Two scales by two types of evidence"><thead><tr><th scope="col">Scale</th><th scope="col">Count it</th><th scope="col">Address it</th></tr></thead><tbody>
+<tr><th scope="row" class="row">L<br><span id="lv"></span></th><td id="lCount"></td><td id="lAddr"></td></tr>
+<tr><th scope="row" class="row">2L<br><span id="hv"></span></th><td id="hCount"></td><td id="hAddr"></td></tr>
+</tbody></table>
+<h3>Zoom out, then back in</h3><p id="back" class="lead"></p>
+<details open><summary><strong>What the check proves</strong></summary>
+<p>If the unique directed supplier for <em>d</em> is the mark pair <code>(a,b)</code>, then the supplier for <em>2d</em> must be <code>(2a,2b) mod v</code>. Both doubled endpoints are marks because doubling permutes this dial. Their difference is <em>2d</em>; uniqueness makes them the supplier. Since <em>v</em> is odd, halving reverses the check. In a short-gap run, an edge of length ≤ L doubles into an edge of length ≤ 2L, so its entire chain must land inside one 2L run. There may be extra marks there.</p>
+<p><strong>What the breaker changes:</strong> it translates the entire 2L reading by one tick while keeping the L reading and origin fixed. Every within-scale distance and run size stays identical. The joint address check rejects that misalignment. This does not reject translations of the whole dial: a common translation changes the coordinates of the doubling map too.</p>
+<p><strong>Next ruling-out test:</strong> keep the 62-label witnesses as ordered runs, keep the 124-label runs as ordered runs, and ask whether there is any embedding that respects the paired endpoints, not just both rows of counts. A rejection only counts when all allowed embeddings are exhausted. This page checks a real dial and a control; it does not yet rule out a new gap profile or prove an Erdős bound.</p>
+</details>
+<footer>Raw fixture: q=512, modulus 262,657, multiplier 515, trace-zero field 0x8000027. Scope: doubling-invariant binary Singer dials, not arbitrary Sidon rulers. All displayed checks use exact integers.</footer>
+<script>
+const v=262657,q=512,mask=0x8000027,fmt=x=>x.toLocaleString('en-US'),mod=x=>(x%v+v)%v, dbl=x=>mod(2*x), half=x=>(x+(x%2)*v)/2;
+function mul(a,b){let r=0;while(b){if(b&1)r^=a;b>>>=1;a<<=1;if(a&0x8000000)a^=mask}return r}
+function power(a,n){let b=1;while(n){if(n&1)b=mul(b,a);a=mul(a,a);n>>>=1}return b}
+function fixture(){
+ const g2=power(2,q),g3=power(2,q*q);let a=1,b=1,c=1,D=[];
+ for(let i=0;i<v;i++){if((a^b^c)===0)D.push(i*515%v);a=mul(a,2);b=mul(b,g2);c=mul(c,g3)}
+ D.sort((a,b)=>a-b);const S=new Set(D);if(D.length!==513||S.size!==513||D.some(x=>!S.has(dbl(x))))throw Error('Invalid field fixture');
+ const p=[];for(const x of D)for(const y of D)if(x!==y){let d=mod(y-x);if(p[d])throw Error('Repeated directed difference');p[d]=[x,y]}
+ if(p.length!==v||p.slice(1).filter(Boolean).length!==v-1)throw Error('Incomplete coverage');return {D,p};
+}
+function tally(D,L){
+ const gaps=D.map((x,i)=>mod(D[(i+1)%D.length]-x));
+ const cuts=gaps.map((g,i)=>g>L?i:-1).filter(i=>i>=0);
+ if(!cuts.length)return {runs:[D],short:gaps.length};
+ const runs=cuts.map((j,i)=>{const z=cuts[(i+1)%cuts.length],r=[];do{j=(j+1)%D.length;r.push(D[j])}while(j!==z);return r});
+ return {runs,short:gaps.length-cuts.length};
+}
+function inspect(F,L,d,shift){
+ const {p,D}=F,low=tally(D,L),high=tally(D,2*L),map=new Map;
+ high.runs.forEach((r,i)=>r.forEach(x=>map.set(x,i)));
+ const A=p[d],B=p[2*d].map(x=>mod(x+shift)),target=A.map(dbl),back=B.map(half);
+ let pass=0,first=0,chains=0;for(let j=1;j<=L;j++){if(p[2*j].every((x,i)=>mod(x+shift)===dbl(p[j][i])))pass++;else if(!first)first=j;}
+ for(const r of low.runs.filter(r=>r.length>1)){const i=map.get(mod(dbl(r[0])-shift));if(i!==undefined&&r.every(x=>map.get(mod(dbl(x)-shift))===i))chains++}
+ const lowRun=low.runs.find(r=>r.includes(A[0]));const highRun=high.runs[map.get(p[2*d][0])].map(x=>mod(x+shift));
+ const extras=highRun.filter(x=>!lowRun.map(dbl).includes(x));
+ return {low,high,A,B,target,back,pass,first,chains,lowRun,highRun,extras};
+}
+function boot(){
+ const el=id=>document.getElementById(id), F=fixture(), dial=x=>x.map(fmt).join(' → ');let shifted=false;
+ function draw(){const L=Math.max(1,Math.min(512,Math.trunc(Number(el('L').value))||62));el('d').max=L;const d=Math.max(1,Math.min(L,Math.trunc(Number(el('d').value))||1));el('L').value=L;el('d').value=d;
+ const r=inspect(F,L,d,shifted?1:0), narrow=r.low.runs.filter(a=>a.length>1).length, wide=r.high.runs.filter(a=>a.length>1).length;
+ el('lv').textContent=L;el('hv').textContent=2*L;
+ for(const [id,s,n,c] of [['lCount',r.low,narrow,L],['hCount',r.high,wide,2*L]])el(id).innerHTML='<div class="num">'+c+'/'+c+'</div><div>required labels, exactly once</div><p class="small">'+s.short+' short adjacent gaps · '+n+' nontrivial runs</p>';
+ el('lAddr').innerHTML='<strong>Supplier for '+d+'</strong><br><span class="path">'+dial(r.A)+'</span><p class="small">Its L run: '+dial(r.lowRun)+'</p>';
+ el('hAddr').innerHTML='<strong>Supplier for '+2*d+'</strong><br><span class="path">'+dial(r.B)+'</span><p class="small">Its 2L run: '+dial(r.highRun)+'</p>';
+ el('status').className=r.pass===L?'good':'bad';el('status').textContent=r.pass===L?'AGREES · '+L+' of '+L+' exact paired labels; '+r.chains+' of '+narrow+' nontrivial L runs land inside a single 2L run.':'REJECTED · both count cells unchanged, but only '+r.pass+' of '+L+' addresses agree. First broken label: '+r.first+'.';
+ el('back').textContent='Double those L endpoints: '+dial(r.target)+'. Halve the displayed 2L endpoints: '+dial(r.back)+'. '+(r.pass===L&&r.extras.length?'This 2L run has extra marks: '+r.extras.map(fmt).join(', ')+'. The zoom does not simply magnify the whole run.':'');
+ }
+ for(const id of ['L','d'])el(id).addEventListener('change',draw);
+ el('toggle').onclick=()=>{shifted=!shifted;el('toggle').setAttribute('aria-pressed',shifted);draw()};
+ el('reset').onclick=()=>{el('L').value=62;el('d').value=40;shifted=false;el('toggle').setAttribute('aria-pressed',false);draw()};draw();
+}
+if(typeof document!=='undefined')try{boot()}catch(e){const s=document.getElementById('status');s.className='bad';s.textContent=e.message}
+</script>
+</html>

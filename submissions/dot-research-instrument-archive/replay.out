@@ -1,0 +1,4 @@
+Ordered light: {"supplierRecords":24,"distinctWalls":19,"normalDirections":17,"vertices":58,"faces":34} horizons 78 valid extensions 136 colliding-prefix control rejected
+Hotel: {"marks":513,"base":{"pass":62,"chains":54,"short":[59,113],"A":[69538,69578],"B":[139076,139156],"extras":[139331]},"shifted":{"pass":0,"first":1}} cutoffs 1..512 verified
+Half tick: 44 routes; span/rulers/pairs/clear/all-interior-corners-blocked [[34,2,0,0,0],[35,18,0,0,0],[36,28,4,0,0],[37,96,2,0,0],[38,182,22,0,0],[39,384,50,0,0],[40,758,188,2,2]]
+Singer: {"q16":[[29,44],[11,72]],"q512":[[1229,2229,0],[515,3612,416]],"roof":[13.362753607045054,0.9989068234332347]}
