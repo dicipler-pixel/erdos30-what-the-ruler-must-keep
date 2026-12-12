@@ -21,4 +21,5 @@ sha256sum -c SHA256SUMS
  python3 ruler_faces.py "$tmp/chambers.json"
  cmp chambers.json "$tmp/chambers.json"
 )
+python3 check_modes.py
 echo 'PASS: all checkpoint receipts and chamber data agree'

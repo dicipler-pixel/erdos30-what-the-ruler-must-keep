@@ -5,6 +5,8 @@ Research and replay prepared with ChatGPT/Codex. Base main is `c13d3f9cd1fe61cc7
 
 **Independent review requested.** This branch backs up the research session. It is a working checkpoint. Treat each result separately for any future pull request. No merge verdict, Lean verification or solution claim.
 
+[Prediction 01](PREDICTION-01.md) · [Slow-mode results and limits](MODE-RESULT.md) · [All 1,468 rulers](modes.csv)
+
 ## Start here
 
 1. [Hotel Erdős proof](hotel/Shared-Budgets.md). Check the nearest pair on each shared boundary, then ranks (1,1), (1,2), (2,1). Try to break the single-parity assumption, indexing, convex-envelope coefficients and final rounding. The proposed minimum is 42 marks at cutoff 124. Long distances may repeat. This does not apply to a general cyclic dial.
