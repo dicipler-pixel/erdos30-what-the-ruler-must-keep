@@ -1,0 +1,56 @@
+SPLIT_SPAN_LEAN_01
+==============================================================================
+
+(1) the pinned toolchain, and Mathlib
+
+    lean-toolchain pins v4.35.0
+    lean --version reports v4.35.0
+    they agree
+    Mathlib imports
+
+(2) the certificate: Cert.lean
+    Building Cert.olean first, because every file below imports it.
+
+    Cert.lean accepted, Cert.olean built
+
+(3) seven paired controls, one file each
+    Each file states one TRUE proposition followed by one FALSE one. The true
+    one must be accepted; the false one must be rejected, and its diagnostic
+    must name that proposition. The file must produce exactly one error. So an
+    accepted falsehood, a missing import, a missing Cert.olean, a crash and a
+    rejection for any other reason all fail, and no failure can hide behind
+    another: each case is its own run.
+
+    Control1  ok: m* of the span-25 witness in the wrong direction
+    Control2  ok: m* of the other span-25 witness in the wrong direction
+    Control3  ok: a near-miss homometry claim, the last mark moved to 26
+    Control4  ok: calling a confirmed non-ruler a ruler
+    Control5  ok: a genuine ruler has m* = none
+    Control6  ok: the least-ruler-span mutation: span 24 has no ruler
+    Control7  ok: a two-orbit six-mark class with m* = 2 on every member
+
+(4) the rejection rule, tested against planted runs
+    The rule that judges section 3 is fed exit codes and logs that were not
+    produced by Lean. Only the first may be accepted: a prover that prints the
+    expected diagnostic and is then killed exits 137 or 139, and that is not a
+    rejection. Without this section the rule is asserted; with it, it is in the
+    receipt.
+
+    the real rejection shape           : exit 1 -> accepted, as required
+    the same log, killed (137)          : exit 137 -> rejected, as required
+    the same log, killed (139)          : exit 139 -> rejected, as required
+    the same log, accepted (exit 0)     : exit 0 -> rejected, as required
+    the same log with a second error    : exit 1 -> rejected, as required
+    a missing module instead            : exit 1 -> rejected, as required
+    the right text, 'Killed' in the log : exit 1 -> rejected, as required
+    planted cases: 7, failures: 0
+
+==============================================================================
+RESULT: PASS
+Lean v4.35.0 with Mathlib: Cert.lean accepted and Cert.olean built, and all
+seven false propositions rejected, each by its own native_decide diagnostic
+and a clean exit 1, with the true companion of each accepted in the same file.
+The rule that decides that was itself tested on seven planted runs, including
+the expected diagnostic followed by a kill (137 and 139), which it rejects.
+The (7,25) split carries a kernel-checked proof term; Cert.lean is the file
+that proves it, and this receipt is the evidence that the kernel ran.
