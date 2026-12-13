@@ -23,7 +23,8 @@ hence `g ≤ D + 2u − k²u/[k+γ(u−1)]`.
 `(ku+γu(u−1))`: `(ku)²/(ku+γu(u−1)) = k²u/(k+γ(u−1))`. The correction term is
 `k²/γ − k²u/(k+γ(u−1)) = k²(k−γ)/(γ(k+γ(u−1)))`, and `k+γ(u−1) ≥ γu` for `k ≥ γ`, so it is at
 most `k³/(γ²u)`; for `k < γ` the numerator `k−γ` is negative and the correction is negative.
-At `u = ⌈k^{3/2}/(√2γ)⌉`, `2u + k³/(γ²u) = 2√2·k^{3/2}/γ` — checked symbolically. Combining with
+For `v = k^{3/2}/(√2γ)` and `u = ⌈v⌉`, use `v ≤ u < v+1`. Thus
+`2u + k³/(γ²u) ≤ 2v + 2 + k³/(γ²v) = 2√2·k^{3/2}/γ + 2`. Combining with
 `D ≤ (k²−bk^{3/2})/γ` gives `g ≤ (2√2−b)k^{3/2}/γ + 2`. Finally `βυ ≥ 1` (Cauchy–Schwarz on
 `∫w = 1` over a window of length `υ`), so `√(8β(α+υ)) ≥ 2√2` and the displayed new constant is
 stronger than the printed one; the printed bound follows.

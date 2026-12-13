@@ -1,10 +1,8 @@
 # The Lean files, where each came from, and what it proves
 
-Every file here imports only `Mathlib` and compiles standalone with
-`LEAN_PATH=".:$LEAN_PATH" lean <file>.lean` (Lean 4.35.0). **Each was compiled by the
-maintainer during review**, exit 0, and its `#print axioms` output was read: no file depends on
-`sorryAx`, on `native_decide`'s trust axiom, or on any axiom of this project. Where the axiom set
-is `[propext, Classical.choice, Quot.sound]` or a subset of it, the table says so.
+This is the original authors' inventory. The axioms column records their claims.
+For independent kernel evidence and limitations see `../KERNEL.md`. The twenty files
+are distinct inputs and no complete current-head run is recorded.
 
 | file | from | what it proves | axioms |
 |---|---|---|---|
@@ -23,14 +21,14 @@ is `[propext, Classical.choice, Quot.sound]` or a subset of it, the table says s
 | `F2.lean` | `smxg50kls` m3 | the 12-mark witness: 66 distinct differences, covers 1..47, misses 48 | standard three |
 | `F5.lean` | `smxg50kls` m1 | the slack inequality for every real `k ≥ 2` | standard three |
 | `FourMark.lean`, `ElevenMark.lean` | `smxg50kls` m2 | four-mark classification (Sidon case); the 11-mark control covering 1..45 | standard three |
-| `sidon7.lean` | `smxg50kls` m4 | no 7-mark Sidon set with span ≤ 18 (span 24 was SIGKILLed twice: a budget, not a proof, limit) | standard three |
+| `sidon7.lean` | `smxg50kls` m4 | no 7-mark Sidon set with span ≤ 18 (span 24 exceeded the original budget) | unconfirmed |
 
 ## Two readings that must not be merged
 
 - `FourMark.lean` characterises the **Sidon** four-mark rulers `(2,3), (2,4), (3,4), (4,2)`. The
   L=62 control uses **label-clean** (no repeat at or below `L = 3`), whose completions are those
   four **plus** `(4,3)` and `(4,4)`. Different predicates; do not quote one as the other.
-- `sidon7.lean` proves span ≤ 18. The k=7 base case needs 24; 19–24 come from the census in
+- `sidon7.lean` targets span ≤ 18 and remains unconfirmed. The k=7 base case needs 24; 19–24 come from the census in
   `submissions/openmath-split-span-8-9/receipt.out`, and the empty-pool argument covers the rest.
 
 ## What is not here

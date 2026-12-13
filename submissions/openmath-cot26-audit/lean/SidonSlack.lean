@@ -11,8 +11,11 @@ The second inequality is asserted without a line of algebra. It is equivalent to
 
   0.945^2 k / (1 + 0.945/√k) ≥ 1,
 
-which with `s = √k` is `0.893025 s^3 ≥ s + 0.945`. Since `k ≥ 2` gives `s ≥ 3/2`,
-it suffices to prove the cubic inequality for `s ≥ 3/2`, which is what this file does.
+which with `s = √k` is `0.893025 s^3 ≥ s + 0.945`. Note that `k ≥ 2` gives `s ≥ √2`, and
+`√2 < 3/2`, so the hypothesis `s ≥ 3/2` used below covers only `k ≥ 9/4`. This file proves the
+cubic on that range. The remaining range `√2 ≤ s < 3/2` is proved by `F5.slack` in `F5.lean`, which
+establishes the same bound for every `k ≥ 2` through the sharper route
+`2c^2 - 1 = 15721/20000 > 0`; the two files together cover `k ≥ 2`.
 -/
 
 namespace COT26
