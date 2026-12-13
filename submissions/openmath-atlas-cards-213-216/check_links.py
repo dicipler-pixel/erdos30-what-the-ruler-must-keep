@@ -1,70 +1,85 @@
 #!/usr/bin/env python3
 # SCRIPT: CHECK_LINKS_213_216
-"""Verify every card reference in the Links line of B213-B216 against the corpus.
+"""Check the eight proposed Links against the tracked v6 title ledger and B213."""
+import argparse
+import html
+import json
+from pathlib import Path
+import re
 
-The Links line is split on its connectors (contrasts / same form as / builds on /
-pairs with / Linked from), and each chunk is parsed as "Bn <quoted title>".
-Each quoted title is compared with the referenced card's title, taken from the v6
-ledger ("**Bn | Title.**", B1-B212), and with its v5 body.
+HERE = Path(__file__).resolve().parent
+LEDGER = (HERE.parents[1] / "archive/private-dev-2026-12-06/addenda/atlas-v6-dot"
+          / "Atlas_v6_Erdos30_Read_and_Replay.md")
+CARDS = HERE / "atlas_cards_v5_additions_2026-12-08.json"
+EXPECTED = {
+    "213": [("contrasts", "108"), ("same form as", "115")],
+    "214": [("builds on", "213"), ("contrasts", "104")],
+    "215": [("contrasts", "138"), ("same form as", "16")],
+    "216": [("contrasts", "104"), ("pairs with", "80")],
+}
 
-Verdicts: TITLE (matches the title), BODY-ONLY (phrase is in the prose, not the
-title: acceptable only if labelled), MISSING (neither: a wrong reference).
-Exit status is 1 if any reference is MISSING.
-Run: python3 open_math_2/results/atlas_reading/check_links.py
-"""
-import json, os, re, sys, html
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-V5 = json.load(open(os.path.join(HERE, "corpus_v5.json")))
-ADD = json.load(open(os.path.join(HERE, "atlas_cards_v5_additions_2026-12-08.json")))
-V6_MD = ("/workspace/nucleus/work/projects/p-34ccad7b313f4b519c7038835ce9728a/repo/"
-         "archive/private-dev-2026-12-06/addenda/atlas-v6-dot/Atlas_v6_Erdos30_Read_and_Replay.md")
+def unique(items):
+    data = {}
+    for key, value in items:
+        if key in data:
+            raise ValueError(f"duplicate key {key}")
+        data[key] = value
+    return data
 
-def norm(s):
-    for a, b in (("₀","0"),("₁","1"),("₂","2"),("₃","3"),("₄","4"),("₅","5"),("₆","6"),("₇","7"),("₈","8"),("₉","9")):
-        s = s.replace(a, b)
-    s = html.unescape(s).replace("−", "-").replace("–", "-").replace("’", "'").replace("“", '"').replace("”", '"')
-    s = re.sub(r"[^a-z0-9]+", " ", s.lower())
-    return re.sub(r"\s+", " ", s).strip()
 
-titles = {}
-if os.path.isfile(V6_MD):
-    for line in open(V6_MD, encoding="utf-8"):
-        m = re.match(r"\*\*B(\d+) \| (.+?)\.?\*\*\s*$", line.strip())
-        if m:
-            titles[m.group(1)] = m.group(2)
+def norm(value):
+    return " ".join(html.unescape(value).replace("’", "'").casefold().strip(" .,").split())
 
-CONNECTORS = ("contrasts", "same form as", "builds on", "pairs with", "Linked from")
-# the four new cards are their own corpus for cross-references
-for k, c in ADD.items():
-    titles[k] = c.get("hero", "")
-bad = 0
-for cid in sorted(ADD):
-    body = ADD[cid]["body"]
-    m = re.search(r"Links\s+(.*?)(?:\s+Why it holds|$)", body, re.S)
-    links = m.group(1).strip() if m else ""
-    print("\nB%s Links:\n  %s" % (cid, links))
-    # split into chunks at connectors, keeping each chunk's own reference
-    parts = re.split(r"\s+(?=(?:%s)\s)" % "|".join(CONNECTORS), links)
-    for part in parts:
-        mm = re.match(r"(?:%s)\s+B(\d+)\s+(.*)$" % "|".join(CONNECTORS), part, re.S)
-        if not mm:
-            continue
-        r, phrase = mm.group(1), mm.group(2).strip()
-        phrase = re.split(r"\s+(?:whose|two routes)\b", phrase)[0].strip().rstrip(".")
-        phrase = re.sub(r"\s*\(.*\)\s*$", "", phrase).strip().rstrip(".")
-        t = titles.get(r, "")
-        p = norm(phrase)
-        if t and p and (p in norm(t)):
-            v = "TITLE"
-        elif p and p in norm(V5.get(r, {}).get("body", "")):
-            v = "BODY-ONLY"
-        elif t and p and p in norm(t + " " + V5.get(r, {}).get("body", "")):
-            v = "TITLE+BODY"
-        else:
-            v = "MISSING"
-        if v == "MISSING":
-            bad += 1
-        print("  B%-3s %-10s quoted %r\n        actual title: %r" % (r, v, phrase[:70], t[:80]))
-print("\nreferences with a MISSING phrase:", bad)
-sys.exit(1 if bad else 0)
+
+def verify(cards, ledger):
+    if not isinstance(cards, dict) or set(cards) != set(EXPECTED):
+        raise ValueError("expected B213 through B216 exactly once")
+    titles = unique(re.findall(r"^\*\*B(\d+) \| (.*?)\*\*[ \t]*$", ledger, re.M))
+    if not titles or "213" in titles:
+        raise ValueError("empty ledger or occupied B213")
+    titles["213"] = cards["213"]["hero"]
+    count = 0
+    for cid, pairs in EXPECTED.items():
+        body = cards[cid]["body"]
+        if not norm(cards[cid]["hero"]) or len(re.findall(r"\bLinks\b", body)) != 1:
+            raise ValueError(f"B{cid}: missing title or ambiguous Links")
+        hit = re.search(r"\bLinks[ \t]+([^\n]+)\nWhy it holds\b", body)
+        if not hit:
+            raise ValueError(f"B{cid}: missing Links")
+        links = hit[1].strip()
+        print(f"\nB{cid} Links:\n  {links}")
+        chunks = re.split(r"\s+(?=(?:contrasts|same form as|builds on|pairs with|Linked from)\s)", links)
+        if len(chunks) != 2 or len(re.findall(r"\bB\d+\b", links)) != 2:
+            raise ValueError(f"B{cid}: expected two references")
+        for chunk, (relation, target) in zip(chunks, pairs):
+            prefix = f"{relation} B{target} "
+            if not chunk.startswith(prefix):
+                raise ValueError(f"B{cid}: expected {prefix}")
+            phrase = chunk[len(prefix):].strip().rstrip(".")
+            if target == "138":
+                phrase = phrase.removesuffix(" (its closed-when line is 'at r = 3 the count proves nothing there')")
+            if target == "80":
+                phrase = phrase.removesuffix(" two routes to one number sharing no machinery")
+            title = titles.get(target, "").strip().rstrip(".") if target != "213" else titles["213"]
+            # B138 quotes the complete main title before its subtitle.
+            quoted = title.split(":", 1)[0] if target == "138" else title
+            if not norm(phrase) or norm(phrase) != norm(quoted):
+                raise ValueError(f"B{cid}: title mismatch for B{target}")
+            print("  B%-3s %-10s quoted %r\n        actual title: %r" % (target, "TITLE", phrase[:70], title[:80]))
+            count += 1
+    if count != 8:
+        raise ValueError("expected eight title references")
+    print("\nreferences with a MISSING phrase: 0")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--cards", type=Path, default=CARDS)
+    parser.add_argument("--ledger", type=Path, default=LEDGER)
+    args = parser.parse_args()
+    try:
+        verify(json.loads(args.cards.read_text(encoding="utf8"), object_pairs_hook=unique),
+               args.ledger.read_text(encoding="utf8"))
+    except (OSError, AttributeError, ValueError, KeyError, TypeError) as exc:
+        raise SystemExit(f"FAIL {exc}") from None

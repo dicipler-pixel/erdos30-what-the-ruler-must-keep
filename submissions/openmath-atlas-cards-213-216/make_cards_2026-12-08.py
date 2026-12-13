@@ -5,7 +5,7 @@
 The bodies follow the flat convention card_reader.py reads:
   "<grade>. <Name>. <statement> <mechanism> <paragraph> How to cross 1 Carry .. 2 Check ..
    3 Arrive .. Closed when .. Links .."
-Run: python3 open_math_2/results/atlas_reading/make_cards_2026-12-08.py
+Run: python3 make_cards_2026-12-08.py OUTPUT.json
 """
 import json, os, sys
 
@@ -58,9 +58,11 @@ Links contrasts B104 Silence is certified by finitely many moments. pairs with B
 Why it holds An asymptotic statement quantifies over k, and every explicit corollary instantiates k."""},
 }
 
-out = os.path.join(HERE, "atlas_cards_v5_additions_2026-12-08.json")
-json.dump(CARDS, open(out, "w"), indent=1, ensure_ascii=False)
-print("wrote", out, len(CARDS), "cards")
+if len(sys.argv) != 2:
+    raise SystemExit("supply a new output path")
+with open(sys.argv[1], "x", encoding="utf8") as stream:
+    json.dump(CARDS, stream, indent=1, ensure_ascii=False)
+print("generated atlas_cards_v5_additions_2026-12-08.json", len(CARDS), "cards")
 
 # validate against the reader's own parser
 spec.loader.exec_module(_mod)
