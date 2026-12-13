@@ -24,3 +24,11 @@ resource-intensive sidon7 attempt, which previously exceeded memory. Capture std
 and stderr externally with the command exit status for the new head. Each mode fetches
 the exact Mathlib commit and its dependencies in scratch. Any failed command or
 receipt mismatch stops the run. No such fresh run has been made for this revision.
+
+## Later historical record from 13 December 2026
+
+The [Open Math transcript](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/65#issuecomment-7673443284) at 17ce0f7d776bbad714e640a042161a5011030546 reports a thread-creation failure (exit 134), then exit 0 in both modes. This later run includes sidon7 for span ≤ 18 only. Its 20 sorted summary lines are preserved as `all.out`, SHA-256 73417baf62eed842dcc592fedbdec7deb0f5035ca77bd5e7105e5e793f4a2a57. The other 19 lines match the earlier receipt. This is historical builder evidence with six skipped constants and trusted imports.
+
+## Detailed audit awaiting pinned execution
+
+From this directory run `bash replay.sh audit /absolute/path/to/new-directory` with a fresh output path. The separate `repro/KernelBatchAudit.lean` driver reports each unsafe or partial name and reason and each theorem's sorted axiom list, including empty lists. It rejects axioms outside propext, Classical.choice and Quot.sound. The wrapper retains stderr in details.log, sorts detail lines into audit.out, checks the skip and theorem counts, and writes all.out only after matching the historical summary. The detailed output has not been generated or verified in this revision. No new Lean result is claimed.

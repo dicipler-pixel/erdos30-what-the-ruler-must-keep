@@ -12,8 +12,8 @@ the rest are asymptotic and numerical write-ups. The one unproved case of Theore
 
 Grade: open
 
-The audit's findings are the original author's assessments. The available kernel evidence
-covers 19 earlier source files. **sidon7.lean remains unconfirmed.** See `KERNEL.md` for scope.
+The audit's findings are the original author's assessments. The historical 20-file transcript includes sidon7 at span ≤ 18.
+The detailed axiom and skip audit awaits fresh execution. See `KERNEL.md` for scope.
 The audit does not refute any result of the paper.
 
 ## What is here
@@ -41,7 +41,7 @@ The audit does not refute any result of the paper.
 ## Replay
 
 Run `bash submissions/openmath-cot26-audit/replay.sh numeric` from the repository root.
-The optional `kernel19` and `all` modes are described in `KERNEL.md`.
+The optional `kernel19`, `all` and `audit` modes are described in `KERNEL.md`.
 
 ## Numerical correction • 13 December 2026
 
