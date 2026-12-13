@@ -31,6 +31,11 @@ with TemporaryDirectory() as d:
     path.write_text('**Grade:** *Proved* by induction.\n')
     test(0, "PASS")
     for readme, code in (
+        ("Grade: unproved conjecture.\nMeasured values are not yet available.", 1),
+        ("Grade: nonsense\n- **Proved:** separate claim.", 1),
+        ("Grade: measured <code>never measured</code>", 1),
+        ("**Scope / grade.**\n* Claim A: **proved** by induction.\n* Claim B: **open**.", 0),
+        ("Grade:\n- **Measured:** timing.\n- **Open:** extrapolation.", 0),
         ("Grade: proof pending. This remains unproved.", 1),
         ("Grade: open / never measured", 1),
         ("Grade: open\nGrade: measured", 1),
@@ -40,11 +45,15 @@ with TemporaryDirectory() as d:
     ):
         path.write_text(readme + "\n")
         test(code, "FAIL" if code else "PASS")
+    sweep = subprocess.run([sys.executable, "-B", str(rule), "HEAD~2", "HEAD~1", "HEAD"],
+                           cwd=d, capture_output=True, text=True)
+    assert sweep.returncode == 0 and "0 failed of 2" in sweep.stdout, sweep
     record = path.with_name("atlas.json")
     record.write_text('{"grade":"measured"}')
     for readme, code in (
         ("Grade: open / never measured", 1),
         ("Grade: open\nGrade: measured", 1),
+        ("Grade: measured <code>never measured</code>", 1),
         ("Grade: proof pending", 1),
         ("~~~\nGrade: measured\n~~~", 1),
         ("Grade: open", 1),
@@ -52,6 +61,9 @@ with TemporaryDirectory() as d:
     ):
         path.write_text(readme + "\n")
         test(code, "invalid packet" if code else "PASS")
+    sweep = subprocess.run([sys.executable, "-B", str(rule), "HEAD~2", "HEAD~1", "HEAD"],
+                           cwd=d, capture_output=True, text=True)
+    assert sweep.returncode == 1 and "1 failed of 2" in sweep.stdout, sweep
     record.write_text('{"grade":"open"}')
     test(1, "contradicts")
     record.write_text('{"grade":"open","grade":"measured"}')

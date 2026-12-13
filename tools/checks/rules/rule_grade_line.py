@@ -18,9 +18,12 @@ The block (or the labelled paragraphs) must use at least one label. Accepted spe
 exhaustively replayed, exhaustive replay, exhaustive finite replay; measured; open (but not 'open problems', 'open list': the W18 trap). 'computed exhaustively' (the old
 CONTRIBUTING.md wording, still in merged READMEs next to 'proved') is allowed in a README but does not count as a label
 on its own, so a README whose only grade is 'computed exhaustively' fails: that was the stale claim of 9eac104/5e736f9."""
+import argparse
 import json
 import re
-from _lib import run
+import sys
+
+from _lib import Ctx, run
 
 SPELLING = {
     "proved": r"proved",
@@ -37,16 +40,28 @@ def vocabulary(c):
     return labels or list(SPELLING)
 
 def block(lines, vocab):
-    g = []
-    for i, l in enumerate(lines):
-        if opener := OPENER.match(l):
-            g.append(l[opener.end():])
-            for l2 in lines[i + 1:]:
-                if not l2.strip() or l2.startswith("#"):
+    # A populated field must stand on its own. Only an empty heading can
+    # introduce a list of claims. Do not scan arbitrary prose for a rescue.
+    for i, line in enumerate(lines):
+        if opener := OPENER.match(line):
+            value = line[opener.end():].lstrip(" .:*_\t")
+            if value:
+                return [value]
+            claims = []
+            for following in lines[i + 1:]:
+                if not following.strip() or following.lstrip().startswith("#"):
                     break
-                g.append(l2)
-    labelled = [l for l in lines if re.match(r"\s*(?:[-+*]\s+)?\*\*\s*(?:" + "|".join(re.escape(v) for v in vocab) + r")\s*:\s*\*\*", l, re.I)]
-    return g + labelled
+                if bullet := re.match(r"\s*[-+*]\s+(.+)", following):
+                    item = bullet[1]
+                    claims.append(item)
+                    # The legacy Scope / grade list also has Claim: **proved**.
+                    if label := re.search(r":\s+(\*\*.+)", item):
+                        claims.append(label[1])
+                elif not claims:
+                    claims.append(following)
+            return claims
+    return [l for l in lines if re.match(r"\s*(?:[-+*]\s+)?\*\*\s*(?:" + "|".join(re.escape(v) for v in vocab) + r")\s*:\s*\*\*", l, re.I)]
+
 
 def rule(c):
     vocab = vocabulary(c)
@@ -84,9 +99,33 @@ def rule(c):
                            f"or bold labelled paragraphs such as `**{vocab[0].capitalize()}:** ...`.")
             continue
         candidates = [re.sub(r"^\s*(?:[-+*]\s+)?[.:\s*_]*", "", line) for line in g]
-        if not any(re.match(r"(?:" + pat + r")\b(?![ *_]*(?:/|pending\b|never\b))", value, re.I)
+        if not any(re.match(r"(?:" + pat + r")\b(?![ *_]*(?:/|pending\b|never\b|not\b|(?:is|are|was|were)\s+not\b|<code\b))", value, re.I)
                    for value in candidates for pat in pats):
             yield "FAIL", (f"{p}: the grade uses none of: {', '.join(vocab)}. Fix: use those words "
                            f"('computed exhaustively' alone is the old wording; write 'exhaustively replayed').")
 
-run("R15 one-grade-vocabulary", rule)
+def main():
+    parser = argparse.ArgumentParser(
+        description="Check R15 for changed packets at one or more local Git refs.",
+        epilog="Set PYTHONPATH to the trusted _lib.py and atlas_gate.py directories.")
+    parser.add_argument("base", help="base ref, e.g. origin/main")
+    parser.add_argument("heads", nargs="+", help="one or more candidate refs")
+    args = parser.parse_args()
+    name = "R15 one-grade-vocabulary"
+    if len(args.heads) == 1:
+        run(name, rule)  # Retain the runner's exact single-head protocol.
+    failures = 0
+    for head in args.heads:
+        issues = list(rule(Ctx(args.base, head)))
+        for level, message in issues:
+            print(f"{level} {name} {head}: {message}")
+        if any(level == "FAIL" for level, _ in issues):
+            failures += 1
+        else:
+            print(f"{name} {head} PASS")
+    print(f"R15 sweep: {failures} failed of {len(args.heads)}")
+    return int(failures != 0)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
