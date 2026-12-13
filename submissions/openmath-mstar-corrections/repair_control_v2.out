@@ -39,6 +39,20 @@ section controls, a second or missing finding invalidates the transcript:
   missing C9: rejected in baseline and repair
   mutation marker: rejected in baseline and repair
 
+summary controls, totals must agree with all nine findings:
+  9 findings true, missing summary: rejected
+  9 findings true, repeated summary: rejected
+  9 findings true, contradictory summary: rejected
+  9 findings true, mismatched summary: rejected
+  9 findings true, malformed summary: rejected
+  8 findings true, missing summary: rejected
+  8 findings true, repeated summary: rejected
+  8 findings true, contradictory summary: rejected
+  8 findings true, mismatched summary: rejected
+  8 findings true, malformed summary: rejected
+  double repair C1-qualify: caught
+  double repair C2: caught
+
 transcript controls, warnings must not act as verdicts:
   standalone markers                 caught
   warning-only FAIL                  CRASH

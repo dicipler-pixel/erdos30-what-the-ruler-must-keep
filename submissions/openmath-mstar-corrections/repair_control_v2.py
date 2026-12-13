@@ -237,13 +237,25 @@ def has_result(out, expected):
     return results == [f"RESULT: {expected}"]
 
 
+SUMMARY = "defects confirmed present in the merged files: "
+
+
+def verified_count(out, section):
+    """Derive the total from all nine findings, then check the unique summary."""
+    if section is None:
+        return None
+    count = f"{sum(section.values())} of {len(section)}"
+    summaries = [line for line in out.splitlines()
+                 if "defects confirmed present" in line.casefold()]
+    return count if summaries == [SUMMARY + count] else None
+
+
 def baseline_pass(code, out, err):
     lines = out.splitlines()
     return (code == 0 and err == "" and not has_crash_text(out, err)
             and lines[-2:] == [SENTINEL, "EXIT: 0"]
             and has_result(out, "PASS")
-            and "defects confirmed present in the merged files: 9 of 9" in lines
-            and findings(out) == {str(i): True for i in range(1, 10)})
+            and verified_count(out, findings(out)) == "9 of 9")
 
 
 def classify(code, out, err, defect_id=None):
@@ -256,11 +268,9 @@ def classify(code, out, err, defect_id=None):
     #   - the exit code is exactly 1 and RESULT: FAIL is present;
     #   - DEFECT PRESENT: False in the intended section.
     # Anything else with a nonzero exit is a crash, not a catch.
-    count = ""
     lines = (out or "").splitlines()
-    for line in lines:
-        if "defects confirmed present" in line:
-            count = line.split(":")[-1].strip()
+    section = findings(out or "")
+    count = verified_count(out or "", section) or ""
     if code == 0:
         return False, "MISSED", count
     if has_crash_text(out, err) or err != "":
@@ -272,9 +282,10 @@ def classify(code, out, err, defect_id=None):
         return False, "CRASH", count
     if code != 1 or not has_result(out, "FAIL"):
         return False, "CRASH", count
-    section = findings(out)
     if section is None or defect_id is None or section.get(defect_id.split("-")[0][1:]) is not False:
         return False, "WRONG-SECTION", count
+    if not count:
+        return False, "BAD-COUNT", count
     return True, "caught", count
 
 
@@ -381,6 +392,29 @@ def main():
             failures += 1
         else:
             print(f"  {label}: rejected in baseline and repair")
+    print("\nsummary controls, totals must agree with all nine findings:")
+    for source, total, accepts in (
+        (baseline, 9, lambda text: baseline_pass(0, text, "")),
+        (transcript, 8, lambda text: classify(1, text, "", "C1-qualify")[0]),
+    ):
+        original = SUMMARY + f"{total} of 9"
+        for label, replacement in (
+            ("missing", ""),
+            ("repeated", original + "\n" + original),
+            ("contradictory", original + "\n" + SUMMARY + "7 of 9"),
+            ("mismatched", SUMMARY + f"{17 - total} of 9"),
+            ("malformed", "warning: " + original),
+        ):
+            accepted = accepts(source.replace(original, replacement))
+            print(f"  {total} findings true, {label} summary: "
+                  f"{'FAIL' if accepted else 'rejected'}")
+            failures += int(accepted)
+    double = transcript.replace("DEFECT PRESENT: True", "DEFECT PRESENT: False", 1)
+    double = double.replace(SUMMARY + "8 of 9", SUMMARY + "7 of 9")
+    for target in ("C1-qualify", "C2"):
+        ok = classify(1, double, "", target) == (True, "caught", "7 of 9")
+        print(f"  double repair {target}: {'caught' if ok else 'FAIL'}")
+        failures += int(not ok)
     variants = (
         ("standalone markers", transcript, True),
         ("warning-only FAIL", transcript.replace("RESULT: FAIL", "warning: RESULT: FAIL was expected"), False),
