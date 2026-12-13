@@ -17,7 +17,9 @@
 import sys, random, bisect
 from math import comb
 
-RECORD = "record_witnesses.txt"   # R/.scratch/light-ledger-lean/results/erdos30/G_excess/results/
+RECORD = "record_witnesses.txt"
+if not __debug__:
+    raise RuntimeError("enable the arithmetic assertions")
 
 def load_records(path):
     out = []
@@ -210,6 +212,9 @@ def main():
           sum(1 for u in range(2, 32) if lhs_sweep(R, u, 3) != lhs_sweep(S, u, 3)))
     print("u in 2..31 where sum_t C(a_t,2) separates R,S:",
           sum(1 for u in range(2, 32) if lhs_sweep(R, u, 2) != lhs_sweep(S, u, 2)))
+
+    if bad[0] or ok[0] != 22812:
+        raise SystemExit("wrong case count or arithmetic failure")
 
 if __name__ == "__main__":
     if len(sys.argv) > 1:

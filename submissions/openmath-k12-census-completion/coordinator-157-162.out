@@ -1,0 +1,37 @@
+===== SPAN 157 (coordinator assist, completion run) =====
+===== SPAN 157 START u=47 U=46 =====
+# exact_window: (8*47^2-8*47+2)^2 <= 81*158^3 < (8*47^2+8*47+2)^2
+# command: ./bindsearch 12 157 46 1000000 1
+nodes=1561381117 sols=0 (k=12 Lmax=157 U=46 farLim=20)
+# rc=0 ===== SPAN 157 END =====
+===== SPAN 158 (coordinator assist, completion run) =====
+===== SPAN 158 START u=47 U=46 =====
+# exact_window: (8*47^2-8*47+2)^2 <= 81*159^3 < (8*47^2+8*47+2)^2
+# command: ./bindsearch 12 158 46 1000000 1
+nodes=1598908103 sols=0 (k=12 Lmax=158 U=46 farLim=20)
+# rc=0 ===== SPAN 158 END =====
+===== SPAN 159 (coordinator assist, completion run) =====
+===== SPAN 159 START u=48 U=47 =====
+# exact_window: (8*48^2-8*48+2)^2 <= 81*160^3 < (8*48^2+8*48+2)^2
+# command: ./bindsearch 12 159 47 1000000 1
+nodes=988447256 sols=0 (k=12 Lmax=159 U=47 farLim=19)
+# rc=0 ===== SPAN 159 END =====
+===== SPAN 160 (coordinator assist, completion run) =====
+===== SPAN 160 START u=48 U=47 =====
+# exact_window: (8*48^2-8*48+2)^2 <= 81*161^3 < (8*48^2+8*48+2)^2
+# command: ./bindsearch 12 160 47 1000000 1
+nodes=1002558760 sols=0 (k=12 Lmax=160 U=47 farLim=19)
+# rc=0 ===== SPAN 160 END =====
+===== SPAN 161 (coordinator assist, completion run) =====
+===== SPAN 161 START u=48 U=47 =====
+# exact_window: (8*48^2-8*48+2)^2 <= 81*162^3 < (8*48^2+8*48+2)^2
+# command: ./bindsearch 12 161 47 1000000 1
+nodes=1016651187 sols=0 (k=12 Lmax=161 U=47 farLim=19)
+# rc=0 ===== SPAN 161 END =====
+===== SPAN 162 (coordinator assist, completion run) =====
+===== SPAN 162 START u=48 U=47 =====
+# exact_window: (8*48^2-8*48+2)^2 <= 81*163^3 < (8*48^2+8*48+2)^2
+# command: ./bindsearch 12 162 47 1000000 1
+nodes=1030764746 sols=0 (k=12 Lmax=162 U=47 farLim=19)
+# rc=0 ===== SPAN 162 END =====
+

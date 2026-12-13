@@ -1,0 +1,1 @@
+nodes=2883546 memo=588430 hits=142256 scan=12

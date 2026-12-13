@@ -1,10 +1,11 @@
+-- SCRIPT: lakefile.lean
 import Lake
 open Lake DSL
 
 /-- The thirteen Lean modules of the window-ledger campaign review
 (submissions/openmath-coordinator-window-ledger-review).  Each module is
 standalone: `lean <Module>.lean` compiles it directly against a Mathlib
-toolchain, and the expected axiom certificates are in `../axioms/`. -/
+toolchain, and the expected axiom certificates are in `../openmath-coordinator-window-ledger-review/axioms/`. -/
 
 package «erdos30_review_lean» where
   precompileModules := false

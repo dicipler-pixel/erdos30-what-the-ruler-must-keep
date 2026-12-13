@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "erdos30-window-ledger-lean-v1",
+  "grade": "open",
+  "origin": "Thirteen delivered window-ledger modules",
+  "destination": "A versioned header revision and a corrected window docstring",
+  "operator": "Regenerate the two-sided source inventory, compare exact cases and replay the modules",
+  "preserved": "Every Lean declaration and the historical build transcripts",
+  "lost": "The old docstring identified all bounded starts with occupied windows",
+  "conditions": "The original modules stay frozen. Lean 4.35.0 and the locked Mathlib revision are required for full replay.",
+  "failure": "TheoremD kernel export reached a resource limit during the earlier review",
+  "evidence": "run_replay_v2.sh numeric checks 13 header rows and 22812 numerical cases",
+  "references": ["Erdos 30 campaign PR 5", "Erdos 30 PR 49 at 44ceb74af221c166b45a05bb418c9b8f39073460"],
+  "novelty": "Audit provenance for a revision rather than a new theorem",
+  "next_question": "Can the TheoremD export be independently kernel-replayed with adequate resources?",
+  "replay": "run_replay_v2.sh",
+  "receipt": "receipts/verify_theoremD.log",
+  "control": "run_replay_v2.sh"
+}
