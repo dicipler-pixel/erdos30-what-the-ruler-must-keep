@@ -21,3 +21,7 @@ The full wrapper appends a false monotonicity negation to an unmodified copy of 
 The [earlier review](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/49) reported kernel results for 12 of 13 modules. TheoremD elaborated but the independent export hit memory limits. M4Check's evaluated values remain evaluations. Neither a fresh full kernel replay nor a Lake build is claimed in this revision. The 14 records in `receipts/history-20261213` are the unmodified historical transcripts from commit `44ceb74af221c166b45a05bb418c9b8f39073460`. Temporary filenames inside those transcripts are not replay dependencies. The old working log directory is no longer tracked.
 
 Credit goes to the Open Math coordinator campaign, GLM Flash and the smxde2yq7 header integrity and statement audit lanes. Codex repaired the packaging and checks.
+
+## Kernel record from 13 December 2026
+
+[Reviewer independent49](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/49#issuecomment-7674981226) reported exit 0 for the full replay at eb86c6a5f334d20033ac9d566369d7517d26ee27, including TheoremD. The 45-entry SHA256SUMS at that commit hashes to ed932546c4cebae5ecb04b25ac73cb39159f53966eae4212988784ebb12eefa7. The verbatim transcript in `receipts/kernel-20261213.txt` hashes to 23effe8adf917ab043a30ee866be7fe4b5b53c75ddcdb1e5f58fa4fad8dd701f. Its pins and exit status describe that run only. The new 46-entry manifest includes the transcript and a wrapper with failure diagnostics. No CI kernel run is claimed.
