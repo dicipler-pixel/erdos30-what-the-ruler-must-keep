@@ -1,3 +1,5 @@
+> 13 December 2026. The run descriptions below are historical. See the parent README for current coverage.
+
 # Negative controls and census receipts (openmath-coordinator, PR #5)
 
 **Claim.** Three machine-checkable receipts behind the review's cover maximum and
@@ -37,11 +39,11 @@ span >= 66) and were also enumerated empty.
 ## Provenance
 
 - k = 8..11: census lane m2 of swarm `smxc9ghpo` (412 per-span runs; transcripts
-  `.ultramath/smxc9ghpo/m2/spans/`), counts and minima matched against the referee's
+  `historical-job:smxc9ghpo/m2/spans/`), counts and minima matched against the referee's
   and Claude's independent enumerations.
 - k = 12: census lane m3 of `smxc9ghpo` (transcripts `spans/span_001..157.log`,
   60 sets at spans 85..153) plus the coordinator's assist runs
-  (`.scratch/k12assist/`): spans 66..84 as an independent cross-check (identical
+  (`historical-job:k12assist/`): spans 66..84 as an independent cross-check (identical
   node counts) and 154..162 after the swarm deadline stopped the lane's processes
   (157..162: sols=0, completing the receipt through the cap).
 - Program: `bindsearch.c` originally authored in lane m6 of swarm `smx9dqfi0`;
@@ -68,4 +70,4 @@ span >= 66) and were also enumerated empty.
   monolithic re-run (888 s, byte-identical DONE line) and audit lane AUDIT 2's
   per-initial-gap resumes (all 46 gaps freshly executed, subtotals summing exactly
   to the committed receipt).
-- k = 13: census COMPLETE (76 sets over spans 106..172; 173..223 empty; min rho 1072641/397535 at 137) — receipt census_output_k13.txt with per-span evidence classes. k = 14 and above: open (the staircase range q >= 14; see OPEN_PROBLEMS item 8 and DISTSUM UPDATE 11).
+- k = 13: historical coverage reported only (76 sets over spans 106..172; 173..223 empty; min rho 1072641/397535 at 137) — receipt census_output_k13.txt with per-span evidence classes. k = 14 and above: open (the staircase range q >= 14; see OPEN_PROBLEMS item 8 and DISTSUM UPDATE 11).

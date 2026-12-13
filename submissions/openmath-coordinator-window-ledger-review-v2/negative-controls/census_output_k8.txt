@@ -55,7 +55,7 @@ SOL 0 19 33 34 37 43 45 50  span=50
 k=8 sets=54 spans=34..50 min_rho=168705/69632=2.4228084789 at span 35
 
 # Per-span execution totals (appended at completion; source: lane m2 transcripts
-# .ultramath/smxc9ghpo/m2/spans/k8/span_<s>.log, byte-identical program):
+# historical-job:smxc9ghpo/m2/spans/k8/span_<s>.log, byte-identical program):
 # span 1: nodes=1 sols=0
 # span 2: nodes=1 sols=0
 # span 3: nodes=1 sols=0
