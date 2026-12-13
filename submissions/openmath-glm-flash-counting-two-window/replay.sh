@@ -16,10 +16,19 @@
 #     omega derivation failure, never an unknown identifier).
 # Generated logs go to scratch (mktemp), never to tracked receipts/.
 set -u
-cd "$(dirname "$0")"
+cd "$(dirname "$0")" || exit 1
 OUT=$(mktemp -d) || exit 1
 fail() { echo "REPLAY FAIL: $*" >&2; rm -rf "$OUT"; exit 1; }
-command -v lean >/dev/null 2>&1 || fail "lean is not installed"
+sha256sum -c --quiet SHA256SUMS || fail "packet digest mismatch"
+command -v lake >/dev/null || fail "Lake missing. Install Lean via elan and run lake exe cache get"
+unset LEAN_PATH
+LEAN_PATH=$(lake env printenv LEAN_PATH) || fail "cannot obtain the project's LEAN_PATH"
+export LEAN_PATH
+[[ -n "$LEAN_PATH" ]] || fail "empty Lake search path"
+sha256sum -c --quiet SHA256SUMS || fail "Lake changed the locked inputs"
+[[ $(lean --version) == "Lean (version 4.35.0,"* ]] || fail "Lean 4.35.0 required"
+[[ $(git -C .lake/packages/mathlib rev-parse HEAD) == "1e75e9dd53d483fa01eff9ac7d4ea0472ce9d1fa" ]] || fail "wrong Mathlib revision"
+command -v leanchecker >/dev/null || fail "leanchecker missing"
 
 allowlist_check() {
   local log="$1" mod="$2"
@@ -45,13 +54,22 @@ allowlist_check "$OUT/CountingBound.build.log" CountingBound
 lean TwoWindow.lean > "$OUT/TwoWindow.build.log" 2>&1 || fail "TwoWindow build failed"
 allowlist_check "$OUT/TwoWindow.build.log" TwoWindow
 
+for module in CountingBound TwoWindow; do
+  expected="receipts/$module.axioms.txt"
+  if [[ $module == TwoWindow ]]; then expected=receipts/TwoWindow.v2.axioms.txt; fi
+  grep "^'Erdos30[.].*' depends on axioms:" "$OUT/$module.build.log" > "$OUT/$module.axioms" || fail "$module missing axioms"
+  diff -u "$expected" "$OUT/$module.axioms" || fail "$module axiom receipt differs"
+done
+
 # named principal theorems: axiom receipts for BOTH no_binding theorems, not just _ends
 lean -o "$OUT/CountingBound.olean" CountingBound.lean 2>/dev/null || fail "CountingBound olean"
+LEAN_PATH="$OUT:$LEAN_PATH" leanchecker --verbose CountingBound || fail "CountingBound kernel replay"
 { echo 'import CountingBound'; echo '#print axioms Erdos30.span_ge_choose_two'; } > "$OUT/cb.lean"
 LEAN_PATH="$OUT:$LEAN_PATH" lean "$OUT/cb.lean" > "$OUT/cb.ax.log" 2>&1 || fail "CountingBound axiom check"
 allowlist_check "$OUT/cb.ax.log" CountingBound-axioms
 
 lean -o "$OUT/TwoWindow.olean" TwoWindow.lean 2>/dev/null || fail "TwoWindow olean"
+LEAN_PATH="$OUT:$LEAN_PATH" leanchecker --verbose TwoWindow || fail "TwoWindow kernel replay"
 { echo 'import TwoWindow'
   echo '#print axioms Erdos30.no_binding_span_ge_205_ends'
   echo '#print axioms Erdos30.no_binding_span_ge_205'; } > "$OUT/tw.lean"
@@ -135,7 +153,7 @@ LEAN_PATH="$OUT:$LEAN_PATH" lean "$OUT/tw_facts.lean" > "$OUT/tw_facts.log" 2>&1
 
 # ---- NEGATIVE breakers: each MUST fail, for the intended reason ----
 # N1 (CountingBound, tightness): at span exactly C(3,2) = 3 the bound is tight
-# ({0,1,2} is Sidon), so False is not derivable; the attempted omega must fail.
+# ({0,1,3} is Sidon), so False is not derivable; the attempted omega must fail.
 cat > "$OUT/cb_neg.lean" <<'LEANEOF'
 import CountingBound
 example (A : Finset ℕ) (hA : A.Nonempty) (h : Erdos30.SidonMarks A)
@@ -169,6 +187,14 @@ if LEAN_PATH="$OUT:$LEAN_PATH" lean "$OUT/tw_neg.lean" > "$OUT/tw_neg.log" 2>&1;
 fi
 neg_reject_check "$OUT/tw_neg.log" N2
 
+python3 receipts/validation_v2.py > "$OUT/validation.out" || fail "finite validation failed"
+diff -u receipts/validation_v2.out "$OUT/validation.out" || fail "finite validation differs"
+
+# N3: the 322-row census check, regenerated from scratch and compared. Scope: the census subset only.
+python3 receipts/census_322_rows.py > "$OUT/census.out" 2>&1 \
+  || fail "322-row census check failed"
+diff -u receipts/census_322_rows.out "$OUT/census.out" \
+  || fail "322-row census output differs from receipts/census_322_rows.out"
 rm -rf "$OUT"
-echo "REPLAY PASS: both modules green (exact axiom allowlist); 5 positive probes compiled; 2 negative breakers rejected at the intended step."
+echo "REPLAY PASS: both modules green (exact axiom allowlist); 5 positive probes compiled; 2 negative breakers rejected at the intended step; 322-row census check reproduced."
 exit 0
