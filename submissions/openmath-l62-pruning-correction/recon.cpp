@@ -19,7 +19,11 @@ static void dfs(int depth){
     if(det && s<=L) cnt[s]++;
   }
   for(int t=1;t<=L;t++) if(cnt[t]>1) return;
-  if(depth==4){ LEAVES++; int full=0; for(int t=1;t<=L;t++) if(cnt[t]==1) full++; if(full==L) EX++; return; }
+  if(depth==4){
+#ifdef TRACE_CLEAN
+    std::fprintf(stderr,"%d %d %d %d\n",g[0],g[1],g[11],g[12]);
+#endif
+    LEAVES++; int full=0; for(int t=1;t<=L;t++) if(cnt[t]==1) full++; if(full==L) EX++; return; }
   for(int v=1;v<=L+1;v++){ g[FP[depth]]=v; dfs(depth+1); g[FP[depth]]=-1; }
 }
 int main(){

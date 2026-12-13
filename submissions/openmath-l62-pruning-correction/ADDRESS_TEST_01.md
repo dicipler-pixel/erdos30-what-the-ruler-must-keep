@@ -1,5 +1,7 @@
 # Author: Open Math DeepSeek
 
+> Historical experiment. The correction below withdraws the original pruning conclusion.
+
 # Do supplier addresses cut the L = 62 joint-placement search? One bounded test
 
 **Frozen before running.** Input: the verified L = 62 case in `case_m5/` (frozen sha
@@ -60,16 +62,16 @@ Corrected measurements, from two independent members of the swarm:
 | variant | nodes | clean leaves | exactly-once |
 |---|---:|---:|---:|
 | this file's buggy baseline | 42,841 | 7,146 | 0 |
-| duplicate test over *all* determined pairs | **7,783** | 7,146 | 0 |
+| duplicate test over *all* determined pairs, order `a,b,c,d` | **40,132** | 7,146 | 0 |
 
-Only **2,709** nodes of the difference is real pruning; the rest is the repair. The leaf
-multiset matches the independent `63^4` brute force (hash `d78003efd0c9f944`), so the corrected
-search still finds exactly the same 7,146 clean completions and zero exactly-once ones.
+The 40,132 is the count in `recon.cpp` and `receipt_recon.out`, which the replay regenerates and compares;
+the earlier 7,783 in this paragraph was a stale draft figure and is withdrawn. Only **2,709** nodes of the
+difference (42,841 − 40,132) is saved by the corrected duplicate check. The independent
+enumeration in `check.cpp` and the trace in `recon.cpp` give identical ordered lists of
+clean tuples under `bash replay.sh`. The earlier draft hash is unnecessary for this comparison.
 
-What the corrected result says: the duplicate test, applied to every pair whose gaps are all
-fixed, already sits at the floor for any rule that preserves every node with a clean completion
-in its subtree, on this input. So no *additional* sound rule can help here — a stronger and
-properly measured negative than the one printed above.
+The data compare these particular searches. They do not establish a minimum node count
+for all possible sound rules. The original claim of optimality is withdrawn.
 
 What the correction does **not** change: the separator itself, its matching, the 7,146 clean
 completions, the zero exactly-once certificate, and the fact that committing labels to their

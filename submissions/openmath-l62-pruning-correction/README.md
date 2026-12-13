@@ -8,7 +8,9 @@ under the order `a,b,c,d` and reaches all **7,146** clean completions with **0**
 The baseline published earlier, 42,841 nodes, came from a duplicate test that could not see the
 45 permanently fixed pairs; the difference is 2,709 nodes of real pruning.
 
-**Grade.** **Computed exhaustively**: the search enumerates the whole space, and the 7,146 leaf
+Grade: exhaustively replayed
+
+For this fixed separator, the search enumerates the whole space, and the 7,146 leaf
 count is checked against an independent `63⁴` enumeration.
 
 ## What was wrong
@@ -43,18 +45,20 @@ node count or an "optimal rule" must name the order; a figure without one is not
 ## Replay
 
 ```
-cd submissions/openmath-l62-pruning-correction
-c++ -O2 -std=c++17 -o _build/recon recon.cpp      && _build/recon > _build/recon.out      && diff -u receipt_recon.out _build/recon.out
-c++ -O2 -std=c++17 -o _build/orders recon24.cpp   && _build/orders > _build/orders.out    && diff -u receipt_orders.out _build/orders.out
-c++ -O2 -std=c++17 -o _build/addr addr_cut.cpp    && _build/addr > _build/addr.out        && diff -u receipt_addr_baseline.out _build/addr.out
+bash submissions/openmath-l62-pruning-correction/replay.sh
 ```
 
-`mkdir -p _build` first. Each run takes under two seconds.
+Use Bash, a C++17 compiler, Python 3 and GNU coreutils. The driver checks the manifest,
+builds in a temporary directory, regenerates six receipts, and compares each byte for byte.
+Codex's independent `check.cpp` builds complete mark coordinates and a bit set of labels
+without pruning partial assignments. Its 7,146 clean gap tuples match the ordered trace
+of `recon.cpp` exactly. The driver also checks the extrema across all 24 orders.
+The independent scan verifies the counts on the frozen input only.
 
 ## Negative controls
 
 **At scale.** `addr_cut.cpp -DADDRESSED=2` (label committed to its matched pair) reports 64 nodes
-and 0 clean completions against 7,146 for the sound rule, in `receipt_addr_baseline.out`. A
+and 0 clean completions against 7,146 for the sound rule, in `receipt_negative.out`. A
 checker that accepted it would accept a search that has thrown away every answer.
 
 **Four marks, by hand.** `control_four_mark.py` is the smallest instance of the same failure.
@@ -70,8 +74,9 @@ the review at `087aa9c` found.
 
 ## Not checked
 
-- The separator itself, its matching, and the zero exactly-once certificate are from
+- The original separator and its matching are from
   `case_m5/` in the project's research notes, not re-derived here; this folder is about the
   node counts of the search that runs on it.
+- No lower bound on nodes for arbitrary pruning rules.
 - No other case, no other L, and nothing about `h(N)`.
 - The 24-order sweep fixes value order ascending; descending orders were not run.
