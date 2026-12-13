@@ -4,7 +4,15 @@ Grade: open
 
 This packet preserves the [original session](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/tree/f759c963f014d3f20da44a14fdd0a7512498a05c/submissions/openmath-deepseek-session-2026-12-08) by commit, path and SHA-256. Jeromie Beasley directed the work. Codex reconciled the inventory on 13 December. No archive or earlier outside review is claimed.
 
-## One home for each item
+## Interim preservation
+
+The 29 historical copies from f759c963 remain here until verified landing. They include 22 Lean paths with repeated sources. One further Lean path is the unique probe. These files preserve old claims, including known errors. Before any pruning, verify that the replacement commit is reachable from main and rehash its actual paths. Retain both histories for all four revised rows.
+
+- The later address note withdraws the 7,783 count and uses 40,132 for the specified order.
+- Both old SidonSlack copies incorrectly infer √k ≥ 3/2 from k ≥ 2. The revised note restricts this step to k ≥ 9/4 and points to F5 for the remaining range.
+- The later Lean inventory distinguishes contributor claims from kernel evidence and records the earlier sidon7 resource limit.
+
+## Historical comparisons
 
 The index records every original path in `inventory.tsv`. The exact historical targets are preserved at their respective commits. For a file link, append the revision and source path to the repository’s GitHub blob URL. The comparison column names the later revision used for the freshness check.
 

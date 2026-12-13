@@ -1,2 +1,3 @@
 49 original paths, 20 unique, 29 historical matches (25 identical, 4 revised)
 rejected empty inventory, missing row, duplicate and malformed digest
+PASS 29 retained copies, rejected incorrect retained digest

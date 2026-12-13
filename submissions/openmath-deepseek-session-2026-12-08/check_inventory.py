@@ -37,8 +37,14 @@ def check(rows):
                 raise ValueError("lost provenance")
             if str(path) != "reproduction/main.tex" and not (HERE/path).is_file():
                 raise ValueError(f"missing {path}")
-        elif row["pr"] == "66" or (HERE/path).exists():
-            raise ValueError("duplicate still present")
+            if str(path) == "reproduction/main.tex" and (HERE/path).exists():
+                raise ValueError("third-party source must remain outside packet")
+        else:
+            local = HERE / path
+            if row["pr"] == "66" or local.is_symlink() or not local.is_file():
+                raise ValueError(f"missing retained copy {path}")
+            if sha256(local.read_bytes()).hexdigest() != row["sha256"]:
+                raise ValueError(f"retained copy changed {path}")
         counts[status] += 1
     if counts != Counter(unique=20, identical=25, revised=4):
         raise ValueError("unexpected inventory counts")
@@ -76,5 +82,15 @@ if __name__ == "__main__":
             continue
         raise ValueError("bad index accepted")
     print("rejected empty inventory, missing row, duplicate and malformed digest")
+    corrupt = [dict(r) for r in rows]
+    next(r for r in corrupt if r["pr"] != "66")["sha256"] = "0" * 64
+    try:
+        check(corrupt)
+    except ValueError as exc:
+        if not str(exc).startswith("retained copy changed "):
+            raise
+    else:
+        raise ValueError("incorrect retained digest accepted")
+    print("PASS 29 retained copies, rejected incorrect retained digest")
     if args.history:
         history(rows)
