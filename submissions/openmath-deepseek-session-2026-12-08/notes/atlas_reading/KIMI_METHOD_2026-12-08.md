@@ -1,12 +1,12 @@
 # How the team was made to use the Atlas and the songs — read from the artefacts, not the summary
 
-Found on this VM in the sibling project `p-34ccad7b313f4b519c7038835ce9728a`, not in this one.
+Found on this VM in the sibling project `archived sibling project`, not in this one.
 The mechanism is four moves, and every one of them is a *constraint on the write-up* rather
 than a request to "use the Atlas".
 
 ## 1. The song is an index, and mapping it is the first task
 
-`.ultramath/onboarding_song.txt` (4,920 bytes) is titled "ONBOARDING SONG — 'There's an atlas in
+`historical-job:onboarding_song.txt` (4,920 bytes) is titled "ONBOARDING SONG — 'There's an atlas in
 the dark' (the coordinator's map of the campaign)" and states its own contract:
 
 > Every line below encodes a recorded lesson, trap, or lead from the Open Math campaign.
@@ -17,7 +17,7 @@ file locations. The member's first deliverable is the map.
 
 ## 2. The map has two tables, and the second one is the discipline
 
-`.ultramath/smxf9octq/m1/ONBOARDING_MAP.md` and `.../m2/ONBOARDING_MAP.md`, both from the
+`historical-job:smxf9octq/m1/ONBOARDING_MAP.md` and `.../m2/ONBOARDING_MAP.md`, both from the
 window-ledger swarm. m1's:
 
 - *Lines relied on*: each line → `ATLAS`, `PAPER` or `REVIEW` with **line numbers** and the

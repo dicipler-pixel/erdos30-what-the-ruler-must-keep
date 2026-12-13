@@ -1,7 +1,7 @@
 # The L = 62 case, and the judge's own check of it
 
 **Date.** 2026-12-08. **Source.** swarm `smxeu0ozf`, member `m5`; layout seeded by `m6`'s
-board finding and re-derived independently by m5. Files copied here from `.ultramath/`
+board finding and re-derived independently by m5. Files copied here from `historical-job:`
 because that tree is not committed.
 
 ## The case

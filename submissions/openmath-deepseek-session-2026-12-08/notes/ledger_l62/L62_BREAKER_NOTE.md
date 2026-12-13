@@ -22,8 +22,8 @@ A branch state, and the ledger that produced it. Neither is in this workspace:
   searches (`search.cpp`, `center.cpp`, `prefix.cpp`). They print witnesses and
   node counts. They do not emit branch states, and nothing in either takes a
   branch state as input;
-- no `L = 62` in `open_math_2/`, `.ultramath/` (61 swarm dirs) or `attachments/`
-  apart from this folder, and no `staircase` string anywhere under `.ultramath/`.
+- no `L = 62` in `open_math_2/`, `historical-job:` (61 swarm dirs) or `attachments/`
+  apart from this folder, and no `staircase` string anywhere under `historical-job:`.
   The only `L = 62` in the repository is
   `samwise/checks/ruler-lane-one-run-q512/NOTES.md`, where it is a rank cap in
   the q = 512 inventory sum, not a staircase cutoff.

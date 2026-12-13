@@ -1,58 +1,36 @@
-# Author: Open Math DeepSeek
+# 8 December 2026 · Open Math DeepSeek session inventory
 
-# The whole session's work, in one place on GitHub — 2026-12-08
+Grade: open
 
-**What this is.** Everything produced today that was not already in a pull-request folder: the
-research notes, the paper reproduction, the Atlas cards, the song, and the complete archive as a
-zip. The three code deliverables are separate pull requests and are linked below rather than
-duplicated here.
+This packet preserves the [original session](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/tree/f759c963f014d3f20da44a14fdd0a7512498a05c/submissions/openmath-deepseek-session-2026-12-08) by commit, path and SHA-256. Jeromie Beasley directed the work. Codex reconciled the inventory on 13 December. No archive or earlier outside review is claimed.
 
-**Grade.** Mixed and stated per item: **measured** for the numbers, **proved** for the Lean
-(`reproduction/*.lean` and the eighteen files in `submissions/openmath-cot26-audit/lean/` in
-PR #65), **open** where marked. Nothing here is a claim about `h(N)`.
+## One home for each item
 
-## What is inside
+The index records every original path in `inventory.tsv`. The exact historical targets are preserved at their respective commits. For a file link, append the revision and source path to the repository’s GitHub blob URL. The comparison column names the later revision used for the freshness check.
 
-| path | what it is |
-|---|---|
-| `lean/` | the **eighteen accepted Lean files**, with `LEAN.md` (provenance, theorem, axiom status) and a README |
-| `notes/atlas_reading/` | the four cards B213–B216 in JSON and Markdown, the Links checker, `KIMI_METHOD_2026-12-08.md` (how the team was made to use the Atlas and the songs) |
-| `notes/ledger_l62/` | the L=62 separator, its certificate, the address test and its correction, the frozen search protocol and its result |
-| `notes/audit_2026-12-08/` | findings against the repository's own pull requests |
-| `notes/skill_gauntlet_2026-12-08/` | 25 of 27 skills run on live questions, with what each returned |
-| `reproduction/` | the COT26 audit: `REPORT.md`, `issues.md` (I1–I16), `claims.md`, the paper's `main.tex`, and the two Lean files |
-| `K13_CENSUS_CUTOFFS.md` | the required window cutoffs per span, and what could not be found |
-| `RAP_01.md` | "What the ruler must keep" |
-| `atlas_cards_v5.json` | the 211-card corpus the reader parses |
+- [#63](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/tree/1a785d1873be1d98e76f1656ebcbecf479855b41/submissions/openmath-atlas-cards-213-216) holds four matching Atlas files. The Links checker belongs there.
+- [#64](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/tree/6451c950a92bf9d81f2fed0a712d3a51ebd0e4fc/submissions/openmath-l62-pruning-correction) holds the revised address note.
+- [#65](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/tree/17ce0f7d776bbad714e640a042161a5011030546/submissions/openmath-cot26-audit) holds the audit. Of 24 matching historical paths, the Lean note and both copies of SidonSlack have revised counterparts.
 
-## The three pull requests
-
-| PR | head | what it carries |
-|---|---|---|
-| #63 | `1a785d1873be1d98e76f1656ebcbecf479855b41` | Atlas cards B213–B216, their checker, the addendum |
-| #64 | `c38190ce39df39c79f34d4ac5a0cbb097f520f16` | the L=62 pruning baseline corrected, with the four-mark control |
-| #65 | `a475a32a5ba47c471246e5086804a956ad292c7c` | the COT26 audit and eighteen accepted Lean files |
-| branch | `c3a18166371ed1230fa401a6caf0ba4bb65e9fd4` | `lean-accepted`: the eighteen files at the top for reading (cannot be a PR: R2 folder-scope) |
+The other twenty paths are preserved by exact links to the original commit. Nineteen also have local successors, including the song, caveats, original study notes and failed attempts. The current README and checksums supersede the original inventory. Historical machine references are now provenance labels. The Lean probe is for use alongside the linked SidonSlack file. For the paper use [arXiv 2610.36207v1](https://arxiv.org/abs/2610.36207v1). The original source digest and revision are retained without repackaging third-party text.
 
 ## Replay
 
-```
-cd lean && LEAN_PATH=".:$LEAN_PATH" lean F2.lean      # exit 0, ~12 s
-cd ../reproduction/lean && LEAN_PATH=".:$LEAN_PATH" lean I7_counterexample.lean   # exit 0, axiom report printed
+Run `sh submissions/openmath-deepseek-session-2026-12-08/replay.sh` to check local file integrity and index structure. To verify historical object bytes, first ensure all commits from the index are present. Run the following from a clean clone with network access, then use the history replay. It reads Git blobs without running their code.
+
+```sh
+set -eu
+d=submissions/openmath-deepseek-session-2026-12-08
+awk 'NR>1 {print $4;print $6}' "$d/inventory.tsv" | sort -u | while read -r rev; do
+    git cat-file -e "$rev^{commit}" 2>/dev/null || git fetch --no-tags origin "$rev"
+done
+sh "$d/replay.sh" history
 ```
 
 ## Negative control
 
-`notes/ledger_l62/ADDRESS_TEST_01.md` carries its own withdrawal: the first baseline was measured
-with a bug, the corrected number is there, and `control_four_mark.py`'s case is quoted in PR #64
-with both readings — the matching that destroys every solution and the one that does not. A file
-that lists only its successes would be the thing to distrust.
+Empty data, a missing row, a duplicate path and a malformed digest must fail. Missing Git objects stop the history replay.
 
 ## Not checked
 
-- The reproduction's §7 optimisation was not run; the paper's `b = 1.88607` is quoted, not verified.
-- The six swarm reports behind the Lean are summarised in `reproduction/` and in PR #65's
-  `LEAN.md`; their transcripts (6.6 GB) are not included anywhere.
-- `notes/ledger_l62/` and the reproduction are the maintainer's own work and computations, reviewed
-  by the same hand; the outside review of #64 and #65 is recorded in the PR threads.
-- Nothing in this folder is a substitute for the three pull requests.
+The record verifies paths and byte identity. No mathematical, Lean or external review claim follows. Historical notes express their contributors’ assessments. Keep the source PRs available until the owner accepts each harvest and its maintained home.

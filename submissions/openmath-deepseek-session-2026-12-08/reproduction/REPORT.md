@@ -87,5 +87,5 @@ cd lean && LEAN_PATH=".:$LEAN_PATH" lean -o SidonSlack.olean SidonSlack.lean \
   the members' reading, not an independent human review, and the re-check is a second pass by
   the same hand that wrote this report.
 - The swarm's own record, including each part's verdict and the reason given for it, is in
-  `.ultramath/smxevipq6/` and in the conversation; nothing in it was accepted on the report
+  `historical-job:smxevipq6/` and in the conversation; nothing in it was accepted on the report
   alone.
