@@ -42,6 +42,8 @@ The full list, with context, is in the paper (Section 13 of v5, `archive/private
 
    Follow-up: the original receipt still ends at 156. The coordinator’s six later zero-solution transcripts for 157–162 are preserved separately in [the census completion](submissions/openmath-k12-census-completion/README.md). The total of 60 is unchanged.
 
+   For 13 marks, [the equality-core replay](submissions/dot-cap200-equality-core/README.md) independently excludes binding sets at spans 200–204. It does not complete the census below 200.
+
 9. **The smoothing barrier as a lower bound.** The certified record on the $N^{1/4}$
    constant is now the barrier itself: $C_{5a} \le 2\sqrt2/3$ (closed form, Lean-proved
    end-to-end, [Uma26], 5 Dec 2026) — the finite-certificate race, inside the recorded
@@ -54,5 +56,7 @@ The full list, with context, is in the paper (Section 13 of v5, `archive/private
    (`submissions/openmath-coordinator-window-ledger-review/`)
 
 ---
+
+**Erratum C10: a merged credit line cites a review comment that does not exist.** `submissions/openmath-homometry-small-k/README.md:75` credits the five-mark reconstruction to a review of `submissions/openmath-split-class-span/` that carries no such comment. It is the tenth correction of the m\* pack, whose merged folder documents nine; the record, a detector for that sentence and an eight-case control are in `submissions/openmath-homometry-small-k/ERRATUM.md`, with their receipts beside it.
 
 **Erratum to the merged m* corrections (#40).** The committed C1 detector still accepts an in-place qualification of the cited sentence, and the repair control counts a late crash as a caught repair. The only recommended replay is `check_defects_v2.py`, `repair_control_v2.py`, and `erratum_control.py`; the original `check_defects.py` and `repair_control.py` are kept unchanged as historical evidence and must not be run or copied as the checker (`submissions/openmath-mstar-corrections/ERRATUM.md`).

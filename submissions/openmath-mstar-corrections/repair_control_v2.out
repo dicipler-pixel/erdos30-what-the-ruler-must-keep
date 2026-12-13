@@ -32,6 +32,13 @@ fatal exit after CHECK COMPLETE, must not count as a catch:
   fatal after sentinel: SIGABRT, no stderr         rejected     (CRASH, exit -6, stderr empty)
   fatal after sentinel: SIGKILL, no stderr         rejected     (CRASH, exit -9, stderr empty)
 
+section controls, a second or missing finding invalidates the transcript:
+  contrary C1: rejected in baseline and repair
+  duplicate C1: rejected in baseline and repair
+  duplicate C2 marker: rejected in baseline and repair
+  missing C9: rejected in baseline and repair
+  mutation marker: rejected in baseline and repair
+
 transcript controls, warnings must not act as verdicts:
   standalone markers                 caught
   warning-only FAIL                  CRASH

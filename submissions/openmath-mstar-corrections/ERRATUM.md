@@ -70,3 +70,12 @@ A claim that must not be accepted from this folder:
 ## Credit
 
 Both holes were raised on #40 by a parallel Samwise replay at `5a940b5`, and they were still present on main after the merge. The wording and the v2 scripts here are Samwise's. The original scripts, receipts, corrections, and source pin are unchanged from `main` at `f90d373` and are historical evidence only.
+
+## 13 December 2026 · transcript correction
+
+The v2 control now checks the full set C1 through C9 on both passing and repaired transcripts.
+A contradictory or repeated section, a second marker in a section or an orphaned marker
+invalidates the transcript. The exact C1 mutation-test heading is a separate diagnostic.
+The last two lines are `CHECK COMPLETE` and then `EXIT: n`, where n must equal the process status.
+The original merged files remain unchanged. Codex supplied this additional control after the
+independent replay exposed the first-section-only parser.

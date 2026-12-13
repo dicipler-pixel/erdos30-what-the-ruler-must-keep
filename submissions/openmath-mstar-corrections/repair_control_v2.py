@@ -183,22 +183,38 @@ def run(script):
     return result.returncode, result.stdout, result.stderr
 
 
-def section_block(out, defect_id):
-    key = defect_id.split("-")[0]
-    lines = out.splitlines()
-    start = None
-    for i, line in enumerate(lines):
-        if re.match(rf"^{re.escape(key)}\s", line):
-            start = i
-            break
-    if start is None:
-        return ""
-    end = len(lines)
-    for j in range(start + 1, len(lines)):
-        if re.match(r"^C\d+\s", lines[j]) or lines[j].startswith("="):
-            end = j
-            break
-    return "\n".join(lines[start:end])
+MUTATION_TITLE = "C1 mutation test (appended qualifiers must clear the unqualified sentence)"
+
+
+def findings(out):
+    """One section per defect and exactly one boolean marker in each."""
+    seen = {}
+    current = None
+    mutation_seen = False
+    for line in out.splitlines():
+        stripped = line.strip()
+        if stripped == MUTATION_TITLE:
+            if mutation_seen:
+                return None
+            mutation_seen = True
+            current = None
+        elif heading := re.match(r"^C([0-9]+)\b", stripped):
+            key = heading[1]
+            if key not in "123456789" or len(key) != 1 or key in seen:
+                return None
+            seen[key] = None
+            current = key
+        elif stripped.startswith("="):
+            current = None
+        elif stripped.startswith("DEFECT PRESENT"):
+            if current is None or seen[current] is not None:
+                return None
+            if stripped not in ("DEFECT PRESENT: True", "DEFECT PRESENT: False"):
+                return None
+            seen[current] = stripped == "DEFECT PRESENT: True"
+    if len(seen) != 9 or None in seen.values():
+        return None
+    return seen
 
 
 def last_stdout_line(out):
@@ -221,19 +237,13 @@ def has_result(out, expected):
     return results == [f"RESULT: {expected}"]
 
 
-def has_defect(out, defect_id, expected):
-    markers = [line.strip() for line in section_block(out, defect_id).splitlines()
-               if line.strip().startswith("DEFECT PRESENT:")]
-    return markers == [f"DEFECT PRESENT: {expected}"]
-
-
 def baseline_pass(code, out, err):
     lines = out.splitlines()
     return (code == 0 and err == "" and not has_crash_text(out, err)
             and lines[-2:] == [SENTINEL, "EXIT: 0"]
             and has_result(out, "PASS")
             and "defects confirmed present in the merged files: 9 of 9" in lines
-            and all(has_defect(out, f"C{n}", True) for n in range(1, 10)))
+            and findings(out) == {str(i): True for i in range(1, 10)})
 
 
 def classify(code, out, err, defect_id=None):
@@ -262,7 +272,8 @@ def classify(code, out, err, defect_id=None):
         return False, "CRASH", count
     if code != 1 or not has_result(out, "FAIL"):
         return False, "CRASH", count
-    if defect_id is not None and not has_defect(out, defect_id, False):
+    section = findings(out)
+    if section is None or defect_id is None or section.get(defect_id.split("-")[0][1:]) is not False:
         return False, "WRONG-SECTION", count
     return True, "caught", count
 
@@ -283,6 +294,7 @@ def main():
         script = build(root)
         code, out, err = run(script)
         baseline_ok = baseline_pass(code, out, err)
+        baseline = out
         bad_pass = out.replace("RESULT: PASS", "warning: RESULT: PASS was expected")
         if baseline_pass(code, bad_pass, err):
             failures += 1
@@ -346,7 +358,29 @@ def main():
             else:
                 print(f"  {label:<48} rejected     ({status}, exit {code}, {stderr_note})")
 
-    transcript = "C1  planted control\n    DEFECT PRESENT: False\nRESULT: FAIL\nCHECK COMPLETE\nEXIT: 1\n"
+    # Start with a complete, valid baseline, then change only C1 and the verdict.
+    transcript = (baseline.replace("DEFECT PRESENT: True", "DEFECT PRESENT: False", 1)
+                  .replace("9 of 9", "8 of 9").replace("RESULT: PASS", "RESULT: FAIL")
+                  .replace("EXIT: 0", "EXIT: 1"))
+    print("\nsection controls, a second or missing finding invalidates the transcript:")
+    for label, transform in (
+        ("contrary C1", lambda x: x.replace("C2  the final verdict",
+            "C1  contrary\n    DEFECT PRESENT: True\nC2  the final verdict")),
+        ("duplicate C1", lambda x: x.replace("C2  the final verdict",
+            "C1  contrary\n    DEFECT PRESENT: False\nC2  the final verdict")),
+        ("duplicate C2 marker", lambda x: x.replace("C3  the erratum",
+            "    DEFECT PRESENT: True\nC3  the erratum")),
+        ("missing C9", lambda x: x.replace("C9  the fixed-N", "missing C9  the fixed-N")),
+        ("mutation marker", lambda x: x.replace(MUTATION_TITLE,
+            MUTATION_TITLE + "\n    DEFECT PRESENT: False")),
+    ):
+        bad_baseline, bad_transcript = transform(baseline), transform(transcript)
+        if (baseline_pass(0, bad_baseline, "") or
+                classify(1, bad_transcript, "", "C1-qualify")[0]):
+            print(f"  FAIL {label}")
+            failures += 1
+        else:
+            print(f"  {label}: rejected in baseline and repair")
     variants = (
         ("standalone markers", transcript, True),
         ("warning-only FAIL", transcript.replace("RESULT: FAIL", "warning: RESULT: FAIL was expected"), False),
