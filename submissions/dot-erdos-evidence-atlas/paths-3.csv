@@ -1,0 +1,446 @@
+path,object,snapshots
+submissions/openmath-glm-flash-component-budget/receipts/numeric_replay_check.out,09dbfccb7f642b5eb5f100393dd14a4142d7bc89,12
+submissions/openmath-glm-flash-component-budget/receipts/numeric_replay_check.py,d28fc4c1c5c485c091c6d9ca2da3385edb98e096,12
+submissions/openmath-glm-flash-component-budget/replay.sh,4b1db928f2091df23518470ac907497390e11880,12
+submissions/openmath-glm-flash-counting-two-window/CountingBound.lean,a7c388483f0be5746fe2f3e077a4af0dc889b5e0,11
+submissions/openmath-glm-flash-counting-two-window/README.md,8977029ba47f459c01e7ed2f9ee54670a4fe559f,11
+submissions/openmath-glm-flash-counting-two-window/SHA256SUMS,6d671ebc5a8b25d3f45ac9a4fdc1b1b07ea60762,11
+submissions/openmath-glm-flash-counting-two-window/TwoWindow.lean,a333f3ba7694fcde436ffca0305b49b581a925d6,11
+submissions/openmath-glm-flash-counting-two-window/atlas.json,854306a0d5661111606e1190f0c6c68c5b1ede55,11
+submissions/openmath-glm-flash-counting-two-window/lake-manifest.json,1167d228fb0c99d875addcd03c065b48851e7264,11
+submissions/openmath-glm-flash-counting-two-window/lakefile.lean,aaafb78c12ed215184ab114b5a77ec595717e94e,11
+submissions/openmath-glm-flash-counting-two-window/lean-toolchain,a6aff065db2882c535684f8c5bcd4f16e9a23915,11
+submissions/openmath-glm-flash-counting-two-window/receipts/CountingBound.axioms.txt,1b0223ea5010c4252c423c60cbaaef7485a7c76e,11
+submissions/openmath-glm-flash-counting-two-window/receipts/TwoWindow.axioms.txt,ccf5b63435062725016b98495c35b045d273a592,11
+submissions/openmath-glm-flash-counting-two-window/receipts/TwoWindow.compile.log,adce72bd12c4a38c170235cd2ff991e9334f4195,11
+submissions/openmath-glm-flash-counting-two-window/receipts/TwoWindow.final_compile.log,2fa10bad903b6577089e949f5b95715f09a3ff45,11
+submissions/openmath-glm-flash-counting-two-window/receipts/TwoWindow.v2.axioms.txt,f1aa87a20ae3713559e118ee54795dba5127908a,11
+submissions/openmath-glm-flash-counting-two-window/receipts/census_322_rows.out,152f5119e137972ee080492b16d39dd47cb91373,11
+submissions/openmath-glm-flash-counting-two-window/receipts/census_322_rows.py,871ffcbcf3fa307ff721f9b214a69cefdf400a46,11
+submissions/openmath-glm-flash-counting-two-window/receipts/census_322_rows.txt,befd5ad3a6c0135c19bb91bb92c610f2c2944158,11
+submissions/openmath-glm-flash-counting-two-window/receipts/fresh/CountingBound.axioms.log,bde7a3025329ea621c5eef10cc21640a15eb5554,11
+submissions/openmath-glm-flash-counting-two-window/receipts/fresh/TwoWindow.axioms.log,f8de45c89ed8512656e9fa45fa66d536be7b000c,11
+submissions/openmath-glm-flash-counting-two-window/receipts/kernel-20261213.log,81aed24a0923ce1399cd39bda531c4e9349b3be4,11
+submissions/openmath-glm-flash-counting-two-window/receipts/lake_build.log,2d511f713279e1f135f23f71f696e828b49e89c8,11
+submissions/openmath-glm-flash-counting-two-window/receipts/lake_receipt.log,bc59502d8f58332a403547c52dda121e4ceae3e0,11
+submissions/openmath-glm-flash-counting-two-window/receipts/lake_theorems.lean,81a0aa688bf2cba4b208a7725cfc723424815583,11
+submissions/openmath-glm-flash-counting-two-window/receipts/lake_theorems_twowindow.lean,4313bec8758ad8ab67445a9e11cd53ea474a0d74,11
+submissions/openmath-glm-flash-counting-two-window/receipts/validation_receipt.txt,d86814991bc962a688dcce2cc4b0f15bad7389ee,11
+submissions/openmath-glm-flash-counting-two-window/receipts/validation_v2.out,06a567b946d0910a43967153c37c2e6137053934,11
+submissions/openmath-glm-flash-counting-two-window/receipts/validation_v2.py,8a9e1eddea11173e5bd9208724166ed39203cf58,11
+submissions/openmath-glm-flash-counting-two-window/replay.sh,348668b85d80d68658c2018ff7bc87b859cdefed,11
+submissions/openmath-glm-flash-lean-formalization/ComponentBudget.lean,7ee59f1e26170775aaa59542ca1ec206ee3ea5ca,44
+submissions/openmath-glm-flash-lean-formalization/CountingBound.lean,a7c388483f0be5746fe2f3e077a4af0dc889b5e0,44
+submissions/openmath-glm-flash-lean-formalization/MirrorParity.lean,a500fc3be057b969f34c3409f892ee3dbd986636,44
+submissions/openmath-glm-flash-lean-formalization/PrizeWindow.lean,bcc18d816be9c13ecff5a143e88febeb0331573d,44
+submissions/openmath-glm-flash-lean-formalization/README.md,1a2c95e8ef483054a6fe6d139a79897746beeb6e,44
+submissions/openmath-glm-flash-lean-formalization/SHA256SUMS,b670d934bdf66af4c1955f141b395336714108f7,44
+submissions/openmath-glm-flash-lean-formalization/TwoWindow.lean,6875474d68b3883d5329ce1cf7e2af4c1ccb79ad,44
+submissions/openmath-glm-flash-lean-formalization/receipts/ComponentBudget.axioms.txt,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391,44
+submissions/openmath-glm-flash-lean-formalization/receipts/ComponentBudget.compile.log,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391,44
+submissions/openmath-glm-flash-lean-formalization/receipts/CountingBound.axioms.txt,1b0223ea5010c4252c423c60cbaaef7485a7c76e,44
+submissions/openmath-glm-flash-lean-formalization/receipts/CountingBound.compile.log,1b0223ea5010c4252c423c60cbaaef7485a7c76e,44
+submissions/openmath-glm-flash-lean-formalization/receipts/MirrorParity.axioms.txt,b98a1d02bbf9bcaa6108f86ff8ffe54b8f850ae2,44
+submissions/openmath-glm-flash-lean-formalization/receipts/MirrorParity.compile.log,b98a1d02bbf9bcaa6108f86ff8ffe54b8f850ae2,44
+submissions/openmath-glm-flash-lean-formalization/receipts/PrizeWindow.axioms.txt,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391,44
+submissions/openmath-glm-flash-lean-formalization/receipts/PrizeWindow.compile.log,e69de29bb2d1d6434b8b29ae775ad8c2e48c5391,44
+submissions/openmath-glm-flash-lean-formalization/receipts/TwoWindow.axioms.txt,ccf5b63435062725016b98495c35b045d273a592,44
+submissions/openmath-glm-flash-lean-formalization/receipts/TwoWindow.compile.log,adce72bd12c4a38c170235cd2ff991e9334f4195,44
+submissions/openmath-glm-flash-lean-formalization/receipts/component_budget/axioms.txt,4bc8eb53f24ab142d41d397d48e319d9bf3d39ae,44
+submissions/openmath-glm-flash-lean-formalization/receipts/component_budget/numeric_replay.txt,4f134169b4511ea67051cfc1824a66758c36cbc3,44
+submissions/openmath-glm-flash-lean-formalization/receipts/counting_twowindow/validation_receipt.txt,d86814991bc962a688dcce2cc4b0f15bad7389ee,44
+submissions/openmath-glm-flash-lean-formalization/receipts/mirror_parity/MirrorParity.axioms.txt,b98a1d02bbf9bcaa6108f86ff8ffe54b8f850ae2,44
+submissions/openmath-glm-flash-lean-formalization/receipts/mirror_parity/MirrorParity_check.txt,65002513cf530a7a4a6b35900dbdc3360cdf6e87,44
+submissions/openmath-glm-flash-lean-formalization/receipts/prize_window/AXIOMS.txt,739f88c7571f37c086aa660ea246721ed38cbbfa,44
+submissions/openmath-glm-flash-lean-formalization/receipts/prize_window/STATEMENTS.txt,1077b536d18740d938ab7306cd25ca9c3b785a41,44
+submissions/openmath-glm-flash-lean-formalization/receipts/summary.txt,5c1b312fbed16e7d2d9758c103ef374d29affeda,44
+submissions/openmath-glm-flash-lean-lanes/LagDeficit.lean,eee5283576b8fac9d176288842c91dfb6b6d2cab,45
+submissions/openmath-glm-flash-lean-lanes/PROSE_d16.md,db62308b7b1d5336e62dddef8c81d63802946db6,45
+submissions/openmath-glm-flash-lean-lanes/README.md,e708bfa29c16cd38f0bbea3254e1fb825bf4aaf3,45
+submissions/openmath-glm-flash-lean-lanes/SHA256SUMS,367a4c4b1ba67f793ccc9751994629d790813b19,45
+submissions/openmath-glm-flash-lean-lanes/TheoremD.lean,369fe618037a9b5bc5a81da6905bc9ca58b688d0,45
+submissions/openmath-glm-flash-lean-lanes/TheoremD_prose.md,150b125efc8942b2fa747d647304cc8186ad94c7,45
+submissions/openmath-glm-flash-lean-lanes/negative_control_LagDeficit_BROKEN.lean,8bc7fdf953090c86ef92f69d8e7ede635964d56e,45
+submissions/openmath-glm-flash-lean-lanes/receipts/LagDeficit.axioms.txt,a7ff1f44584b236003994c3b9cdeb81bdddbea12,45
+submissions/openmath-glm-flash-lean-lanes/receipts/LagDeficit.compile.log,15778eeaaeaf3587ea0f3acfe3266636435f80ae,45
+submissions/openmath-glm-flash-lean-lanes/receipts/LagDeficit.time.log,569e6357d4e8522711cabb6f04dae29c3e63e637,45
+submissions/openmath-glm-flash-lean-lanes/receipts/TheoremD.axioms.txt,078a949410bd1c1ac575f770c731a2fb2b3bc6f7,45
+submissions/openmath-glm-flash-lean-lanes/receipts/TheoremD.compile.log,872958c5ba807e734cfde1a9a3579e6d050a5c83,45
+submissions/openmath-glm-flash-lean-lanes/receipts/TheoremD.time.log,716eb265f37ecf06305f52f707844c051c43e335,45
+submissions/openmath-glm-flash-lean-lanes/receipts/negative_control.log,0d996aca274e8d64a53ef9ba782ec225956d695a,45
+submissions/openmath-glm-flash-lean-lanes/receipts/summary.txt,245ba127983ea6d5fa4b878fca9f7ae7893ae4a9,45
+submissions/openmath-glm-flash-lean-lanes/receipts/verify_theoremD.out,6c2656896a288b707721e6dee816b2db324b0448,45
+submissions/openmath-glm-flash-lean-lanes/record_witnesses.txt,8049ed39d551ba4b0cf675aa7c8e614b33ae5644,45
+submissions/openmath-glm-flash-lean-lanes/run_replay.sh,2926e6c267d5774b4ba397ca1f39cebd06c686a6,45
+submissions/openmath-glm-flash-lean-lanes/verify_theoremD.py,87b037023674056285c21f43e0f590cd73b6cc9a,45
+submissions/openmath-glm-flash-mirror-parity/MirrorParity.lean,a500fc3be057b969f34c3409f892ee3dbd986636,14
+submissions/openmath-glm-flash-mirror-parity/README.md,46d7ab98e10d4d1a5bcaf09fcb9c7f3733b65124,14
+submissions/openmath-glm-flash-mirror-parity/SHA256SUMS,65e07a1b98b7ed0c23bae5608ddec4d8205f649c,14
+submissions/openmath-glm-flash-mirror-parity/atlas.json,d1ecd0c3ab444ea8a43d6cf306cbd419c09d3033,14
+submissions/openmath-glm-flash-mirror-parity/lake-manifest.json,1167d228fb0c99d875addcd03c065b48851e7264,14
+submissions/openmath-glm-flash-mirror-parity/lakefile.lean,4d4406da3f448f689d8dca0de6132f8c97765dcc,14
+submissions/openmath-glm-flash-mirror-parity/lean-toolchain,a6aff065db2882c535684f8c5bcd4f16e9a23915,14
+submissions/openmath-glm-flash-mirror-parity/receipts/MirrorParity.axioms.txt,b98a1d02bbf9bcaa6108f86ff8ffe54b8f850ae2,14
+submissions/openmath-glm-flash-mirror-parity/receipts/MirrorParity.compile.log,b98a1d02bbf9bcaa6108f86ff8ffe54b8f850ae2,14
+submissions/openmath-glm-flash-mirror-parity/receipts/MirrorParity_check.out,b57e2d1a79c73b4978133027e1afa4d0e0f3ec08,14
+submissions/openmath-glm-flash-mirror-parity/receipts/MirrorParity_check.py,d20dd78c19f23cab343a8e8dc47e0f38e4e1a70b,14
+submissions/openmath-glm-flash-mirror-parity/receipts/MirrorParity_check.txt,d43349d0528a5a7946d2da6ede0a1a1e9de7285c,14
+submissions/openmath-glm-flash-mirror-parity/receipts/fresh_build.log,b98a1d02bbf9bcaa6108f86ff8ffe54b8f850ae2,14
+submissions/openmath-glm-flash-mirror-parity/receipts/kernel.txt,2e89838c5852d5b8cfae82742f1f3c9a4f377ca3,14
+submissions/openmath-glm-flash-mirror-parity/replay.sh,51e36915f380eb07c38f3885a310399dc2cf5db8,14
+submissions/openmath-glm-flash-prize-window/PrizeWindow.lean,bcc18d816be9c13ecff5a143e88febeb0331573d,13
+submissions/openmath-glm-flash-prize-window/README.md,904c8552b7937b353024322ce3e40481c7f3ecba,13
+submissions/openmath-glm-flash-prize-window/SHA256SUMS,a06990e42e77a787a87dae41253843f8db00d779,13
+submissions/openmath-glm-flash-prize-window/atlas.json,ee13060c320906bcb47e5ce1e66aa3c8cde7222d,13
+submissions/openmath-glm-flash-prize-window/lake-manifest.json,1167d228fb0c99d875addcd03c065b48851e7264,13
+submissions/openmath-glm-flash-prize-window/lakefile.lean,a6f7d95d0868dccb9c641bfddb6cbd82e4262a9d,13
+submissions/openmath-glm-flash-prize-window/lean-toolchain,a6aff065db2882c535684f8c5bcd4f16e9a23915,13
+submissions/openmath-glm-flash-prize-window/receipts/AXIOMS.txt,3c5d0e2b1265c4bda70e28d84e03689da8da0486,13
+submissions/openmath-glm-flash-prize-window/receipts/PrizeWindow.axioms.out,9c45a37aa6ae9ee4fa1e3ca951b7d39dfa14d242,13
+submissions/openmath-glm-flash-prize-window/receipts/PrizeWindow.axioms.txt,c563420226d210eb440e41657672ba4df8e36307,13
+submissions/openmath-glm-flash-prize-window/receipts/PrizeWindow.compile.log,067d08f47a3b9bce66d0cf51d85bbcc71ad8ca9b,13
+submissions/openmath-glm-flash-prize-window/receipts/STATEMENTS.txt,1077b536d18740d938ab7306cd25ca9c3b785a41,13
+submissions/openmath-glm-flash-prize-window/receipts/fresh_build.log,1c24852dcc6e6cc6cb244781185e480b80fd6347,13
+submissions/openmath-glm-flash-prize-window/receipts/kernel.txt,6550d610a53091fdb0286bd12290d2ec8dbf7e82,13
+submissions/openmath-glm-flash-prize-window/receipts/window_check.out,a114e32ed510fa0cad7d61339d2c4301c16acdc8,13
+submissions/openmath-glm-flash-prize-window/receipts/window_check.py,0b89299468e33e36eaf82df1c282da59e0ed9b77,13
+submissions/openmath-glm-flash-prize-window/replay.sh,6e7bf097e3788c8b5deb69abcf81e132a82e7dd2,13
+submissions/openmath-homometry-small-k/.gitignore,69fa449dd96e2405945b2e4cff2fd0ab8b102097,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22
+submissions/openmath-homometry-small-k/ERRATUM.md,fb1d0e17cd84fa9990d6530b83ec1f7bc8244cc6,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22
+submissions/openmath-homometry-small-k/README.md,0e4f65f573cd6575455f83fb74175fb0a3491c8e,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-homometry-small-k/SHA256SUMS,77fe6a63d0b3a4ec01e9d03342bc0307d78f1488,1 11 12 13 14 15 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-homometry-small-k/SHA256SUMS,bbf68eab09aafdb982e325301d92efcaa3523d51,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22
+submissions/openmath-homometry-small-k/c10_control.out,faf452693797ba141d979e6bd020f445dea81629,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22
+submissions/openmath-homometry-small-k/c10_control.py,f307b3a4244a3b7bc21ce59be5129e2d69ae1726,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22
+submissions/openmath-homometry-small-k/check_c10.py,2f8d7512505e5a848318574f164a7bb776d5cb98,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22
+submissions/openmath-homometry-small-k/homometry_small_k.py,4750b65e0746808021ce39cd7a5e9b45ac62780a,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-homometry-small-k/receipt.out,8ffe571921e5838d005562638ad9b9a611852530,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-homometry-small-k/receipt_c10.out,ef1c358755721eb14d468d78603554ecb57b8313,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22
+submissions/openmath-k12-census-completion/README.md,5b38fa4abb010c0d2dde8cad57c6833791703763,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38 39
+submissions/openmath-k12-census-completion/SHA256SUMS,4a00665d51defd3386eef7a5ed7fd5988da5b75b,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38 39
+submissions/openmath-k12-census-completion/bindsearch.c,e9f73e4b375759163179fd28fd2d8d48d8c18492,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38 39
+submissions/openmath-k12-census-completion/coordinator-157-162.out,62a6a8cc9353595676702d8b6129ffc515c71695,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38 39
+submissions/openmath-k12-census-completion/replay.sh,adca95044dd307819a25fd564bf3d771154e1fd8,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38 39
+submissions/openmath-k12-completion-157-161/.gitignore,8b77f0f075bf6fb149a9b6edb9d8d268acaf4e12,37
+submissions/openmath-k12-completion-157-161/README.md,27240a09c2ec34f49ad4e46f1f7ef7a2e79a1de2,37
+submissions/openmath-k12-completion-157-161/SHA256SUMS,2cc01f8bd55218787028e9ce4e388645291166eb,37
+submissions/openmath-k12-completion-157-161/SOURCE.json,2f1cfc42aeccf158b805e03cbc616b8aa01b1de3,37
+submissions/openmath-k12-completion-157-161/pending/span-162.txt,c79dd6dd93fc00b56009cdcf9235b11de2a19781,37
+submissions/openmath-k12-completion-157-161/receipts/fresh-span-157.out,0a1bbbd2c1e79004f2fc776f53b4ed349061d08a,37
+submissions/openmath-k12-completion-157-161/receipts/fresh-span-158.out,010c8674610d6a775d0c3e919df555c95720e4b7,37
+submissions/openmath-k12-completion-157-161/receipts/fresh-span-159.out,3d9a66f4522529146feef400c35abef760d9c563,37
+submissions/openmath-k12-completion-157-161/receipts/fresh-span-160.out,006ee5277e6ffd22c364411f2c0335a24c86f99b,37
+submissions/openmath-k12-completion-157-161/receipts/fresh-span-161.out,fa3bcf0d73278cfc974f68e7ccbece22cec3b7de,37
+submissions/openmath-k12-completion-157-161/receipts/replay_driver.out,7e23dc5bed70a687eebc6cd14ff7b2c4eb57dbe4,37
+submissions/openmath-k12-completion-157-161/receipts/source-and-binary.sha256,7a6d3f7866f3290ed49781ea232b56de1d4fb471,37
+submissions/openmath-k12-completion-157-161/records/span-157.txt,c505ef77dc9d4e29a8dba8809720f8e0ff9d0f43,37
+submissions/openmath-k12-completion-157-161/records/span-158.txt,faca231707d011ef32d1b4697af36f80e800cd8d,37
+submissions/openmath-k12-completion-157-161/records/span-159.txt,bb67533c851e3fda2933e13c244d798211970c08,37
+submissions/openmath-k12-completion-157-161/records/span-160.txt,10cc68ad57c48453237526450b6ea37a81df3547,37
+submissions/openmath-k12-completion-157-161/records/span-161.txt,a652d090a013b693d9b7933ef074ddec5b942a2f,37
+submissions/openmath-k12-completion-157-161/replay.sh,fd336a26cf6bdb581385d35ac9f9d06a4435abcb,37
+submissions/openmath-k12-completion-157-161/src/ORIGINAL_RECEIPT.txt,f7153088ec22c23e6ec5523bb21b7e7e6e4b5d83,37
+submissions/openmath-k12-completion-157-161/src/bindsearch.c,4b73c0a68f23d92dac2917f3d310d8ef74f90dd5,37
+submissions/openmath-k12-completion-157-161/validate.py,9807cb61eb01e7338ae3c0d9cfba2281dadaf688,37
+submissions/openmath-k12-window-check/README.md,5f8101ddb832fc94747ba8fe344db3d79f52446e,16
+submissions/openmath-k12-window-check/SHA256SUMS,57c2bdcfda2c4197391cbe890685fc259b347cbd,16
+submissions/openmath-k12-window-check/atlas.json,86d51c7e923bfff7bbfc0f092e0d79ec138bad3e,16
+submissions/openmath-k12-window-check/control.out,f39b05e5e58968b472d848a2a30ef6be4951b2a2,16
+submissions/openmath-k12-window-check/receipt.out,7a9829f69862224763058b130296712564fb9826,16
+submissions/openmath-k12-window-check/replay.sh,35558ec3beea3d0aad3e94f4b3b3285444ac154c,16
+submissions/openmath-k12-window-check/window_check.py,d3c2170eb7cf0cdf46fdd398ace0588894faba4a,16
+submissions/openmath-kimi-addressed-certificates/.gitignore,8b77f0f075bf6fb149a9b6edb9d8d268acaf4e12,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38
+submissions/openmath-kimi-addressed-certificates/COUNTING_THEOREM.md,9bc6b623e217386ee6e03b7179bd8d32d22e5d71,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38
+submissions/openmath-kimi-addressed-certificates/README.md,c75f6061bd0a028fd45e9c97a478d101402fbfdb,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38
+submissions/openmath-kimi-addressed-certificates/ROLE_SWAP.md,28340eca7c6247957b664cba98bfb47af925b707,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38
+submissions/openmath-kimi-addressed-certificates/SHA256SUMS,1f4abc0c02c89a27298c054907f0822904357428,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38
+submissions/openmath-kimi-addressed-certificates/SOURCE.json,169c81d53aa490c5129b6c2bc96689c954d81ced,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38
+submissions/openmath-kimi-addressed-certificates/bls2.cpp,a69dbbe9a7463fbeeed21d49df436279bfc57a56,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38
+submissions/openmath-kimi-addressed-certificates/check_start_mutation.py,ef30b21a34b9a5eba06a1699701fc456473a266b,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38
+submissions/openmath-kimi-addressed-certificates/cover_search2.cpp,847d86b25abf5272db7ea79c49f4e70d64dd506b,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38
+submissions/openmath-kimi-addressed-certificates/data/data_q16.txt,0cf68b4acd4750fb8afae527871be05043487239,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38
+submissions/openmath-kimi-addressed-certificates/data/data_q32.txt,be3849bb0e172f3468c89f7cd6b5405bf78d268a,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38
+submissions/openmath-kimi-addressed-certificates/data/data_q64.txt,23d7833e87206af3d51d7ad15d5abc0f7b47bc74,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38
+submissions/openmath-kimi-addressed-certificates/receipts/exclusion_q32.txt,7a2d8207ae7d571d3fc3ea7401b3bc4b1ce0e8a6,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38
+submissions/openmath-kimi-addressed-certificates/receipts/exclusion_q32_nodes.txt,ff0de7b83d3399d456a6f4a0ebdc673f4f2db9ba,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38
+submissions/openmath-kimi-addressed-certificates/receipts/exclusion_q64.txt,7a2d8207ae7d571d3fc3ea7401b3bc4b1ce0e8a6,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38
+submissions/openmath-kimi-addressed-certificates/receipts/exclusion_q64_nodes.txt,f35ef8ca65a0db83333389ecdd3482199d7dbdbd,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38
+submissions/openmath-kimi-addressed-certificates/receipts/literal_addresses.out,b7f10a7ae982fa4a8e5d14fbda6a24fcd5871f35,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38
+submissions/openmath-kimi-addressed-certificates/receipts/replay_driver.out,9e6190c25c14b7fd3875f43950a4d52bdd2f3fef,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38
+submissions/openmath-kimi-addressed-certificates/receipts/start_mutation.out,9b90b1bea861e72da7c9892a417d70fa0428213e,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38
+submissions/openmath-kimi-addressed-certificates/receipts/witness_q32.txt,e5c9b59b23cf3074f53ccb6bd0be665cd10f72e5,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38
+submissions/openmath-kimi-addressed-certificates/receipts/witness_q32_nodes.txt,d87115a52a37f6d42abca7c0555ab7394a56f7bc,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38
+submissions/openmath-kimi-addressed-certificates/replay.sh,72b93e0a8a4fe33d941f085a47da24dbe1d52419,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38
+submissions/openmath-kimi-addressed-certificates/verify_addresses.py,f5c829885d0ecda42f280fe4707907c50da05a7f,0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 38
+submissions/openmath-kimi-offzero-gap-pilot/.gitignore,d7e6b22b408fec85ba289b1d00f464119aec31b4,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23 26
+submissions/openmath-kimi-offzero-gap-pilot/FROZEN_CLASSES.json,43c4f422b4dec60bfa9e199335a3fbb9600044e0,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23 26
+submissions/openmath-kimi-offzero-gap-pilot/MAPPING_CERTIFICATE.md,fac57016a2d80098b13e40c1692a1d67d058f383,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23 26
+submissions/openmath-kimi-offzero-gap-pilot/README.md,74a885152eea410f6911721d6a5e93e578fbaffe,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23 26
+submissions/openmath-kimi-offzero-gap-pilot/SCREEN_PROTOCOL.md,e34b63afe57e8dc25def0502dd4dea7b23bcf67d,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23 26
+submissions/openmath-kimi-offzero-gap-pilot/SHA256SUMS,5cbbeae4c557b747c5c41aa77be02ae738e5ff4c,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23 26
+submissions/openmath-kimi-offzero-gap-pilot/SOURCE.json,21257c25eabccb4cdffeb0b6d67583ff252eeb1e,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23 26
+submissions/openmath-kimi-offzero-gap-pilot/TOOLCHAIN.txt,68f2848681256441ed214b7d9a180b658ca2696b,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23 26
+submissions/openmath-kimi-offzero-gap-pilot/frozen_results.txt,8cbff62f302e074a9f138dcadc7209a24ef12329,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23 26
+submissions/openmath-kimi-offzero-gap-pilot/original_timing_reference.out,ef249b7ff4bebc4fd6fdbf512ae94a84774288c7,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23 26
+submissions/openmath-kimi-offzero-gap-pilot/pilot.cpp,31a6324eec2553b2116e3035d47bd99661ec33af,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23 26
+submissions/openmath-kimi-offzero-gap-pilot/pilot.out,5de5967fcf2f38d8b228e824b3418b8ba8ebee38,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23 26
+submissions/openmath-kimi-offzero-gap-pilot/positive_control.out,09ecdda137f91696ee5e1d1198b71e61e08d0e55,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23 26
+submissions/openmath-kimi-offzero-gap-pilot/q16384_control.cpp,e927cee6ec8229c2be21c3ee2749de7e0174bac8,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23 26
+submissions/openmath-kimi-offzero-gap-pilot/q16384_control.out,8519b1a833dae67cf59ee7a7e4b1ccd7ff39eab4,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23 26
+submissions/openmath-kimi-offzero-gap-pilot/q8192_one_dial.cpp,b8c518c46a5eb823f9a675eb5ff4b42f74787306,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23 26
+submissions/openmath-kimi-offzero-gap-pilot/q8192_one_dial.out,09ed55b087ab492ff38fa6f958aafa05c9bfb0ca,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23 26
+submissions/openmath-kimi-offzero-gap-pilot/replay.sh,70a4554d9e0b633da05667caaa0d363bb5f1b885,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23 26
+submissions/openmath-kimi-offzero-gap-pilot/screen_trial.out,4ed8f8b6ecb309c41cc029c530c344b38f9f751b,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23 26
+submissions/openmath-kimi-offzero-gap-pilot/units.input,fd1ff8fccf7755206aba3c6e49bbcabc2a04b3bd,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23 26
+submissions/openmath-kimi-offzero-gap-pilot/verify_receipts.out,df5010a18f55ebdbc26c70f32d328d51ff6c0795,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23 26
+submissions/openmath-kimi-offzero-gap-pilot/verify_receipts.py,66c007dd7cda788b43da0d4a55b610c143572c61,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23 26
+submissions/openmath-kimi-review-corrections-extended/.gitignore,8b77f0f075bf6fb149a9b6edb9d8d268acaf4e12,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections-extended/CORRECTIONS.md,150025435e40c3138380318f8b75d68fd66ebf46,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections-extended/README.md,9fbcd843b110bae376edd1834053c21104b72988,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections-extended/ROLE_SWAP.md,dbad5d875ac3161824fdf111a3575296f59e284c,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections-extended/SHA256SUMS,3d8c67d6423afffa25f8755c18edd61836b5c8c4,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections-extended/SOURCE.json,e2621a1ed263abefdb11165e3f7ed42b86134e49,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections-extended/receipts/address_census.out,3e3accf3224e530fc1b213207fc0701878502b88,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections-extended/receipts/corrections.out,d7dd13920d90a7a70eb546e78c35bf6c6fe89d4c,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections-extended/receipts/replay.out,7737d914ed2e172935a23d72d7770dbf1c2c7925,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections-extended/replay.sh,f4ac8830d3294bca8ead0abc2e7c7c5d2691f8a0,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections-extended/singer_dial.py,8e8a504728ec96468b1afc05930f5c4b6dad9bcd,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections-extended/verify_address_census.py,3bef394031a05c72fbf380750812d4416dc5b859,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections-extended/verify_corrections.py,3f00b470d2a8772dfd68da6148a313ed9c478a3f,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections/.gitignore,846d93bd49c367918cde3d03f0d7bc54c54bfe0f,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections/CORRECTIONS.md,f356b58dfe38a449f0ecd0d857cd48807402f721,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections/README.md,db68a233af75d7db84051eaeca66d47f28d97560,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections/SHA256SUMS,6c38a29d93ff74422847f21ec7eddefb5abbce9e,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections/SOURCE.json,56305ca6f7c1a35618944ff6df65efa918f46d17,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections/fixtures/labelled_witnesses.json,bfbbed91f27d3473f1f63dc6418cc231f23f8a39,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections/independent_census64.cpp,b2b98637a540c703854b59c76a4dca7ec36d4fec,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections/independent_checks.py,a00ff1d3a6973a59bf19bcff736a0e84815fbe9b,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections/receipts/independent_census64.out,b47017a1b0db03767e849d2e020b46084b8fb220,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections/receipts/independent_checks.out,03b81e8ebc34aee2082b384092a872cc029c2166,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections/receipts/replay.out,2df98b87f2404514620b071826144346860fab00,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-kimi-review-corrections/replay.sh,dd9e99542e7e25c070f75349ac60911c19a49ff1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-l62-pruning-correction/.gitignore,69fa449dd96e2405945b2e4cff2fd0ab8b102097,15
+submissions/openmath-l62-pruning-correction/ADDRESS_TEST_01.md,4fbba43c6a05ccdf84b388dbdffcf8e10e51cd2f,15
+submissions/openmath-l62-pruning-correction/README.md,33b09a4f0142a2e36e9dc8e1ba6bf16183017a36,15
+submissions/openmath-l62-pruning-correction/SHA256SUMS,903523d3ae1868b5c8f81eaabbae3cbc9fa4a592,15
+submissions/openmath-l62-pruning-correction/addr_cut.cpp,df39ee6a26ea5130b04b4a7702ef9bd234dee6d4,15
+submissions/openmath-l62-pruning-correction/atlas.json,dbcbd1c4d9639e2223c2ed3c60a449d841c9ddf4,15
+submissions/openmath-l62-pruning-correction/check.cpp,f6bd85eb92d7a09595e29fd793a865d42f0b4047,15
+submissions/openmath-l62-pruning-correction/control_four_mark.py,8c88ffb336a88d64a638cf859853a09cda25bb97,15
+submissions/openmath-l62-pruning-correction/receipt_addr_baseline.out,2d118e1ec72a1cd2e89aeced93d8df70ab6af609,15
+submissions/openmath-l62-pruning-correction/receipt_brute.out,60ddc4e900224274fd6d188a9128b350bd191fe7,15
+submissions/openmath-l62-pruning-correction/receipt_control_four_mark.out,3062991f6fd514f7fe5521e2056d77941fcf6532,15
+submissions/openmath-l62-pruning-correction/receipt_negative.out,6986ea817862f7bf4d79a6799fec243ff088336c,15
+submissions/openmath-l62-pruning-correction/receipt_orders.out,7f5a13d0878b3994b70d119c9f090b23bad5bc21,15
+submissions/openmath-l62-pruning-correction/receipt_recon.out,574af9b824a14bb6370ac0f502292c22de6b0406,15
+submissions/openmath-l62-pruning-correction/recon.cpp,a4d3b7dda7be303946cee8061453df70dcaca1fc,15
+submissions/openmath-l62-pruning-correction/recon24.cpp,7883e22fae46c11a8fcde2ee2647ce0b724894e2,15
+submissions/openmath-l62-pruning-correction/replay.sh,6d716e20ff57f7197a7d9b23cfd8f3aac177d0ea,15
+submissions/openmath-labelled-halving-join/.gitignore,846d93bd49c367918cde3d03f0d7bc54c54bfe0f,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-labelled-halving-join/README.md,c650edf789b6aeea0f38bb30f97a3dd17ace7204,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-labelled-halving-join/SHA256SUMS,c1c983dd39436e52656131f6b1b4520c30e3872e,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-labelled-halving-join/SOURCE.json,edb3798c0b0df9710c09c4b17587aae08ce4d542,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-labelled-halving-join/labelled_halving_dp.cpp,2d48d385df71154ebcaacb29389912f298491f5a,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-labelled-halving-join/original_state_crosscheck.cpp,4c970799af7d11a172b074b0f87411227dad5784,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-labelled-halving-join/receipts/dp_exhaustive_crosschecks.out,6bfc76ad373b5e21988a44ebcb573b92dedb0480,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-labelled-halving-join/receipts/dp_k5_k9.out,8dd2ad358e2332f792eac85af9b8ad989d89974b,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-labelled-halving-join/receipts/dp_k65.out,e4523ac6c1682e2840e3229ed5ff4ea68967072a,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-labelled-halving-join/receipts/original_state_crosscheck.out,2d4ff47fc1540f7707e5333bea05d2c993a0db8e,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-labelled-halving-join/receipts/replay_driver.out,98b17798ce176d8acf9c7d5a8adc0eb3eb2b7656,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-labelled-halving-join/receipts/verify_join.out,076baaf2d938b4c9c3b39ccd5e0fd6d1a3e51879,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-labelled-halving-join/receipts/witness_runs.out,405b2e74b9bd6b7bc538b5a753e5bc31acbf868b,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-labelled-halving-join/replay_join.sh,cc14ff0952b677e4d95257aaec9fc46d4df95bd1,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-labelled-halving-join/verify_join.py,68439d30105aa217d22973cea854de7f0e9c5423,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-mstar-corrections/.gitignore,846d93bd49c367918cde3d03f0d7bc54c54bfe0f,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46
+submissions/openmath-mstar-corrections/CORRECTIONS.md,247b6f0df87fe6fd939cddb001012e5e6d315f13,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45
+submissions/openmath-mstar-corrections/CORRECTIONS.md,687de93d9460cd8a3abb9e69eef7af29c8c28b12,46
+submissions/openmath-mstar-corrections/ERRATUM.md,5b723eb3012821cb93aabba491ff0487386264fa,5
+submissions/openmath-mstar-corrections/README.md,a45048ca2a00f4bb181480126c549c0f3eaa15d1,46
+submissions/openmath-mstar-corrections/README.md,f35e9ca1e2edba5e3c6d2919d125d18446c08f7c,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45
+submissions/openmath-mstar-corrections/SHA256SUMS,0fe2161d0b2374a1ce905cb39fbf4d932471201b,0 1 2 3 4 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45
+submissions/openmath-mstar-corrections/SHA256SUMS,3c417e9ae7290881f3017a7d427ce6b913ea59ec,46
+submissions/openmath-mstar-corrections/SHA256SUMS,aacee814b50b366c5c3bb9ed95c3dfc67f21470e,5
+submissions/openmath-mstar-corrections/SOURCE.json,65fa01b3a1b4e552dba1417d03a3580c9feb4b0c,46
+submissions/openmath-mstar-corrections/SOURCE.json,945661fc27f8772efa9b3228cb1e6e71393c6257,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45
+submissions/openmath-mstar-corrections/check_defects.py,4a779b48a53b1d64798955038f23a7602d74a961,46
+submissions/openmath-mstar-corrections/check_defects.py,55d9aa89c57e7ea8d15b2fb14214a7921277b9f9,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45
+submissions/openmath-mstar-corrections/check_defects_v2.py,14b7df13a4cd373d17ce1d2f1a4dc7e0c6d17d78,5
+submissions/openmath-mstar-corrections/erratum_control.out,e70620c1edcf3f12550cf00eafc503d027fb0f59,5
+submissions/openmath-mstar-corrections/erratum_control.py,b99bce55f586a2ec7d2a15469da08188b903146d,5
+submissions/openmath-mstar-corrections/receipt.out,6dcd9871f4e6b70b1af407a919ddcfca0261f874,46
+submissions/openmath-mstar-corrections/receipt.out,8897febb45c945026913cb8e276331ec0de5b002,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45
+submissions/openmath-mstar-corrections/receipt_v2.out,e302d349746cf5844cdd9f5ab6d7cb0278078cf8,5
+submissions/openmath-mstar-corrections/repair_control.out,1cf115c86e8e5cff94f454d8c9212004a1764691,46
+submissions/openmath-mstar-corrections/repair_control.out,411a561551352a839c51db3847f8d5503ec8182f,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45
+submissions/openmath-mstar-corrections/repair_control.py,02150f09de55fa5550db8d1cabc28582d8069b98,46
+submissions/openmath-mstar-corrections/repair_control.py,29564f94558c43b0ec610400b062d8bcc4c21771,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45
+submissions/openmath-mstar-corrections/repair_control_v2.out,84b4493034f2e5e13334b1fbcf7d69d86b04ee3b,5
+submissions/openmath-mstar-corrections/repair_control_v2.py,f0172d4abf999af076bdce4dcee924ce65e2c5dc,5
+submissions/openmath-order-invariant/ERRATUM.md,60ba1bc0c20d0f48f0ebf6483f427bb2abeca35b,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-order-invariant/README.md,003da8e6d50616ecc3df76c2461a8cfd07807c81,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47 48 50
+submissions/openmath-order-invariant/order_invariant.py,0ac39d75fdf3af58c13aba2a7b1ca4800e931b1c,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47 48 50
+submissions/openmath-order-invariant/receipt.out,7468a5de258880d183b32011af59550fe74a0556,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47 48 50
+submissions/openmath-split-class-span/README.md,5686ffa214dcacb2e187d9ec53d759015c5eacfa,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-split-class-span/SHA256SUMS,a55c0656d85fd9b89e0d64a57e17c12c52569ba9,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-split-class-span/receipt.out,b91d4de1c0db5dd0c30062a7fc571a4a667bcd2b,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-split-class-span/split_classes.py,183ae1f2b4f2df2bda19da169f589ab4be49be07,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 42 43 44 45 46 47
+submissions/openmath-split-span-8-9/.gitignore,d7f683a9526fa125596a0ae00b0977dbce758a09,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/README.md,415aa80f75a3652968ca992094a7ca6f9c692236,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/REPLAY_2026-12-08.md,ed2dc576e9f5517bad28f9274ff80049e0c9d0fe,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/SHA256SUMS,c6cc4830f3eb76b20191c24ade7a4e2dcd2efb04,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/k9_45.out,73a1e82a6861a38090374e62d457efa1c7c1b025,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/lean/Cert.lean,ed4d253e2947e7ce7d184010266a5092026a8a69,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/lean/Control1.lean,9db705927b6fd4769e220d31d1f97b99d2582ab9,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/lean/Control2.lean,d4192d89ea935bdd9183ba779258f4d76a51267d,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/lean/Control3.lean,bfc3b6a6af22151da45f4b3b23c1d00440821f4f,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/lean/Control4.lean,0f39eeb2e61485d441515c57149300ab56466675,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/lean/Control5.lean,aa8d789630cb77121afce1522ce8af38621158bd,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/lean/Control6.lean,f7fe09c36d7032221138e8bb7b9a52fcb1911bb9,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/lean/Control7.lean,bf16d8349a5dd7ab2df8dccbc3907eb9e76cb408,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/lean/Split7.lean,4eccf0c5287fe8db72e5c843f2376d028562964b,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/lean/Split7_fast.lean,ef5d97548c62b27560e2076e564e901e76027cde,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/lean/lean-toolchain,a6aff065db2882c535684f8c5bcd4f16e9a23915,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/least_span.cpp,91f508961952a3cd7ff4759f66fc0abd56334d8c,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/receipt.out,855a7c98013925dc0eba10059253c70ebb366191,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/receipt_k13.out,5c30adfb6d3bcaf510f280a8df982c1c94b9a1af,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/receipt_lean.out,da9977f0f84f9256d62550fa443245d62899a59a,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/receipt_split7_fast.out,ea56fcc424144eb99da77ba538135341c32959a7,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/run.sh,f2aae8dd001a20b28f1ded8bad14fc324d44978e,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/run_k13.sh,5099ce5feb96e370476ac756f622169ab3de2505,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/run_lean.sh,8869bd79c034374059be8d9d0a96404eed678997,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/run_split7_fast.sh,b42b36fce0269b24ae3fec4b779f911cf9548175,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-split-span-8-9/split_class.cpp,3dd1bc548f92aa09cb7c82b706e6c1fcbe0ac76b,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20
+submissions/openmath-window-ledger-lean-v2/Bands.lean,b26e0a25b682885d70ff7982ead44d5e6b9214fd,4
+submissions/openmath-window-ledger-lean-v2/Bridge.lean,b40551bdefc69a0cf978ce1b07528138d99869dd,4
+submissions/openmath-window-ledger-lean-v2/Constants.lean,743f3c61d5bcb43552ff21e59fdb94f73c35f610,4
+submissions/openmath-window-ledger-lean-v2/FlatSpectra.lean,0723895b39c8e614afe6fbd63fcf8feeb093d37a,4
+submissions/openmath-window-ledger-lean-v2/Foundation.lean,cfb43461b1d8a63a2c655f4a1bd4d60721ed804b,4
+submissions/openmath-window-ledger-lean-v2/HEADER_MANIFEST.tsv,29a4bc743f69dfddf42c1dac5327f01e154a84d3,4
+submissions/openmath-window-ledger-lean-v2/K2.lean,dfcbdaf91bd4542fabd6653897132c3b81b6fa24,4
+submissions/openmath-window-ledger-lean-v2/KillArithmetic.lean,2361acf2eba11613ccaa6c7b40354445153b1205,4
+submissions/openmath-window-ledger-lean-v2/LagDeficit.lean,56d0834e9282fe639ae9a46c341823b16067b6b7,4
+submissions/openmath-window-ledger-lean-v2/M4Check.lean,b1a94291c3d13da15e02d3fe89df4c3e04eaa485,4
+submissions/openmath-window-ledger-lean-v2/README.md,b6c739add4378905b805572f3e48014e61faa8e0,4
+submissions/openmath-window-ledger-lean-v2/SHA256SUMS,a33a259a57b1ca50462fde55872d165e7cccdd91,4
+submissions/openmath-window-ledger-lean-v2/SixPhase.lean,4ef6020ecadf48bd9c974e20e26ccc035a26013a,4
+submissions/openmath-window-ledger-lean-v2/TheoremA.lean,a8aa4d1fdfdcc4aa756df5b8ce9824a726830b02,4
+submissions/openmath-window-ledger-lean-v2/TheoremD.lean,41ef84182339a89311d1c919849276ffb7355c21,4
+submissions/openmath-window-ledger-lean-v2/atlas.json,a4b4d396215f593dafd0e6fed4c8fcad8f489b32,4
+submissions/openmath-window-ledger-lean-v2/generate_headers.py,4184a3ae1b40c7f79a28786a0d5f671cfea29e6b,4
+submissions/openmath-window-ledger-lean-v2/lake-manifest.json,1167d228fb0c99d875addcd03c065b48851e7264,4
+submissions/openmath-window-ledger-lean-v2/lakefile.lean,66b178f255c6bad36f16ec4ba348bfd6143c35fa,4
+submissions/openmath-window-ledger-lean-v2/lean-toolchain,a6aff065db2882c535684f8c5bcd4f16e9a23915,4
+submissions/openmath-window-ledger-lean-v2/lemma2prime.lean,83957240af2e279a74d078027ad1bd666842f6dd,4
+submissions/openmath-window-ledger-lean-v2/receipts/Bands.compile.txt,2f81a58170776f6198436bdf0c746e68b636f208,4
+submissions/openmath-window-ledger-lean-v2/receipts/Bands.lean_v2_fresh.log,2f81a58170776f6198436bdf0c746e68b636f208,4
+submissions/openmath-window-ledger-lean-v2/receipts/K2.lean_v2_fresh.log,1a0cf43a2bb5c4b80b02f4baba5d637232fe81bf,4
+submissions/openmath-window-ledger-lean-v2/receipts/M4Check.command.txt,87e12c1810281e720ea1eba0d981c0da3999ed9f,4
+submissions/openmath-window-ledger-lean-v2/receipts/TheoremD.compile.txt,872958c5ba807e734cfde1a9a3579e6d050a5c83,4
+submissions/openmath-window-ledger-lean-v2/receipts/TheoremD.lean_v2_fixed.log,c066fbfa6523e980931e26363f881100182f8ad4,4
+submissions/openmath-window-ledger-lean-v2/receipts/history-20261213/Bands.build.log,2f81a58170776f6198436bdf0c746e68b636f208,4
+submissions/openmath-window-ledger-lean-v2/receipts/history-20261213/Bridge.build.log,108454e62cfd2866bae761bc500c990885cf725d,4
+submissions/openmath-window-ledger-lean-v2/receipts/history-20261213/Constants.build.log,0a15a3519eb897cead8e978b1d2b623808aa43d4,4
+submissions/openmath-window-ledger-lean-v2/receipts/history-20261213/FlatSpectra.build.log,335bf942f08eeeb81f97f60c18e4ca0699276604,4
+submissions/openmath-window-ledger-lean-v2/receipts/history-20261213/Foundation.build.log,f586c063b8ff493de5cd557819aa121e740b477d,4
+submissions/openmath-window-ledger-lean-v2/receipts/history-20261213/K2.build.log,1a0cf43a2bb5c4b80b02f4baba5d637232fe81bf,4
+submissions/openmath-window-ledger-lean-v2/receipts/history-20261213/KillArithmetic.build.log,10f938ee0ef0c824ff19b6903d950679c62ddbe2,4
+submissions/openmath-window-ledger-lean-v2/receipts/history-20261213/LagDeficit.build.log,15778eeaaeaf3587ea0f3acfe3266636435f80ae,4
+submissions/openmath-window-ledger-lean-v2/receipts/history-20261213/M4Check.build.log,9bf317ab7aeca37cd0e15dba86a9f048ffb0335b,4
+submissions/openmath-window-ledger-lean-v2/receipts/history-20261213/SixPhase.build.log,bc622a598d19bdf93a3399fc44797190e2b95fd7,4
+submissions/openmath-window-ledger-lean-v2/receipts/history-20261213/TheoremA.build.log,6b80b942acd10c40fd770edd192b69c8e5afd812,4
+submissions/openmath-window-ledger-lean-v2/receipts/history-20261213/TheoremD.build.log,c066fbfa6523e980931e26363f881100182f8ad4,4
+submissions/openmath-window-ledger-lean-v2/receipts/history-20261213/lemma2prime.build.log,33e1321e12edb104c792fe279f5f752c5f8a5a55,4
+submissions/openmath-window-ledger-lean-v2/receipts/history-20261213/negative_control.log,0a7ab114c5853ec11882c8bfeb71fafa1016b5c2,4
+submissions/openmath-window-ledger-lean-v2/receipts/kernel-20261213.txt,f2cc48fe38b201b33fbb4fc6da649fa86ad7c3ec,4
+submissions/openmath-window-ledger-lean-v2/receipts/summary.txt,0916a34afb4e00d4abe8c8c9b37dcaacb21a65bf,4
+submissions/openmath-window-ledger-lean-v2/receipts/verify_theoremD.log,6c2656896a288b707721e6dee816b2db324b0448,4
+submissions/openmath-window-ledger-lean-v2/record_witnesses.txt,8049ed39d551ba4b0cf675aa7c8e614b33ae5644,4
+submissions/openmath-window-ledger-lean-v2/run_replay_v2.sh,e524aa4d9e20c4825aebc503f4098289ba379207,4
+submissions/openmath-window-ledger-lean-v2/verify_theoremD.py,02f6fe4281f939058ef90144e672f5f7fd12ec52,4
+submissions/shared-budgets-20261212/MODE-RESULT.md,71d0f5cac93c29c26ee95e57098affa592558bc3,19
+submissions/shared-budgets-20261212/PREDICTION-01.md,4b0e83832bdfc6e8dff73df82f172e5bfbb021d7,19
+submissions/shared-budgets-20261212/README.md,31600d4aae9aad37db5e02bdd00a63949a6d140f,19
+submissions/shared-budgets-20261212/SHA256SUMS,5d7cb752e071fd8bb78c9fdf05be04b6fd899951,19
+submissions/shared-budgets-20261212/atlas/Atlas-index.csv,f566b8c7e28bc4688defc8148db56a0092994d01,19
+submissions/shared-budgets-20261212/atlas/Erdos30-Atlas-Bridge.md,f6b9b0ff7b0443fc45aa1aebee459755105ef11f,19
+submissions/shared-budgets-20261212/atlas/chambers.json,1eaffb400beadd90356af2bd19b98f39823627d7,19
+submissions/shared-budgets-20261212/atlas/check.py,11536907580660fd3d9942b71c42a13af7ed1bd5,19
+submissions/shared-budgets-20261212/atlas/face.cjs,96ae05877312b50eca051a273ebf548dafa44744,19
+submissions/shared-budgets-20261212/atlas/face.log,3d348fa95ab99ab417cd51aa9ef0b1754da1315e,19
+submissions/shared-budgets-20261212/atlas/hotel.cjs,bc7a17bce6cad3189b6ece806052699c1bbf1cae,19
+submissions/shared-budgets-20261212/atlas/results.txt,629137b9fa78972078dc3fad9cf56750af76723d,19
+submissions/shared-budgets-20261212/atlas/ruler_faces.py,2e6bcc00d97da58a76ba5ac8c226efc2ec689f76,19
+submissions/shared-budgets-20261212/atlas/ruler_hall.cpp,da9be43eb44a2c08b5be5e56ba517caf765071b3,19
+submissions/shared-budgets-20261212/atlas/source-hashes.txt,8de1812d9c4e03293a762c30852c45253462db13,19
+submissions/shared-budgets-20261212/atlas/tight.py,ca30b63e07efcb30ae34afc8db6e1939394978cd,19
+submissions/shared-budgets-20261212/check_modes.py,a29434550cf5cd7e9376b9db0e931a3cbadc9eb5,19
+submissions/shared-budgets-20261212/discovery/cap.py,510ce224361dbda2b78561b10db3fc5c3380b498,19
+submissions/shared-budgets-20261212/discovery/extend.py,65aa091fd33ec023f301c736ae732e75a5b53873,19
+submissions/shared-budgets-20261212/discovery/extra.py,b9aa1f25247a51f8f57607eb906041a7403566bc,19
+submissions/shared-budgets-20261212/discovery/jam.py,fd38155fc4ef706e22f0b1e0f862bf0562d861e7,19
+submissions/shared-budgets-20261212/discovery/lp.py,35798c2cba21908a79cc70a1324db377719634de,19
+submissions/shared-budgets-20261212/discovery/lp2.py,fbb0a8e8683eabb372afd958778af0f3408e1d4e,19
+submissions/shared-budgets-20261212/discovery/one.py,cb7d4b7b34476f11c66c3cb67ec304a56397d0b3,19
+submissions/shared-budgets-20261212/discovery/opt.py,392ab4b87cba85447f54c1c5d86bc0d840d0a99e,19
+submissions/shared-budgets-20261212/discovery/slot.py,033fdff0f71a16ff93a944dad3414bad5530bd2e,19
+submissions/shared-budgets-20261212/discovery/test.py,fddb9afd5104119a7d453bc77bbf9a938c80d6ae,19
+submissions/shared-budgets-20261212/discovery/try.py,6baca4fdb2b9ad0944c74d69fdc0a8feb01b1f6f,19
+submissions/shared-budgets-20261212/hotel/Shared-Budgets.md,e473de434892774dad28d1600b470959221ebb00,19
+submissions/shared-budgets-20261212/hotel/alt.py,e65756071a56bd60b71d458d802909f69f804e6a,19
+submissions/shared-budgets-20261212/hotel/profiles-42.csv,f6446b23fc175a107007b0aa6196278a0eebc31c,19
+submissions/shared-budgets-20261212/hotel/receipt.txt,2723a3936432f1e6fdf16a23232855a3a67bc39e,19
+submissions/shared-budgets-20261212/hotel/seams.py,6ddc13048074f63d2dc278ab249d26714fae2bf4,19
+submissions/shared-budgets-20261212/hotel/verify.py,0b855f6f34c9882ddb3461f4d7e9c4bca55f05bb,19
+submissions/shared-budgets-20261212/modes.csv,847f52648c709fc5e64a891f31b16d36a6097f77,19
+submissions/shared-budgets-20261212/modes.py,03e364ef0b1d4bdad4fa5256cfc56e3d145d0683,19
+submissions/shared-budgets-20261212/modes.txt,86b513b4cc95d8e800fc78ca5984306b2126ca15,19
+submissions/shared-budgets-20261212/replay.sh,2b8701c1b122e3bccb541c7e62c0b7107c1d0299,19
+submissions/shared-budgets-20261212/singer/CompareCuts.py,2c76cf3f68012bcb31d8e25c83b64bc7c3e17a08,19
+submissions/shared-budgets-20261212/singer/Powers.py,e0aa685ea78014fa7ff8f000df97afed85851ca3,19
+submissions/shared-budgets-20261212/singer/README.md,d6299df8c63576bc169a7d39e12cc78f0653ef93,19
+submissions/shared-budgets-20261212/singer/SingerCuts.py,c4c59d97cfe31c40efe7f771fc6c42110ad58e0f,19
+submissions/shared-budgets-20261212/singer/Verify.py,5b57d05090686405291f013d4f61cc1b67a59367,19
+submissions/shared-budgets-20261212/singer/all.json,0ce4fc75e096d4f25fcea4479fb8c0edf05e76f5,19
+submissions/shared-budgets-20261212/singer/cuts.json,386cfc53566587ecc1806bfeab160acff0ae03c6,19
+submissions/shared-budgets-20261212/singer/receipt.txt,6787456c8630af0914d10795a6dc25219b40f68d,19
+submissions/shared-budgets-20261212/windows/Erdos30-Plan.md,c1552f1a3413a630d384154d42181242f21e45ba,19
+submissions/shared-budgets-20261212/windows/Erdos30.py,349e43e1052ff0ea7766e662126cfdd33dbfeb96,19
+submissions/shared-budgets-20261212/windows/receipt.txt,62ed84825b7a1ace720602771d8931bb894bbef2,19
+tools/checks/atlas/ATLAS_GATE.md,0619320080da5b7ae243777526b1a3fd5daec18b,0
+tools/checks/atlas/TASTE.md,75fd44574a7467c617316f706893caffb77a1371,0
+tools/checks/atlas/atlas_gate.py,8bc0a103e91820a98f9a1bd7ca9853694eac4026,0
+tools/checks/atlas/preflight.py,c2def0383c3bebca2996121f697431d338cc31a1,0
+tools/checks/atlas/schema.json,e5b75c23a93d8a08884a008abe77a10a22fe4bc9,0
+tools/checks/atlas/test_gate.py,2c3639b1196679e7a72f433a58d9c95e440684b3,0
+tools/checks/atlas/test_policy.py,5cc308ff8a84a034772f8a2a9ee8ad1a28134c6a,0
+tools/checks/atlas/test_preflight.py,810137728b895c00817c3a6477c081db688c2889,0
+tools/checks/check_branch_layout.py,1efdd6162297a9ef53707c49045f015aaf168662,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23
+tools/checks/check_branch_layout.py,23e19251e69211f5fa8a98fd2e4a93da68faa6a4,36
+tools/checks/check_branch_layout.py,3edf3a2c3b3b005e07362d58223ed774a099ef02,48
+tools/checks/check_branch_layout.py,66bacb9f0ce909c0c8ea066e847d7995d7167454,1 11 12 13 14 15 25 29 30 31 32 33 34 35 37 38 39 40 43 44 45 46 47
+tools/checks/check_branch_layout.py,bae24ec67c6d1a1e82e4ee39fdfc6448325a7772,24 26 27 28
+tools/checks/check_branch_layout.py,fb956238f48776916e00bf5e65bd86d16196e269,42
+tools/checks/check_manifests.py,27ba0709630e5a1ab9ccb0fe2c4b20de3587d579,48
+tools/checks/check_manifests.py,49947329ebdfa9adf14eab676408f1687898c0f7,36
+tools/checks/check_manifests.py,cae7c486d10c3c9e71f3a4b575062a0956ea6fd8,0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 37 38 39 40 42 43 44 45 46 47
+tools/checks/check_pr_body.py,76be1fe17827c54863aca8c274456155802cf426,30
+tools/checks/rules/README.md,00f5dbb8ab5751648a5a66e2ada9d1c54ca88a95,6
+tools/checks/rules/_lib.py,b30b9eebfcb10081439dc546398573a09df4c4b0,6
+tools/checks/rules/rule_control_section.py,76fad20c4f1d38c785504bae84284e7963dbc5cf,31
+tools/checks/rules/rule_folder_manifest.py,2935ac9259197a7fa56fdec208330caec1872326,33
+tools/checks/rules/rule_grade_line.py,8ef63f21f58e5168a25f540a3cc3206f0e108c7f,2
+tools/checks/rules/rule_no_review_status.py,8e452deb683d9ec939ebb150fb316c6cc2f1a2b9,35
+tools/checks/rules/rule_script_header.py,c1c49e52f880e1926227802b3a5a5ed30d64093e,32
+tools/checks/rules/rule_through_l.py,1a2ed4eff1a1536e6eb6a9a9e623898e4ac3f28a,34
+tools/checks/rules/test_folder_manifest_unicode.py,28a1fddb0630fa58976dfbac08684d8389e93648,33
+tools/checks/rules/test_no_review_status_unicode.py,d6e84991ac8e2ca31a04ded7ea740dff441bdf11,35
+tools/checks/rules/test_rule_control_section.py,a9e0f0840d6ca67d6ef616d4ada9170cd9314199,31
+tools/checks/rules/test_rule_grade_line.py,e339b14755ada6a730df6aad7faf7a0a165aab84,2
+tools/checks/rules/test_rule_no_review_status.py,9d72603ef90051c11e93186c287c2c1994e5994d,35
+tools/checks/rules/test_rule_through_l.py,263b4631c627e8a86a41c0e49855d84d8e6b2813,34
+tools/checks/rules/test_script_header_unicode.py,b41a1346abe91113fbf2623f92a1efb1276ae42f,32
+tools/checks/run_rules.sh,eb815c9bea8c1e4187dc5e82ae3bf3f1d9bc00d5,6
+tools/checks/test_check_pr_body.py,267b091655f6abae774cf4858dac5ad08557d230,30
+tools/checks/test_manifest_encoding.py,891584ccd24a63720446a887ecbdb6edf928cce0,36
+tools/checks/test_run_rules.sh,de20ec60aac9c5b9df6edad210d026ef252785ad,6
+tools/checks/test_tracked_bytecode.py,c85792f52d78f25aeac1f424745a212756fb0bfc,0 2 3 4 5 6 7 8 9 10 16 17 18 19 20 21 22 23

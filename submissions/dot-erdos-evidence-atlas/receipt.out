@@ -1,0 +1,7 @@
+Map records 440 main 105 lane observations 51
+PR states [('closed', 4), ('merged', 36), ('open', 28)]
+manifests [((0, 0), 48), ((1, 0), 4)]
+layout [((0, 1), 30), ((1, 0), 6)]
+atlas [((0, 0), 15), ((0, 1), 11), ((1, 0), 10)]
+Snapshots 54 occurrences 30408 path-object pairs 5445 objects 4938
+PASS census, duplicate PR, span 34, collision and equal-distance controls
