@@ -1,0 +1,9 @@
+least_span
+split_class
+lean/*.olean
+lean/*.ilean
+lean/run_lean_tmp/
+*.tmp
+verify*.out
+__pycache__/
+*.pyc

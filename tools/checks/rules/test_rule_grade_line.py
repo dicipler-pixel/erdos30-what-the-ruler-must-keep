@@ -1,11 +1,13 @@
 # SCRIPT: test_rule_grade_line.py
-"""Run this rule control from the repository root with #21's _lib.py available."""
+"""Run this rule control from the repository root with #21 rules and #67 atlas on PYTHONPATH."""
 import os
 from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+if not __debug__:
+    raise SystemExit("tests require enabled assertions")
 rule = Path(__file__).with_name("rule_grade_line.py")
 with TemporaryDirectory() as d:
     def git(*args):
@@ -28,4 +30,32 @@ with TemporaryDirectory() as d:
     test(1, 'the grade uses none of')
     path.write_text('**Grade:** *Proved* by induction.\n')
     test(0, "PASS")
+    for readme, code in (
+        ("Grade: proof pending. This remains unproved.", 1),
+        ("Grade: open / never measured", 1),
+        ("Grade: open\nGrade: measured", 1),
+        ("**Proved:** inversion.\n\n**Open:** bounds.", 0),
+        ("- **Proved:** finite cases.\n- **Measured:** timing.", 0),
+        ("**Grade.** Measured on the grid. Open for general inputs.", 0),
+    ):
+        path.write_text(readme + "\n")
+        test(code, "FAIL" if code else "PASS")
+    record = path.with_name("atlas.json")
+    record.write_text('{"grade":"measured"}')
+    for readme, code in (
+        ("Grade: open / never measured", 1),
+        ("Grade: open\nGrade: measured", 1),
+        ("Grade: proof pending", 1),
+        ("~~~\nGrade: measured\n~~~", 1),
+        ("Grade: open", 1),
+        ("Grade: measured", 0),
+    ):
+        path.write_text(readme + "\n")
+        test(code, "invalid packet" if code else "PASS")
+    record.write_text('{"grade":"open"}')
+    test(1, "contradicts")
+    record.write_text('{"grade":"open","grade":"measured"}')
+    test(1, "duplicate")
+    record.unlink()
+    test(1, "invalid packet")
 print("PASS test_rule_grade_line.py")
