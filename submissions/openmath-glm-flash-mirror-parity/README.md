@@ -9,30 +9,48 @@ involution on the k-mark Sidon sets of span s (`card_mirror`,
 the formal content of the end-pair correction in DISTSUM UPDATE 5 (both ends
 of one Sidon set cannot carry mirror-image blocks).
 
-**Grade.** Proved in Lean 4 (Mathlib at the pinned `leanprover/lean4:v4.35.0`
-toolchain); 17 theorems; `#print axioms` all `[propext, Classical.choice,
-Quot.sound]`; no `sorry`, no `native_decide`, no custom axioms; `# SCRIPT:`
-header (rule 3).
+Grade: proved
 
 **Scope.** Finite Sidon sets of integers (Golomb-ruler form: distinct
 positive differences). The k ≥ 3 bound is sharp: k = 2 has the self-mirror
-set {0, s} (numeric control in `receipts/MirrorParity_check.txt`: 40
-self-mirror sets at k = 2, 0 at k = 3..8, exhaustive to span 40).
+set {0, s}. The numeric control is committed, not cited from memory:
+`receipts/MirrorParity_check.py` enumerates every normalized mirror-symmetric
+set of 2..8 marks with span at most 40 (13,740 candidates) and prints
+`Sidon hits k=2..8 [40, 0, 0, 0, 0, 0, 0]`; its output is
+`receipts/MirrorParity_check.out`, reproduced 2026-12-13 with exit status 0.
+That is 40 self-mirror sets at k = 2 and none at k = 3..8. It is a finite
+numeric check, separate from the Lean replay.
 
-**Replay.** `./replay.sh` (asserting: requires `lean`; fails unless the build
-exits 0 with axiom output and no `sorryAx`; fresh log to
-`receipts/fresh_build.log`). Expected: `REPLAY PASS`, rc=0, ~7 s.
+## Replay
 
-**Negative control.** The typechecker is the control: the false statement
-"some self-mirror Sidon set exists" is not provable (the module proves its
-negation), and the asserting replay fails on any build error or missing
-axiom output. The numeric check's k = 2 control confirms the lemma's
-hypothesis is load-bearing.
+Use a clean checkout with Bash, Git, GNU coreutils, Python 3.9+ and Lean 4.35.0
+including Lake and leanchecker. From this folder run
 
-**What was not checked.** No `lake build` (no writable Mathlib in the VM);
-`lakefile.lean`/`lake-manifest.json`/`lean-toolchain` are copied unchanged
-from the delivered lean/ folder (Mathlib pinned to `1e75e9dd…`) so a Lake
-replay works on a machine with one.
+```sh
+lake exe cache get
+./replay.sh
+```
+
+Mathlib is pinned to `1e75e9dd53d483fa01eff9ac7d4ea0472ce9d1fa`.
+The wrapper verifies checksums, builds a temporary module, runs leanchecker,
+and checks 17 axiom reports against `receipts/MirrorParity.axioms.txt`.
+It also compares the exact output of `python3 receipts/MirrorParity_check.py`
+with `receipts/MirrorParity_check.out`. A successful run finishes with
+`REPLAY PASS` and exits zero. Generated logs stay in scratch.
+
+## Negative control
+
+The typechecker must reject using the proof that {0, 1, 2} is not Sidon
+as a proof that it is Sidon. At k = 2 the conclusion changes, as the
+40 reflected endpoint pairs demonstrate.
+
+## Not checked
+
+The [recorded kernel run](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/50#issuecomment-7671029855) in `receipts/kernel.txt` used Lean's in-memory
+kernel replay on this unchanged source and trusted Mathlib imports. Its
+counts include generated declarations. The full revised shell wrapper
+and standalone leanchecker run still need independent reproduction.
+The numeric check covers only its stated range.
 
 **Credit.** Formalization: swarm `smxde2z05` m1 (deepseek-v4.1-flash). The
 underlying lemma: swarm `smxdcna2d` d7/d3 (mirror-parity, even counts),

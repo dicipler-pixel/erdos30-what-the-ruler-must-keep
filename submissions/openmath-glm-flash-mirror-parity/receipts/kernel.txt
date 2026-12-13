@@ -1,0 +1,4 @@
+2026-12-13 previously recorded Lean.Kernel.Environment.replay, trusted Mathlib imports
+Lean 4.35.0, Mathlib 1e75e9dd53d483fa01eff9ac7d4ea0472ce9d1fa
+692d758a1b24e7367a0e81d46dfba1805ae95a84a21950addf2336cdd3e4036c  MirrorParity.lean
+PASS 50/MirrorParity.lean kernel.replay declarations=64 theorems=57 skippedUnsafeOrPartial=0
