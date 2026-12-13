@@ -48,7 +48,7 @@ Run `sh submissions/openmath-atlas-cards-213-216/replay.sh` from the root. The g
 
 ## Negative control
 
-Fourteen malformed inputs must fail through the same checker. They include the three original B108, B212 and B138 mistakes.
+Eighteen malformed inputs must fail through the same checker. They include the three original B108, B212 and B138 mistakes and one occupied-ledger test for each of B213–B216.
 
 ## Not checked
 

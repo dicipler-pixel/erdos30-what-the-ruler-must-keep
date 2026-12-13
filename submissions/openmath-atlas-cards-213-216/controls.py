@@ -43,3 +43,12 @@ with tempfile.TemporaryDirectory() as tmp:
         if result.returncode != 1 or not result.stderr.startswith(b"FAIL "):
             raise SystemExit(f"unexpected outcome for {label}")
         print("rejected", label)
+
+    for cid in range(213, 217):
+        book = d / f"occupied{cid}.md"
+        book.write_text(ledger + f"\n**B{cid} | Already occupied**\n", encoding="utf8")
+        result = subprocess.run([sys.executable, "-B", str(HERE / "check_links.py"),
+                                 "--ledger", str(book)], capture_output=True, text=True)
+        if result.returncode != 1 or result.stderr.strip() != f"FAIL occupied B{cid}":
+            raise SystemExit(f"unexpected outcome for occupied B{cid}")
+        print("rejected occupied", f"B{cid}")

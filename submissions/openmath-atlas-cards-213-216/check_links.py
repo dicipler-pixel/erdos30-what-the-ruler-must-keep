@@ -36,8 +36,11 @@ def verify(cards, ledger):
     if not isinstance(cards, dict) or set(cards) != set(EXPECTED):
         raise ValueError("expected B213 through B216 exactly once")
     titles = unique(re.findall(r"^\*\*B(\d+) \| (.*?)\*\*[ \t]*$", ledger, re.M))
-    if not titles or "213" in titles:
-        raise ValueError("empty ledger or occupied B213")
+    if not titles:
+        raise ValueError("empty ledger")
+    occupied = titles.keys() & cards.keys()
+    if occupied:
+        raise ValueError("occupied " + ", ".join("B" + n for n in sorted(occupied)))
     titles["213"] = cards["213"]["hero"]
     count = 0
     for cid, pairs in EXPECTED.items():
