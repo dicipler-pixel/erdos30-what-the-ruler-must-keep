@@ -31,33 +31,49 @@ GOOD='import sys
 from _lib import run
 def rule(c):
     return []
-run("RT good-rule", rule)'
+run("R99 good-rule", rule)'
 FAILING='from _lib import run
 def rule(c):
     yield "FAIL", "planted failure"
-run("RT failing-rule", rule)'
+run("R99 failing-rule", rule)'
 SYNTAX='from _lib import run
 def rule(c:
     return []'
 BADIMPORT='import module_that_does_not_exist
-print("RT never PASS")'
+print("R99 never PASS")'
 SILENT='import sys
 sys.exit(0)'
 
 d="$work/a"; newrepo "$d"
 expect "base has no rules directory: logged SKIP, exit 0" 0 "SKIP: no tools/checks/rules/" "$d" main
 withrule "$d" rule_ok.py "$GOOD"
-expect "good rule runs and passes" 0 "RT good-rule PASS" "$d" main
+expect "good rule runs and passes" 0 "R99 good-rule PASS" "$d" main
 d="$work/b"; newrepo "$d"; withrule "$d" rule_fail.py "$FAILING"
-expect "rule that reports FAIL fails the job" nonzero "RT failing-rule" "$d" main
+expect "rule that reports FAIL fails the job" nonzero "R99 failing-rule" "$d" main
 d="$work/c"; newrepo "$d"; withrule "$d" rule_syntax.py "$SYNTAX"
 expect "broken rule (syntax error) fails the job" nonzero "rule_syntax.py exited" "$d" main
 d="$work/e"; newrepo "$d"; withrule "$d" rule_import.py "$BADIMPORT"
 expect "rule that cannot load (missing import) fails the job" nonzero "rule_import.py exited" "$d" main
 d="$work/f"; newrepo "$d"; withrule "$d" rule_silent.py "$SILENT"
-expect "rule that exits 0 without a PASS line fails the job" nonzero "printed no final" "$d" main
+expect "rule that exits 0 without a PASS line fails the job" nonzero "requires exactly one" "$d" main
+d="$work/protocol"; newrepo "$d"
+rulecase() {
+  withrule "$d" rule_demo.py "$3"
+  expect "$1" "$2" "$4" "$d" main
+}
+error="::error::rule_demo.py"
+rulecase "warning then pass" 0 'print("WARN R11 sample: caution\nR11 sample PASS")' 'R11 sample PASS'
+rulecase "warning only" nonzero 'print("WARN R11 sample: caution")' "$error"
+rulecase "duplicate" nonzero 'print("R11 sample PASS\nR11 sample PASS")' "$error"
+rulecase "contradiction" nonzero 'print("FAIL R11 sample: rejected\nR11 sample PASS")' "$error"
+rulecase "failure in warning" nonzero 'print("WARN R11 sample: [FAIL]\nR11 sample PASS")' "$error"
+rulecase "stderr failure" nonzero 'import sys; print("FAIL",file=sys.stderr); print("R11 sample PASS")' "$error"
+rulecase "stderr only" nonzero 'import sys; print("R11 sample PASS",file=sys.stderr)' "$error"
+rulecase "nonzero after success" nonzero 'print("R11 sample PASS"); raise SystemExit(2)' "$error"
+rulecase "unrelated suffix" nonzero 'print("did not PASS")' "$error"
+rulecase "trailing warning" nonzero 'print("R11 sample PASS\nWARN R11 sample: caution")' "$error"
 d="$work/g"; newrepo "$d"; withrule "$d" rule_ok.py "$GOOD"; withrule "$d" rule_syntax.py "$SYNTAX"
-expect "one broken rule among good ones still fails" nonzero "RT good-rule PASS" "$d" main
+expect "one broken rule among good ones still fails" nonzero "R99 good-rule PASS" "$d" main
 d="$work/h"; newrepo "$d"; withrule "$d" rule_ok.py "$GOOD"
 expect "extraction error (unknown base ref) fails the job" nonzero "" "$d" no-such-ref
 d="$work/i"; newrepo "$d"; mkdir -p "$d/tools/checks/rules"; cp "$lib" "$d/tools/checks/rules/_lib.py"; git -C "$d" add -A; git -C "$d" commit -qm lib
@@ -111,7 +127,7 @@ d="$work/shared"; newrepo "$d"
 withrule "$d" rule_parser.py 'from atlas_gate import tag
 print(tag + " PASS")'
 mkdir -p "$d/tools/checks/atlas"
-echo 'tag="BASE"' > "$d/tools/checks/atlas/atlas_gate.py"
+echo 'tag="R15 BASE"' > "$d/tools/checks/atlas/atlas_gate.py"
 git -C "$d" add -A && git -C "$d" commit -qm "trusted parser" || exit 1
 echo 'raise RuntimeError("wrong parser")' > "$d/tools/checks/atlas/atlas_gate.py"
 expect "shared parser comes from the base" 0 "BASE PASS" "$d" main

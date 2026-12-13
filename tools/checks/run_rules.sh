@@ -4,7 +4,7 @@
 # Usage: PR_BODY="<body>" bash run_rules.sh <base-ref> [<head-ref>]      (the workflow reads this file from the base too)
 # Exit 0 only if every rule that exists on the base ran and printed its PASS line. Three outcomes, all logged:
 #   SKIP  the base has no tools/checks/rules/ (or no rule_*.py in it) yet: printed as 'SKIP: ...', exit stays 0.
-#   FAIL  any rule exits non-zero, exits 0 without a final '... PASS' line (a rule that did not really run),
+#   FAIL  any rule exits non-zero, reports FAIL, omits or duplicates the final rule PASS record,
 #         cannot be loaded (syntax error, missing import), or the rules cannot be extracted from the base.
 #   Any git/tar error (bad base ref, broken archive) stops the script with that error: nothing is ignored.
 set -euo pipefail
@@ -32,12 +32,24 @@ else
   for r in "$rules"/rule_*.py; do
     ran=$((ran + 1))
     rc=0
-    out=$(PYTHONPATH="$rules" python3 "$r" "$BASE" "$HEAD" 2>&1) || rc=$?
-    printf '%s\n' "$out"
+    PYTHONPATH="$rules" python3 "$r" "$BASE" "$HEAD" > "$tmp/out" 2> "$tmp/err" || rc=$?
+    cat "$tmp/out"
+    cat "$tmp/err" >&2
+    # _lib.run emits zero or more WARN records followed by one named PASS.
+    # Only stdout can supply success. Inspect both streams for contradictions.
     if [ "$rc" -ne 0 ]; then
       echo "::error::$(basename "$r") exited $rc"; status=1
-    elif ! printf '%s\n' "$out" | tail -n 1 | grep -q ' PASS$'; then
-      echo "::error::$(basename "$r") exited 0 but printed no final '... PASS' line, so it did not run its check"; status=1
+    elif ! LC_ALL=C awk '
+      /(^|[^[:alnum:]_])FAIL([^[:alnum:]_]|$)/ { bad=1 }
+      FILENAME == ARGV[1] {
+        if (passed) bad=1
+        if ($0 ~ /^R([1-9][0-9]*) [a-zA-Z0-9_-]+ PASS$/) passed=1
+        else if ($0 !~ /^WARN /) bad=1
+      }
+      /(^|[^[:alnum:]_])PASS([^[:alnum:]_]|$)/ { positives++ }
+      END { exit (bad || !passed || positives != 1) }
+    ' "$tmp/out" "$tmp/err"; then
+      echo "::error::$(basename "$r") requires exactly one final rule PASS and no FAIL"; status=1
     fi
   done
   [ "$ran" -gt 0 ] || echo "SKIP: tools/checks/rules/ on $BASE has no rule_*.py yet"
@@ -47,12 +59,13 @@ entry=$(git ls-tree "$BASE" -- tools/checks/check_pr_body.py)
 if [ -n "$entry" ]; then
   git show "$BASE:tools/checks/check_pr_body.py" > "$tmp/check_pr_body.py"
   rc=0
-  PR_BODY="${PR_BODY-}" python3 "$tmp/check_pr_body.py" > "$tmp/body.out" || rc=$?
+  PR_BODY="${PR_BODY-}" python3 "$tmp/check_pr_body.py" > "$tmp/body.out" 2> "$tmp/body.err" || rc=$?
   cat "$tmp/body.out"
+  cat "$tmp/body.err" >&2
   # R17 has a single-line protocol. A silent checker or a message about success
   # cannot waive the author requirement, even when its process exits zero.
   printf '%s\n' 'R17 author-line PASS' > "$tmp/body.ok"
-  if [ "$rc" -ne 0 ] || ! cmp -s "$tmp/body.ok" "$tmp/body.out"; then
+  if [ "$rc" -ne 0 ] || [ -s "$tmp/body.err" ] || ! cmp -s "$tmp/body.ok" "$tmp/body.out"; then
     echo "::error::R17 author-line requires exit 0 and the exact success record (exit $rc)"
     status=1
   fi
