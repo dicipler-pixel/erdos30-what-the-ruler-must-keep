@@ -1,0 +1,5 @@
+PILOT q=32768 frozen=64 survivors=0 pruned=64 exact_at_or_above_threshold=0
+COST screen_us=61785 baseline_sort_us=72608
+BEST unit=111 gap=498115 before=38481724 after=38979839 above_threshold=0
+FROZEN_RESULTS unchanged=1 replay=.scratch/frozen_results.replay
+NEGATIVE B_before=5 wrapping_parent=13 safe_coarse=13 safe_full_bound=6 off_zero_after_adding_1=6 full_wrap_not_used=13 singleton=23 right_child=16 ordinary_children=10 zero_mark_excluded=1
