@@ -11,35 +11,45 @@ half of `(3/sqrt 8) N^(3/4)` (`round_exists_unique`) and it is
 `floor(x + 1/2)` (`prizeU_floor`). **This upgrades the DISTSUM UPDATE 4
 rounding-mode-independence claim from audit-verified to Lean-proved.**
 
-**Grade.** Proved in Lean 4 (Mathlib at the pinned
-`leanprover/lean4:v4.35.0` toolchain); 38 theorems; axiom receipt: all
-exported theorems `[propext, Classical.choice, Quot.sound]` (the module
-carries no in-file `#print axioms` lines — its axiom receipt is
-`receipts/AXIOMS.txt`, and the asserting replay regenerates the four main
-ones); no `sorry`, no `native_decide`, no custom axioms; `# SCRIPT:` header.
+Grade: proved
 
 **Scope.** `N >= 1`, integer windows — finite statements, not asymptotic.
 Instances proved inside the module: the census windows
 `u = 16/19/22/28/32` at `N = 36-38/46-48/56-58/77-80/92-95`, `u = 131` at
-`N = 612-618` (strengthening the committed `KillArithmetic.lean` decide
-proofs), and the caps `57/83/119/153/162 -> 22/29/38/46/48`.
+`N = 612-618`
+and the values in `census_caps` at `N = 58/84/120/154/163 -> 22/29/38/46/48`.
 
-**Replay.** `./replay.sh` (asserting: requires `lean`; fails unless the
-build exits 0 and a scratch copy with appended `#print axioms` lines yields
-at least four standard-axiom statements with no `sorryAx`; fresh logs to
-`receipts/fresh_build.log`). Expected: `REPLAY PASS`, rc=0, ~15 s.
+## Replay
 
-**Negative control.** The typechecker is the control: the false statement "a
-tie exists" contradicts the proved `no_tie`, and the asserting replay fails
-on any build error or missing axiom output. The N <= 200000 numeric
-cross-check (`receipts/AXIOMS.txt` records the method; min distance of
-`(3/sqrt 8) N^(3/4)` to a half-integer 2.364e-6 at N = 80066) agrees with
-the proved uniqueness.
+Use a clean checkout with Bash, Git, GNU coreutils, Python 3.9+ and Lean 4.35.0
+including Lake and leanchecker. From this folder run
 
-**What was not checked.** No `lake build` (no writable Mathlib in the VM);
-the Lake files are copied unchanged from the delivered lean/ folder so a
-Lake replay works on a machine with one. The audit swarm's N <= 10^10
-window-tiling is not re-run here.
+```sh
+lake exe cache get
+./replay.sh
+```
+
+Mathlib is pinned to `1e75e9dd53d483fa01eff9ac7d4ea0472ce9d1fa`.
+The wrapper verifies checksums, builds a temporary module, runs leanchecker,
+and checks 38 axiom reports against `receipts/PrizeWindow.axioms.out`.
+It also compares the exact output of `python3 receipts/window_check.py`
+with `receipts/window_check.out`. A successful run finishes with
+`REPLAY PASS` and exits zero. Generated logs stay in scratch.
+
+## Negative control
+
+The typechecker must reject using the inequality at N = 2, m = 3 as
+an equality. A positive probe excludes the adjacent candidate 23 at
+N = 58. The separate decimal comparison covers N = 1 through 200000.
+The nearest half-integer distance was about 2.364e-6 at N = 80066.
+
+## Not checked
+
+The [recorded kernel run](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/51#issuecomment-7671030330) in `receipts/kernel.txt` used Lean's in-memory
+kernel replay on this unchanged source and trusted Mathlib imports. Its
+counts include generated declarations. The full revised shell wrapper
+and standalone leanchecker run still need independent reproduction.
+The numeric check covers only its stated range.
 
 **Credit.** Formalization: swarm `smxde2z05` m4 (deepseek-v4.1-flash),
 refereed by the Open Math coordinator lane (independently compiled,

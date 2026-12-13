@@ -4,10 +4,8 @@ Environment: Lean 4.35.0, Mathlib v4.35.0 through the preset LEAN_PATH.
 Build: `lean PrizeWindow.lean` directly (standalone `import Mathlib`, no lake build,
 no dependency on the repo's lake package).
 
-Regenerate:
-    cp PrizeWindow.lean .scratch/Receipt.lean
-    # append one `#print axioms Erdos30PrizeWindow.<name>` per exported theorem
-    lean .scratch/Receipt.lean
+Regenerate from the pinned environment with ./replay.sh.
+The script imports the compiled module and compares all 38 names in sorted order.
 
 Hard standard: no `sorry`, no `native_decide`, no custom axioms.  Every exported
 theorem below depends only on `[propext, Classical.choice, Quot.sound]` or fewer.
