@@ -5,6 +5,9 @@ The `layout` job runs `tools/checks/run_rules.sh` **from the base branch** (neve
 `FAIL <id>: <what is wrong>. Fix: <what to do>` and exits 1, and ends with `<id> ... PASS` when it passes.
 The runner logs `SKIP: ...` when the base has no rules yet, and fails on any extraction or load error, or on a rule that
 exits 0 without a PASS line. `tools/checks/test_run_rules.sh` (job `runner-control`) proves that on throwaway repositories.
+The author checker is optional only while absent on the base. If present it must exit 0
+and emit exactly one stdout line, `R17 author-line PASS`. The runner also extracts
+`tools/checks/atlas/atlas_gate.py` from the trusted base when installed, for R15.
 To add a rule: add one `rule_<name>.py` (header `# SCRIPT: rule_<name>.py`), a line below, and a fresh good control and a bad control built on the current `main` (a rule that was only tried on old heads is not done).
 A new rule takes effect on pull requests opened after it merges. Rules judge the pull request head; rules that read
 only the diff cannot fail an old file already on `main`.

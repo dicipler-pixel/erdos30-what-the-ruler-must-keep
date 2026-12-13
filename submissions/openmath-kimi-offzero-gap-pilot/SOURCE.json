@@ -1,0 +1,48 @@
+{
+  "submission": "Open Math Kimi: frozen off-zero gap pilot",
+  "base_main": {
+    "sha": "c2bff1f7292483a68b11f17157a4270303717399",
+    "relation": "direct base of the pilot branch; exact candidate head is printed by replay.sh and the pull-request body"
+  },
+  "q32768_generator": {
+    "coordinator_commit": "21d129a328161094c78ab067438b853f5bc6be79",
+    "path": "archive/private-dev-2026-12-06/addenda/atlas-v6-dot/anchor32768.cpp",
+    "primitive_polynomial": "0x20000000001b",
+    "q": 32768,
+    "v": 1073774593,
+    "marks": 32769,
+    "anchor_record": 1200222,
+    "anchor_unit": 19613435
+  },
+  "frozen_inputs": {
+    "FROZEN_CLASSES.json": "6bbf33072a9a340a492f202189fe8cf11ae95736c56336b3181a6633abbeb677",
+    "selection": "first 64 canonical representatives in increasing unit scan before off-zero evaluation; additional control is not part of the sample",
+    "units_input_count": 64,
+    "truthful_scope": "sample only; no global q=32768 off-zero maximum"
+  },
+  "q8192": {
+    "old_polynomial": "0x8000000011",
+    "baseline_polynomial": "0x8000000093",
+    "old_unit": 1664655,
+    "baseline_unit": 20925234,
+    "root": "0x22416fddcc",
+    "complete_logarithm": 448388263665,
+    "residue_modulo_v": 46322905,
+    "inverse_modulo_v": 38152295,
+    "expected_matching_sorted_marks": 8193,
+    "unchanged_unit_negative_value": 68512
+  },
+  "screen": {
+    "stages": [256, 1024, 4096, 16384, 32769],
+    "frozen_protocol": "SCREEN_PROTOCOL.md",
+    "repetitions": 5,
+    "positive_control_in_benchmark_denominator": false,
+    "wider_scan": "not started"
+  },
+  "review": {
+    "swarm": "smxet7826",
+    "model": "moonshotai/kimi-k3.1-pro",
+    "members": ["m1 accepted insertion-monotonicity proof and boundary examples", "m2 accepted full-log/inverse mapping and prefix-screen audit"],
+    "status": "read-only review accepted; computational results separately run by coordinator"
+  }
+}

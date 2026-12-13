@@ -8,6 +8,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 runner="$here/run_rules.sh"; lib="$here/rules/_lib.py"
 [ -f "$runner" ] && [ -f "$lib" ] || { echo "FAIL: run_rules.sh or rules/_lib.py missing next to this script"; exit 1; }
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
+mkdir -p "$work/rt" || exit 1
 bad=0
 newrepo() {  # newrepo <dir> : empty repo with one commit on main
   rm -rf "$1"; git init -q "$1"; git -C "$1" config user.email t@t; git -C "$1" config user.name t
@@ -88,4 +89,30 @@ if (cd "$d" && BASE=main RUNNER_TEMP="$work/workflow-temp" bash "$work/workflow.
 else
   echo "ok   workflow guard for tracked runner with missing blob"
 fi
+d="$work/body"; newrepo "$d"
+withrule "$d" rule_ok.py "$GOOD"
+expect "absent author checker is an explicit skip" 0 "SKIP: no tools/checks/check_pr_body.py" "$d" main
+bodycase() {
+  printf '%s' "$3" > "$d/tools/checks/check_pr_body.py"
+  git -C "$d" add -A && git -C "$d" commit -qm "$1" || exit 1
+  expect "$1" "$2" "$4" "$d" main
+}
+error="::error::R17"
+bodycase "empty checker" nonzero '' "$error"
+bodycase "failure exits zero" nonzero 'print("FAIL author line")' "$error"
+bodycase "unrelated pass" nonzero 'print("R1 PASS")' "$error"
+bodycase "contradictory success" nonzero 'print("FAIL\nR17 author-line PASS")' "$error"
+bodycase "exact success but nonzero" nonzero 'print("R17 author-line PASS"); raise SystemExit(2)' "$error"
+bodycase "stderr success only" nonzero 'import sys; print("R17 author-line PASS",file=sys.stderr)' "$error"
+bodycase "exact success" 0 'print("R17 author-line PASS")' 'R17 author-line PASS'
+
+# A changed checkout must never supply the grade parser used by a trusted rule.
+d="$work/shared"; newrepo "$d"
+withrule "$d" rule_parser.py 'from atlas_gate import tag
+print(tag + " PASS")'
+mkdir -p "$d/tools/checks/atlas"
+echo 'tag="BASE"' > "$d/tools/checks/atlas/atlas_gate.py"
+git -C "$d" add -A && git -C "$d" commit -qm "trusted parser" || exit 1
+echo 'raise RuntimeError("wrong parser")' > "$d/tools/checks/atlas/atlas_gate.py"
+expect "shared parser comes from the base" 0 "BASE PASS" "$d" main
 [ "$bad" = 0 ] && echo "PASS run_rules.sh control" || { echo "run_rules.sh control: failures above"; exit 1; }

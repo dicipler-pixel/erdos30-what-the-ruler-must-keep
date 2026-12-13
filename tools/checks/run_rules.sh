@@ -10,9 +10,10 @@
 set -euo pipefail
 BASE=${1:?usage: run_rules.sh <base-ref> [<head-ref>]}
 HEAD=${2:-HEAD}
-tmp=${RUNNER_TEMP:-$(mktemp -d)}
+tmp=$(mktemp -d "${RUNNER_TEMP:-${TMPDIR:-/tmp}}/base-rules.XXXXXXXX")
+trap 'rm -rf "$tmp"' EXIT
 rules="$tmp/rules"
-rm -rf "$rules"; mkdir -p "$rules"
+mkdir "$rules"
 status=0; ran=0
 
 # git exits non-zero for an unknown ref, so a bad base stops here (set -e); an empty listing means 'no directory yet'.
@@ -21,6 +22,12 @@ if [ -z "$listing" ]; then
   echo "SKIP: no tools/checks/rules/ on $BASE yet; no extra rules to run"
 else
   git archive "$BASE" tools/checks/rules | tar -x -C "$rules" --strip-components=3
+  # R15 and Atlas use one packet reader. Never load it from the candidate checkout.
+  parser=tools/checks/atlas/atlas_gate.py
+  entry=$(git ls-tree "$BASE" -- "$parser")
+  if [ -n "$entry" ]; then
+    git show "$BASE:$parser" > "$rules/atlas_gate.py"
+  fi
   shopt -s nullglob
   for r in "$rules"/rule_*.py; do
     ran=$((ran + 1))
@@ -39,7 +46,16 @@ fi
 entry=$(git ls-tree "$BASE" -- tools/checks/check_pr_body.py)
 if [ -n "$entry" ]; then
   git show "$BASE:tools/checks/check_pr_body.py" > "$tmp/check_pr_body.py"
-  PR_BODY="${PR_BODY-}" python3 "$tmp/check_pr_body.py" || status=1
+  rc=0
+  PR_BODY="${PR_BODY-}" python3 "$tmp/check_pr_body.py" > "$tmp/body.out" || rc=$?
+  cat "$tmp/body.out"
+  # R17 has a single-line protocol. A silent checker or a message about success
+  # cannot waive the author requirement, even when its process exits zero.
+  printf '%s\n' 'R17 author-line PASS' > "$tmp/body.ok"
+  if [ "$rc" -ne 0 ] || ! cmp -s "$tmp/body.ok" "$tmp/body.out"; then
+    echo "::error::R17 author-line requires exit 0 and the exact success record (exit $rc)"
+    status=1
+  fi
 else
   echo "SKIP: no tools/checks/check_pr_body.py on $BASE yet; PR body not checked"
 fi
