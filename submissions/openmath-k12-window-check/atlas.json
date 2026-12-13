@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "id": "openmath-k12-window-check-v1",
+  "origin": "The exact prize-window inequality checked by submissions/openmath-k12-completion-157-161/validate.py at PR #58 head df5913a9, over the five spans recorded on main in submissions/openmath-k12-census-completion/",
+  "destination": "submissions/openmath-k12-window-check, beside the merged census folder it cites",
+  "operator": "Evaluate 4(2u-1)^4 <= 81N^3 < 4(2u+1)^4 for N = span+1 at each of the five spans and show the window integer is unique in 1..399",
+  "preserved": "The window integer for spans 157, 158, 159, 160 and 161 together with the node count recorded at each exact window",
+  "lost": "Nothing is carried for span 162, which stays with the merged census folder and is not claimed here",
+  "conditions": "Finite integer arithmetic only; the five node counts are taken from the merged census record and are not re-derived",
+  "failure": "A span whose window admits a second integer in 1..399, or a recorded count that does not belong to the span beside it",
+  "evidence": "Run python3 window_check.py and compare stdout with receipt.out; run it with --control and compare with control.out",
+  "grade": "exhaustively replayed",
+  "references": [
+    "submissions/openmath-k12-census-completion (merged as PR #56, head 181e4d7e)",
+    "PR #58 head df5913a971a990ce2b3a860ba8e6e832d30edf0e, validate.py window inequality",
+    "CONTRIBUTING.md rule 5 grade vocabulary, main c13d3f9cd"
+  ],
+  "novelty": "The transcript in #56 records the inequalities. This replay checks uniqueness over 1..399 at each of the five spans from #58.",
+  "next_question": "Does the same window argument extend to the span at which 13 marks are first forced?",
+  "replay": "replay.sh",
+  "receipt": "receipt.out",
+  "control": "control.out"
+}
