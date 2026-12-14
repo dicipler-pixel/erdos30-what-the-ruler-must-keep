@@ -31,6 +31,17 @@ else
   shopt -s nullglob
   for r in "$rules"/rule_*.py; do
     ran=$((ran + 1))
+    # The established rule labels are not always the filename stem.
+    # Bind both number and label in the trusted base, never in candidate data.
+    case "${r##*/}" in
+      rule_no_review_status.py) expected='R11 no-review-status' ;;
+      rule_through_l.py)        expected='R12 claim-matches-receipt' ;;
+      rule_folder_manifest.py)  expected='R13 folder-manifest' ;;
+      rule_script_header.py)    expected='R14 script-header' ;;
+      rule_grade_line.py)       expected='R15 one-grade-vocabulary' ;;
+      rule_control_section.py)  expected='R16 control-is-stated' ;;
+      *)                        expected='' ;;
+    esac
     rc=0
     PYTHONPATH="$rules" python3 "$r" "$BASE" "$HEAD" > "$tmp/out" 2> "$tmp/err" || rc=$?
     cat "$tmp/out"
@@ -41,17 +52,17 @@ else
       echo "::error::$(basename "$r") exited $rc"; status=1
     elif [ -s "$tmp/err" ]; then
       echo "::error::$(basename "$r") wrote to stderr despite exit 0"; status=1
-    elif ! LC_ALL=C awk '
+    elif ! LC_ALL=C awk -v expected="$expected" '
       toupper($0) ~ /(^|[^[:alnum:]_])(FAIL(ED|URE|URES)?|TRACEBACK)([^[:alnum:]_]|$)/ { bad=1 }
       {
         if (passed) bad=1
-        if ($0 ~ /^R([1-9][0-9]*) [a-zA-Z0-9_-]+ PASS$/) passed=1
+        if (expected != "" && $0 == (expected " PASS")) passed=1
         else if ($0 !~ /^WARN /) bad=1
       }
       /(^|[^[:alnum:]_])PASS([^[:alnum:]_]|$)/ { positives++ }
       END { exit (bad || !passed || positives != 1) }
     ' "$tmp/out"; then
-      echo "::error::$(basename "$r") requires exactly one final rule PASS and no FAIL"; status=1
+      echo "::error::$(basename "$r") requires exactly one final registered PASS and no FAIL (expected: ${expected:-UNREGISTERED})"; status=1
     fi
   done
   [ "$ran" -gt 0 ] || echo "SKIP: tools/checks/rules/ on $BASE has no rule_*.py yet"

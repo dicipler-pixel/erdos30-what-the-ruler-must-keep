@@ -31,7 +31,7 @@ GOOD='import sys
 from _lib import run
 def rule(c):
     return []
-run("R99 good-rule", rule)'
+run("R11 no-review-status", rule)'
 FAILING='from _lib import run
 def rule(c):
     yield "FAIL", "planted failure"
@@ -46,8 +46,8 @@ sys.exit(0)'
 
 d="$work/a"; newrepo "$d"
 expect "base has no rules directory: logged SKIP, exit 0" 0 "SKIP: no tools/checks/rules/" "$d" main
-withrule "$d" rule_ok.py "$GOOD"
-expect "good rule runs and passes" 0 "R99 good-rule PASS" "$d" main
+withrule "$d" rule_no_review_status.py "$GOOD"
+expect "good rule runs and passes" 0 "R11 no-review-status PASS" "$d" main
 d="$work/b"; newrepo "$d"; withrule "$d" rule_fail.py "$FAILING"
 expect "rule that reports FAIL fails the job" nonzero "R99 failing-rule" "$d" main
 d="$work/c"; newrepo "$d"; withrule "$d" rule_syntax.py "$SYNTAX"
@@ -58,26 +58,42 @@ d="$work/f"; newrepo "$d"; withrule "$d" rule_silent.py "$SILENT"
 expect "rule that exits 0 without a PASS line fails the job" nonzero "requires exactly one" "$d" main
 d="$work/protocol"; newrepo "$d"
 rulecase() {
-  withrule "$d" rule_demo.py "$3"
+  withrule "$d" rule_no_review_status.py "$3"
   expect "$1" "$2" "$4" "$d" main
 }
-error="::error::rule_demo.py"
-rulecase "warning then pass" 0 'print("WARN R11 sample: caution\nR11 sample PASS")' 'R11 sample PASS'
-rulecase "warning only" nonzero 'print("WARN R11 sample: caution")' "$error"
-rulecase "duplicate" nonzero 'print("R11 sample PASS\nR11 sample PASS")' "$error"
-rulecase "contradiction" nonzero 'print("FAIL R11 sample: rejected\nR11 sample PASS")' "$error"
-rulecase "failure in warning" nonzero 'print("WARN R11 sample: [FAIL]\nR11 sample PASS")' "$error"
-rulecase "stderr failure" nonzero 'import sys; print("FAIL",file=sys.stderr); print("R11 sample PASS")' "$error"
-rulecase "stderr FAILED with zero exit" nonzero 'import sys; print("FAILED",file=sys.stderr); print("R11 sample PASS")' "$error"
-rulecase "stderr Traceback with zero exit" nonzero 'import sys; print("Traceback (most recent call last):",file=sys.stderr); print("R11 sample PASS")' "$error"
-rulecase "stdout warning with failure" nonzero 'print("WARN R11 sample: FAILED\nR11 sample PASS")' "$error"
-rulecase "stderr only" nonzero 'import sys; print("R11 sample PASS",file=sys.stderr)' "$error"
-rulecase "nonzero after success" nonzero 'print("R11 sample PASS"); raise SystemExit(2)' "$error"
+error="::error::rule_no_review_status.py"
+rulecase "warning then pass" 0 'print("WARN R11 no-review-status: caution\nR11 no-review-status PASS")' 'R11 no-review-status PASS'
+rulecase "warning only" nonzero 'print("WARN R11 no-review-status: caution")' "$error"
+rulecase "duplicate" nonzero 'print("R11 no-review-status PASS\nR11 no-review-status PASS")' "$error"
+rulecase "contradiction" nonzero 'print("FAIL R11 no-review-status: rejected\nR11 no-review-status PASS")' "$error"
+rulecase "failure in warning" nonzero 'print("WARN R11 no-review-status: [FAIL]\nR11 no-review-status PASS")' "$error"
+rulecase "stderr failure" nonzero 'import sys; print("FAIL",file=sys.stderr); print("R11 no-review-status PASS")' "$error"
+rulecase "stderr FAILED with zero exit" nonzero 'import sys; print("FAILED",file=sys.stderr); print("R11 no-review-status PASS")' "$error"
+rulecase "stderr Traceback with zero exit" nonzero 'import sys; print("Traceback (most recent call last):",file=sys.stderr); print("R11 no-review-status PASS")' "$error"
+rulecase "stdout warning with failure" nonzero 'print("WARN R11 no-review-status: FAILED\nR11 no-review-status PASS")' "$error"
+rulecase "stderr only" nonzero 'import sys; print("R11 no-review-status PASS",file=sys.stderr)' "$error"
+rulecase "nonzero after success" nonzero 'print("R11 no-review-status PASS"); raise SystemExit(2)' "$error"
 rulecase "unrelated suffix" nonzero 'print("did not PASS")' "$error"
-rulecase "trailing warning" nonzero 'print("R11 sample PASS\nWARN R11 sample: caution")' "$error"
-d="$work/g"; newrepo "$d"; withrule "$d" rule_ok.py "$GOOD"; withrule "$d" rule_syntax.py "$SYNTAX"
-expect "one broken rule among good ones still fails" nonzero "R99 good-rule PASS" "$d" main
-d="$work/h"; newrepo "$d"; withrule "$d" rule_ok.py "$GOOD"
+rulecase "trailing warning" nonzero 'print("R11 no-review-status PASS\nWARN R11 no-review-status: caution")' "$error"
+rulecase "wrong rule" nonzero 'print("R12 other PASS")' "$error"
+rulecase "valid sibling record" nonzero 'print("R12 claim-matches-receipt PASS")' "$error"
+rulecase "wrong number" nonzero 'print("R12 no-review-status PASS")' "$error"
+rulecase "wrong label" nonzero 'print("R11 other PASS")' "$error"
+rulecase "case mismatch" nonzero 'print("R11 No-review-status PASS")' "$error"
+rulecase "extra space" nonzero 'print("R11 no-review-status  PASS")' "$error"
+d="$work/registered"; newrepo "$d"
+withrule "$d" rule_no_review_status.py "$GOOD"
+withrule "$d" rule_through_l.py 'print("R12 claim-matches-receipt PASS")'
+withrule "$d" rule_folder_manifest.py 'print("R13 folder-manifest PASS")'
+withrule "$d" rule_script_header.py 'print("R14 script-header PASS")'
+withrule "$d" rule_grade_line.py 'print("R15 one-grade-vocabulary PASS")'
+withrule "$d" rule_control_section.py 'print("R16 control-is-stated PASS")'
+expect "all six registered files" 0 "R16 control-is-stated PASS" "$d" main
+withrule "$d" rule_unknown.py "$GOOD"
+expect "unregistered file cannot borrow PASS" nonzero "UNREGISTERED" "$d" main
+d="$work/g"; newrepo "$d"; withrule "$d" rule_no_review_status.py "$GOOD"; withrule "$d" rule_syntax.py "$SYNTAX"
+expect "one broken rule among good ones still fails" nonzero "R11 no-review-status PASS" "$d" main
+d="$work/h"; newrepo "$d"; withrule "$d" rule_no_review_status.py "$GOOD"
 expect "extraction error (unknown base ref) fails the job" nonzero "" "$d" no-such-ref
 d="$work/i"; newrepo "$d"; mkdir -p "$d/tools/checks/rules"; cp "$lib" "$d/tools/checks/rules/_lib.py"; git -C "$d" add -A; git -C "$d" commit -qm lib
 expect "rules directory with no rule_*.py: logged SKIP, exit 0" 0 "has no rule_\*.py yet" "$d" main
@@ -109,7 +125,7 @@ else
   echo "ok   workflow guard for tracked runner with missing blob"
 fi
 d="$work/body"; newrepo "$d"
-withrule "$d" rule_ok.py "$GOOD"
+withrule "$d" rule_no_review_status.py "$GOOD"
 expect "absent author checker is an explicit skip" 0 "SKIP: no tools/checks/check_pr_body.py" "$d" main
 bodycase() {
   printf '%s' "$3" > "$d/tools/checks/check_pr_body.py"
@@ -127,11 +143,11 @@ bodycase "exact success" 0 'print("R17 author-line PASS")' 'R17 author-line PASS
 
 # A changed checkout must never supply the grade parser used by a trusted rule.
 d="$work/shared"; newrepo "$d"
-withrule "$d" rule_parser.py 'from atlas_gate import tag
+withrule "$d" rule_grade_line.py 'from atlas_gate import tag
 print(tag + " PASS")'
 mkdir -p "$d/tools/checks/atlas"
-echo 'tag="R15 BASE"' > "$d/tools/checks/atlas/atlas_gate.py"
+echo 'tag="R15 one-grade-vocabulary"' > "$d/tools/checks/atlas/atlas_gate.py"
 git -C "$d" add -A && git -C "$d" commit -qm "trusted parser" || exit 1
 echo 'raise RuntimeError("wrong parser")' > "$d/tools/checks/atlas/atlas_gate.py"
-expect "shared parser comes from the base" 0 "BASE PASS" "$d" main
+expect "shared parser comes from the base" 0 "one-grade-vocabulary PASS" "$d" main
 [ "$bad" = 0 ] && echo "PASS run_rules.sh control" || { echo "run_rules.sh control: failures above"; exit 1; }

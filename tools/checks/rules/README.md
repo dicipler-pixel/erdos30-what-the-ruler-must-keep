@@ -8,6 +8,9 @@ exits 0 without a PASS line. `tools/checks/test_run_rules.sh` (job `runner-contr
 The author checker is optional only while absent on the base. If present it must exit 0
 and emit exactly one stdout line, `R17 author-line PASS`. The runner also extracts
 `tools/checks/atlas/atlas_gate.py` from the trusted base when installed, for R15.
+Register the exact filename and its full success identity in the base runner's
+case table. Only `R12 claim-matches-receipt PASS` counts for
+`rule_through_l.py`. Unregistered files and mismatched records fail.
 To add a rule: add one `rule_<name>.py` (header `# SCRIPT: rule_<name>.py`), a line below, and a fresh good control and a bad control built on the current `main` (a rule that was only tried on old heads is not done).
 A new rule takes effect on pull requests opened after it merges. Rules judge the pull request head; rules that read
 only the diff cannot fail an old file already on `main`.
