@@ -36,19 +36,21 @@ else
     cat "$tmp/out"
     cat "$tmp/err" >&2
     # _lib.run emits zero or more WARN records followed by one named PASS.
-    # Only stdout can supply success. Inspect both streams for contradictions.
+    # The protocol uses stdout only. Unreported errors may still exit zero.
     if [ "$rc" -ne 0 ]; then
       echo "::error::$(basename "$r") exited $rc"; status=1
+    elif [ -s "$tmp/err" ]; then
+      echo "::error::$(basename "$r") wrote to stderr despite exit 0"; status=1
     elif ! LC_ALL=C awk '
-      /(^|[^[:alnum:]_])FAIL([^[:alnum:]_]|$)/ { bad=1 }
-      FILENAME == ARGV[1] {
+      toupper($0) ~ /(^|[^[:alnum:]_])(FAIL(ED|URE|URES)?|TRACEBACK)([^[:alnum:]_]|$)/ { bad=1 }
+      {
         if (passed) bad=1
         if ($0 ~ /^R([1-9][0-9]*) [a-zA-Z0-9_-]+ PASS$/) passed=1
         else if ($0 !~ /^WARN /) bad=1
       }
       /(^|[^[:alnum:]_])PASS([^[:alnum:]_]|$)/ { positives++ }
       END { exit (bad || !passed || positives != 1) }
-    ' "$tmp/out" "$tmp/err"; then
+    ' "$tmp/out"; then
       echo "::error::$(basename "$r") requires exactly one final rule PASS and no FAIL"; status=1
     fi
   done
