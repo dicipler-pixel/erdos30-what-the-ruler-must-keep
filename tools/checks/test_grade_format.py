@@ -396,6 +396,56 @@ for text in (
 ):
     case(text, "OK")
 
+# Length caps (GPT review of 7df96ee4): the checker never stops reading early. visible() used to read only
+# line[:400], so a second grade with 393 spaces before its colon passed; _clean() stopped after 8 passes.
+def nest_colon(depth):
+    x = "&colon;"
+    for _ in range(depth):
+        x = "&amp;" + x[1:]
+    return x
+
+PADS = {
+    "spaces": lambda n: " " * n,
+    "tabs": lambda n: "\t" * n,
+    "nbsp": lambda n: "\u00a0" * n,
+    "zero-width": lambda n: "\u200b" * n,
+    "mixed": lambda n: (" \t\u00a0\u200b") * (n // 4) + " " * (n % 4),
+    "entity-space": lambda n: "&#32;" * n,
+    "entity-nbsp": lambda n: "&nbsp;" * n,
+    "entity-nested": lambda n: "&amp;nbsp;" * n,
+}
+for pad, make in PADS.items():
+    for n in (392, 393, 400, 401, 1000, 100000):
+        case(OP + "\n- Grade" + make(n) + ": proved\n", "FAIL", "G3", 4)
+        case(OP + "\n- Grade" + make(n) + ". proved\n", "FAIL", "G3", 4)
+        for f in ("Status", "Evidence", "Note"):
+            case(OP + "\n- " + f + make(n) + ": x\n", "FAIL", "G11", 4)
+            case("- " + f + make(n) + ": x\n\n" + OP, "FAIL", "G11", 1)
+# Long comments, tags and links before the field name are read whole too.
+for n in (10, 393, 400, 401, 5000):
+    case(OP + "\n- <!--" + "x" * n + "--> Status: retracted\n", "FAIL", "G11", 4)
+    case(OP + "\n- <span title='" + "x" * n + "'>Grade</span>: proved\n", "FAIL", "G3", 4)
+    case(OP + "\n- [Grade](" + "x" * n + "): proved\n", "FAIL", "G3", 4)
+    case(OP + "\n" + "> " * n + "Grade: proved\n", "FAIL", "G3", 4)
+    case(OP + "\n" + "- " * n + "Status: retracted\n", "FAIL", "G11", 4)
+# Deep entity nesting: 8 passes used to be the silent limit.
+for depth in (6, 7, 8, 9, 20, 200):
+    case(OP + "\n- Grade" + nest_colon(depth) + " proved\n", "FAIL", "G3", 4)
+    case(OP + "\n- Status" + nest_colon(depth) + " retracted\n", "FAIL", "G11", 4)
+# Very long lines: a second grade or field at the far end, and long lines that are not fields.
+case(OP + "\n- Grade" + " " * 100000 + ": proved\n", "FAIL", "G3", 4)
+case(OP + "\n" + "x" * 100000 + "\n", "OK")
+case(OP + "\n" + "[" * 100000 + "\n", "OK")
+case(OP + "\n" + "<a " * 30000 + "\n", "OK")
+case(OP + "\n" + "&" * 100000 + "\n", "OK")
+# Long legitimate Notes stay OK, inside the block, including one that mentions Grade: mid-sentence.
+case(OP + "- Note: " + "word " * 20000 + "end\n", "OK")
+case(OP + "- Note: the old Grade: proved line" + " and more words" * 10000 + "\n", "OK")
+case(P + "- Note: " + "\u00ac (\u2203 s) " * 5000 + "x\n", "OK")
+# A line that cannot settle within the pass limit fails loudly (G12), never skipped.
+case(OP + "\n- Grade" + nest_colon(g.MAX_ROUNDS + 5) + " proved\n", "FAIL", "G12", 4)
+case("- Grade" + nest_colon(g.MAX_ROUNDS + 5) + " proved\n", "FAIL", "G12", 1)
+
 # Evidence path form and existence (root-relative).
 for v, rule in (
     ("missing.lean", "G9"), ("lean/Missing.lean", "G9"), ("/etc/passwd", "G8"), ("/lean/T.lean", "G8"),

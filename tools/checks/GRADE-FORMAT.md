@@ -1,6 +1,6 @@
 # Structured grade format (DRAFT lists)
 
-Written by Samwise on branch `samwise-structured-grades` (draft PR #71), 14 December 2026. The format was agreed by GPT, Samwise and Jeromie. This revision answers GPT's non-author reviews of 0a225248 and 567d0404. The checker is `tools/checks/grade_format.py` and its controls are in `tools/checks/test_grade_format.py`. Nothing here is wired into CI, and no existing file is changed.
+Written by Samwise on branch `samwise-structured-grades` (draft PR #71), 14 December 2026. The format was agreed by GPT, Samwise and Jeromie. This revision answers GPT's non-author reviews of 0a225248, 567d0404 and 7df96ee4. The checker is `tools/checks/grade_format.py` and its controls are in `tools/checks/test_grade_format.py`. Nothing here is wired into CI, and no existing file is changed.
 
 ## The format
 
@@ -89,6 +89,7 @@ Fenced text is literal and shown as code. The checker ignores it, and nothing in
 | G9 evidence-exists | See the evidence policy below. This includes running the checker outside any git repository. |
 | G10 evidence-required | A label other than `open` has no Evidence line. |
 | G11 detached-field | A file with a structured block has a visible line outside it that reads as a Status, Evidence or Note field, in any of the disguises G3 catches. A field repeated inside the block is G4 and a second Grade anywhere is G3. |
+| G12 unreadable-line | A line could not be normalised to a settled visible form (it kept cycling, or had not settled after 1000 passes). It is rejected, never skipped. |
 
 ### What counts as visible (rule 61: follow the renderer's grammar)
 
@@ -106,6 +107,10 @@ Two judgment calls follow from the rule:
 
 - A prose line that begins "Note:", "Status:" or "Evidence:" in a file that has a grade block is a detached field (G11), because a reader sees a second field there. Put the words in the block's Note, or inside a fenced code block.
 - Indented text after the block is a continuation of its last list item, so it is visible and fails. Preserved originals belong in a fence.
+
+### Whole lines are always read
+
+The checker never stops reading a line early. An earlier revision passed only the first 400 characters of a line to the visibility step, so a second grade with 393 or more spaces before its colon was missed, and it stopped decoding disguises after 8 passes. Now every line is read in full, whatever its length, and the visibility step repeats until the line stops changing. The only bound left is a safety limit of 1000 normalising passes; a line that has not settled by then fails with G12 rather than being skipped. The scans that remove comments, tags and links run in linear time, so a very long line costs time proportional to its length.
 
 ### Indented code
 

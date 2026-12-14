@@ -76,31 +76,136 @@ PREFIX = re.compile(r"\s*(?:>|\||[-*+](?=\s|$)|\d{1,9}[.)](?=\s|$)|#{1,6}(?=\s|$
 CANON = {f.lower(): f for f in FIELDS}
 
 
+def _strip_comments(s):
+    """Remove <!-- ... --> spans in linear time (an unclosed <!-- stays, as the regex left it)."""
+    if "<!--" not in s:
+        return s
+    out, i = [], 0
+    while True:
+        a = s.find("<!--", i)
+        if a < 0:
+            out.append(s[i:])
+            return "".join(out)
+        b = s.find("-->", a + 4)
+        if b < 0:
+            out.append(s[i:])
+            return "".join(out)
+        out.append(s[i:a])
+        i = b + 3
+
+
+TAG = re.compile(r"</?[A-Za-z][^<>]*>")
+
+
+def _strip_tags(s):
+    """Remove inline HTML tags in linear time. A tag needs a '>'; if none exists after a '<',
+    none exists after any later '<', so the scan stops instead of retrying at every '<'."""
+    if "<" not in s:
+        return s
+    out, i = [], 0
+    while True:
+        a = s.find("<", i)
+        if a < 0:
+            break
+        m = TAG.match(s, a)
+        if m:
+            out.append(s[i:a])
+            i = m.end()
+            continue
+        if s.find(">", a) < 0:
+            break
+        out.append(s[i:a + 1])
+        i = a + 1
+    out.append(s[i:])
+    return "".join(out)
+
+
+def _strip_links(s):
+    """Turn [text](dest), [text][ref] and ![alt](...) into text, in linear time.
+
+    Failed candidates never rescan the line: once no ']' exists after a '[', no later '[' can
+    open a link either. Parentheses inside a destination may nest, as before."""
+    if "[" not in s:
+        return s
+    out, i = [], 0
+    n = len(s)
+    while i < n:
+        a = s.find("[", i)
+        if a < 0:
+            break
+        close = s.find("]", a + 1)
+        if close < 0:
+            break
+        bang = a > i and s[a - 1] == "!"
+        text = s[a + 1:close]
+        after = close + 1
+        end = -1
+        if after < n and s[after] == "(":
+            depth, k = 1, after + 1
+            while k < n and depth:
+                c = s[k]
+                if c == "(":
+                    depth += 1
+                elif c == ")":
+                    depth -= 1
+                k += 1
+            if depth == 0:
+                end = k
+        elif after < n and s[after] == "[":
+            e = s.find("]", after + 1)
+            if e >= 0:
+                end = e + 1
+        if end < 0:
+            out.append(s[i:a + 1])
+            i = a + 1
+            continue
+        out.append(s[i:a - 1] if bang else s[i:a])
+        out.append(text)
+        i = end
+    out.append(s[i:])
+    return "".join(out)
+
+
+# Each normalising pass undoes at least one layer of disguise and shortens the line, so a line
+# settles in far fewer passes than its length. A line that has not settled after MAX_ROUNDS passes
+# is reported as G12 (a failure), never skipped.
+MAX_ROUNDS = 1000
+
+class Unreadable(Exception):
+    """A line could not be normalised to a settled visible form; reported as a failure, never skipped."""
+
+
 def _clean(s):
     """Undo every disguise a renderer would undo: repeated HTML entities (named, decimal, hex),
     compatibility forms (full-width letters and colon), invisible and no-break characters, inline
     tags and comments, links, backslash escapes, emphasis and code marks. Repeats until stable."""
-    for _ in range(8):
+    seen = {s}
+    rounds = 0
+    while True:
+        rounds += 1
+        if rounds > MAX_ROUNDS:
+            raise Unreadable(f"normalising this line had not settled after {MAX_ROUNDS} passes, so it cannot be classified")
         t = html.unescape(s)
         t = unicodedata.normalize("NFKC", t)
         t = "".join(" " if unicodedata.category(c) in ("Zs", "Zl", "Zp", "Cc") else c
                     for c in t if unicodedata.category(c) != "Cf")
-        t = re.sub(r"<!--.*?-->", "", t)
-        t = re.sub(r"</?[A-Za-z][^<>]*>", "", t)
-        t = re.sub(r"!?\[([^\]]*)\]\((?:[^()]|\([^()]*\))*\)", r"\1", t)
-        t = re.sub(r"!?\[([^\]]*)\]\[[^\]]*\]", r"\1", t)
+        t = _strip_comments(t)
+        t = _strip_tags(t)
+        t = _strip_links(t)
         t = re.sub(r"\\([!-/:-@\[-\x60{-~])", r"\1", t)
         t = re.sub(r"[*_~\x60]", "", t)
         if t == s:
-            break
+            return s
+        if t in seen:
+            raise Unreadable("normalising this line kept cycling between forms, so it cannot be classified")
+        seen.add(t)
         s = t
-    return s
 
 
 def visible(line):
     """The words a reader sees at the start of a line: every nesting of quote, list, task-box,
     heading and table marks removed, and every disguise in _clean undone."""
-    s = _clean(line[:400])
+    s = _clean(line)
     while True:
         m = PREFIX.match(s)
         if not m or m.end() == 0:
@@ -397,8 +502,19 @@ def check_text(text, exists):
     where, issues = regions(lines)
     starts = [i for i, l in enumerate(lines) if l.startswith(START) and where[i] == "text" and structured(lines, i)]
     # Ambiguity matters only where someone wrote, or tried to write, a structured grade.
-    attempted = any(where[i] != "code" and ((l.startswith(START) and structured(lines, i)) or attempt_shape(l))
-                    for i, l in enumerate(lines))
+    unreadable = set()
+    attempted = False
+    for i, l in enumerate(lines):
+        if where[i] == "code":
+            continue
+        try:
+            attempted = attempted or (l.startswith(START) and structured(lines, i)) or attempt_shape(l)
+        except Unreadable:
+            unreadable.add(i)
+    for i in sorted(unreadable):
+        fail(out, i + 1, "G12 unreadable-line",
+             "normalising this line kept cycling or had not settled, so it cannot be classified; "
+             "a line the checker cannot read is rejected, not skipped")
     if bom and attempted:
         fail(out, 1, "G1 encoding", "file starts with a byte-order mark; save as UTF-8 without BOM")
     if attempted:
@@ -415,8 +531,12 @@ def check_text(text, exists):
     for i, l in enumerate(lines):
         if i in inblock or where[i] in ("fence", "code"):
             continue
-        shaped = (l.startswith(START) and structured(lines, i)) or attempt_shape(l)
-        kind = field_of(l) if (starts or shaped) else None
+        try:
+            shaped = (l.startswith(START) and structured(lines, i)) or attempt_shape(l)
+            kind = field_of(l) if (starts or shaped) else None
+        except Unreadable as e:
+            fail(out, i + 1, "G12 unreadable-line", f"{e}; a line the checker cannot read is rejected, not skipped")
+            continue
         if where[i] == "html":
             if shaped or kind == "Grade":
                 fail(out, i + 1, "G2 placement", "grade line inside an HTML block or comment; a grade must be visible")
@@ -453,7 +573,12 @@ def parse_block(out, lines, block, crlf, exists):
         line = lines[j]
         m = parse_field(line)
         if not m:
-            if field_of(line) == "Grade":
+            try:
+                second_grade = field_of(line) == "Grade"
+            except Unreadable as e:
+                fail(out, j + 1, "G12 unreadable-line", f"{e}; a line the checker cannot read is rejected, not skipped")
+                continue
+            if second_grade:
                 fail(out, j + 1, "G3 one-block", "another grade line, decorated or not; a file has exactly one grade block")
                 continue
             prev = order[pos - 1] if pos else "Grade"
