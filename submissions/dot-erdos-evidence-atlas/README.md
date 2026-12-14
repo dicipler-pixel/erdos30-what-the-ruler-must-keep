@@ -41,7 +41,7 @@ Run inside this folder with Python 3.11 or newer and assertions enabled.
     sha256sum -c SHA256SUMS
     python3 -B replay.py | diff -u receipt.out -
 
-For a fresh sweep, use a complete clone with the 52 recorded commits and the two checker revisions. From the repository root run the following. The script runs checker sources from the pinned commits in temporary Git views. It does not run contributor submissions. Output goes to the working directory.
+For a fresh sweep, use a complete clone with the 52 recorded commits and the two checker revisions. Run from the root of its main checkout. The sweep rejects linked worktrees because the temporary Git views need the shared object directory. The script runs checker sources from the pinned commits in temporary Git views. It does not run contributor submissions. Output goes to the working directory.
 
     python3 -B submissions/dot-erdos-evidence-atlas/sweep.py
     python3 -B submissions/dot-erdos-evidence-atlas/replay.py sweep.json
