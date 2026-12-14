@@ -28,6 +28,7 @@ and evidence are read from that commit. Both modes apply the same evidence polic
 """
 import argparse
 import html
+import html.entities
 import os
 import re
 import subprocess
@@ -76,6 +77,54 @@ PREFIX = re.compile(r"\s*(?:>|\||[-*+](?=\s|$)|\d{1,9}[.)](?=\s|$)|#{1,6}(?=\s|$
 CANON = {f.lower(): f for f in FIELDS}
 
 
+# HTML5 character references, decoded explicitly. html.unescape() converts the digits of a numeric
+# reference with int(), which raises ValueError above Python's 4300-digit limit, so numeric references
+# are decoded here: leading zeros are ignored, and a value that is 0, a surrogate, above U+10FFFF or
+# otherwise invalid becomes U+FFFD or the HTML replacement, exactly as html.unescape() does.
+_CHARREF = html._charref
+_HTML5 = html.entities.html5
+_INVALID_CHARREFS = html._invalid_charrefs
+_INVALID_CODEPOINTS = html._invalid_codepoints
+
+
+def _numeric(digits, base):
+    d = digits.lstrip("0")
+    if not d:
+        num = 0
+    elif len(d) > 8:
+        num = 0x110000  # certainly above U+10FFFF; never convert a huge digit string
+    else:
+        num = int(d, base)
+    if num in _INVALID_CHARREFS:
+        return _INVALID_CHARREFS[num]
+    if 0xD800 <= num <= 0xDFFF or num > 0x10FFFF:
+        return "�"
+    if num in _INVALID_CODEPOINTS:
+        return ""
+    return chr(num)
+
+
+def _replace_charref(mo):
+    s = mo.group(1)
+    if s[0] == "#":
+        if s[1] in "xX":
+            return _numeric(s[2:].rstrip(";"), 16)
+        return _numeric(s[1:].rstrip(";"), 10)
+    if s in _HTML5:
+        return _HTML5[s]
+    for x in range(len(s) - 1, 1, -1):
+        if s[:x] in _HTML5:
+            return _HTML5[s[:x]] + s[x:]
+    return "&" + s
+
+
+def unescape(s):
+    """html.unescape(), but safe for numeric references with any number of digits."""
+    if "&" not in s:
+        return s
+    return _CHARREF.sub(_replace_charref, s)
+
+
 def _strip_comments(s):
     """Remove <!-- ... --> spans in linear time (an unclosed <!-- stays, as the regex left it)."""
     if "<!--" not in s:
@@ -94,65 +143,174 @@ def _strip_comments(s):
         i = b + 3
 
 
-TAG = re.compile(r"</?[A-Za-z][^<>]*>")
+ASCII_PUNCT = set("!"+chr(34)+chr(35)+"$%&"+chr(39)+"()*+,-./:;<=>?@["+chr(92)+"]^_"+chr(96)+"{|}~")
+Q, A = chr(34), chr(39)  # double and single quote
+SPACE = " "+chr(9)+chr(10)+chr(11)+chr(12)+chr(13)  # space, tab, LF, VT, FF, CR
 
 
-def _strip_tags(s):
-    """Remove inline HTML tags in linear time. A tag needs a '>'; if none exists after a '<',
-    none exists after any later '<', so the scan stops instead of retrying at every '<'."""
-    if "<" not in s:
-        return s
-    out, i = [], 0
-    while True:
-        a = s.find("<", i)
-        if a < 0:
-            break
-        m = TAG.match(s, a)
-        if m:
-            out.append(s[i:a])
-            i = m.end()
+def _escape_flags(s):
+    """esc[k] is True when s[k] is escaped by a backslash before it (backslash-escaped punctuation)."""
+    n = len(s)
+    esc = bytearray(n)
+    k = 0
+    while k < n:
+        if s[k] == chr(92):
+            if k + 1 < n and s[k + 1] in ASCII_PUNCT:
+                esc[k + 1] = 1
+                k += 2
+                continue
+        k += 1
+    return esc
+
+
+def _match_brackets(s, esc):
+    """close[a] = index of the ']' matching the '[' at a, honouring nesting and escapes, or -1."""
+    n = len(s)
+    close = [-1] * n
+    stack = []
+    for k, c in enumerate(s):
+        if esc[k]:
             continue
-        if s.find(">", a) < 0:
-            break
-        out.append(s[i:a + 1])
-        i = a + 1
-    out.append(s[i:])
-    return "".join(out)
+        if c == "[":
+            stack.append(k)
+        elif c == "]" and stack:
+            close[stack.pop()] = k
+    return close
+
+
+def _match_parens(s, esc):
+    match = [-1] * len(s)
+    stack = []
+    for k, c in enumerate(s):
+        if esc[k]:
+            continue
+        if c == "(":
+            stack.append(k)
+        elif c == ")" and stack:
+            match[stack.pop()] = k
+    return match
+
+
+def _next_table(s, chars, esc=None):
+    """nxt[k] = smallest index >= k whose char is in chars (and unescaped), or len(s)."""
+    n = len(s)
+    nxt = [n] * (n + 1)
+    for k in range(n - 1, -1, -1):
+        if s[k] in chars and not (esc is not None and esc[k]):
+            nxt[k] = k
+        else:
+            nxt[k] = nxt[k + 1]
+    return nxt
+
+
+def _link_tail_end(s, p, esc, paren, nxt_gt, nxt_lt, nxt_dq, nxt_sq, nxt_rpb):
+    """If an inline link tail '(destination optional-title)' starts at s[p] == '(', return the index
+    after its ')'; otherwise -1. Follows CommonMark: angle-bracket or bare destinations (balanced
+    parentheses, backslash escapes), titles in "...", '...' or (...)."""
+    n = len(s)
+    k = p + 1
+    while k < n and s[k] in SPACE:
+        k += 1
+    if k < n and s[k] == "<":
+        g = nxt_gt[k + 1]
+        if g >= n:
+            return -1
+        lt = nxt_lt[k + 1]
+        if lt < g:
+            return -1
+        k = g + 1
+        dest_empty_ok = True
+    else:
+        start = k
+        while k < n:
+            c = s[k]
+            if esc[k]:
+                k += 1
+                continue
+            if c in SPACE or c == ")":
+                break
+            if c == "(":
+                m = paren[k]
+                if m < 0:
+                    return -1
+                k = m + 1
+                continue
+            if c == "<":
+                return -1
+            k += 1
+        dest_empty_ok = True
+    had_space = False
+    while k < n and s[k] in SPACE:
+        had_space = True
+        k += 1
+    if k < n and s[k] == ")":
+        return k + 1
+    if not had_space or k >= n:
+        return -1
+    c = s[k]
+    if c in Q+A:
+        table = nxt_dq if c == Q else nxt_sq
+        e = table[k + 1]
+        if e >= n:
+            return -1
+        k = e + 1
+    elif c == "(":
+        e = nxt_rpb[k + 1]
+        if e >= n:
+            return -1
+        k = e + 1
+    else:
+        return -1
+    while k < n and s[k] in SPACE:
+        k += 1
+    if k < n and s[k] == ")":
+        return k + 1
+    return -1
 
 
 def _strip_links(s):
-    """Turn [text](dest), [text][ref] and ![alt](...) into text, in linear time.
-
-    Failed candidates never rescan the line: once no ']' exists after a '[', no later '[' can
-    open a link either. Parentheses inside a destination may nest, as before."""
+    """Turn inline links [text](dest "title"), images, and reference links [text][ref] / [text][]
+    into their text. Linear time: bracket, parenthesis and quote matching is precomputed once, and a
+    reference label that fails to close is remembered so it is not rescanned."""
     if "[" not in s:
         return s
-    out, i = [], 0
     n = len(s)
+    esc = _escape_flags(s)
+    close = _match_brackets(s, esc)
+    paren = _match_parens(s, esc)
+    nxt_gt = _next_table(s, ">")
+    nxt_lt = _next_table(s, "<")
+    nxt_nl = _next_table(s, chr(10))
+    nxt_gt = [min(a, b) for a, b in zip(nxt_gt, nxt_nl)]
+    nxt_dq = _next_table(s, '"', esc)
+    nxt_sq = _next_table(s, "'", esc)
+    nxt_rpb = _next_table(s, ")", esc)
+    out, i = [], 0
+    tail_cache = {}
+    ref_fail_from = n + 1  # every '[' at or after this index has no ']' following it
     while i < n:
         a = s.find("[", i)
         if a < 0:
             break
-        close = s.find("]", a + 1)
-        if close < 0:
-            break
-        bang = a > i and s[a - 1] == "!"
-        text = s[a + 1:close]
-        after = close + 1
+        if esc[a]:
+            out.append(s[i:a + 1])
+            i = a + 1
+            continue
+        c = close[a]
+        if c < 0:
+            out.append(s[i:a + 1])
+            i = a + 1
+            continue
+        bang = a > i and s[a - 1] == "!" and not esc[a - 1]
+        text = s[a + 1:c]
+        after = c + 1
         end = -1
-        if after < n and s[after] == "(":
-            depth, k = 1, after + 1
-            while k < n and depth:
-                c = s[k]
-                if c == "(":
-                    depth += 1
-                elif c == ")":
-                    depth -= 1
-                k += 1
-            if depth == 0:
-                end = k
-        elif after < n and s[after] == "[":
-            e = s.find("]", after + 1)
+        if after < n and s[after] == "(" and not esc[after]:
+            if after not in tail_cache:
+                tail_cache[after] = _link_tail_end(s, after, esc, paren, nxt_gt, nxt_lt, nxt_dq, nxt_sq, nxt_rpb)
+            end = tail_cache[after]
+        elif after < n and s[after] == "[" and not esc[after]:
+            e = close[after]
             if e >= 0:
                 end = e + 1
         if end < 0:
@@ -166,10 +324,94 @@ def _strip_links(s):
     return "".join(out)
 
 
+TAG_NAME = re.compile(r"[A-Za-z][A-Za-z0-9-]*")
+ATTR_NAME = re.compile(r"[^"+chr(92)+"s"+Q+A+"<>/=]+")
+
+
+def _tag_end(s, a):
+    """If an HTML tag (open, closing, with quoted or unquoted attributes) starts at s[a] == '<',
+    return the index after its '>', else -1. A '>' inside a quoted attribute value does not end it."""
+    n = len(s)
+    k = a + 1
+    closing = k < n and s[k] == "/"
+    if closing:
+        k += 1
+    m = TAG_NAME.match(s, k)
+    if not m:
+        return -1
+    k = m.end()
+    if closing:
+        while k < n and s[k] in SPACE:
+            k += 1
+        return k + 1 if k < n and s[k] == ">" else -1
+    while True:
+        sp = k
+        while k < n and s[k] in SPACE:
+            k += 1
+        if k >= n:
+            return -1
+        c = s[k]
+        if c == ">":
+            return k + 1
+        if c == "/" and k + 1 < n and s[k + 1] == ">":
+            return k + 2
+        if k == sp:
+            return -1  # attributes must be separated by whitespace
+        m = ATTR_NAME.match(s, k)
+        if not m:
+            return -1
+        k = m.end()
+        save = k
+        while k < n and s[k] in SPACE:
+            k += 1
+        if k < n and s[k] == "=":
+            k += 1
+            while k < n and s[k] in SPACE:
+                k += 1
+            if k >= n:
+                return -1
+            if s[k] in Q+A:
+                e = s.find(s[k], k + 1)
+                if e < 0:
+                    return -1
+                k = e + 1
+            else:
+                start = k
+                while k < n and s[k] not in SPACE and s[k] not in Q+A+"=<>"+chr(96):
+                    k += 1
+                if k == start:
+                    return -1
+        else:
+            k = save
+
+
+def _strip_tags(s):
+    """Remove inline HTML tags in linear time, respecting quoted attribute values."""
+    if "<" not in s:
+        return s
+    out, i = [], 0
+    n = len(s)
+    while True:
+        a = s.find("<", i)
+        if a < 0:
+            break
+        e = _tag_end(s, a)
+        if e > 0:
+            out.append(s[i:a])
+            i = e
+            continue
+        out.append(s[i:a + 1])
+        i = a + 1
+    out.append(s[i:])
+    return "".join(out)
+
+
 # Each normalising pass undoes at least one layer of disguise and shortens the line, so a line
 # settles in far fewer passes than its length. A line that has not settled after MAX_ROUNDS passes
 # is reported as G12 (a failure), never skipped.
 MAX_ROUNDS = 1000
+# Regions a reader does not see as Markdown text: never decoded, never G12, wherever they sit.
+INVISIBLE = ("fence", "code", "html")
 
 class Unreadable(Exception):
     """A line could not be normalised to a settled visible form; reported as a failure, never skipped."""
@@ -185,13 +427,13 @@ def _clean(s):
         rounds += 1
         if rounds > MAX_ROUNDS:
             raise Unreadable(f"normalising this line had not settled after {MAX_ROUNDS} passes, so it cannot be classified")
-        t = html.unescape(s)
+        t = unescape(s)
         t = unicodedata.normalize("NFKC", t)
         t = "".join(" " if unicodedata.category(c) in ("Zs", "Zl", "Zp", "Cc") else c
                     for c in t if unicodedata.category(c) != "Cf")
         t = _strip_comments(t)
+        t = _strip_links(t)  # before tags: an angle-bracket destination <x> is not an HTML tag
         t = _strip_tags(t)
-        t = _strip_links(t)
         t = re.sub(r"\\([!-/:-@\[-\x60{-~])", r"\1", t)
         t = re.sub(r"[*_~\x60]", "", t)
         if t == s:
@@ -206,11 +448,13 @@ def visible(line):
     """The words a reader sees at the start of a line: every nesting of quote, list, task-box,
     heading and table marks removed, and every disguise in _clean undone."""
     s = _clean(line)
+    pos = 0
     while True:
-        m = PREFIX.match(s)
-        if not m or m.end() == 0:
+        m = PREFIX.match(s, pos)
+        if not m or m.end() == pos:
             break
-        s = s[m.end():]
+        pos = m.end()
+    s = s[pos:]
     return re.sub(r"[\[\]]", "", s).strip()
 
 
@@ -344,7 +588,8 @@ def mark_code(lines, where):
         rest = line[k:]
         if where[i] != "text":
             if i == 0 or where[i - 1] != where[i] or not lines[i - 1].strip():
-                stack = [o for o in stack if o <= col]
+                while stack and stack[-1] > col:  # pop from the end: linear overall
+                    stack.pop()
             para = False
             continue
         inside = [o for o in stack if o <= col]
@@ -373,9 +618,12 @@ def mark_code(lines, where):
             para = bool(content.strip()) and not ATX.match(content) and not THEMATIC.fullmatch(content)
         elif rest.startswith(">"):
             body = rest
-            while body.startswith(">"):
-                body = body[1:]
-                body = body[1:] if body.startswith(" ") else body
+            q = 0
+            while q < len(body) and body[q] == ">":
+                q += 1
+                if q < len(body) and body[q] == " ":
+                    q += 1
+            body = body[q:]
             bcol, _ = indent(body)
             if bcol >= 4 and not para:
                 where[i] = "code"
@@ -505,12 +753,14 @@ def check_text(text, exists):
     unreadable = set()
     attempted = False
     for i, l in enumerate(lines):
-        if where[i] == "code":
-            continue
         try:
-            attempted = attempted or (l.startswith(START) and structured(lines, i)) or attempt_shape(l)
+            # Both calls always run: 'or' would skip the second once attempted is True, and with it
+            # the check that the line can be read at all.
+            hit = (l.startswith(START) and structured(lines, i)) or attempt_shape(l)
+            attempted = attempted or bool(hit)
         except Unreadable:
-            unreadable.add(i)
+            if where[i] not in INVISIBLE:
+                unreadable.add(i)
     for i in sorted(unreadable):
         fail(out, i + 1, "G12 unreadable-line",
              "normalising this line kept cycling or had not settled, so it cannot be classified; "
@@ -535,7 +785,8 @@ def check_text(text, exists):
             shaped = (l.startswith(START) and structured(lines, i)) or attempt_shape(l)
             kind = field_of(l) if (starts or shaped) else None
         except Unreadable as e:
-            fail(out, i + 1, "G12 unreadable-line", f"{e}; a line the checker cannot read is rejected, not skipped")
+            if where[i] not in INVISIBLE:
+                fail(out, i + 1, "G12 unreadable-line", f"{e}; a line the checker cannot read is rejected, not skipped")
             continue
         if where[i] == "html":
             if shaped or kind == "Grade":
@@ -725,6 +976,7 @@ def main(argv=None):
     src = Source(a.rev)
     totals = {"OK": 0, "FAIL": 0, "NO-STRUCTURED-GRADE": 0}
     for path in a.paths:
+      try:
         text, err = src.read(path)
         if text is None:
             print(f"FAIL {path}:1: G1 encoding: {err}")
@@ -741,6 +993,9 @@ def main(argv=None):
             for line, rule, reason in fails:
                 print(f"FAIL {path}:{line}: {rule}: {reason}")
             totals["FAIL"] += 1
+      except Exception as e:  # one bad file must never stop the run
+        print(f"FAIL {path}:1: G13 checker-error: unexpected {type(e).__name__} while checking this file: {e}")
+        totals["FAIL"] += 1
     summary = ", ".join(f"{v} {k}" for k, v in totals.items())
     print(f"grade_format: {len(a.paths)} files: {summary}" + (" (dry run; exit 0)" if a.dry_run else ""))
     if a.dry_run:

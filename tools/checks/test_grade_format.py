@@ -396,6 +396,97 @@ for text in (
 ):
     case(text, "OK")
 
+# GPT review of 22654abd, defect 1: delimiters are only delimiters outside quotes.
+QUOTED = (
+    '- <span title="a>b">Grade</span>: proved',
+    '- [Grade](proof.txt "a)b"): proved',
+    "- <span title='a>b'>Grade</span>: proved",
+    "- [Grade](proof.txt 'a)b'): proved",
+    '- [Grade](<proof.txt> "a)b"): proved',
+    '- [Grade](proof.txt "a\\"b"): proved',
+    "- [Grade](proof.txt 'a\\'b'): proved",
+    '- [Grade](proof.txt (a\\)b)): proved',
+    '- ![Grade](x "a)b"): proved',
+    "- ![Grade](x 'a)b'): proved",
+    '- [Grade][ref]: proved',
+    '- [Grade][]: proved',
+    '- [Grade](proof.txt "a)b"): proved',
+    '- <span title="a>b" data-x=\'c>d\' hidden>Grade</span>: proved',
+    '- <a href="x>y">Grade</a>: proved',
+    "- <a href='x>y' title=\"p>q\" id=z>Grade</a>: proved",
+    '- <span title="a>b"/>Grade: proved',
+    '- <SPAN TITLE="a>b">Grade</SPAN>: proved',
+    '- [Grade](proof.txt  "a)b"  ): proved',
+    '- [Grade](proof.txt (title)): proved',
+    '- [Grade](<a>b> "t)t"): proved',
+    '- [Grade](pr\\)oof.txt "a)b"): proved',
+    '- **[Grade](proof.txt "a)b")**: proved',
+    '> [Grade](proof.txt "a)b"): proved',
+)
+for d in QUOTED:
+    case(OP + "\n" + d + "\n", "FAIL", "G3", 4)
+    case("# T\n\n" + d + "\n\n" + OP, "FAIL", "G3", 3)
+for d in ('- [Status](proof.txt "a)b"): retracted', '- <span title="a>b">Status</span>: retracted',
+          '- [Note](<x> \'t)t\'): hi', '- [Evidence](x "a)b"): proof.txt'):
+    case(OP + "\n" + d + "\n", "FAIL", "G11", 4)
+# Not links or tags, so the text stays as written and is not a grade: an unquoted attribute ends at '>',
+# a parenthesised title may not contain '(' , and an unclosed quote is not a tag.
+for d in ('- <span title=a>b>Grade</span>: proved',):
+    case(OP + "\n" + d + "\n", "OK")
+
+# Defect 2: invisible regions are skipped by one rule everywhere, never decoded, never G12.
+DEEP = "- Grade&" + "amp;" * 1001 + "colon; proved"
+BT = "\x60\x60\x60"
+for fence in (BT, "~~~", BT + "text"):
+    close = fence[:3]
+    for text in (
+        fence + "\n" + DEEP + "\n" + close + "\n\n" + OP,
+        OP + "\n" + fence + "\n" + DEEP + "\n" + close + "\n",
+        OP + "\n" + fence + "\n" + DEEP + "\n" + close + "\n\n" + "Text.\n",
+        "# T\n\n" + fence + "\n" + DEEP + "\n" + close + "\n\n" + OP + "\n" + fence + "\n" + DEEP + "\n" + close + "\n",
+    ):
+        case(text, "OK")
+for text in (
+    "    " + DEEP + "\n\n" + OP,
+    OP + "\n        " + DEEP + "\n",
+    "<!--\n" + DEEP + "\n-->\n\n" + OP,
+    OP + "\n<!--\n" + DEEP + "\n-->\n",
+    "<pre>\n" + DEEP + "\n</pre>\n\n" + OP,
+    OP + "\n<pre>\n" + DEEP + "\n</pre>\n",
+):
+    case(text, "OK")
+# Outside invisible regions the same line is still unreadable and fails G12, wherever the block sits.
+for text in (DEEP + "\n\n" + OP, OP + "\n" + DEEP + "\n"):
+    case(text, "FAIL", "G12")
+# A visible unreadable line after the block is still caught (the 'or' short-circuit used to skip it).
+case(OP + "\n" + DEEP + "\n", "FAIL", "G12", 4)
+
+# Defect 3: long numeric references decode by value; leading zeros do not matter.
+for zeros in (0, 1, 10, 4290, 4300, 5000, 100000):
+    case(OP + "\n- Grade&#" + "0" * zeros + "58; proved\n", "FAIL", "G3", 4)
+    case(OP + "\n- Grade&#x" + "0" * zeros + "3a; proved\n", "FAIL", "G3", 4)
+    case(OP + "\n- Status&#" + "0" * zeros + "58; retracted\n", "FAIL", "G11", 4)
+for big in ("&#" + "9" * 5000 + ";", "&#x" + "f" * 5000 + ";", "&#1114112;", "&#xD800;", "&#0;"):
+    case(OP + "\n- Grade" + big + " proved\n", "OK")  # becomes U+FFFD, not a colon
+case(OP + "\n- Grade&#0000058 proved\n", "FAIL", "G3", 4)
+import html as _html
+import random as _random
+_random.seed(11)
+_names = ["amp", "colon", "copy", "not", "notin", "AMP", "lt", "nbsp", "zzzz", "Semi"]
+for _ in range(3000):
+    parts = []
+    for _k in range(_random.randint(0, 6)):
+        r = _random.random()
+        if r < 0.3:
+            parts.append("&" + _random.choice(_names) + _random.choice([";", ""]))
+        elif r < 0.6:
+            parts.append("&#" + "0" * _random.randint(0, 3) + _random.choice(["58", "0", "128", "1", "x3a", "xD800", "1114112", "13", "X3A", "9", "32"]) + _random.choice([";", ""]))
+        else:
+            parts.append(_random.choice("abc :;&#"))
+    s = "".join(parts)
+    assert g.unescape(s) == _html.unescape(s), s
+    count["OK"] += 0
+
 # Length caps (GPT review of 7df96ee4): the checker never stops reading early. visible() used to read only
 # line[:400], so a second grade with 393 spaces before its colon passed; _clean() stopped after 8 passes.
 def nest_colon(depth):
@@ -585,6 +676,68 @@ with TemporaryDirectory() as d:
                    check=True, capture_output=True, env=env)
     r = run_here("--rev", "HEAD", "a.md")
     assert r.returncode == 0 and "OK a.md" in r.stdout, r
+
+# Defect 3 (continued): a long numeric reference no longer crashes, and one bad file never stops the run (G13).
+import time as _time
+with TemporaryDirectory() as d:
+    root = Path(d)
+    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+
+    def run_cli(*a):
+        return subprocess.run([sys.executable, "-B", str(HERE / "grade_format.py"), *a], cwd=d, env=env,
+                              capture_output=True, text=True)
+
+    subprocess.run(["git", "init", "-q"], cwd=d, check=True, capture_output=True)
+    (root / "proof.txt").write_text("p\n")
+    big = "- Grade&#" + "0" * 5000 + "58; proved"
+    (root / "a.md").write_text("- Grade: open\n- Status: current\n\n" + big + "\n")
+    (root / "b.md").write_text("- Grade: open\n- Status: current\n")
+    (root / "c.md").write_text("- Grade: proved\n- Status: current\n- Evidence: proof.txt\n")
+    subprocess.run(["git", "add", "-A"], cwd=d, check=True, capture_output=True)
+    for mode in ([], ["--require"], ["--dry-run"]):
+        r = run_cli(*mode, "a.md", "b.md", "c.md")
+        assert "Traceback" not in r.stderr, r
+        assert "FAIL a.md:4: G3 one-block" in r.stdout, (mode, r)
+        assert "OK b.md\n" in r.stdout and "OK c.md\n" in r.stdout, (mode, r)
+        assert "3 files: 2 OK, 1 FAIL" in r.stdout, (mode, r)
+        assert r.returncode == (0 if mode == ["--dry-run"] else 1), (mode, r)
+    # An unexpected exception inside one file is reported as G13 for that file and the run goes on.
+    saved = g.check_text
+
+    def boom(text, exists):
+        if "BOOM" in text:
+            raise RuntimeError("synthetic failure")
+        return saved(text, exists)
+
+    g.check_text = boom
+    (root / "boom.md").write_text("BOOM\n")
+    import io
+    import contextlib
+    for mode, want in (([], 1), (["--require"], 1), (["--dry-run"], 0)):
+        buf = io.StringIO()
+        old_cwd = os.getcwd()
+        os.chdir(d)
+        try:
+            with contextlib.redirect_stdout(buf):
+                rc = g.main([*mode, "b.md", "boom.md", "c.md"])
+        finally:
+            os.chdir(old_cwd)
+        out = buf.getvalue()
+        assert rc == want, (mode, rc, out)
+        assert "FAIL boom.md:1: G13 checker-error: unexpected RuntimeError" in out, (mode, out)
+        assert "OK b.md\n" in out and "OK c.md\n" in out and "3 files: 2 OK, 1 FAIL" in out, (mode, out)
+    g.check_text = saved
+
+# Defect 4: every scan is linear. Pathological lines of 100,000 repetitions finish well under 2 seconds each.
+OPB = "- Grade: open\n- Status: current\n\n"
+for name, unit in (("[a](", "[a]("), ("[", "["), ("<a ", "<a "), ('<span title="', '<span title="'), ("](", "]("),
+                   ("&#", "&#"), ("emphasis", "*a"), ("[a](<", "[a](<"), ('[a](b "', '[a](b "'), ("[a][", "[a]["),
+                   ("- ", "- "), ("> ", "> "), ("[a](<b>", "[a](<b>"), ("&#0", "&#0")):
+    text = OPB + unit * 100000 + "\n"
+    t0 = _time.perf_counter()
+    g.check_text(text, lambda v: True)
+    dt = _time.perf_counter() - t0
+    assert dt < 2.0, (name, dt)
 
 total = sum(count.values())
 print(f"PASS test_grade_format.py: {total} text cases ({count['OK']} OK, {count['NONE']} NO-STRUCTURED-GRADE, "

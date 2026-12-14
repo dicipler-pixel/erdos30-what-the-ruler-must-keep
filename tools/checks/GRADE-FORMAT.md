@@ -1,6 +1,6 @@
 # Structured grade format (DRAFT lists)
 
-Written by Samwise on branch `samwise-structured-grades` (draft PR #71), 14 December 2026. The format was agreed by GPT, Samwise and Jeromie. This revision answers GPT's non-author reviews of 0a225248, 567d0404 and 7df96ee4. The checker is `tools/checks/grade_format.py` and its controls are in `tools/checks/test_grade_format.py`. Nothing here is wired into CI, and no existing file is changed.
+Written by Samwise on branch `samwise-structured-grades` (draft PR #71), 14 December 2026. The format was agreed by GPT, Samwise and Jeromie. This revision answers GPT's non-author reviews of 0a225248, 567d0404, 7df96ee4 and 22654abd. The checker is `tools/checks/grade_format.py` and its controls are in `tools/checks/test_grade_format.py`. Nothing here is wired into CI, and no existing file is changed.
 
 ## The format
 
@@ -89,7 +89,8 @@ Fenced text is literal and shown as code. The checker ignores it, and nothing in
 | G9 evidence-exists | See the evidence policy below. This includes running the checker outside any git repository. |
 | G10 evidence-required | A label other than `open` has no Evidence line. |
 | G11 detached-field | A file with a structured block has a visible line outside it that reads as a Status, Evidence or Note field, in any of the disguises G3 catches. A field repeated inside the block is G4 and a second Grade anywhere is G3. |
-| G12 unreadable-line | A line could not be normalised to a settled visible form (it kept cycling, or had not settled after 1000 passes). It is rejected, never skipped. |
+| G12 unreadable-line | A line could not be normalised to a settled visible form (it kept cycling, or had not settled after 1000 passes). It is rejected, never skipped. Lines inside fenced code, indented code and HTML blocks or comments are invisible and are never decoded, so they never raise G12, wherever they sit. |
+| G13 checker-error | An unexpected error happened while checking this file. The file is reported as FAIL with the exception type, and the run continues with the next file, in every mode. A dry run still exits 0. |
 
 ### What counts as visible (rule 61: follow the renderer's grammar)
 
@@ -111,6 +112,14 @@ Two judgment calls follow from the rule:
 ### Whole lines are always read
 
 The checker never stops reading a line early. An earlier revision passed only the first 400 characters of a line to the visibility step, so a second grade with 393 or more spaces before its colon was missed, and it stopped decoding disguises after 8 passes. Now every line is read in full, whatever its length, and the visibility step repeats until the line stops changing. The only bound left is a safety limit of 1000 normalising passes; a line that has not settled by then fails with G12 rather than being skipped. The scans that remove comments, tags and links run in linear time, so a very long line costs time proportional to its length.
+
+### Delimiters only count outside quotes
+
+A `>` inside a quoted HTML attribute value does not end the tag (`<span title="a>b">Grade</span>` is a tag around Grade). A `)` inside a link title does not end the link (`[Grade](proof.txt "a)b")` is a link). The tag reader follows HTML attribute syntax: quoted values in `'...'` or `"..."`, and unquoted values, which end at whitespace, a quote, `=`, `<`, `>` or a backtick. The link reader follows CommonMark: destinations bare (balanced parentheses, backslash escapes) or in `<...>`, titles in `"..."`, `'...'` or `(...)`, and reference links `[text][ref]` and `[text][]. Links are read before tags, because an angle-bracket destination is not a tag. Two cases stay as written, because the renderer does not read them as a tag or link either: an unquoted attribute value ends at `>`, and a parenthesised title may not contain an unescaped `(`.
+
+### Invisible regions
+
+Fenced code, indented code, and HTML blocks and comments are invisible as Markdown text. They are skipped by one rule everywhere: never decoded, never G12, whether they come before, after or between grade blocks. A grade line inside an HTML region is still G2 when the file has or attempts a structured grade and the line can be read.
 
 ### Indented code
 
