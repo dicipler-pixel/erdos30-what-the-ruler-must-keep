@@ -278,6 +278,124 @@ for text in (
 ):
     case(text, "FAIL", "G2")
 
+# Defect 1 (class): a second grade in any disguise fails G3. Renderer grammar decides what is visible, so every
+# disguise the renderer undoes is undone here: entities (repeated, named, decimal, hex), escapes, markers, links.
+DISGUISES = (
+    "# Grade: proved", "## **Grade:** proved", "- ### Grade: proved", "- > Grade: proved", "- Grade&colon; proved",
+    "- Grade&#58; proved", "- Grade\\: proved", "- [Grade](proof.txt): proved", "- - Grade: proved", "- [x] Grade: proved",
+    "- Grade&amp;colon; proved", "- Grade&amp;amp;colon; proved", "- Grade&#x3a; proved", "- Grade&#X3A; proved",
+    "- Gr&#97;de: proved", "Grade\uff1a proved", "\uff27rade: proved", "> > - Grade: open",
+    "> 1. Grade: open", "1) Grade: open", "+ Grade: open", "* * Grade: open", "- [ ] Grade: open", "- [X] **Grade**: open",
+    "<b>Grade</b>: proved", "- <i>Grade</i>: proved", "<span>Gr</span>ade: proved", "Gra\u200bde: proved",
+    "\u2060Grade: proved", "Grade\u00a0: proved", "Grade\u2003: proved", "\u00a0\u00a0Grade: proved",
+    "[Grade]: proved", "[Grade][ref]: proved", "![Grade](x.png): proved", "- _Grade_: proved", "- ~~Grade~~: proved",
+    "- *Grade*: proved", "- \x60Grade\x60: proved", "- ** Grade ** : proved", "| Grade: proved |", "GRADE: proved",
+    "grade : proved", "Grade. Proved for the reconstruction.", "- <!-- c --> Grade: proved", "> # Grade: proved",
+    "- - - Grade: proved", "-\tGrade: proved", "\u00a0- Grade: proved", "Grade:\u200b proved",
+)
+for d in DISGUISES:
+    case(OP + "\n" + d + "\n", "FAIL", "G3", 4)          # on its own paragraph (GPT's reproduction)
+    case("# T\n\n" + d + "\n\n" + OP, "FAIL", "G3", 3)   # before the block
+    case(OP + d + "\n", "FAIL")                            # glued to the block: still a failure
+for d in DISGUISES[:10]:
+    case(OP + d + "\n", "FAIL", "G3", 3)                   # glued lines are called a second grade too
+# Setext heading text, and a quote or list item with a lazy continuation, are visible lines.
+case(OP + "\nGrade: proved\n-----\n", "FAIL", "G3", 4)
+case(OP + "\nGrade: proved\n=====\n", "FAIL", "G3", 4)
+case(OP + "\n> Quote\nGrade: proved\n", "FAIL", "G3", 5)
+case(OP + "\n- Item\nGrade: proved\n", "FAIL", "G3", 5)
+# A disguised grade with no block at all: a list-shaped attempt is G2, a heading or plain line is legacy text.
+for d in ("- ### Grade: proved", "- > Grade: proved", "- Grade&colon; proved", "- [x] Grade: proved", "- - Grade: proved",
+          "- [Grade](proof.txt): proved"):
+    case(d + "\n", "FAIL", "G2", 1)
+for d in ("# Grade: proved", "## **Grade:** proved", "Grade&colon; proved", "Grade\\: proved", "[Grade](proof.txt): proved"):
+    case(d + "\n", "NONE")
+
+# Defect 3 (class): indented code is literal, not visible markdown. Both sides of every boundary.
+for text in (
+    "    Grade: proved\n\n" + OP,
+    "    - Grade: proved\n\n" + OP,
+    "\tGrade: proved\n\n" + OP,
+    "  \t- Grade: proved\n\n" + OP,
+    "    Grade: proved, though not\n    verified\n\n" + OP,
+    "    Grade: proved\n\n    Status: retracted\n\n" + OP,                  # code across a blank line
+    "# Original grade\n\n    **Grade:** proved\n\n" + OP,
+    "# Original grade\n    **Grade:** proved\n\n" + OP,                       # a heading is not a paragraph
+    "Title\n=====\n    Grade: proved\n\n" + OP,                               # nor is a setext heading
+    "Intro\n\n    Grade: proved\n\n" + OP,                                    # blank line first: code
+    "---\n    Grade: proved\n\n" + OP,                                        # nor a thematic break
+    "- Intro\n\n      Grade: proved\n\n" + OP,                                # 4 beyond the item's content column
+    "1. Intro\n\n       Grade: proved\n\n" + OP,
+    "> x\n\n>     Grade: proved\n\n" + OP,                                    # code inside a quote
+    "\x60\x60\x60\nGrade: proved\n\x60\x60\x60\n    Grade: open\n\n" + OP,
+    OP + "\n        Grade: proved\n",                                         # after the block: 8 spaces, code in the item
+    OP + "\n\x60\x60\x60text\nGrade: proved\n\x60\x60\x60\n",
+):
+    case(text, "OK")
+for text, line in (
+    ("Intro\n    Grade: proved\n\n" + OP, 2),                                 # cannot interrupt a paragraph
+    ("Intro\n\tGrade: proved\n\n" + OP, 2),
+    ("Intro\n    - Grade: proved\n\n" + OP, 2),
+    ("- Intro\n\n    Grade: proved\n\n" + OP, 3),                             # continues the list item
+    ("- Intro\n\n\tGrade: proved\n\n" + OP, 3),
+    ("- Intro\n    Grade: proved\n\n" + OP, 2),
+    ("1. Intro\n\n    Grade: proved\n\n" + OP, 3),
+    ("- A\n  - B\n\n      Grade: proved\n\n" + OP, 4),                         # continues the nested item (content col 4)
+    ("> Quote\n    Grade: proved\n\n" + OP, 2),                               # lazy continuation of a quote
+    ("   Grade: proved\n\n" + OP, 1),                                         # 3 spaces is not code
+    (OP + "\n    Grade: proved\n", 4),                                        # after the block: continues the last item
+    (OP + "\n  Grade: proved\n", 4),
+):
+    case(text, "FAIL", "G3", line)
+case("- Intro\n\n    Status: retracted\n\n" + OP, "FAIL", "G11", 3)
+# After a fence closes, the list is over and 4 spaces is code again.
+case("- Intro\n\x60\x60\x60\nx\n\x60\x60\x60\n    Grade: proved\n\n" + OP, "OK")
+
+# Defect 4: a field outside the one block, or repeated in it, fails (G11 outside, G4 inside; Grade is G3).
+for text, rule, line in (
+    (OP + "\n- Status: retracted\n", "G11", 4),
+    (OP + "\n- Status: current\n", "G11", 4),
+    (OP + "\n- Evidence: proof.txt\n", "G11", 4),
+    (OP + "\n- Note: second note\n", "G11", 4),
+    ("- Status: retracted\n\n" + OP, "G11", 1),
+    (OP + "\n\n\n- Status: retracted\n", "G11", 6),
+    (OP + "\nText.\n\nStatus: retracted\n", "G11", 6),
+    (OP + "\n**Status:** retracted\n", "G11", 4),
+    (OP + "\n> Status: retracted\n", "G11", 4),
+    (OP + "\n# Status: retracted\n", "G11", 4),
+    (OP + "\n- Status&colon; retracted\n", "G11", 4),
+    (OP + "\n- [Status](x): retracted\n", "G11", 4),
+    (OP + "\n1. status : retracted\n", "G11", 4),
+    (OP + "\n\uff33tatus\uff1a retracted\n", "G11", 4),
+    (OP + "\n<b>Status</b>: retracted\n", "G11", 4),
+    (OP + "\n- Evidence\u200b: proof.txt\n", "G11", 4),
+    (OP + "\n- Status: retracted\n- Note: x\n", "G11", 4),
+    (P + "\n- Note: after the block\n", "G11", 5),
+    ("- Grade: open\n- Status: current\n- **Status:** retracted\n", "G5", 3),
+    ("- Grade: open\n- Status: current\n- Status: retracted\n", "G4", 3),
+    ("- Grade: open\n- Status: current\n- Note: a\n- Note: b\n", "G4", 4),
+    ("- Grade: open\n- Status: current\n- Evidence: proof.txt\n- Evidence: proof.txt\n", "G4", 4),
+):
+    case(text, "FAIL", rule, line)
+# Fields mentioned where they are literal, hidden or mid-sentence stay fine.
+for text in (
+    OP + "\n\x60\x60\x60\n- Status: retracted\n\x60\x60\x60\n",
+    OP + "\n~~~md\n- Grade: proved\n- Status: retracted\n~~~\n",
+    OP + "\n    - Status: retracted\n".replace("    ", "        ", 1),
+    OP + "\nThe Status: field is documented below, and a Note: may follow.\n",
+    OP + "\nStatus of the proof: see above. Notes: none. Evidence is in the folder.\n",
+    OP + "\nGrades are explained in CONTRIBUTING; the grade of this packet is above.\n",
+    OP + "- Note: Grade: proved\n",
+    OP + "- Note: the old Grade: proved line and Status: retracted are history\n",
+    OP + "- Note: -5 < x and -x > -5 so -(-5) = 5; not proved: unproved\n",
+    OP + "- Note: - Grade: proved\n",
+    OP + "\nAs a check, -1 + 2 = 1 and -x < 0 for x > 0.\n- 1 + 2 is three\n",
+    "# Status\n\n" + OP,                                                    # heading words alone, no colon
+    "Status report\n\n" + OP,
+    "Note that this is prose.\n\n" + OP,
+):
+    case(text, "OK")
+
 # Evidence path form and existence (root-relative).
 for v, rule in (
     ("missing.lean", "G9"), ("lean/Missing.lean", "G9"), ("/etc/passwd", "G8"), ("/lean/T.lean", "G8"),
@@ -382,6 +500,41 @@ with TemporaryDirectory() as d:
     assert r.returncode != 0 and "not a commit" in (r.stdout + r.stderr), r
     r = run("--dry-run", "--rev", "HEAD", "--", "sub/missing.md")
     assert r.returncode == 0 and "FAIL sub/missing.md:1:" in r.stdout and "Traceback" not in r.stderr, r
+
+# Defect 2: evidence outside git cannot be shown to be tracked, so it fails in every mode (GPT's reproduction).
+with TemporaryDirectory() as d:
+    root = Path(d)
+    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "GIT_CEILING_DIRECTORIES": str(root.parent)}
+
+    def run_here(*a, cwd=d):
+        return subprocess.run([sys.executable, "-B", str(HERE / "grade_format.py"), *a], cwd=cwd, env=env,
+                              capture_output=True, text=True)
+
+    assert subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=d, env=env, capture_output=True).returncode != 0
+    (root / "proof.txt").write_text("p\n")
+    (root / "a.md").write_text("- Grade: proved\n- Status: current\n- Evidence: proof.txt\n")
+    (root / "open.md").write_text("- Grade: open\n- Status: current\n")
+    (root / "none.md").write_text("Grade: proved\n")
+    for extra in ([], ["--require"]):
+        r = run_here(*extra, "a.md")
+        assert r.returncode == 1 and not r.stderr, r
+        assert "FAIL a.md:3: G9 evidence-exists" in r.stdout and "not inside a git repository" in r.stdout, r
+    r = run_here("--dry-run", "a.md", "open.md", "none.md")
+    assert r.returncode == 0 and "FAIL a.md:3: G9" in r.stdout and "OK open.md" in r.stdout, r
+    assert "1 OK, 1 FAIL, 1 NO-STRUCTURED-GRADE (dry run; exit 0)" in r.stdout, r
+    r = run_here("--rev", "HEAD", "a.md")
+    assert r.returncode != 0 and "needs a git repository" in (r.stdout + r.stderr), r
+    # git init without tracking anything: the existing "not tracked" failure; with tracking: OK. The same in both modes.
+    subprocess.run(["git", "init", "-q"], cwd=d, check=True, capture_output=True, env=env)
+    r = run_here("a.md")
+    assert r.returncode == 1 and "G9 evidence-exists" in r.stdout and "not tracked by git" in r.stdout, r
+    subprocess.run(["git", "add", "-A"], cwd=d, check=True, capture_output=True, env=env)
+    r = run_here("a.md")
+    assert r.returncode == 0 and "OK a.md" in r.stdout, r
+    subprocess.run(["git", "-c", "user.name=F", "-c", "user.email=f@example.invalid", "commit", "-qm", "c"], cwd=d,
+                   check=True, capture_output=True, env=env)
+    r = run_here("--rev", "HEAD", "a.md")
+    assert r.returncode == 0 and "OK a.md" in r.stdout, r
 
 total = sum(count.values())
 print(f"PASS test_grade_format.py: {total} text cases ({count['OK']} OK, {count['NONE']} NO-STRUCTURED-GRADE, "

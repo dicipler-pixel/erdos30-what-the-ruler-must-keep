@@ -27,6 +27,7 @@ index and present as a regular file with no symlink anywhere in its path. With -
 and evidence are read from that commit. Both modes apply the same evidence policy.
 """
 import argparse
+import html
 import os
 import re
 import subprocess
@@ -69,24 +70,59 @@ def fail(out, line, rule, reason):
     out.append((line, rule, reason))
 
 
-def strip_decor(line):
-    """The words a reader sees at the start of a line: quote and list markers, emphasis,
-    code marks and inline HTML tags removed."""
-    s = re.sub(r"^(?:\s*>)*\s*(?:(?:[-*+]|\d{1,9}[.)])\s+)?", "", line)
-    s = re.sub(r"<[^>]*>", "", s)
-    s = re.sub(r"[*_\x60~]+", "", s)
-    return s.strip()
+FIELD_NAME = re.compile(r"(?i)(grade|status|evidence|note)\s*:")
+GRADE_DOT = re.compile(r"(?i)grade\s*\.")
+PREFIX = re.compile(r"\s*(?:>|\||[-*+](?=\s|$)|\d{1,9}[.)](?=\s|$)|#{1,6}(?=\s|$)|\[[ xX]?\](?=\s))")
+CANON = {f.lower(): f for f in FIELDS}
 
 
-def grade_like(line):
-    """Any line that reads as a grade claim: 'Grade:' or 'Grade.' after decoration."""
-    return re.match(r"(?i)grade\s*[:.]", strip_decor(line)) is not None
+def _clean(s):
+    """Undo every disguise a renderer would undo: repeated HTML entities (named, decimal, hex),
+    compatibility forms (full-width letters and colon), invisible and no-break characters, inline
+    tags and comments, links, backslash escapes, emphasis and code marks. Repeats until stable."""
+    for _ in range(8):
+        t = html.unescape(s)
+        t = unicodedata.normalize("NFKC", t)
+        t = "".join(" " if unicodedata.category(c) in ("Zs", "Zl", "Zp", "Cc") else c
+                    for c in t if unicodedata.category(c) != "Cf")
+        t = re.sub(r"<!--.*?-->", "", t)
+        t = re.sub(r"</?[A-Za-z][^<>]*>", "", t)
+        t = re.sub(r"!?\[([^\]]*)\]\((?:[^()]|\([^()]*\))*\)", r"\1", t)
+        t = re.sub(r"!?\[([^\]]*)\]\[[^\]]*\]", r"\1", t)
+        t = re.sub(r"\\([!-/:-@\[-\x60{-~])", r"\1", t)
+        t = re.sub(r"[*_~\x60]", "", t)
+        if t == s:
+            break
+        s = t
+    return s
+
+
+def visible(line):
+    """The words a reader sees at the start of a line: every nesting of quote, list, task-box,
+    heading and table marks removed, and every disguise in _clean undone."""
+    s = _clean(line[:400])
+    while True:
+        m = PREFIX.match(s)
+        if not m or m.end() == 0:
+            break
+        s = s[m.end():]
+    return re.sub(r"[\[\]]", "", s).strip()
+
+
+def field_of(line):
+    """The structured field (Grade, Status, Evidence, Note) a visible line reads as, or None.
+    'Grade.' also counts as a grade claim."""
+    v = visible(line)
+    m = FIELD_NAME.match(v)
+    if m:
+        return CANON[m.group(1).lower()]
+    return "Grade" if GRADE_DOT.match(v) else None
 
 
 def attempt_shape(line):
     """A list-item line whose visible text is 'Grade: <one word>': an attempt at the
     structured form, even if written wrongly."""
-    return bool(MARKER.match(line)) and re.fullmatch(r"(?i)grade\s*:\s*\S+", strip_decor(line)) is not None
+    return bool(MARKER.match(line)) and re.fullmatch(r"(?i)grade\s*:\s*\S+", visible(line)) is not None
 
 
 def regions(lines):
@@ -163,7 +199,86 @@ def regions(lines):
             i = j
             continue
         i += 1
+    mark_code(lines, where)
     return where, issues
+
+
+def indent(line):
+    """(columns, index of first non-space) with tab stops every 4 columns, as CommonMark counts."""
+    col = 0
+    for k, ch in enumerate(line):
+        if ch == " ":
+            col += 1
+        elif ch == "\t":
+            col += 4 - col % 4
+        else:
+            return col, k
+    return col, len(line)
+
+
+LIST_ITEM = re.compile(r"([-*+]|\d{1,9}[.)])([ \t]*)(.*)")
+THEMATIC = re.compile(r"([-*_])(?:[ \t]*\1){2,}[ \t]*")
+ATX = re.compile(r"#{1,6}(?:[ \t]|$)")
+
+
+def mark_code(lines, where):
+    """Mark indented code blocks: where[i] = 'code' for a line CommonMark renders as literal text.
+
+    A line indented 4 or more columns beyond its container is code unless it continues a paragraph
+    (an indented code block cannot interrupt one, and lazy or indented continuation lines are plain
+    text) or it continues a list item (measured from the item's content column). Containers tracked:
+    list items (a stack of content columns) and block quotes. Anything the rules cannot place is left
+    'text', which is the stricter reading: a visible line is checked."""
+    stack = []
+    para = False
+    for i, line in enumerate(lines):
+        if not line.strip():
+            para = False
+            continue
+        col, k = indent(line)
+        rest = line[k:]
+        if where[i] != "text":
+            if i == 0 or where[i - 1] != where[i] or not lines[i - 1].strip():
+                stack = [o for o in stack if o <= col]
+            para = False
+            continue
+        inside = [o for o in stack if o <= col]
+        rel = col - (inside[-1] if inside else 0)
+        item = LIST_ITEM.fullmatch(rest) if rel < 4 else None
+        item_ok = bool(item) and (bool(item.group(3).strip()) or not para) and (
+            bool(item.group(2)) or not item.group(3))
+        opens_block = rel < 4 and (bool(ATX.match(rest)) or bool(THEMATIC.fullmatch(rest)) or rest.startswith(">")
+                                    or item_ok)
+        if para and rel < 4 and re.fullmatch(r"=+[ \t]*", rest):
+            para = False  # setext heading underline ends the paragraph
+            continue
+        if para and not opens_block:
+            continue  # paragraph continuation: lazy line or indented text, visible
+        stack = inside
+        if rel >= 4:
+            where[i] = "code"
+            para = False
+        elif THEMATIC.fullmatch(rest) or ATX.match(rest):
+            para = False
+        elif item_ok:
+            gap = item.group(2).replace("\t", "    ")
+            content = item.group(3)
+            width = len(item.group(1)) + (len(gap) if content.strip() and 1 <= len(gap) <= 4 else 1)
+            stack.append(col + width)
+            para = bool(content.strip()) and not ATX.match(content) and not THEMATIC.fullmatch(content)
+        elif rest.startswith(">"):
+            body = rest
+            while body.startswith(">"):
+                body = body[1:]
+                body = body[1:] if body.startswith(" ") else body
+            bcol, _ = indent(body)
+            if bcol >= 4 and not para:
+                where[i] = "code"
+                para = False
+            else:
+                para = bool(body.strip()) and not ATX.match(body) and not THEMATIC.fullmatch(body)
+        else:
+            para = True
 
 
 def structured(lines, i):
@@ -282,7 +397,8 @@ def check_text(text, exists):
     where, issues = regions(lines)
     starts = [i for i, l in enumerate(lines) if l.startswith(START) and where[i] == "text" and structured(lines, i)]
     # Ambiguity matters only where someone wrote, or tried to write, a structured grade.
-    attempted = any((l.startswith(START) and structured(lines, i)) or attempt_shape(l) for i, l in enumerate(lines))
+    attempted = any(where[i] != "code" and ((l.startswith(START) and structured(lines, i)) or attempt_shape(l))
+                    for i, l in enumerate(lines))
     if bom and attempted:
         fail(out, 1, "G1 encoding", "file starts with a byte-order mark; save as UTF-8 without BOM")
     if attempted:
@@ -295,16 +411,23 @@ def check_text(text, exists):
         while j < len(lines) and lines[j].strip():
             block.append(j)
             j += 1
+    inblock = set(block)
     for i, l in enumerate(lines):
-        if i in block or where[i] == "fence":
+        if i in inblock or where[i] in ("fence", "code"):
             continue
         shaped = (l.startswith(START) and structured(lines, i)) or attempt_shape(l)
-        if where[i] == "html" and (shaped or (starts and grade_like(l))):
-            fail(out, i + 1, "G2 placement", "grade line inside an HTML block or comment; a grade must be visible")
-        elif starts and (grade_like(l) or shaped):
+        kind = field_of(l) if (starts or shaped) else None
+        if where[i] == "html":
+            if shaped or kind == "Grade":
+                fail(out, i + 1, "G2 placement", "grade line inside an HTML block or comment; a grade must be visible")
+        elif starts and (kind == "Grade" or shaped):
             fail(out, i + 1, "G3 one-block",
                  f"another grade line, decorated or not; a file has exactly one grade block (at line {starts[0] + 1})")
-        elif not starts and shaped and not re.match(r"(?: {4}|\t)", l):  # 4-space indent is a code block
+        elif starts and kind:
+            fail(out, i + 1, "G11 detached-field",
+                 f"a '{kind}' field outside the grade block (at line {starts[0] + 1}); every field belongs in the one "
+                 "block, and old text that must stay word for word goes inside a fenced code block")
+        elif not starts and shaped:
             fail(out, i + 1, "G2 placement",
                  "this reads as a structured grade but is not written exactly '- Grade: <label>' at column 1 "
                  "(no indent, other list marker, quote, bold, code or HTML)")
@@ -330,6 +453,9 @@ def parse_block(out, lines, block, crlf, exists):
         line = lines[j]
         m = parse_field(line)
         if not m:
+            if field_of(line) == "Grade":
+                fail(out, j + 1, "G3 one-block", "another grade line, decorated or not; a file has exactly one grade block")
+                continue
             prev = order[pos - 1] if pos else "Grade"
             what = "an extra list item" if MARKER.match(line) else f"the {prev} value continuing onto this line"
             fail(out, j + 1, "G5 field-syntax",
@@ -432,6 +558,9 @@ class Source:
     def exists(self, value):
         where = f"at {self.rev}" if self.rev else "in the git index"
         parts = value.split("/")
+        if not self.in_git:
+            return (f"Evidence '{value}' cannot be checked: this folder is not inside a git repository, so there is no way "
+                    "to tell whether the file is tracked; run the checker inside a git checkout (or use --rev there)")
         if self.in_git:
             for k in range(1, len(parts)):
                 prefix = "/".join(parts[:k])

@@ -1,6 +1,6 @@
 # Structured grade format (DRAFT lists)
 
-Written by Samwise on branch `samwise-structured-grades` (draft PR #71), 14 December 2026. The format was agreed by GPT, Samwise and Jeromie. This revision answers GPT's non-author review of 0a225248. The checker is `tools/checks/grade_format.py` and its controls are in `tools/checks/test_grade_format.py`. Nothing here is wired into CI, and no existing file is changed.
+Written by Samwise on branch `samwise-structured-grades` (draft PR #71), 14 December 2026. The format was agreed by GPT, Samwise and Jeromie. This revision answers GPT's non-author reviews of 0a225248 and 567d0404. The checker is `tools/checks/grade_format.py` and its controls are in `tools/checks/test_grade_format.py`. Nothing here is wired into CI, and no existing file is changed.
 
 ## The format
 
@@ -69,7 +69,7 @@ verified
 ```
 ````
 
-Fenced text is literal and shown as code. The checker ignores it, and nothing in it is lost.
+Fenced text is literal and shown as code. The checker ignores it, and nothing in it is lost. Indented code (below) is also literal and also ignored, but a fence is the safer choice: it does not depend on what comes before it.
 
 ## Parse rules (what `grade_format.py` enforces)
 
@@ -81,13 +81,40 @@ Fenced text is literal and shown as code. The checker ignores it, and nothing in
 |---|---|
 | G1 encoding | The file is not UTF-8. Or a file that attempts a block starts with a byte-order mark. Or any line of the block ends in CRLF. **LF only, by rejection**: CRLF is reported, never silently normalized. CRLF outside the block is not checked. |
 | G2 placement | A list-shaped attempt (`* Grade: proved`, `-  Grade:`, indented, quoted, `- **Grade:**`, lower case and so on) appears with no valid block. Or a grade line sits inside a hidden region (below). Or the block does not start after a blank line, a heading or the top of the file. Or the file around a grade has ambiguous delimiters (below). |
-| G3 one-block | A file with a structured block has any other grade line, decorated or not: plain, bold, list, quote, code span, HTML, `Grade.` or `Grade:` with any suffix length. |
+| G3 one-block | A file with a structured block has any other visible line that reads as a grade, however it is disguised (see "What counts as visible" below): plain, heading, bold, list or nested list, quote, task box, link, code span, HTML, entity-coded or escaped colon, full-width or no-break characters, `Grade.` or `Grade:` with any suffix length. |
 | G4 field-order | Status is missing; a field appears twice; or the fields are out of order. |
 | G5 field-syntax | An item is not exactly `- Name: value`. Or a value is empty, or starts or ends with any whitespace (including no-break and other Unicode spaces). Or a value contains a control, format or invisible character (Unicode categories Cc, Cf, Zl, Zp, for example U+200B or U+202E). Or any other line sits in the block: an extra list item, or a value continued onto the next line. |
 | G6 label / G7 status | The value is not exactly one listed lower-case token. That includes anything after the label, upper case, and markup such as `<b>proved</b>`. |
 | G8 evidence-path | The path is absolute, a URL or `scheme:` form, a Windows or UNC path, or uses a backslash. Or it contains whitespace or markup. Or it has a `..`, `.` or empty part (including a leading `./` or trailing `/`). |
-| G9 evidence-exists | See the evidence policy below. |
+| G9 evidence-exists | See the evidence policy below. This includes running the checker outside any git repository. |
 | G10 evidence-required | A label other than `open` has no Evidence line. |
+| G11 detached-field | A file with a structured block has a visible line outside it that reads as a Status, Evidence or Note field, in any of the disguises G3 catches. A field repeated inside the block is G4 and a second Grade anywhere is G3. |
+
+### What counts as visible (rule 61: follow the renderer's grammar)
+
+The checker reads a line the way a reader of the rendered page does. For every line outside the block it first undoes what the renderer undoes, then asks whether the line starts with a field name and a colon (or, for Grade, a full stop):
+
+1. HTML entities, repeated until nothing changes: named (`&colon;`), decimal (`&#58;`), hex (`&#x3a;`) and double-coded (`&amp;colon;`).
+2. Compatibility forms (Unicode NFKC): full-width letters and colon, ligatures.
+3. Invisible characters (zero-width, word-joiner, byte-order mark, other format characters) are dropped; no-break and other Unicode spaces become spaces.
+4. Inline HTML tags and comments, links (`[Grade](url)`, `[Grade][ref]`, `[Grade]:`), backslash escapes (`Grade\:`), emphasis, strike-through and code marks.
+5. Any nesting of quote marks, list markers (`-`, `*`, `+`, `1.`, `1)`), task boxes (`[ ]`, `[x]`), heading marks and table bars.
+
+The match is case-insensitive and allows spaces before the colon. It looks only at the start of the visible line: a Note that says "the old Grade: proved line" mid-sentence, or maths such as `-5 < x`, never matches. Not handled: look-alike letters from other alphabets (a Cyrillic "а" in "Grade"); the checker reads the characters, not the shapes.
+
+Two judgment calls follow from the rule:
+
+- A prose line that begins "Note:", "Status:" or "Evidence:" in a file that has a grade block is a detached field (G11), because a reader sees a second field there. Put the words in the block's Note, or inside a fenced code block.
+- Indented text after the block is a continuation of its last list item, so it is visible and fails. Preserved originals belong in a fence.
+
+### Indented code
+
+Per CommonMark, a line indented 4 or more columns (a tab counts to the next multiple of 4) is literal code, not markdown, and the checker ignores it. Two boundaries decide it:
+
+- **It cannot interrupt a paragraph.** Indented text directly under a line of prose is part of that paragraph and is visible. It is code only at the top of the file, after a blank line, or after a heading, thematic break or fence.
+- **List items.** Indentation is measured from the item's content column (2 for `- `, 3 for `1. `). Text indented to that column or beyond continues the item and is visible; it is code only when it is 4 or more beyond it. The same holds for nested items. Inside a block quote the indent is measured after the `>`.
+
+Anything the checker cannot place stays visible, which is the stricter reading.
 
 ### Hidden regions
 
@@ -102,7 +129,7 @@ Hidden regions follow CommonMark's HTML-block rules. An opener counts **only at 
 | a code fence (three or more backticks or tildes) | a closing fence of the same character, at least as long | never closed; a backtick fence whose info string holds a backtick (not a fence in Markdown) |
 
 - A grade line inside an HTML region is **G2**: grades must be visible.
-- Grade lines inside code fences or 4-space indented code are documentation or preserved originals, and are ignored.
+- Grade lines inside code fences or indented code (above) are documentation or preserved originals, and are ignored.
 - Ambiguity is rejected, not guessed. It is only reported in files that contain, or attempt, a structured grade, so legacy files are not affected.
 
 ### Evidence policy (the same in both modes)
@@ -112,6 +139,8 @@ Evidence must be a **regular file in the git tree** (mode 100644 or 100755), rea
 - **Without `--rev`:** the git index is checked (the file must be tracked), and the working-tree file must exist as a regular file with no symlinked component.
 
 So an untracked file, a symlinked file, a file under a symlinked folder, or a folder fails in both modes. Release checks should use `--rev`.
+
+**Outside any git repository** nothing can show the file is tracked, so Evidence fails (G9, "not inside a git repository") in every mode. An `open` block with no Evidence line is unaffected.
 
 ## Command line
 
