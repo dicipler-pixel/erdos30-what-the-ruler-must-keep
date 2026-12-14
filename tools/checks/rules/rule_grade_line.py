@@ -66,10 +66,34 @@ def block(lines, labelled):
 
 # Scan the whole legacy grade field independently of candidate extraction.
 # A valid first claim cannot rescue a negated continuation or a second claim.
+# Rule 52, narrowed by rule 57: fail a negation of the grade itself (a status
+# word such as "not verified", "unconfirmed", "pending", "retracted"), anywhere
+# in the field. Do not fail negative mathematics: "no ruler exists", "none of
+# the 945 vectors", "cannot be 62", "failed exact completion" and "false for
+# k < 9/4" are results that a proof or replay can establish.
+STATUS = (r"(?:proved|proven|verified|checked|confirmed|measured|replayed|"
+          r"validated|tested|reviewed|established|reproduced|replicated|certified)")
+HEDGE = r"(?:\s+(?:yet|been|be|fully|formally|independently|actually|really))*"
 NEGATION = re.compile(
-    r"\b(?:no|not|never|none|neither|nor|nothing|without|cannot|"
-    r"un(?:verified|proved|proven|confirmed|measured|checked|tested|validated|replayed|supported)|"
-    r"disproved|disproven|refuted|false|failed|pending)\b|n['’]t\b|¬", re.I)
+    r"\b(?:not|never|no\s+longer|yet\s+to\s+be|to\s+be|awaiting|without\s+being)"
+    + HEDGE + r"\s+" + STATUS + r"\b"
+    r"|n['’]t" + HEDGE + r"\s+" + STATUS + r"\b"
+    r"|\bun(?:proved|proven|verified|confirmed|measured|checked|tested|validated|"
+    r"replayed|replicated|reproduced|reviewed|established|supported|certified)\b"
+    r"|\b(?:pending|tbd|tba|withdrawn|retracted|doubtful|disputed)\b"
+    r"|\bno\s+(?:supporting\s+|independent\s+)?evidence\b"
+    r"|\bno\s+longer\s+(?:claimed|asserted|valid|stands?)\b"
+    r"|¬", re.I)
+
+
+def plain(line):
+    """Field text as a reader sees it: entities decoded, Markdown links reduced
+    to their text, and emphasis, code and strike marks removed."""
+    text = unescape(line)
+    text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"[*_`~]+", " ", text)
+    return re.sub(r"\s+", " ", text)
 
 
 def negated_field(lines, labelled):
@@ -79,7 +103,7 @@ def negated_field(lines, labelled):
             active = True
         elif not line.strip() or re.match(r"\s*#{1,6}(?:\s|$)", line):
             active = False
-        if active and NEGATION.search(unescape(line).replace("_", " ")):
+        if active and NEGATION.search(plain(line)):
             return True
     return False
 
