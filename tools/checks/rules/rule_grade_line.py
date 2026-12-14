@@ -19,6 +19,7 @@ exhaustively replayed, exhaustive replay, exhaustive finite replay; measured; op
 CONTRIBUTING.md wording, still in merged READMEs next to 'proved') is allowed in a README but does not count as a label
 on its own, so a README whose only grade is 'computed exhaustively' fails: that was the stale claim of 9eac104/5e736f9."""
 import argparse
+from html import unescape
 import json
 import re
 import sys
@@ -39,7 +40,7 @@ def vocabulary(c):
     labels = [w.strip().lower() for w in m.group(1).split("/")] if m else list(SPELLING)
     return labels or list(SPELLING)
 
-def block(lines, vocab):
+def block(lines, labelled):
     # A populated field must stand on its own. Only an empty heading can
     # introduce a list of claims. Do not scan arbitrary prose for a rescue.
     for i, line in enumerate(lines):
@@ -60,7 +61,27 @@ def block(lines, vocab):
                 elif not claims:
                     claims.append(following)
             return claims
-    return [l for l in lines if re.match(r"\s*(?:[-+*]\s+)?\*\*\s*(?:" + "|".join(re.escape(v) for v in vocab) + r")\s*:\s*\*\*", l, re.I)]
+    return [line for line in lines if labelled.match(line)]
+
+
+# Scan the whole legacy grade field independently of candidate extraction.
+# A valid first claim cannot rescue a negated continuation or a second claim.
+NEGATION = re.compile(
+    r"\b(?:no|not|never|none|neither|nor|nothing|without|cannot|"
+    r"un(?:verified|proved|proven|confirmed|measured|checked|tested|validated|replayed|supported)|"
+    r"disproved|disproven|refuted|false|failed|pending)\b|n['’]t\b|¬", re.I)
+
+
+def negated_field(lines, labelled):
+    active = False
+    for line in lines:
+        if OPENER.match(line) or labelled.match(line):
+            active = True
+        elif not line.strip() or re.match(r"\s*#{1,6}(?:\s|$)", line):
+            active = False
+        if active and NEGATION.search(unescape(line).replace("_", " ")):
+            return True
+    return False
 
 
 # A comma, dash or Markdown decoration must not hide an immediate
@@ -81,6 +102,8 @@ def valid_label(value, pats):
 def rule(c):
     vocab = vocabulary(c)
     pats = [SPELLING.get(w, re.escape(w)) for w in vocab]
+    labelled = re.compile(r"\s*(?:[-+*]\s+)?\*\*\s*(?:" +
+                          "|".join(re.escape(v) for v in vocab) + r")\s*:\s*\*\*", re.I)
     changed = {path for _, path in c.changes}
     roots = sorted({m[1] for path in changed
                     if (m := re.fullmatch(r"(submissions/[^/]+)/(?:README\.md|atlas\.json)", path))})
@@ -108,7 +131,7 @@ def rule(c):
         if sum(bool(OPENER.match(line)) for line in lines) > 1:
             yield "FAIL", f"{p}: use one grade block or separate bold claim labels"
             continue
-        g = block(lines, vocab)
+        g = block(lines, labelled)
         if not g:
             yield "FAIL", (f"{p} has no grade. Fix: add a line `**Grade:** {' / '.join(vocab)}` (one label per claim), "
                            f"or bold labelled paragraphs such as `**{vocab[0].capitalize()}:** ...`.")
@@ -117,6 +140,8 @@ def rule(c):
         if not any(valid_label(value, pats) for value in candidates):
             yield "FAIL", (f"{p}: the grade uses none of: {', '.join(vocab)}. Fix: use those words "
                            f"('computed exhaustively' alone is the old wording; write 'exhaustively replayed').")
+        elif negated_field(lines, labelled):
+            yield "FAIL", f"{p}: negation in grade field; state limitations in a separate paragraph"
 
 def main():
     parser = argparse.ArgumentParser(
