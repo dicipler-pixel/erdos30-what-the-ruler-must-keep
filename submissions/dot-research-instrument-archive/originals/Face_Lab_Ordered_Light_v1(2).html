@@ -1,0 +1,344 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Five marks · Face laboratory</title>
+<style>
+:root{color-scheme:dark;--bg:#10171b;--fg:#e6f1ee;--muted:#a3bab7;--line:#364c50;--gold:#f5c477;--aqua:#62d2c4;--red:#fa946f}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}main{max-width:1140px;margin:auto;padding:22px clamp(14px,4vw,42px) 50px}h1,h2,p{margin:0}h1{font-size:clamp(32px,6vw,60px);font-weight:520;letter-spacing:-.055em}h2{font-size:21px;font-weight:550;margin-bottom:8px}.lead,.note{color:var(--muted)}.lead{max-width:750px}section{margin-top:20px;border-top:1px solid var(--line);padding-top:17px}.controls,.stats{display:flex;gap:14px;flex-wrap:wrap;align-items:end}label{display:grid;gap:4px;color:var(--muted);font-size:13px}input,select,button{background:#19282c;color:var(--fg);border:1px solid #506567;border-radius:5px;padding:7px;font:inherit}button,select{cursor:pointer}input[type=range]{width:155px}input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--gold)}.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(245px,1fr);gap:24px;align-items:center}.well{background:#101e22;border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative}canvas{display:block;width:100%}#sphere{height:350px;touch-action:none;cursor:grab}#disk{height:220px}.stats{margin:16px 0;align-items:start}.stat{flex:1;min-width:100px}.stat strong{display:block;font-size:24px;font-variant-numeric:tabular-nums;line-height:1.2}.stat small,small{color:var(--muted)}.legend{padding:6px 12px 10px;color:var(--muted);font-size:12px}.gold{color:var(--gold)}.aqua{color:var(--aqua)}.red{color:var(--red)}.note{font-size:13px;margin-top:8px}output{font-variant-numeric:tabular-nums}#error{color:var(--red)}details{color:var(--muted);font-size:13px}summary{cursor:pointer;color:var(--fg)}code{font-family:ui-monospace,monospace}.opt{margin-top:10px}.opt b{display:inline-block;width:32px}button:disabled{opacity:.5}.inline{display:flex;align-items:center;gap:5px}@media(max-width:660px){.grid{grid-template-columns:1fr}.controls{gap:9px}#sphere{height:285px}}
+</style>
+<main><header><h1>Five marks, one shape</h1><p class="lead">Rotate the unit sphere of gap deformations. Each face supplies a direction to test against the exact collision walls of a five-mark interval ruler.</p></header>
+<section><div class="controls"><label>Ruler example<select id="example"><option value="0,1,4,9,11">Diameter 11</option><option value="0,2,7,13,16">Diameter 16</option><option value="0,4,7,9,13">Collision at 9</option></select></label><label>Five increasing integer marks<input id="marks" value="0, 1, 4, 9, 11" size="24" maxlength="80"></label><button id="apply">Apply</button><label>Sampling solid<select id="solid"></select></label><button id="spin">Pause rotation</button></div><div id="error" role="alert"></div></section>
+<div class="grid"><div class="well"><canvas id="sphere" aria-label="Rotatable three-dimensional face mesh and two directions"></canvas><div class="legend"><span class="gold">● Nearest wall normal</span>　<span class="aqua">● Closest sampled axis to that normal</span>　Drag to turn</div></div>
+<div><h2 id="verdict"></h2><div class="stats"><div class="stat"><strong id="exact"></strong><small>Exact wall distance</small></div><div class="stat"><strong id="approx"></strong><small>Sampled estimate</small></div></div><p id="wall"></p><p class="note" id="sample"></p><p id="chartinfo" class="note"></p><p class="note">Distances describe real gap deformations at fixed diameter. Integer validity is checked separately on all ten mark pairs.</p></div></div>
+<section class="grid"><div><h2>Snell and Smith readers</h2><p id="residual"></p><p class="note">Two remaining interval sums serve as positive refractive indices in a lossless, nonmagnetic interface model. Common gaps cancel first. Indices can coincide at a collision. The disk shows the signed complex reflection amplitude Γ.</p><div class="controls" style="margin-top:12px"><label>Incidence angle <output id="degree"></output><input id="angle" type="range" min="0" max="89.9" step="0.1" value="35"></label><label>Polarization<select id="pol"><option>Both</option><option>TE</option><option>TM</option></select></label><label class="inline"><input type="checkbox" id="reverse">Swap media</label></div><p id="transmit" class="note"></p><div id="coeff" class="opt"></div></div><div class="well"><canvas id="disk" aria-label="Local complex reflection disk"></canvas><div class="legend"><span class="aqua">● TE</span>　<span class="gold">○ TM</span>　Local reflection disk</div></div></section>
+<section><details><summary>Distance calculation and conventions</summary><p>Let g be the four consecutive gaps. For two distinct interval sums with nonnested supports, let w be the difference of their indicator vectors. Include the four coordinate walls gᵢ = 0. The orthonormal matrix H has rows (1,1,1), (1,−1,−1), (−1,1,−1), (−1,−1,1), each divided by two. Its columns span the fixed-diameter tangent space. The true distance for one wall is |w·g| / ‖wH‖. For unit face normals s, the sampled value is |w·g| / maxₛ |(wH)·s|. Take the minimum over walls in each case. The plot pairs the exact winning wall with its best sampled direction. The estimate may attain its minimum on a different wall. Equal distances are resolved in interval enumeration order.</p><p>TE and TM use the same tangential electric-field sign convention, so their reflection amplitudes agree at normal incidence. With cᵢ = cos θᵢ and cₜ = cos θₜ, Γ_TE = (n₁cᵢ − n₂cₜ)/(n₁cᵢ + n₂cₜ) and Γ_TM = (n₁cₜ − n₂cᵢ)/(n₁cₜ + n₂cᵢ). For total internal reflection use Im cₜ ≥ 0. R = |Γ|². The optical calculation is a chosen reading of the ruler. It supplies no bound on the interval Sidon function.</p></details></section><section><h2>What the extra faces resolved</h2>
+<p>We tested every five-mark interval Sidon ruler with left endpoint zero and integer diameter from 11 through 30. The 12,178 ordered gap vectors include reflections. A probe travels in either direction along a face normal until two distances coincide or two marks meet. The comparison distance is the Euclidean distance to the nearest boundary, measured in gap coordinates at fixed span.</p>
+<table style="border-spacing:1.1em .25em;text-align:right"><thead><tr><th>Surface</th><th>Median overestimate</th><th>Worst overestimate</th></tr></thead><tbody>
+<tr><td>Tetrahedron</td><td>14.89%</td><td>73.21%</td></tr><tr><td>Cube</td><td>41.42%</td><td>73.21%</td></tr><tr><td>Octahedron</td><td>14.89%</td><td>73.21%</td></tr><tr><td>Dodecahedron</td><td>7.76%</td><td>25.84%</td></tr><tr><td>Icosahedron</td><td>4.98%</td><td>9.54%</td></tr><tr><td>80 triangles</td><td>0.56%</td><td>5.99%</td></tr><tr><td>320 triangles</td><td>0.14%</td><td>1.46%</td></tr><tr><td>1,280 triangles</td><td>0.11%</td><td>0.36%</td></tr><tr><td>34 aligned faces</td><td>0%</td><td>0%</td></tr></tbody></table>
+<p>The regular solids use one fixed orientation. The adapted solid has 58 vertices, 90 edges and 34 faces. Its 17 unoriented axes cover 15 distinct equal-distance walls and four gap-collapse faces. Two pairs of parallel walls share a direction but have different offsets. A normal that points straight toward the nearest wall attains the perpendicular distance exactly.</p>
+</section>
+<section><h2>Recovering the ruler from signed readings</h2>
+<p>Let the four gaps be g₁, g₂, g₃, g₄ and keep the diameter D. Three normal-incidence readings Γᵢ = (gᵢ − g₄)/(gᵢ + g₄) recover all four gaps. Compute rᵢ = (1 + Γᵢ)/(1 − Γᵢ), then g₄ = D/(1 + r₁ + r₂ + r₃) and gᵢ = rᵢg₄. The order of the two media fixes the sign. For gaps (1,3,5,2) the readings are −1/3, 1/5 and 3/7. An extra comparison checks the result: the ratios along any closed loop must multiply to one.</p>
+<p>For a Snell control, use indices 4 and 5. At normal incidence both reflection amplitudes equal −1/9. At incidence arctan(5/4), TM vanishes and TE equals −9/41. The interval sums still differ by one. This is why the ruler certificate checks the ten distances themselves.</p></section>
+<section id="light-reader" aria-labelledby="light-title">
+<style>
+#light-reader{border-top:1px solid var(--line);margin-top:3rem;padding-top:1.6rem;scroll-margin-top:1rem}
+#light-reader .lr-label{color:var(--gold);font-size:.76rem;letter-spacing:.13em;text-transform:uppercase}
+#light-reader input,#light-reader select{max-width:100%;box-sizing:border-box;padding:.5rem;background:#172127;color:var(--fg);border:1px solid var(--line);border-radius:.3rem}
+#light-reader .lr-controls{display:flex;align-items:end;gap:.7rem;flex-wrap:wrap;margin:.8rem 0}
+#light-reader label{display:grid;gap:.25rem;font-size:.89rem}
+#light-reader .lr-number{width:7rem}
+#light-reader .lr-track{position:relative;margin:1rem 0;height:76px;border:1px solid var(--line);border-radius:.4rem;overflow:hidden;background:#101a20}
+#light-reader .lr-pulse{position:absolute;top:34px;width:7px;height:7px;background:var(--gold);border-radius:50%;box-shadow:0 0 12px var(--gold);pointer-events:none}
+#light-reader .lr-line{position:absolute;left:0;right:0;top:37px;height:1px;background:#446166}
+#light-reader .lr-node{position:absolute;top:29px;transform:translateX(-50%);height:15px;width:15px;border-radius:50%;border:1px solid var(--aqua);background:#101a20;padding:0;cursor:pointer;color:var(--fg)}
+#light-reader .lr-node span{position:absolute;top:17px;left:50%;transform:translateX(-50%);font:12px ui-monospace,monospace}
+#light-reader .lr-node.lr-active{background:var(--gold);border-color:var(--gold);box-shadow:0 0 14px var(--gold)}
+#light-reader .lr-node.lr-past{background:#62d2c4}
+#light-reader .lr-readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+#light-reader .lr-box{border:1px solid var(--line);padding:.85rem;border-radius:.45rem}
+#light-reader .lr-box h3{margin:0;color:var(--aqua);font-size:1rem}
+#light-reader ul{max-height:190px;overflow:auto;margin:.45rem 0;padding-left:1.4em}
+#light-reader details{margin-top:1rem}
+#light-reader [aria-live]{min-height:1.4rem}
+#lr-error{color:var(--red)}
+</style>
+<div class="lr-label">One path · Ordered Light Reader</div>
+<h2 id="light-title">Read the layers as the signal reaches them</h2>
+<p class="lead">Each gap is travel time. Each return keeps its delay and the two marks behind it. Walk from either end, then use those returns to read what can still fit before a fixed endpoint. The original Face Lab above is unchanged.</p>
+<div class="lr-controls">
+<label>Ordered marks <input id="lr-marks" type="text" size="22" value="0, 1, 4"></label>
+<label>Listen from <select id="lr-side"><option value="left">Left</option><option value="right">Right</option></select></label>
+<label>Fixed end <input class="lr-number" id="lr-end" type="number" min="1" max="4096" value="17"></label>
+<button id="lr-read" type="button">Read layers</button>
+<button id="lr-step" type="button">Next layer</button>
+<button id="lr-play" type="button">Play</button>
+</div>
+<div class="lr-controls">
+<button id="lr-a" type="button">Same-spectrum ruler A</button>
+<button id="lr-b" type="button">Same-spectrum ruler B</button>
+<button id="lr-bad" type="button">Collision control</button>
+<button id="lr-face" type="button">Copy five marks to Face Lab</button>
+</div>
+<p id="lr-error" aria-live="polite"></p>
+<div class="lr-track" id="lr-track" aria-label="Travel clock"></div>
+<div class="lr-readout">
+<div class="lr-box"><h3>Returns at this layer</h3><p id="lr-clock" aria-live="polite"></p><ul id="lr-arrivals"></ul></div>
+<div class="lr-box"><h3>When returns coincide</h3><p id="lr-first"></p><ul id="lr-collisions"></ul></div>
+<div class="lr-box"><h3>Can two more marks fit before the end?</h3><p id="lr-horizon"></p><ul id="lr-rows"></ul><details><summary>Blocked sites and their labels</summary><ul id="lr-blocked"></ul></details></div>
+</div>
+<details><summary>What the reader carries, and what it doesn’t</summary>
+<p id="lr-cut"></p>
+<p>A return carries its departure, arrival, delay, and number of crossed gaps. When two layers merge, their returns are the inside-left paths, inside-right paths, and paths formed by joining a left suffix to a right prefix. A zero-padded FFT counts potential hits for the next mark; the integer ledger checks those counts and restores the labels. Change the launch end to see the ordering reverse while the full distance multiset stays put.</p>
+<p>This is exact integer ruler arithmetic inspired by ordered transport. The projector geometry and the cut-and-memory work supplied design tests, not an optical law for rulers. It doesn’t simulate optical amplitudes, neutrino kinetics, or gravity. The animation follows the measurement clock, not a physical time scale.</p>
+</details>
+</section>
+</main>
+<script id="math">
+const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,t)=>a.map(x=>x*t),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),unit=a=>mul(a,1/Math.hypot(...a)),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const H=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(a=>mul(a,.5)),names=['Tetrahedron','Cube','Octahedron','Dodecahedron','Icosahedron','Icosahedron · 80 faces','Icosahedron · 320 faces','Icosahedron · 1280 faces'];
+function hull(vertices){
+ const faces=new Map;
+ for(let i=0;i<vertices.length;i++)for(let j=0;j<i;j++)for(let k=0;k<j;k++){
+  let n=cross(sub(vertices[j],vertices[i]),sub(vertices[k],vertices[i]));if(Math.hypot(...n)<1e-8)continue;n=unit(n);
+  if(dot(n,vertices[i])<0)n=mul(n,-1);const s=vertices.map(v=>dot(n,sub(v,vertices[i])));
+  if(s.some(x=>x>1e-8))continue;const idx=s.map((x,m)=>Math.abs(x)<1e-8?m:-1).filter(m=>m>=0);
+  if(faces.has(idx.join()))continue;
+  const center=mul(idx.map(m=>vertices[m]).reduce(add),1/idx.length),u=unit(sub(vertices[idx[0]],center)),v=cross(n,u),angle=m=>Math.atan2(dot(sub(vertices[m],center),v),dot(sub(vertices[m],center),u));
+  faces.set(idx.join(),{n,p:idx.sort((a,b)=>angle(a)-angle(b)).map(m=>vertices[m])});
+ }return [...faces.values()];
+}
+function triangle(a,b,c){let n=unit(cross(sub(b,a),sub(c,a)));if(dot(n,a)<0)n=mul(n,-1);return {n,p:[a,b,c]};}
+function split(faces){return faces.flatMap(({p:[a,b,c]})=>{const u=unit(add(a,b)),v=unit(add(b,c)),w=unit(add(c,a));return [triangle(a,u,w),triangle(b,v,u),triangle(c,w,v),triangle(u,v,w)]});}
+function solids(){
+ const phi=(1+Math.sqrt(5))/2,cube=[],ico=[],axes=[];
+ for(const x of [-1,1])for(const y of [-1,1]){
+  for(const z of [-1,1])cube.push(unit([x,y,z]));
+  ico.push(...[[0,x,y*phi],[y*phi,0,x],[x,y*phi,0]].map(unit));
+ }
+ for(let i=0;i<3;i++)for(const v of [-1,1])axes.push([0,1,2].map(j=>j===i?v:0));
+ const f=hull(ico);const out=[hull(H.map(unit)),hull(cube),hull(axes),hull(f.map(q=>q.n)),f];
+ for(let i=0;i<3;i++)out.push(split(out.at(-1)));
+ return out;
+}
+const intervals=[];for(let i=0;i<5;i++)for(let j=i+1;j<5;j++)intervals.push({i,j,m:[0,1,2,3].map(k=>+(i<=k&&k<j))});
+const walls=[];
+function insert(w,left,right){const n=[0,1,2].map(j=>dot(w,H.map(x=>x[j])));walls.push({w,n:unit(n),length:Math.hypot(...n),left,right});}
+for(let i=0;i<intervals.length;i++)for(let j=i+1;j<intervals.length;j++){
+ const a=intervals[i],b=intervals[j],w=sub(a.m,b.m);if(Math.min(...w)<0&&Math.max(...w)>0)insert(w,a,b);
+}
+for(let i=0;i<4;i++)insert([0,1,2,3].map(j=>+(i===j)),{i,j:i+1},null);
+function score(m,faces){
+ const g=m.slice(1).map((v,i)=>v-m[i]),pairs=new Map;
+ for(const s of intervals){const d=m[s.j]-m[s.i];if(!pairs.has(d))pairs.set(d,[]);pairs.get(d).push(s);}
+ const metrics=walls.map(w=>{let best=-1,axis;for(const f of faces){const d=dot(w.n,f.n);if(Math.abs(d)>best){best=Math.abs(d);axis=mul(f.n,d>=0?1:-1);}}
+  const distance=Math.abs(dot(w.w,g))/w.length;return {w,axis,distance,approx:distance/best,cos:best};
+ });
+ const min=(a,f)=>a.reduce((x,y)=>f(y)<f(x)?y:x);
+ return {g,pairs,hit:min(metrics,t=>t.distance),sample:min(metrics,t=>t.approx),opt:min(metrics.filter(t=>t.w.right),t=>t.distance)};
+}
+function quotient(a,b){const den=dot(b,b);return [(a[0]*b[0]+a[1]*b[1])/den,(a[1]*b[0]-a[0]*b[1])/den];}
+function fresnel(n1,n2,degrees){const rad=degrees*Math.PI/180,ci=Math.cos(rad),s=n1*Math.sin(rad)/n2,c=s<=1?[Math.sqrt(1-s*s),0]:[0,Math.sqrt(s*s-1)];
+ const r=(a,b)=>quotient(sub(a,b),add(a,b));return {s,TE:r([n1*ci,0],mul(c,n2)),TM:r(mul(c,n1),[n2*ci,0])};}
+</script>
+<script>const adaptive={"vertices": [[-1.0, -0.31662479, 0.0], [-1.0, 0.0, -0.31662479], [-1.0, 0.0, 0.31662479], [-1.0, 0.31662479, 0.0], [-0.951205614, -0.463007948, 0.0], [-0.951205614, 0.0, -0.463007948], [-0.951205614, 0.0, 0.463007948], [-0.951205614, 0.463007948, 0.0], [-0.792286991, -0.621926571, -0.317837245], [-0.792286991, -0.621926571, 0.317837245], [-0.792286991, -0.317837245, -0.621926571], [-0.792286991, -0.317837245, 0.621926571], [-0.792286991, 0.317837245, -0.621926571], [-0.792286991, 0.317837245, 0.621926571], [-0.792286991, 0.621926571, -0.317837245], [-0.792286991, 0.621926571, 0.317837245], [-0.621926571, -0.317837245, -0.792286991], [-0.621926571, -0.317837245, 0.792286991], [-0.317837245, -1.096376317, -0.317837245], [-0.317837245, -1.096376317, 0.317837245], [-0.317837245, -0.621926571, -0.792286991], [-0.317837245, -0.621926571, 0.792286991], [-0.317837245, 0.317837245, -1.096376317], [-0.317837245, 0.317837245, 1.096376317], [-0.317837245, 1.096376317, -0.317837245], [-0.317837245, 1.096376317, 0.317837245], [-0.308671966, 0.308671966, -1.105541597], [-0.308671966, 0.308671966, 1.105541597], [0.0, -1.414213562, 0.0], [0.0, 1.414213562, 0.0], [0.308671966, -0.308671966, -1.105541597], [0.308671966, -0.308671966, 1.105541597], [0.317837245, -1.096376317, -0.317837245], [0.317837245, -1.096376317, 0.317837245], [0.317837245, -0.317837245, -1.096376317], [0.317837245, -0.317837245, 1.096376317], [0.317837245, 0.621926571, -0.792286991], [0.317837245, 0.621926571, 0.792286991], [0.317837245, 1.096376317, -0.317837245], [0.317837245, 1.096376317, 0.317837245], [0.621926571, 0.317837245, -0.792286991], [0.621926571, 0.317837245, 0.792286991], [0.792286991, -0.621926571, -0.317837245], [0.792286991, -0.621926571, 0.317837245], [0.792286991, -0.317837245, -0.621926571], [0.792286991, -0.317837245, 0.621926571], [0.792286991, 0.317837245, -0.621926571], [0.792286991, 0.317837245, 0.621926571], [0.792286991, 0.621926571, -0.317837245], [0.792286991, 0.621926571, 0.317837245], [0.951205614, -0.463007948, 0.0], [0.951205614, 0.0, -0.463007948], [0.951205614, 0.0, 0.463007948], [0.951205614, 0.463007948, 0.0], [1.0, -0.31662479, 0.0], [1.0, 0.0, -0.31662479], [1.0, 0.0, 0.31662479], [1.0, 0.31662479, 0.0]], "faces": [[38, 36, 26, 22, 24, 29], [29, 25, 23, 27, 37, 39], [30, 26, 36, 40], [41, 37, 27, 31], [44, 42, 32, 34], [35, 33, 43, 45], [46, 40, 36, 38, 48], [49, 39, 37, 41, 47], [43, 33, 28, 32, 42, 50], [51, 44, 34, 30, 40, 46], [47, 41, 31, 35, 45, 52], [48, 38, 29, 39, 49, 53], [54, 50, 42, 44, 51, 55], [56, 52, 45, 43, 50, 54], [55, 51, 46, 48, 53, 57], [57, 53, 49, 47, 52, 56], [56, 54, 55, 57], [31, 21, 19, 28, 33, 35], [34, 32, 28, 18, 20, 30], [27, 17, 21, 31], [30, 20, 16, 26], [25, 15, 13, 23], [22, 12, 14, 24], [17, 11, 9, 19, 21], [20, 18, 8, 10, 16], [24, 14, 7, 15, 25, 29], [27, 23, 13, 6, 11, 17], [16, 10, 5, 12, 22, 26], [19, 9, 4, 8, 18, 28], [7, 3, 2, 6, 13, 15], [14, 12, 5, 1, 3, 7], [6, 2, 0, 4, 9, 11], [10, 8, 4, 0, 1, 5], [1, 0, 2, 3]]};
+const $=id=>document.getElementById(id),field=(id,value)=>{$(id).textContent=value},fmt=(x,n=4)=>x.toFixed(n),clamp=x=>Math.min(1,Math.max(-1,x));
+const set=solids(),scale34=Math.max(...adaptive.vertices.map(v=>Math.hypot(...v)));
+set.push(adaptive.faces.map(indices=>{const p=indices.map(i=>mul(adaptive.vertices[i],1/scale34));let n=unit(cross(sub(p[1],p[0]),sub(p[2],p[0])));if(dot(n,p[0])<0){n=mul(n,-1);p.reverse();}return {p,n};}));
+names.push('Ruler-aligned · 34 faces');names.forEach((v,i)=>$('solid').add(new Option(v,i)));
+let marks=[0,1,4,9,11],faces,sc,face,diskData,spinning=!matchMedia('(prefers-reduced-motion: reduce)').matches,yaw=.45,pitch=.3,time=0,drag=null;
+const col={gold:'#f5c477',cyan:'#62d2c4',red:'#fa946f'},sumPair=(s)=>'('+marks[s.j]+' − '+marks[s.i]+')';
+const cname=z=>fmt(z[0],3)+(z[1]<0?' − ':' + ')+fmt(Math.abs(z[1]),3)+'i';
+function values(){
+ faces=set[+$('solid').value];sc=score(marks,faces);const a=sc.hit,b=sc.sample;
+ face=faces.reduce((m,f)=>Math.abs(dot(f.n,a.w.n))>Math.abs(dot(m.n,a.w.n))?f:m);
+ const repeats=[...sc.pairs].filter(([d,list])=>list.length>1);
+ field('verdict',repeats.length?'Repeated interval differences':'All 10 differences are distinct');
+ field('exact',fmt(a.distance));field('approx',fmt(b.approx));
+ const w=a.w;field('wall',repeats.length?repeats.map(([d,list])=>d+' = '+list.map(sumPair).join(' = ')).join(' · '):'Nearest wall: '+(w.right?sumPair(w.left)+' = '+sumPair(w.right):sumPair(w.left)+' = 0'));
+ field('sample',faces.length+' faces · '+(a.distance===0?'the ruler lies on a collision wall':fmt(100*(b.approx/a.distance-1),2)+'% excess over the true minimum')+' · nearest-wall angular miss '+fmt(Math.acos(clamp(a.cos))*180/Math.PI,2)+'°.');
+ readOptics(); draw();
+}
+function readOptics(){
+ const w=sc.opt.w,wg=w.w,g=sc.g,P=wg.reduce((s,c,i)=>s+(c===1?g[i]:0),0),Q=wg.reduce((s,c,i)=>s+(c===-1?g[i]:0),0),sw=$('reverse').checked,[n1,n2]=sw?[Q,P]:[P,Q],angle=+$('angle').value,mode=$('pol').value;
+ diskData=fresnel(n1,n2,angle);diskData.mode=mode;field('degree',fmt(angle,1)+'°');
+ field('residual','Nearest nonnested comparison: '+sumPair(w.left)+' versus '+sumPair(w.right)+'. After cancellation: '+P+' and '+Q+'.');
+ field('transmit','Indices '+n1+' → '+n2+' · '+(diskData.s>1?'total internal reflection':'transmission angle '+fmt(Math.asin(clamp(diskData.s))*180/Math.PI,2)+'°'));
+ const list=mode==='Both'?['TE','TM']:[mode];$('coeff').replaceChildren(...list.map(k=>{const el=document.createElement('div');const b=document.createElement('b');b.textContent=k;b.className=k==='TE'?'aqua':'gold';el.append(b,document.createTextNode('Γ = '+cname(diskData[k])+'　 R = '+fmt(dot(diskData[k],diskData[k]),4)));return el;}));
+ diskData.chart=faceChart(face,list.map(k=>diskData[k]));
+ field('chartinfo',diskData.chart?'Reflection points mapped onto the highlighted face by a numerical Schwarz–Christoffel chart.':'Reflection shown on the local disk; this polygon has no fitted face chart.');
+ drawDisk(); draw();
+}
+function cmul(a,b){return [a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];}
+function faceChart(f,points){
+ const p=f.p,n=p.length,angles=p.map((v,i)=>Math.acos(clamp(dot(unit(sub(p[(i+n-1)%n],v)),unit(sub(p[(i+1)%n],v)))))/Math.PI);
+ if(n!==3 && Math.max(...angles)-Math.min(...angles)>1e-6)return null;
+ if(n!==3){const lengths=p.map((v,i)=>Math.hypot(...sub(v,p[(i+1)%n])));if(Math.max(...lengths)-Math.min(...lengths)>1e-6)return null;}
+ const roots=angles.map((_,k)=>[Math.cos(2*Math.PI*k/n),Math.sin(2*Math.PI*k/n)]);
+ function F(z,vertex=-1){
+  if(vertex===-1){const j=roots.findIndex(u=>Math.hypot(...sub(u,z))<1e-9);if(j>=0)return F(roots[j],j);}
+  const a=vertex<0?1:1/angles[vertex],steps=360,r=[0,0];
+  for(let i=0;i<steps;i++){const u=(i+.5)/steps,delta=u**a,t=1-delta;let logmod=0,arg=0;
+   for(let j=0;j<n;j++){if(j===vertex){logmod+=(angles[j]-1)*Math.log(delta);continue;}
+    const x=cmul(z,[roots[j][0],-roots[j][1]]),re=1-t*x[0],im=-t*x[1];logmod+=(angles[j]-1)*Math.log(Math.hypot(re,im));arg+=(angles[j]-1)*Math.atan2(im,re);}
+   const m=Math.exp(logmod)*a*u**(a-1)/steps;r[0]+=m*Math.cos(arg);r[1]+=m*Math.sin(arg);}
+  return cmul(z,r);
+ }
+ const f0=F(roots[0],0),f1=F(roots[1],1),axis=sub(p[1],p[0]),ex=unit(axis),normal=unit(cross(axis,sub(p[2],p[0]))),ey=cross(normal,ex),L=Math.hypot(...axis);
+ return points.map(z=>{const t=quotient(sub(F(z),f0),sub(f1,f0));return add(p[0],add(mul(ex,L*t[0]),mul(ey,L*t[1])));});
+}
+function ctx(id){
+ const c=$(id),w=Math.max(2,c.clientWidth),h=Math.max(2,c.clientHeight),d=Math.min(2,devicePixelRatio||1);
+ if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d);}
+ const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return {x,w,h};
+}
+function rot(v){const u=v[0]*Math.cos(yaw)-v[2]*Math.sin(yaw),z=v[0]*Math.sin(yaw)+v[2]*Math.cos(yaw);return [u,v[1]*Math.cos(pitch)-z*Math.sin(pitch),v[1]*Math.sin(pitch)+z*Math.cos(pitch)];}
+function draw(){
+ if(!sc)return;const {x,w,h}=ctx('sphere'),s=Math.min(w,h)*.395,cx=w/2,cy=h/2,pt=v=>{const a=rot(v);return [cx+s*a[0],cy-s*a[1]];};
+ function circ(q,r,c,fill=true){x.beginPath();x.arc(...q,r,0,Math.PI*2);if(fill){x.fillStyle=c;x.fill();}else{x.strokeStyle=c;x.lineWidth=2;x.stroke();}}
+ x.strokeStyle='#29464c';x.lineWidth=1;x.beginPath();x.arc(cx,cy,s,0,Math.PI*2);x.stroke();
+ const items=faces.map(f=>[f,rot(f.n)[2]]).filter(v=>v[1]>0).sort((a,b)=>a[1]-b[1]);
+ for(const [f,z] of items){x.beginPath();f.p.forEach((v,i)=>i?x.lineTo(...pt(v)):x.moveTo(...pt(v)));x.closePath();x.fillStyle=f===face?'#44635b':'rgba(56,95,96,'+(.12+.44*z)+')';x.fill();x.lineWidth=faces.length>300?.48:.9;x.strokeStyle='rgba(119,171,168,'+(.25+.50*z)+')';x.stroke();}
+ function direction(v,c,ring){const q=pt(v);x.setLineDash(rot(v)[2]<0?[4,4]:[]);x.strokeStyle=c;x.lineWidth=1.5;x.beginPath();x.moveTo(cx,cy);x.lineTo(...q);x.stroke();x.setLineDash([]);circ(q,ring?7:4,c,!ring);}
+ direction(mul(sc.hit.w.n,dot(face.n,sc.hit.w.n)<0?-1:1),col.gold,false);direction(face.n,col.cyan,true);
+ if(diskData?.chart && rot(face.n)[2]>0){const which=diskData.mode==='Both'?['TE','TM']:[diskData.mode];diskData.chart.forEach((v,i)=>circ(pt(v),which[i]==='TE'?3:5,which[i]==='TE'?col.cyan:col.gold,which[i]==='TE'));}
+}
+function drawDisk(){
+ const {x,w,h}=ctx('disk'),cx=w/2,cy=h/2,r=.38*Math.min(w,h);x.lineWidth=1;x.strokeStyle='#64817f';x.beginPath();x.arc(cx,cy,r,0,2*Math.PI);x.stroke();
+ x.setLineDash([2,4]);x.beginPath();x.moveTo(cx-r,cy);x.lineTo(cx+r,cy);x.moveTo(cx,cy-r);x.lineTo(cx,cy+r);x.stroke();x.setLineDash([]);x.font='12px system-ui';x.fillStyle='#a3bab7';x.fillText('−1',cx-r-19,cy+4);x.fillText('+1',cx+r+4,cy+4);x.fillText('+i',cx-3,cy-r-4);
+ for(const k of ['TE','TM']){if(diskData.mode!=='Both'&&diskData.mode!==k)continue;const a=diskData[k];x.beginPath();x.arc(cx+a[0]*r,cy-a[1]*r,k==='TE'?4:7,0,2*Math.PI);if(k==='TE'){x.fillStyle=col.cyan;x.fill();}else{x.lineWidth=2;x.strokeStyle=col.gold;x.stroke();}}
+}
+function apply(){const raw=$('marks').value.trim();const p=raw.split(/[\s,]+/);
+ if(!raw||p.length!==5||p.some(s=>!/^[-+]?\d+$/.test(s))){field('error','Enter exactly five increasing integers.');return;}
+ const m=p.map(Number);if(m.some((x,i)=>!Number.isSafeInteger(x)||Math.abs(x)>1e9||(i&&x<=m[i-1]))){field('error','Use strictly increasing integer marks between −1,000,000,000 and 1,000,000,000.');return;}
+ marks=m;field('error','');values();}
+$('apply').onclick=apply;$('marks').onkeydown=e=>{if(e.key==='Enter')apply();};$('example').onchange=()=>{$('marks').value=$('example').value;apply();};
+$('solid').onchange=values;for(const id of ['angle','reverse','pol'])$(id).oninput=readOptics;
+function spinLabel(){field('spin',spinning?'Pause rotation':'Rotate');}spinLabel();$('spin').onclick=()=>{spinning=!spinning;spinLabel();};
+const canvas=$('sphere');canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY];};canvas.onpointermove=e=>{if(drag){yaw+=(e.clientX-drag[0])*.011;pitch=Math.max(-1.55,Math.min(1.55,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];draw();}};canvas.onlostpointercapture=()=>drag=null;canvas.onpointerup=()=>drag=null;
+addEventListener('resize',()=>{draw();drawDisk();});function step(t){if(time&&spinning&&!drag){yaw+=Math.min(.08,(t-time)/1000)*.16;draw();}time=t;requestAnimationFrame(step);}
+$('solid').value=4;values();requestAnimationFrame(step);
+</script></html>
+
+<script>
+/* Ordered Light Reader, arithmetic engine. Distances are delays, not simulated photons. */
+(function(root){
+'use strict';
+const lens=(a,i,j)=>({i,j,d:a[j]-a[i],rank:j-i});
+const all=a=>a.flatMap((_,i)=>a.slice(i+1).map((_,t)=>lens(a,i,i+1+t)));
+const groups=L=>{let M=new Map;for(const s of L){if(!M.has(s.d))M.set(s.d,[]);M.get(s.d).push(s)}return M};
+function read(a){
+ let ledger=new Map, steps=[];
+ a.forEach((t,j)=>{
+  let arrivals=a.slice(0,j).map((_,i)=>lens(a,i,j));
+  let collisions=arrivals.flatMap(s=>(ledger.get(s.d)||[]).map(u=>[u,s]));
+  arrivals.forEach(s=>{if(!ledger.has(s.d))ledger.set(s.d,[]);ledger.get(s.d).push(s)});
+  steps.push({t,j,arrivals,collisions});
+ });
+ return {steps,ledger};
+}
+function packet(a,lo=0,hi=a.length-1){
+ if(hi<=lo) return {lo,hi,P:[],S:[],E:[]};
+ if(hi===lo+1){let u=[lens(a,lo,hi)];return {lo,hi,P:u,S:u,E:u}}
+ let at=(lo+hi)>>1,L=packet(a,lo,at),R=packet(a,at,hi);
+ const join=(x,y)=>({i:x.i,j:y.j,d:x.d+y.d,rank:x.rank+y.rank});
+ return {lo,hi,P:L.P.concat(R.P.map(v=>join(L.P.at(-1),v))),S:R.S.concat(L.S.map(v=>join(v,R.P.at(-1)))),E:L.E.concat(R.E,L.S.flatMap(u=>R.P.map(v=>join(u,v))))};
+}
+function fft(r,j,inverse){
+ let n=r.length;
+ for(let i=1,k=0;i<n;i++){let b=n>>1;for(;k&b;b>>=1)k^=b;k^=b;if(i<k){[r[i],r[k]]=[r[k],r[i]];[j[i],j[k]]=[j[k],j[i]]}}
+ for(let sz=2;sz<=n;sz*=2){let ang=(inverse?2:-2)*Math.PI/sz,c=Math.cos(ang),s=Math.sin(ang);
+  for(let i=0;i<n;i+=sz){let u=1,v=0;
+   for(let q=i;q<i+sz/2;q++){let t=q+sz/2,x=u*r[t]-v*j[t],y=u*j[t]+v*r[t];
+    r[t]=r[q]-x;j[t]=j[q]-y;r[q]+=x;j[q]+=y;[u,v]=[u*c-v*s,u*s+v*c];
+   }
+  }
+ }
+ if(inverse)for(let i=0;i<n;i++){r[i]/=n;j[i]/=n}
+}
+function fftWall(a,used){
+ const n=2**Math.ceil(Math.log2(2*a.at(-1)+1)), make=()=>new Float64Array(n);
+ const x=make(),xi=make(),y=make(),yi=make();
+ a.forEach(v=>x[v]=1);used.forEach(v=>y[v]=1);
+ fft(x,xi,false);fft(y,yi,false);
+ for(let i=0;i<n;i++){let q=x[i]*y[i]-xi[i]*yi[i];xi[i]=x[i]*yi[i]+xi[i]*y[i];x[i]=q}
+ fft(x,xi,true);
+ return x;
+}
+function horizon(a,z){
+ const L=read(a); if(L.steps.some(s=>s.collisions.length))throw Error('The prefix already has a collision.');
+ if(z<=a.at(-1)||z>4096||z-a.at(-1)>256)throw Error('Put the horizon to the right of the prefix, no more than 256 units away (and at most 4096).');
+ const used=new Set(L.ledger.keys()), full=fftWall(a,used);
+ const single=x=>a.flatMap((b,i)=>used.has(x-b)?[{i,old:L.ledger.get(x-b)[0],d:x-b}]:[]);
+ const admiss=[], blocked=[];
+ for(let x=a.at(-1)+1;x<=z;x++){let w=single(x);if(Math.abs(full[x]||0)>1e-6&&x>=full.length)throw Error('Out of pad');if(Math.abs((full[x]||0)-w.length)>1e-6)throw Error('FFT disagrees with integer ledger'); if(w.length)blocked.push({x,w});else admiss.push(x)}
+ if(!admiss.includes(z))return {admiss,blocked,rows:[],z,dead:true};
+ const whyPair=(x,y)=>{
+  const d=y-x, old=L.ledger.get(d)?.[0];
+  if(old)return y+' − '+x+' = '+a[old.j]+' − '+a[old.i]+' = '+d;
+  if(a.includes(2*x-y))return y+' − '+x+' = '+x+' − '+(2*x-y)+' = '+d;
+  return null;
+ };
+ const pair=(x,y)=>!whyPair(x,y);
+ const rows=admiss.filter(x=>x<z&&pair(x,z)).map(x=>{
+  let survivors=[],rejected=[];
+  for(const y of admiss){if(!(x<y&&y<z))continue;
+   const old=a.find(t=>x+y===z+t);
+   const pairNote=whyPair(x,y)||whyPair(y,z);
+   if(pairNote)rejected.push({y,why:pairNote});
+   else if(old!==undefined)rejected.push({y,why:x+' + '+y+' = '+z+' + '+old});
+   else if(x+z===2*y)rejected.push({y,why:x+' + '+z+' = 2 × '+y});
+   else survivors.push(y);
+  }
+  return {x,survivors,rejected};
+ });
+ return {admiss,blocked,rows,z,dead:false};
+}
+const sig=a=>[...groups(all(a))].sort((x,y)=>x[0]-y[0]).map(([d,S])=>[d,S.length]);
+const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const exports={all,groups,read,packet,horizon,sig,equal};
+if(typeof module!=='undefined')module.exports=exports;else root.OrderedLight=exports;
+})(globalThis);
+
+(()=>{
+const $=s=>document.getElementById('lr-'+s), q=OrderedLight;
+let A=[],M=[],H=null,idx=0,seq=null,pulse=null;
+const label=s=>M[s.i]+' → '+M[s.j];
+function li(v,t){const x=document.createElement('li');x.textContent=t;v.append(x);return x}
+function stop(){clearTimeout(seq);seq=null;pulse?.remove();pulse=null;$('play').textContent='Play'}
+function view(){
+ const S=H.steps[idx], scale=Math.max(1,A.at(-1));
+ $('track').replaceChildren();const line=document.createElement('div');line.className='lr-line';$('track').append(line);
+ H.steps.forEach((s,j)=>{let b=document.createElement('button');b.type='button';b.className='lr-node '+(j===idx?'lr-active':j<idx?'lr-past':'');
+ b.style.left=(4+92*s.t/scale)+'%';b.setAttribute('aria-label','Read mark '+M[j]);b.onclick=()=>{stop();idx=j;view()};
+ let l=document.createElement('span');l.textContent=M[j];b.append(l);$('track').append(b)});
+ $('clock').textContent='Clock '+S.t+' · mark '+M[idx]+' · '+S.arrivals.length+' new returns';
+ $('arrivals').replaceChildren();S.arrivals.forEach(s=>li($('arrivals'),label(s)+' · delay '+s.d+' · '+s.rank+' gap'+(s.rank===1?'':'s')));
+ $('collisions').replaceChildren();let cross=H.steps.slice(0,idx+1).flatMap(s=>s.collisions);
+ $('first').textContent=cross.length?'First repeat at clock '+H.steps.slice(0,idx+1).find(s=>s.collisions.length).t:'No repeated delay so far.';
+ cross.forEach(([a,b])=>li($('collisions'),label(a)+' and '+label(b)+' arrive with equal delay '+b.d+'.'));
+ const cut=Math.floor(idx/2), L=q.packet(A,0,cut),R=q.packet(A,cut,idx),W=q.packet(A,0,idx);
+ $('cut').textContent='For layers read up to mark '+M[idx]+', split at '+M[cut]+': '+L.E.length+' returns inside the first stack, '+R.E.length+' inside the second, and '+(L.S.length*R.P.length)+' across the cut. Total '+W.E.length+'.';
+ $('step').disabled=idx>=A.length-1;
+}
+function parse(){
+ const t=$('marks').value.trim(), tok=t.split(/[\s,]+/);
+ if(!t||tok.some(z=>!/^\d+$/.test(z)))throw Error('Enter integers separated by commas or spaces.');
+ const a=tok.map(Number);
+ if(a.length<2||a.length>36||a.some((x,i)=>x>4096||(i>0&&x<=a[i-1])))throw Error('Enter 2–36 distinct increasing integers from 0 through 4096.');
+ return a;
+}
+function refresh(){
+ stop();$('error').textContent='';$('rows').replaceChildren();$('blocked').replaceChildren();
+ try{
+  let m=parse(), right=$('side').value==='right';
+  M=right?m.slice().reverse():m;const origin=M[0]; A=M.map(x=>right?origin-x:x-origin);
+  H=q.read(A);idx=0;view();
+  if(right){$('horizon').textContent='The placement check grows to the right. Switch the launch end to Left to run it.';return}
+  let end=Number($('end').value);if(!Number.isInteger(end))throw Error('Use an integer endpoint.');
+  if(H.steps.some(x=>x.collisions.length)){$('horizon').textContent='This prefix already repeats a delay.';return}
+  const s=q.horizon(A,end-origin);
+  $('horizon').textContent=s.dead?'The fixed end already repeats a delay.':s.rows.filter(r=>r.survivors.length).length+' viable first marks out of '+s.rows.length+' individually compatible with the fixed end.';
+  s.rows.forEach(r=>{
+   const x=li($('rows'),(r.x+origin)+' → '+(r.survivors.map(y=>y+origin).join(', ')||'no continuation'));
+   if(!origin&&r.rejected.length){const why=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Why choices are blocked';why.append(summary);
+    r.rejected.forEach(v=>{const p=document.createElement('p');p.textContent=v.y+': '+v.why;why.append(p)});x.append(why)}
+  });
+  s.blocked.forEach(r=>r.w.forEach(w=>li($('blocked'),(r.x+origin)+' − '+M[w.i]+' = '+M[w.old.j]+' − '+M[w.old.i]+' = '+w.d)));
+ }catch(e){$('error').textContent=e.message;$('horizon').textContent='No placement reading.'}
+}
+$('read').onclick=refresh;$('side').onchange=refresh;$('end').onchange=refresh;$('marks').onchange=refresh;
+$('step').onclick=()=>{stop();if(idx+1<A.length){idx++;view()}};
+$('play').onclick=()=>{if(!H)return;if(seq!==null){stop();return} if(idx===A.length-1){idx=0;view()}$('play').textContent='Pause';
+ function advance(){if(idx+1>=A.length){stop();return}const gap=A[idx+1]-A[idx];
+  const dt=Math.min(1000,Math.max(110,90*gap));
+  if(typeof matchMedia!=='undefined'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   pulse?.remove();pulse=document.createElement('div');pulse.className='lr-pulse';$('track').append(pulse);
+   const at=j=>(4+92*A[j]/A.at(-1))+'%';
+   pulse.animate([{left:at(idx)},{left:at(idx+1)}],{duration:dt,fill:'forwards'});
+  }
+  seq=setTimeout(()=>{idx++;view();advance()},dt)}
+ advance()
+};
+[['a','0,1,4,10,12,17',38],['b','0,1,8,11,13,17',38],['bad','0,2,3,5,8',17]].forEach(([id,marks,end])=>{$(id).onclick=()=>{$('marks').value=marks;$('end').value=end;$('side').value='left';refresh()}});
+$('face').onclick=()=>{try{const m=parse();if(m.length!==5)throw Error('The original Face Lab takes exactly five marks.');document.getElementById('marks').value=m.join(', ');apply();document.getElementById('marks').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){$('error').textContent=e.message}};
+refresh();
+})();
+
+</script>

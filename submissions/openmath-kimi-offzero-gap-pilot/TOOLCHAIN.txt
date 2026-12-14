@@ -1,0 +1,8 @@
+Replay used in this VM: g++ (conda-forge gcc 16.2.0-7) 16.2.0, C++17 libstdc++, Python 3.12.14.
+Binaries are compiled with g++ -O3 -std=c++17 -Wall -Wextra.
+Actual std::sort comparison-call counts are implementation-dependent. If a
+reviewer changes standard-library implementations, report the fresh count,
+not a semantic disagreement caused by different sorting internals. Timings
+are machine/contention dependent and are not compared to old receipt timings.
+The frozen mathematical results, exact dial comparisons, no-false-negative
+assertions, and stopping conditions remain required.
