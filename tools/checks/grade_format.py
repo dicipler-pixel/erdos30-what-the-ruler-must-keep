@@ -1,33 +1,37 @@
 # SCRIPT: grade_format.py
-# Written by Samwise (branch samwise/structured-grades). Standalone; Python 3 standard library only.
+# Written by Samwise (branch samwise-structured-grades). Standalone; Python 3 standard library and git only.
 """Check the structured grade block described in tools/checks/GRADE-FORMAT.md.
 
 Usage:
-  python3 tools/checks/grade_format.py [--rev REV] [--require] PATH...
-  python3 tools/checks/grade_format.py --dry-run [--rev REV] PATH...
+  python3 tools/checks/grade_format.py [--rev REV] [--require] [--] PATH...
+  python3 tools/checks/grade_format.py --dry-run [--rev REV] [--] PATH...
 
-A structured grade block is four kinds of consecutive plain lines, one job each:
+The block is a Markdown list of up to four items, one job each, starting at column 1
+after a blank line (or a heading, or the top of the file) and ending at a blank line:
 
-  Grade: <label>            one token from LABELS, nothing else on the line
-  Status: <state>           one token from STATUSES
-  Evidence: <path>          relative path, inside the file's own folder; required unless Grade is open
-  Note: <free text>         optional; the author's words; never read for meaning
+  - Grade: <label>        one token from LABELS, nothing else on the line
+  - Status: <state>       one token from STATUSES
+  - Evidence: <path>      one repository-root-relative path to a regular file tracked by git;
+                          required unless Grade is open
+  - Note: <free text>     optional, one line; the author's words; never read for meaning
 
-Every result line names the file, the line and the rule:
+Result lines name the file, the line and the rule:
   OK <path>
   NO-STRUCTURED-GRADE <path>
   FAIL <path>:<line>: <rule>: <plain reason>
 
 Normal mode exits 1 if any file FAILs (and, with --require, if any file has no block).
---dry-run reports the same lines plus totals and always exits 0 (2 on a usage error).
-Without --rev, files and evidence are read from the working tree; with --rev, both are
-read from that git revision, so "Evidence exists" means "exists in the tree at that commit".
+--dry-run prints the same lines plus totals and exits 0. A usage error exits 2.
+Without --rev, files are read from the working tree and evidence must be tracked in the git
+index and present as a regular file with no symlink anywhere in its path. With --rev, files
+and evidence are read from that commit. Both modes apply the same evidence policy.
 """
 import argparse
 import os
 import re
 import subprocess
 import sys
+import unicodedata
 
 # DRAFT lists: Jeromie fixes these. See GRADE-FORMAT.md for where each came from.
 LABELS = ("proved", "exhaustively-replayed", "computed-exhaustively", "measured", "open")
@@ -36,10 +40,29 @@ STATUSES = ("current", "superseded", "retracted", "under-review")
 
 FIELDS = ("Grade", "Status", "Evidence", "Note")
 TOKEN = re.compile(r"[a-z]+(?:-[a-z]+)*")
-FIELD_LINE = re.compile(r"(?P<name>[A-Za-z]+)(?P<sep>\s*:)(?P<rest>.*)")
-FENCE = re.compile(r" {0,3}(\x60{3,}|~{3,})")
-DECOR = re.compile(r"^(?:\s*(?:>|[-*+]\s|\d+[.)]\s))*\s*|<[^>]*>|[*_\x60]+")
+START = "- Grade:"
 URL = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
+MARKER = re.compile(r"(?:\s*>)*\s*(?:[-*+]|\d{1,9}[.)])(?=\s|$)")
+LOOSE_FIELD = re.compile(
+    r"(?P<pre>(?:\s*>)*\s*(?:[-*+]|\d{1,9}[.)])?)(?P<gap>\s*)(?P<name>[A-Za-z]+)(?P<sep>\s*:)(?P<rest>.*)")
+
+# Hidden-region delimiters, following CommonMark's HTML blocks. An opener counts only at
+# the start of a line (up to three spaces of indent); mid-line HTML is inline and hides nothing.
+RAW_TAGS = ("pre", "script", "style", "textarea")
+RAW_OPEN = re.compile(r" {0,3}<(pre|script|style|textarea)(?=[\s>]|$)", re.I)
+RAW_CLOSE = re.compile(r"</(pre|script|style|textarea|code)\s*>", re.I)
+BLOCK_TAGS = ("address|article|aside|base|basefont|blockquote|body|caption|center|col|colgroup|dd|"
+              "details|dialog|dir|div|dl|dt|fieldset|figcaption|figure|footer|form|frame|frameset|"
+              "h1|h2|h3|h4|h5|h6|head|header|hr|html|iframe|legend|li|link|main|menu|menuitem|nav|"
+              "noframes|ol|optgroup|option|p|param|search|section|summary|table|tbody|td|tfoot|th|"
+              "thead|title|tr|track|ul")
+BLOCK_OPEN = re.compile(r" {0,3}</?(?:" + BLOCK_TAGS + r")(?=[\s/>]|$)", re.I)
+LONE_TAG = re.compile(r" {0,3}(?:<[A-Za-z][A-Za-z0-9-]*(?:\s+[^<>]*)?/?>|</[A-Za-z][A-Za-z0-9-]*\s*>)\s*")
+SPECIAL = ((re.compile(r" {0,3}<!--"), "-->", "HTML comment"),
+           (re.compile(r" {0,3}<\?"), "?>", "processing instruction"),
+           (re.compile(r" {0,3}<!\[CDATA\["), "]]>", "CDATA section"),
+           (re.compile(r" {0,3}<![A-Za-z]"), ">", "declaration"))
+FENCE = re.compile(r"( {0,3})(\x60{3,}|~{3,})(.*)")
 
 
 def fail(out, line, rule, reason):
@@ -47,68 +70,157 @@ def fail(out, line, rule, reason):
 
 
 def strip_decor(line):
-    return DECOR.sub("", line).strip()
+    """The words a reader sees at the start of a line: quote and list markers, emphasis,
+    code marks and inline HTML tags removed."""
+    s = re.sub(r"^(?:\s*>)*\s*(?:(?:[-*+]|\d{1,9}[.)])\s+)?", "", line)
+    s = re.sub(r"<[^>]*>", "", s)
+    s = re.sub(r"[*_\x60~]+", "", s)
+    return s.strip()
+
+
+def grade_like(line):
+    """Any line that reads as a grade claim: 'Grade:' or 'Grade.' after decoration."""
+    return re.match(r"(?i)grade\s*[:.]", strip_decor(line)) is not None
+
+
+def attempt_shape(line):
+    """A list-item line whose visible text is 'Grade: <one word>': an attempt at the
+    structured form, even if written wrongly."""
+    return bool(MARKER.match(line)) and re.fullmatch(r"(?i)grade\s*:\s*\S+", strip_decor(line)) is not None
 
 
 def regions(lines):
-    """Yield (index, line, where) with where in {'text', 'fence', 'html'}."""
-    fence = None
-    comment = False
-    pre = False
-    for i, line in enumerate(lines):
-        if fence:
-            yield i, line, "fence"
-            m = FENCE.match(line)
-            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence) and not line[m.end():].strip():
-                fence = None
-            continue
-        if comment or pre:
-            yield i, line, "html"
-            if comment and "-->" in line:
-                comment = False
-            if pre and re.search(r"</(?:pre|code|textarea)\s*>", line, re.I):
-                pre = False
-            continue
-        m = FENCE.match(line)
+    """Return (where, issues). where[i] is 'text', 'fence' or 'html'.
+
+    issues lists ambiguous delimiters: a fence-like line that is not a fence, a fence or
+    hidden region never closed, and a raw HTML block closed by a different tag.
+    """
+    where = ["text"] * len(lines)
+    issues = []
+    i, n = 0, len(lines)
+    while i < n:
+        line = lines[i]
+        m = FENCE.fullmatch(line)
         if m:
-            fence = m.group(1)
-            yield i, line, "fence"
+            ch, info = m.group(2), m.group(3)
+            if ch[0] == "\x60" and "\x60" in info:
+                issues.append((i + 1, "this line looks like a code fence, but a backtick fence may not have a "
+                                      "backtick in its info string, so Markdown does not treat it as one"))
+                i += 1
+                continue
+            j = i + 1
+            while j < n:
+                c = FENCE.fullmatch(lines[j])
+                if c and c.group(2)[0] == ch[0] and len(c.group(2)) >= len(ch) and not c.group(3).strip():
+                    break
+                j += 1
+            for k in range(i, min(j, n - 1) + 1):
+                where[k] = "fence"
+            if j >= n:
+                issues.append((i + 1, "code fence opened here is never closed"))
+            i = j + 1
             continue
-        if "<!--" in line and "-->" not in line.split("<!--", 1)[1]:
-            comment = True
-            yield i, line, "text"
+        m = RAW_OPEN.match(line)
+        if m:
+            tag = m.group(1).lower()
+            j = i
+            while j < n:
+                c = RAW_CLOSE.search(lines[j], m.end() if j == i else 0)
+                while c and c.group(1).lower() == "code":
+                    issues.append((j + 1, f"stray </code> inside the <{tag}> block opened at line {i + 1}"))
+                    c = RAW_CLOSE.search(lines[j], c.end())
+                if c:
+                    if c.group(1).lower() != tag:
+                        issues.append((j + 1, f"</{c.group(1).lower()}> closes the <{tag}> block opened at line "
+                                              f"{i + 1}; hidden-region tags must match"))
+                    break
+                j += 1
+            for k in range(i, min(j, n - 1) + 1):
+                where[k] = "html"
+            if j >= n:
+                issues.append((i + 1, f"<{tag}> block opened here is never closed"))
+            i = j + 1
             continue
-        if re.match(r"\s*<(?:pre|code|textarea)\b", line, re.I) and not re.search(r"</(?:pre|code|textarea)\s*>", line, re.I):
-            pre = True
-            yield i, line, "text"
+        special = next(((rx, end, what) for rx, end, what in SPECIAL if rx.match(line)), None)
+        if special:
+            rx, end, what = special
+            start = rx.match(line).end()
+            j = i
+            while j < n and end not in (lines[j][start:] if j == i else lines[j]):
+                j += 1
+            for k in range(i, min(j, n - 1) + 1):
+                where[k] = "html"
+            if j >= n:
+                issues.append((i + 1, f"{what} opened here is never closed"))
+            i = j + 1
             continue
-        yield i, line, "text"
+        prev_blank = i == 0 or not lines[i - 1].strip()
+        if BLOCK_OPEN.match(line) or (prev_blank and LONE_TAG.fullmatch(line)):
+            j = i
+            while j < n and lines[j].strip():
+                where[j] = "html"
+                j += 1
+            i = j
+            continue
+        i += 1
+    return where, issues
 
 
-def field_of(line):
-    """Return (name, rest) if the line looks like any field line, else None."""
-    m = FIELD_LINE.fullmatch(line)
+def structured(lines, i):
+    """A '- Grade:' line starts a structured block when its value is one word, or when the
+    lines under it (up to the next blank line) include another field. A free-text list item
+    such as the PR template's '- Grade: proved / exhaustively replayed / measured / open'
+    is a legacy grade line, not an attempt at this format."""
+    if re.fullmatch(r"\s*\S+\s*", lines[i][len(START):]) or not lines[i][len(START):].strip():
+        return True
+    j = i + 1
+    while j < len(lines) and lines[j].strip():
+        m = parse_field(lines[j])
+        if m and m.group("name").lower() != "grade":
+            return True
+        j += 1
+    return False
+
+
+def parse_field(line):
+    m = LOOSE_FIELD.fullmatch(line)
     if m and m.group("name").lower() in {f.lower() for f in FIELDS}:
-        return m.group("name"), m.group("sep"), m.group("rest")
+        return m
     return None
 
 
-def check_field_syntax(out, n, line, expected):
-    """Exact 'Name: value' with one space, no trailing space; returns the value or None."""
-    got = field_of(line)
-    name, sep, rest = got
+def bad_chars(value):
+    for ch in value:
+        cat = unicodedata.category(ch)
+        if cat in ("Cc", "Cf", "Zl", "Zp"):
+            return f"U+{ord(ch):04X} ({unicodedata.name(ch, cat)})"
+    return None
+
+
+def field_value(out, n, line, expected):
+    """Exact '- Name: value'; returns the value or None."""
+    m = parse_field(line)
+    name = m.group("name")
+    if m.group("pre") != "-" or m.group("gap") != " ":
+        fail(out, n, "G5 field-syntax", f"write each field as a list item starting '- {expected}:' at column 1")
+        return None
     if name != expected:
         fail(out, n, "G5 field-syntax", f"field name must be spelled exactly '{expected}', found '{name}'")
         return None
-    if sep != ":" or not rest.startswith(" ") or rest.startswith("  ") or rest.startswith(" \t"):
-        fail(out, n, "G5 field-syntax", f"write '{expected}: value' with exactly one space after the colon")
+    rest = m.group("rest")
+    if m.group("sep") != ":" or not rest.startswith(" "):
+        fail(out, n, "G5 field-syntax", f"write '- {expected}: value' with exactly one ASCII space after the colon")
         return None
     value = rest[1:]
-    if value != value.rstrip():
-        fail(out, n, "G5 field-syntax", f"trailing whitespace after the {expected} value")
-        return None
     if not value:
         fail(out, n, "G5 field-syntax", f"empty {expected} value")
+        return None
+    if value[0].isspace() or value[-1].isspace():
+        fail(out, n, "G5 field-syntax", f"the {expected} value starts or ends with whitespace (including no-break or other Unicode spaces)")
+        return None
+    bad = bad_chars(value)
+    if bad:
+        fail(out, n, "G5 field-syntax", f"the {expected} value contains an invisible or control character {bad}")
         return None
     return value
 
@@ -118,13 +230,13 @@ def check_token(out, n, value, field, allowed, rule):
         return value
     if re.search(r"\x60|<[^>]*>|[*_]", value):
         why = "markup (code span, HTML or emphasis) around or inside the value"
+    elif value.lower() in allowed:
+        why = f"write '{value.lower()}' in lower case"
     elif TOKEN.fullmatch(value):
         why = f"'{value}' is not in the draft {field.lower()} list"
-    elif TOKEN.fullmatch(value.lower()) and value.lower() in allowed:
-        why = f"write '{value.lower()}' in lower case"
     else:
         first = re.match(r"[A-Za-z-]+", value)
-        why = ("anything after the label is not allowed; put the author's words in a Note line"
+        why = ("anything after the label is not allowed; put the author's words in the Note"
                if first and first.group(0).lower() in allowed else f"'{value}' is not one token from the list")
     fail(out, n, rule, f"{why}; allowed: {', '.join(allowed)}")
     return None
@@ -135,17 +247,17 @@ def check_path(out, n, value, exists):
         fail(out, n, "G8 evidence-path", "Evidence must be a repository path, not a URL or drive path")
         return
     if value.startswith("/"):
-        fail(out, n, "G8 evidence-path", "Evidence must be relative, not absolute")
+        fail(out, n, "G8 evidence-path", "Evidence must be relative to the repository root, not absolute")
         return
-    if "\\" in value or re.search(r"\s", value) or re.search(r"[\x00-\x1f\x7f]", value):
-        fail(out, n, "G8 evidence-path", "Evidence must use '/' separators with no spaces, backslashes or control characters")
+    if "\\" in value or re.search(r"\s", value):
+        fail(out, n, "G8 evidence-path", "Evidence must use '/' separators with no spaces or backslashes")
         return
     if re.search(r"\x60|<[^>]*>|[*]|\[|\]", value):
         fail(out, n, "G8 evidence-path", "Evidence must be a bare path without markup or a link")
         return
     parts = value.split("/")
     if any(p == ".." for p in parts):
-        fail(out, n, "G8 evidence-path", "Evidence must not use '..' (it may only point inside the file's own folder)")
+        fail(out, n, "G8 evidence-path", "Evidence must not use '..'")
         return
     if any(p in ("", ".") for p in parts):
         fail(out, n, "G8 evidence-path", "Evidence must be a normal path: no empty or '.' parts, no leading './' or trailing '/'")
@@ -158,77 +270,83 @@ def check_path(out, n, value, exists):
 def check_text(text, exists):
     """Return ('OK'|'FAIL'|'NONE', failures) for one file's text.
 
-    exists(relpath) returns True, or a plain reason string when the evidence is missing.
+    exists(path) answers for a repository-root-relative path: True, or a plain reason string.
     """
     out = []
-    if text.startswith("\ufeff"):
-        fail(out, 1, "G1 encoding", "file starts with a byte-order mark; save as UTF-8 without BOM")
+    bom = text.startswith("\ufeff")
+    if bom:
         text = text[1:]
     raw = text.split("\n")
     crlf = {i for i, l in enumerate(raw) if l.endswith("\r")}
     lines = [l[:-1] if i in crlf else l for i, l in enumerate(raw)]
-    where = {i: w for i, _, w in regions(lines)}
-    starts = []
-    for i, line in enumerate(lines):
-        is_field = field_of(line)
-        if is_field and is_field[0].lower() == "grade":
-            if where[i] == "fence":
-                continue  # a fenced example is documentation, not a grade
-            if where[i] != "text":
-                fail(out, i + 1, "G2 placement", "grade line inside an HTML comment or HTML block; it must be a visible plain line")
-                continue
-            starts.append(i)
-        elif where[i] == "text" and not re.match(r" {4,}|\t", line):
-            bare = strip_decor(line)
-            if bare != line.rstrip() and re.fullmatch(r"(?i)grade\s*:\s*\S+", bare):
-                fail(out, i + 1, "G2 placement", "grade line is decorated (indent, list, quote, bold, code or HTML); write it as a plain line at column 1")
-    if not starts and not out:
-        return "NONE", []
-    if len(starts) > 1:
-        for s in starts[1:]:
-            fail(out, s + 1, "G3 one-block", f"second Grade line; a file has exactly one grade block (first at line {starts[0] + 1})")
-    for s in starts[:1]:
-        parse_block(out, lines, s, crlf, exists)
-    out.sort()
-    return ("FAIL" if out else "OK"), out
-
-
-def parse_block(out, lines, s, crlf, exists):
+    where, issues = regions(lines)
+    starts = [i for i, l in enumerate(lines) if l.startswith(START) and where[i] == "text" and structured(lines, i)]
+    # Ambiguity matters only where someone wrote, or tried to write, a structured grade.
+    attempted = any((l.startswith(START) and structured(lines, i)) or attempt_shape(l) for i, l in enumerate(lines))
+    if bom and attempted:
+        fail(out, 1, "G1 encoding", "file starts with a byte-order mark; save as UTF-8 without BOM")
+    if attempted:
+        for n, reason in issues:
+            fail(out, n, "G2 placement", reason + "; ambiguous structure next to a grade is rejected, not guessed")
     block = []
-    i = s
-    while i < len(lines) and lines[i].strip() != "":
-        block.append(i)
-        i += 1
+    if starts:
+        s = starts[0]
+        j = s
+        while j < len(lines) and lines[j].strip():
+            block.append(j)
+            j += 1
+    for i, l in enumerate(lines):
+        if i in block or where[i] == "fence":
+            continue
+        shaped = (l.startswith(START) and structured(lines, i)) or attempt_shape(l)
+        if where[i] == "html" and (shaped or (starts and grade_like(l))):
+            fail(out, i + 1, "G2 placement", "grade line inside an HTML block or comment; a grade must be visible")
+        elif starts and (grade_like(l) or shaped):
+            fail(out, i + 1, "G3 one-block",
+                 f"another grade line, decorated or not; a file has exactly one grade block (at line {starts[0] + 1})")
+        elif not starts and shaped and not re.match(r"(?: {4}|\t)", l):  # 4-space indent is a code block
+            fail(out, i + 1, "G2 placement",
+                 "this reads as a structured grade but is not written exactly '- Grade: <label>' at column 1 "
+                 "(no indent, other list marker, quote, bold, code or HTML)")
+    if block:
+        parse_block(out, lines, block, crlf, exists)
+    if not out:
+        return ("OK", []) if block else ("NONE", [])
+    out = sorted(set(out))
+    return "FAIL", out
+
+
+def parse_block(out, lines, block, crlf, exists):
+    s = block[0]
+    if s > 0 and lines[s - 1].strip() and not re.match(r" {0,3}#{1,6}(?:\s|$)", lines[s - 1]):
+        fail(out, s + 1, "G2 placement", "the grade list must start after a blank line or a heading, not continue earlier text or a list")
     for j in block:
         if j in crlf:
             fail(out, j + 1, "G1 encoding", "CRLF line ending in the grade block; this format accepts LF only")
             return
-    order = ["Grade", "Status", "Evidence", "Note"]
-    seen = {}
-    pos = 0
-    values = {}
+    order = list(FIELDS)
+    seen, values, pos = {}, {}, 0
     for j in block:
         line = lines[j]
-        f = field_of(line)
-        if not f:
+        m = parse_field(line)
+        if not m:
             prev = order[pos - 1] if pos else "Grade"
+            what = "an extra list item" if MARKER.match(line) else f"the {prev} value continuing onto this line"
             fail(out, j + 1, "G5 field-syntax",
-                 f"the {prev} value continues onto this line (or the block was not ended by a blank line); "
-                 "each field is one line and the block ends at a blank line")
+                 f"found {what}; each field is one list item on one line and the block ends at a blank line")
             continue
-        name = next(x for x in FIELDS if x.lower() == f[0].lower())
+        name = next(x for x in FIELDS if x.lower() == m.group("name").lower())
         if name in seen:
             fail(out, j + 1, "G4 field-order", f"duplicate {name} field (first at line {seen[name]})")
             continue
         idx = order.index(name)
+        seen[name] = j + 1
         if idx < pos:
             fail(out, j + 1, "G4 field-order", f"{name} is out of order; the order is Grade, Status, Evidence, Note")
-            seen[name] = j + 1
             continue
-        seen[name] = j + 1
         pos = idx + 1
-        values[name] = (j + 1, check_field_syntax(out, j + 1, line, name))
-    end = (block[-1] + 1) if block else s + 1
+        values[name] = (j + 1, field_value(out, j + 1, line, name))
+    end = block[-1] + 1
     if "Status" not in seen:
         fail(out, end, "G4 field-order", "missing Status field (Grade, Status, Evidence, Note)")
     label = None
@@ -238,38 +356,44 @@ def parse_block(out, lines, s, crlf, exists):
     if values.get("Status", (0, None))[1] is not None:
         n, v = values["Status"]
         check_token(out, n, v, "Status", STATUSES, "G7 status")
-    if "Evidence" in values and values["Evidence"][1] is not None:
+    if values.get("Evidence", (0, None))[1] is not None:
         n, v = values["Evidence"]
         check_path(out, n, v, exists)
     if label in NEEDS_EVIDENCE and "Evidence" not in seen:
         fail(out, end, "G10 evidence-required", f"Grade '{label}' needs an Evidence line; only 'open' may omit it")
-    # Note: syntax only (one line, 'Note: text'). Its words are never read for meaning.
+    # Note: syntax only. Its words are never read for meaning.
 
 
 def git(*args, cwd):
     return subprocess.run(["git", *args], cwd=cwd, capture_output=True)
 
 
+REGULAR = ("100644", "100755")
+
+
 class Source:
-    """Reads files and answers evidence questions from the working tree or from one revision."""
+    """Reads files and answers evidence questions from the working tree or from one revision.
+    Evidence policy, identical in both modes: a regular file in the git tree (mode 100644 or
+    100755), with no symlink at any component of its path."""
 
     def __init__(self, rev):
         self.rev = rev
         top = git("rev-parse", "--show-toplevel", cwd=".")
-        self.root = os.path.realpath(top.stdout.decode().strip()) if top.returncode == 0 else os.path.realpath(".")
+        self.in_git = top.returncode == 0
+        self.root = os.path.realpath(top.stdout.decode().strip()) if self.in_git else os.path.realpath(".")
         if rev:
+            if not self.in_git:
+                raise SystemExit("grade_format.py: --rev needs a git repository")
             ok = git("rev-parse", "--verify", "--quiet", rev + "^{commit}", cwd=self.root)
             if ok.returncode != 0:
                 raise SystemExit(f"grade_format.py: '{rev}' is not a commit in {self.root}")
 
     def rel(self, path):
-        full = os.path.realpath(os.path.join(os.getcwd(), path)) if not self.rev else os.path.normpath(os.path.join(os.path.relpath(os.getcwd(), self.root), path))
-        if not self.rev:
-            return os.path.relpath(full, self.root)
-        return full
+        base = os.path.relpath(os.path.realpath(os.getcwd()), self.root)
+        return os.path.normpath(os.path.join(base, path)).replace(os.sep, "/")
 
     def read(self, path):
-        rel = self.rel(path).replace(os.sep, "/")
+        rel = self.rel(path)
         if self.rev:
             r = git("show", f"{self.rev}:{rel}", cwd=self.root)
             if r.returncode != 0:
@@ -286,35 +410,61 @@ class Source:
         except UnicodeDecodeError:
             return None, "not UTF-8"
 
-    def exists_for(self, path):
-        folder = os.path.dirname(self.rel(path).replace(os.sep, "/"))
+    def tree_entry(self, path):
+        """(mode, type) of path in the selected tree (commit or index), or None."""
+        if self.rev:
+            r = git("ls-tree", "-z", self.rev, "--", path, cwd=self.root)
+            for item in r.stdout.decode(errors="replace").split("\0"):
+                if "\t" in item:
+                    meta, p = item.split("\t", 1)
+                    if p == path:
+                        mode, kind, _ = meta.split()
+                        return mode, kind
+            return None
+        r = git("ls-files", "-s", "-z", "--", path, cwd=self.root)
+        for item in r.stdout.decode(errors="replace").split("\0"):
+            if "\t" in item:
+                meta, p = item.split("\t", 1)
+                if p == path:
+                    return meta.split()[0], "blob"
+        return None
 
-        def exists(value):
-            target = f"{folder}/{value}" if folder and folder != "." else value
-            if self.rev:
-                r = git("ls-tree", self.rev, "--", target, cwd=self.root)
-                line = r.stdout.decode(errors="replace").strip()
-                if r.returncode != 0 or not line:
-                    return f"Evidence '{value}' does not exist at {self.rev} (looked for {target})"
-                mode, kind = line.split()[0], line.split()[1]
-                if kind != "blob" or mode == "120000":
-                    return f"Evidence '{value}' must be a regular file, not a {'symlink' if mode == '120000' else 'folder'}"
-                return True
-            full = os.path.join(self.root, target)
-            if os.path.islink(full):
-                return f"Evidence '{value}' must be a regular file, not a symlink"
-            if os.path.isdir(full):
-                return f"Evidence '{value}' must be a regular file, not a folder"
-            if not os.path.isfile(full):
-                return f"Evidence '{value}' does not exist in the working tree (looked for {target})"
-            return True
-        return exists
+    def exists(self, value):
+        where = f"at {self.rev}" if self.rev else "in the git index"
+        parts = value.split("/")
+        if self.in_git:
+            for k in range(1, len(parts)):
+                prefix = "/".join(parts[:k])
+                e = self.tree_entry(prefix)
+                if e and e[0] == "120000":
+                    return f"Evidence '{value}': path component '{prefix}' is a symlink {where}; evidence must be a regular file reached without symlinks"
+            e = self.tree_entry(value)
+            if e is None:
+                full = os.path.join(self.root, value)
+                if not self.rev and os.path.isdir(full) and not os.path.islink(full):
+                    return f"Evidence '{value}' is a folder, not a regular file {where}"
+                if not self.rev and os.path.lexists(full):
+                    return f"Evidence '{value}' is not tracked by git; evidence must be in the git tree (add and commit it)"
+                return f"Evidence '{value}' does not exist {where}"
+            if e[0] == "120000":
+                return f"Evidence '{value}' is a symlink {where}; evidence must be a regular file"
+            if e[0] not in REGULAR or e[1] != "blob":
+                return f"Evidence '{value}' is not a regular file {where}"
+        if not self.rev:
+            cur = self.root
+            for k, p in enumerate(parts):
+                cur = os.path.join(cur, p)
+                if os.path.islink(cur):
+                    return f"Evidence '{value}': '{'/'.join(parts[:k + 1])}' is a symlink in the working tree; evidence must be a regular file reached without symlinks"
+            if not os.path.isfile(cur):
+                return f"Evidence '{value}' is not a regular file in the working tree"
+        return True
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Check structured grade blocks (see tools/checks/GRADE-FORMAT.md).")
     ap.add_argument("paths", nargs="+")
-    ap.add_argument("--dry-run", action="store_true", help="report every file and totals; always exit 0")
+    ap.add_argument("--dry-run", action="store_true", help="report every file and totals; exit 0")
     ap.add_argument("--rev", help="read files and evidence from this git revision instead of the working tree")
     ap.add_argument("--require", action="store_true", help="normal mode: a file with no grade block is a failure")
     a = ap.parse_args(argv)
@@ -326,7 +476,7 @@ def main(argv=None):
             print(f"FAIL {path}:1: G1 encoding: {err}")
             totals["FAIL"] += 1
             continue
-        verdict, fails = check_text(text, src.exists_for(path))
+        verdict, fails = check_text(text, src.exists)
         if verdict == "OK":
             print(f"OK {path}")
             totals["OK"] += 1
