@@ -32,7 +32,11 @@ with TemporaryDirectory() as d:
     test(0, "PASS")
     for readme, code in (
         ("Grade: unproved conjecture.\nMeasured values are not yet available.", 1),
+        ("Grade: measured, with two independent instruments.", 0),
+        ("Grade: **Measured** — *never* measured.", 1),
         ("Grade: nonsense\n- **Proved:** separate claim.", 1),
+        ("Grade: Measured `never measured`", 1),
+        ("Grade: measured, never measured", 1),
         ("Grade: measured <code>never measured</code>", 1),
         ("**Scope / grade.**\n* Claim A: **proved** by induction.\n* Claim B: **open**.", 0),
         ("Grade:\n- **Measured:** timing.\n- **Open:** extrapolation.", 0),
@@ -53,6 +57,8 @@ with TemporaryDirectory() as d:
     for readme, code in (
         ("Grade: open / never measured", 1),
         ("Grade: open\nGrade: measured", 1),
+        ("Grade: Measured `never measured`", 1),
+        ("Grade: measured, never measured", 1),
         ("Grade: measured <code>never measured</code>", 1),
         ("Grade: proof pending", 1),
         ("~~~\nGrade: measured\n~~~", 1),

@@ -63,6 +63,21 @@ def block(lines, vocab):
     return [l for l in lines if re.match(r"\s*(?:[-+*]\s+)?\*\*\s*(?:" + "|".join(re.escape(v) for v in vocab) + r")\s*:\s*\*\*", l, re.I)]
 
 
+# A comma, dash or Markdown decoration must not hide an immediate
+# contradiction. Keep ordinary explanatory text and multi-claim lists.
+BAD_SUFFIX = re.compile(
+    r"[\s*_,.:;!?()\[\]~—–-]*(?:/|`|<(?:code|pre|textarea)\b|"
+    r"(?:pending|never|not)\b|(?:is|are|was|were)\s+not\b)", re.I)
+
+
+def valid_label(value, pats):
+    for pat in pats:
+        label = re.match(r"(?:" + pat + r")\b", value, re.I)
+        if label and not BAD_SUFFIX.match(value[label.end():]):
+            return True
+    return False
+
+
 def rule(c):
     vocab = vocabulary(c)
     pats = [SPELLING.get(w, re.escape(w)) for w in vocab]
@@ -99,8 +114,7 @@ def rule(c):
                            f"or bold labelled paragraphs such as `**{vocab[0].capitalize()}:** ...`.")
             continue
         candidates = [re.sub(r"^\s*(?:[-+*]\s+)?[.:\s*_]*", "", line) for line in g]
-        if not any(re.match(r"(?:" + pat + r")\b(?![ *_]*(?:/|pending\b|never\b|not\b|(?:is|are|was|were)\s+not\b|<code\b))", value, re.I)
-                   for value in candidates for pat in pats):
+        if not any(valid_label(value, pats) for value in candidates):
             yield "FAIL", (f"{p}: the grade uses none of: {', '.join(vocab)}. Fix: use those words "
                            f"('computed exhaustively' alone is the old wording; write 'exhaustively replayed').")
 
