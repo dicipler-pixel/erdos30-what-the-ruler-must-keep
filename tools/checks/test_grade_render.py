@@ -1,3 +1,4 @@
+# SCRIPT: test_grade_render.py
 """Compare candidate and optional baseline with Pandoc GFM on isolated documents.
 
 From the candidate root, run python3 -B tools/checks/test_grade_render.py
