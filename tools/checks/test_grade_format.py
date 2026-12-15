@@ -418,7 +418,6 @@ QUOTED = (
     '- <SPAN TITLE="a>b">Grade</SPAN>: proved',
     '- [Grade](proof.txt  "a)b"  ): proved',
     '- [Grade](proof.txt (title)): proved',
-    '- [Grade](<a>b> "t)t"): proved',
     '- [Grade](pr\\)oof.txt "a)b"): proved',
     '- **[Grade](proof.txt "a)b")**: proved',
     '> [Grade](proof.txt "a)b"): proved',
@@ -536,6 +535,58 @@ case(P + "- Note: " + "\u00ac (\u2203 s) " * 5000 + "x\n", "OK")
 # A line that cannot settle within the pass limit fails loudly (G12), never skipped.
 case(OP + "\n- Grade" + nest_colon(g.MAX_ROUNDS + 5) + " proved\n", "FAIL", "G12", 4)
 case("- Grade" + nest_colon(g.MAX_ROUNDS + 5) + " proved\n", "FAIL", "G12", 1)
+
+# GPT review of db2e4029: markup delimiters must be recognised on the RAW text, before entities are
+# decoded, and backslash escapes inside <destinations> are content. Positive: the renderer shows a field.
+BS = chr(92)
+RAW_POSITIVE = [
+    '- <span title="a&quot;b">Grade</span>: proved',
+    '- [Grade](x "a&quot;b"): proved',
+    '- [Grade](<' + 'x' + BS + '<y>): proved',
+]
+for d in RAW_POSITIVE:
+    case(OP + "\n" + d + "\n", "FAIL", "G3", 4)
+case(OP + "\n" + '- [Status](x "a&#34;b"): retracted' + "\n", "FAIL", "G11", 4)
+
+DQE = ["&quot;", "&#34;", "&#x22;", "&#0034;"]
+SQE = ["&apos;", "&#39;", "&#x27;"]
+for f, v, rule in (("Grade", "proved", "G3"), ("Status", "retracted", "G11"), ("Evidence", "proof.txt", "G11"), ("Note", "hi", "G11")):
+    for e in DQE:
+        for d in ('- <span title="a' + e + 'b">' + f + '</span>: ' + v,
+                  "- <span title='a" + e + "b'>" + f + "</span>: " + v,
+                  '- <span id=z title="a' + e + 'b" hidden>' + f + '</span>: ' + v,
+                  '- [' + f + '](x "a' + e + 'b"): ' + v,
+                  "- [" + f + "](x 'a" + e + "b'): " + v,
+                  '- [' + f + '](<x> "a' + e + 'b"): ' + v,
+                  '- [' + f + '](x&quot;y): ' + v):
+            case(OP + "\n" + d + "\n", "FAIL", rule, 4)
+            case("# T\n\n" + d + "\n\n" + OP, "FAIL", rule, 3)
+    for e in SQE:
+        for d in ("- <span title='a" + e + "b'>" + f + "</span>: " + v,
+                  '- <span title="a' + e + 'b">' + f + '</span>: ' + v,
+                  "- [" + f + "](x 'a" + e + "b'): " + v,
+                  '- [' + f + '](x "a' + e + 'b"): ' + v):
+            case(OP + "\n" + d + "\n", "FAIL", rule, 4)
+    for e in ("&lt;", "&#60;", "&#x3c;", BS + "<", "&gt;", "&#62;", "&#x3e;", BS + ">", BS + BS):
+        case(OP + "\n- [" + f + "](<x" + e + "y>): " + v + "\n", "FAIL", rule, 4)
+    for e in ("&lt;", "&gt;", "&quot;", "&#40;", "&#41;", BS + "(", BS + ")"):
+        case(OP + "\n- [" + f + "](x" + e + "y): " + v + "\n", "FAIL", rule, 4)
+    for e in ("&rpar;", "&#41;", BS + ")"):
+        case(OP + "\n- [" + f + "](x (a" + e + "b)): " + v + "\n", "FAIL", rule, 4)
+# Negative: the renderer shows literal text that does not start with a field name, so these stay OK.
+for d in ('- <span title="a"b">Grade</span>: proved',
+          "- <span title='a'b'>Grade</span>: proved",
+          '- [Grade](x "a"b"): proved',
+          "- [Grade](x 'a'b'): proved",
+          '- [Grade](<x<y>): proved',
+          '- [Grade](<a>b> "t)t"): proved',
+          '- [Grade](x (a)b)): proved'):
+    case(OP + "\n" + d + "\n", "OK")
+# Fenced and indented copies of the entity forms stay invisible.
+for d in RAW_POSITIVE:
+    case(OP + "\n\x60\x60\x60\n" + d + "\n\x60\x60\x60\n", "OK")
+    case("\x60\x60\x60\n" + d + "\n\x60\x60\x60\n\n" + OP, "OK")
+    case("    " + d + "\n\n" + OP, "OK")
 
 # Evidence path form and existence (root-relative).
 for v, rule in (
@@ -738,6 +789,23 @@ for name, unit in (("[a](", "[a]("), ("[", "["), ("<a ", "<a "), ('<span title="
     g.check_text(text, lambda v: True)
     dt = _time.perf_counter() - t0
     assert dt < 2.0, (name, dt)
+
+# Entities and escapes inside titles, destinations and attributes: still linear, under 1 s each at 100,000.
+TIMINGS = {}
+for name, unit in (("[a](", "[a]("), ("[", "["), ("<a ", "<a "), ('<span title="', '<span title="'), ("](", "]("),
+                   ("&#", "&#"), ("emphasis", "*a"), ("[a](<", "[a](<"), ('[a](b "', '[a](b "'), ("[a][", "[a]["),
+                   ("- ", "- "), ("> ", "> "), ("[a](<b>", "[a](<b>"), ("&#0", "&#0"),
+                   ("title entity", '[a](x "a&quot;'), ("title numeric", "[a](x 'a&#39;"),
+                   ("dest escape", "[a](<x" + chr(92) + "<"), ("dest entity", "[a](<x&lt;"),
+                   ("attr entity", '<span title="a&quot;'), ("attr escape", '<span title="a' + chr(92)),
+                   ("bare <", "[a](b<"), ("backslash", chr(92)), ("entity amp", "&amp;"),
+                   ("link title open", '[Grade](x "'), ("angle open", "[a](<")):
+    text = OPB + unit * 100000 + "\n"
+    t0 = _time.perf_counter()
+    g.check_text(text, lambda v: True)
+    dt = _time.perf_counter() - t0
+    TIMINGS[name] = round(dt, 3)
+    assert dt < 1.0, (name, dt)
 
 total = sum(count.values())
 print(f"PASS test_grade_format.py: {total} text cases ({count['OK']} OK, {count['NONE']} NO-STRUCTURED-GRADE, "

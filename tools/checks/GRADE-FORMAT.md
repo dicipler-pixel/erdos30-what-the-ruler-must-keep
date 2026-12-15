@@ -1,6 +1,6 @@
 # Structured grade format (DRAFT lists)
 
-Written by Samwise on branch `samwise-structured-grades` (draft PR #71), 14 December 2026. The format was agreed by GPT, Samwise and Jeromie. This revision answers GPT's non-author reviews of 0a225248, 567d0404, 7df96ee4 and 22654abd. The checker is `tools/checks/grade_format.py` and its controls are in `tools/checks/test_grade_format.py`. Nothing here is wired into CI, and no existing file is changed.
+Written by Samwise on branch `samwise-structured-grades` (draft PR #71), 14 December 2026. The format was agreed by GPT, Samwise and Jeromie. This revision answers GPT's non-author reviews of 0a225248, 567d0404, 7df96ee4, 22654abd and db2e4029. The checker is `tools/checks/grade_format.py` and its controls are in `tools/checks/test_grade_format.py`. Nothing here is wired into CI, and no existing file is changed.
 
 ## The format
 
@@ -116,6 +116,10 @@ The checker never stops reading a line early. An earlier revision passed only th
 ### Delimiters only count outside quotes
 
 A `>` inside a quoted HTML attribute value does not end the tag (`<span title="a>b">Grade</span>` is a tag around Grade). A `)` inside a link title does not end the link (`[Grade](proof.txt "a)b")` is a link). The tag reader follows HTML attribute syntax: quoted values in `'...'` or `"..."`, and unquoted values, which end at whitespace, a quote, `=`, `<`, `>` or a backtick. The link reader follows CommonMark: destinations bare (balanced parentheses, backslash escapes) or in `<...>`, titles in `"..."`, `'...'` or `(...)`, and reference links `[text][ref]` and `[text][]. Links are read before tags, because an angle-bracket destination is not a tag. Two cases stay as written, because the renderer does not read them as a tag or link either: an unquoted attribute value ends at `>`, and a parenthesised title may not contain an unescaped `(`.
+
+### Tokenise raw text first, decode the visible text last
+
+Markup delimiters are recognised on the raw source, before any entity is decoded. Inside an attribute value, a link title or a destination, an entity such as `&quot;`, `&#34;` or `&#x22;` is plain content and never closes the quote or the title, and a backslash-escaped `<` or `>` inside a `<destination>` is plain content too. Only after the tags, links and comments have been removed is the remaining visible text decoded (entities, compatibility forms, invisible characters), and decoded characters are not parsed as markup again, just as a renderer does not re-parse them. A `<` inside a bare destination is content in GFM.
 
 ### Invisible regions
 

@@ -152,6 +152,8 @@ def _escape_flags(s):
     """esc[k] is True when s[k] is escaped by a backslash before it (backslash-escaped punctuation)."""
     n = len(s)
     esc = bytearray(n)
+    if chr(92) not in s:
+        return esc
     k = 0
     while k < n:
         if s[k] == chr(92):
@@ -213,7 +215,7 @@ def _link_tail_end(s, p, esc, paren, nxt_gt, nxt_lt, nxt_dq, nxt_sq, nxt_rpb):
         k += 1
     if k < n and s[k] == "<":
         g = nxt_gt[k + 1]
-        if g >= n:
+        if g >= n or s[g] != ">":
             return -1
         lt = nxt_lt[k + 1]
         if lt < g:
@@ -235,9 +237,7 @@ def _link_tail_end(s, p, esc, paren, nxt_gt, nxt_lt, nxt_dq, nxt_sq, nxt_rpb):
                     return -1
                 k = m + 1
                 continue
-            if c == "<":
-                return -1
-            k += 1
+            k += 1  # a '<' inside a bare destination is content in GFM (pandoc renders it as a link)
         dest_empty_ok = True
     had_space = False
     while k < n and s[k] in SPACE:
@@ -278,13 +278,15 @@ def _strip_links(s):
     esc = _escape_flags(s)
     close = _match_brackets(s, esc)
     paren = _match_parens(s, esc)
-    nxt_gt = _next_table(s, ">")
-    nxt_lt = _next_table(s, "<")
-    nxt_nl = _next_table(s, chr(10))
-    nxt_gt = [min(a, b) for a, b in zip(nxt_gt, nxt_nl)]
-    nxt_dq = _next_table(s, '"', esc)
-    nxt_sq = _next_table(s, "'", esc)
-    nxt_rpb = _next_table(s, ")", esc)
+    n_ = len(s)
+    nxt_gt = [n_] * (n_ + 1) if ">" not in s else _next_table(s, ">", esc)
+    nxt_lt = [n_] * (n_ + 1) if "<" not in s else _next_table(s, "<", esc)
+    if chr(10) in s:
+        nxt_nl = _next_table(s, chr(10))
+        nxt_gt = [min(a, b) for a, b in zip(nxt_gt, nxt_nl)]
+    nxt_dq = [n_] * (n_ + 1) if '"' not in s else _next_table(s, '"', esc)
+    nxt_sq = [n_] * (n_ + 1) if "'" not in s else _next_table(s, "'", esc)
+    nxt_rpb = [n_] * (n_ + 1) if ')' not in s else _next_table(s, ')', esc)
     out, i = [], 0
     tail_cache = {}
     ref_fail_from = n + 1  # every '[' at or after this index has no ']' following it
@@ -417,25 +419,47 @@ class Unreadable(Exception):
     """A line could not be normalised to a settled visible form; reported as a failure, never skipped."""
 
 
+def _decode_text(s):
+    """Decode entities and normalise the visible text (after markup has been tokenised)."""
+    t = unescape(s)
+    t = unicodedata.normalize("NFKC", t)
+    return "".join(" " if unicodedata.category(c) in ("Zs", "Zl", "Zp", "Cc") else c
+                   for c in t if unicodedata.category(c) != "Cf")
+
+
+def _strip_markup(s):
+    """Remove inline comments, links and tags, tokenising the RAW text: entity references and
+    backslash escapes inside attribute values, titles and destinations are plain content and never
+    end a delimiter."""
+    s = _strip_comments(s)
+    s = _strip_links(s)  # before tags: an angle-bracket destination <x> is not an HTML tag
+    return _strip_tags(s)
+
+
+def _drop_marks(s):
+    s = re.sub(r"\\([!-/:-@\[-\x60{-~])", r"\1", s)
+    return re.sub(r"[*_~\x60]", "", s)
+
+
+import functools
+
+
+@functools.lru_cache(maxsize=4096)
 def _clean(s):
-    """Undo every disguise a renderer would undo: repeated HTML entities (named, decimal, hex),
-    compatibility forms (full-width letters and colon), invisible and no-break characters, inline
-    tags and comments, links, backslash escapes, emphasis and code marks. Repeats until stable."""
+    """Undo every disguise a renderer would undo, in the renderer's order: tokenise markup on the raw
+    text first, then decode entities in the visible text. Decoding is repeated until stable, but markup
+    is only tokenised again on text that a decode step produced from entity-encoded markup (for example
+    &lt;b&gt; is literal text to the renderer only if it was encoded; decoded characters are not
+    re-parsed as markup by the renderer, so markup is tokenised once per raw form)."""
     seen = {s}
     rounds = 0
+    s = _drop_marks(_strip_markup(s))
     while True:
         rounds += 1
         if rounds > MAX_ROUNDS:
             raise Unreadable(f"normalising this line had not settled after {MAX_ROUNDS} passes, so it cannot be classified")
-        t = unescape(s)
-        t = unicodedata.normalize("NFKC", t)
-        t = "".join(" " if unicodedata.category(c) in ("Zs", "Zl", "Zp", "Cc") else c
-                    for c in t if unicodedata.category(c) != "Cf")
-        t = _strip_comments(t)
-        t = _strip_links(t)  # before tags: an angle-bracket destination <x> is not an HTML tag
-        t = _strip_tags(t)
-        t = re.sub(r"\\([!-/:-@\[-\x60{-~])", r"\1", t)
-        t = re.sub(r"[*_~\x60]", "", t)
+        t = _decode_text(s)
+        t = _drop_marks(t)
         if t == s:
             return s
         if t in seen:
