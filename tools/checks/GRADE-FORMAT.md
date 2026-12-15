@@ -2,6 +2,29 @@
 
 Written by Samwise on branch `samwise-structured-grades` (draft PR #71), 14 December 2026. The format was agreed by GPT, Samwise and Jeromie. This revision answers GPT's non-author reviews of 0a225248, 567d0404, 7df96ee4, 22654abd and db2e4029. The checker is `tools/checks/grade_format.py` and its controls are in `tools/checks/test_grade_format.py`. Nothing here is wired into CI, and no existing file is changed.
 
+## Rendered-field check
+
+Codex local candidate against Samwise’s `6e26df8a`, 15 December 2026. This changes how
+the checker finds extra fields in structured documents. The grade grammar, evidence
+policy and historical text stay unchanged.
+
+The source checks still enforce the literal list, strict duplicate rules, hidden
+regions and tracked evidence. A second pass uses markdown-it-py in CommonMark mode
+with tables, strikethrough and footnotes. It reads headings, paragraphs, list and
+quote continuations and each table cell from the document token stream. Closed
+nested fences protect quoted examples. Footnote definitions are checked even
+without a reference. Plain text inside the canonical Note has no status semantics.
+
+The parser keeps a limit of 128 nesting levels. Reaching that limit during the
+rendered check fails with G12. A field needs a colon (or a period for the legacy
+Grade spelling) and its name needs a D or T. Where those characters cannot occur,
+the checker can skip inline expansion. Unicode and possible character references
+receive additional checks. The original raw-line checks still run.
+
+Pandoc GFM serves as a separate comparison for the targeted cases. Policies such
+as rejecting ambiguous markup and inspecting image descriptions can be stricter
+than a renderer. Neither parser establishes exact parity with GitHub.
+
 ## The format
 
 A grade block is a short Markdown list, one item per field and one job per item. It renders as separate lines on GitHub:
@@ -111,7 +134,7 @@ Two judgment calls follow from the rule:
 
 ### Whole lines are always read
 
-The checker never stops reading a line early. An earlier revision passed only the first 400 characters of a line to the visibility step, so a second grade with 393 or more spaces before its colon was missed, and it stopped decoding disguises after 8 passes. Now every line is read in full, whatever its length, and the visibility step repeats until the line stops changing. The only bound left is a safety limit of 1000 normalising passes; a line that has not settled by then fails with G12 rather than being skipped. The scans that remove comments, tags and links run in linear time, so a very long line costs time proportional to its length.
+The checker never stops reading a line early. An earlier revision passed only the first 400 characters of a line to the visibility step, so a second grade with 393 or more spaces before its colon was missed, and it stopped decoding disguises after 8 passes. Now every line is read in full, whatever its length, and the visibility step repeats until the line stops changing. The source pass has a safety limit of 1000 normalising passes; a line that has not settled by then fails with G12 rather than being skipped. The large-input tests measure specific cases. They give no worst-case bound on the Markdown parser.
 
 ### Delimiters only count outside quotes
 
@@ -125,7 +148,7 @@ Markup delimiters are recognised on the raw source, before any entity is decoded
 
 Links (text, destination, title), reference links, tags with attributes, code spans and emphasis can continue across a line break inside one paragraph. The checker therefore groups the visible lines of each paragraph, including continuation lines of list items and block quotes (lazy continuation included), joins them, and tokenises the joined text. A soft line break is a space in the rendered text; a hard break (two or more trailing spaces, or a trailing backslash) stays a line boundary. A blank line, or a line that starts a new block (list item, block quote, heading, thematic break, fence, HTML block of types 1-6, setext underline), ends the paragraph. A finding in a joined paragraph is reported at the paragraph's first line. Reference definitions are kept apart from the text around them. A footnote definition is checked as visible text, because a referenced footnote is shown at the end of the document.
 
-### One tokenizer for comments and HTML
+### Source checks for comments and HTML
 
 Comments, processing instructions, declarations, CDATA sections, tags and autolinks are recognised by one left-to-right scan of the raw text, together with code spans and links, so whichever construct starts first wins. A <!-- inside a quoted attribute value, a link title, a destination or a code span is plain content and does not open a comment. Inline comments follow CommonMark 0.31, where <!--> and <!---> are complete comments. A type 7 HTML block (a lone complete tag on a line after a blank line) is recognised by the same tag reader, so a > inside a quoted attribute does not end the tag.
 
@@ -181,7 +204,21 @@ python3 tools/checks/grade_format.py --dry-run [--rev REV] [--] PATH...
 - **Normal mode** exits 1 if any file FAILs, and also on a missing block when `--require` is given (meant for CI on files that must carry a grade).
 - **`--dry-run`** exits 0.
 - Paths on the command line are relative to the current folder. Evidence paths are relative to the repository root.
-- The checker uses only the Python 3 standard library and git.
+### Local replay
+
+Use a fresh Python 3 virtual environment with Git available. From the repository root run
+
+```sh
+python3 -m pip install --only-binary=:all: --require-hashes -r tools/checks/requirements-grade.txt
+python3 -B tools/checks/test_grade_format.py
+python3 -B tools/checks/test_grade_render.py
+```
+
+The last command needs Pandoc (tested with 3.1.11.1). Use
+`--baseline /path/to/clean-checkout` on that command to compare against Samwise’s
+original checker. The comparison renders each of 485 documents separately and
+checks 9 further delimiter, nesting and fence controls. Its fixtures are synthetic.
+Run the repository dry run separately for historical compatibility.
 
 ## DRAFT label list (Jeromie's to fix)
 

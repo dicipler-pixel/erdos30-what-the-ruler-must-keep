@@ -1,5 +1,5 @@
 # SCRIPT: grade_format.py
-# Written by Samwise (branch samwise-structured-grades). Standalone; Python 3 standard library and git only.
+# Written by Samwise (branch samwise-structured-grades). Rendered-field check by Codex.
 """Check the structured grade block described in tools/checks/GRADE-FORMAT.md.
 
 Usage:
@@ -34,6 +34,59 @@ import re
 import subprocess
 import sys
 import unicodedata
+
+try:
+    import markdown_it
+    from markdown_it.parser_inline import ParserInline
+    import mdurl
+    import mdit_py_plugins
+    from mdit_py_plugins.footnote import footnote_plugin
+    if (markdown_it.__version__, mdurl.__version__, mdit_py_plugins.__version__) != ("3.0.0", "0.1.2", "0.4.2"):
+        raise ImportError("unexpected parser version")
+except (ImportError, AttributeError) as exc:
+    sys.exit(f"grade_format: {exc}. Install the pins in tools/checks/requirements-grade.txt")
+
+
+class CheckedInline(ParserInline):
+    def skipToken(self, state):
+        # markdown-it can advance to the end of a paragraph at the nesting limit.
+        if state.level >= state.md.options["maxNesting"]:
+            raise Unreadable("inline Markdown nesting limit reached")
+        return super().skipToken(state)
+
+
+def may_show_field(source):
+    """A rendered field needs a delimiter and one of D or T in its name.
+
+    Markdown formatting can join text across tokens. Never require a contiguous
+    word in the source. Treat all Unicode as potentially significant.
+    """
+    if not source.isascii():
+        return True
+    if "&" not in source and not re.search("[DdTt]", source):
+        return False
+    if ":" in source or "." in source:
+        return True
+    if "&" not in source or ";" not in source:
+        return False
+    decoded = unicodedata.normalize("NFKC", unescape(source))
+    return ":" in decoded or "." in decoded
+
+
+def field_candidates(state):
+    """Avoid inline expansion when a paragraph cannot contain any field."""
+    for tok in state.tokens:
+        if tok.type == "inline" and not may_show_field(tok.content):
+            tok.content = ""
+
+
+# Keep source maps on footnotes. Inspect even unreferenced definitions conservatively.
+MD = (markdown_it.MarkdownIt("commonmark", {"maxNesting": 128})
+      .enable("table"))
+MD.inline = CheckedInline()
+MD.enable("strikethrough")
+MD.use(footnote_plugin, inline=False, move_to_end=False)
+MD.core.ruler.before("inline", "field_candidates", field_candidates)
 
 # DRAFT lists: Jeromie fixes these. See GRADE-FORMAT.md for where each came from.
 LABELS = ("proved", "exhaustively-replayed", "computed-exhaustively", "measured", "open")
@@ -716,6 +769,16 @@ def visible(line):
 def field_of(line):
     """The structured field (Grade, Status, Evidence, Note) a visible line reads as, or None.
     'Grade.' also counts as a grade claim."""
+    # A line with no literal delimiter can still contain a disguised one.
+    # Only bypass the raw tokenizer if every entity is complete and one
+    # decoding leaves neither a delimiter nor another possible entity.
+    if line.isascii() and ":" not in line and "." not in line:
+        if "&" not in line:
+            return None
+        if not re.search(r"&(?!(?:[a-zA-Z0-9]+|#[0-9]+|#[xX][a-fA-F0-9]+);)", line):
+            decoded = unescape(line)
+            if decoded.isascii() and not any(c in decoded for c in "&:."):
+                return None
     v = visible(line)
     m = FIELD_NAME.match(v)
     if m:
@@ -1015,121 +1078,6 @@ def check_path(out, n, value, exists):
 
 
 
-LIST_MARK_AT = re.compile(r"(?:[-*+]|\d{1,9}[.)])(?:[ \t]+|$)")
-QUOTE_MARK = re.compile(r" {0,3}>[ \t]?")
-REF_DEF = re.compile(r" {0,3}\[(?:[^\[\]\\]|\\.)+\]:")
-FOOT_DEF = re.compile(r" {0,3}\[\^((?:[^\[\]\\\s]|\\.)+)\]:")
-FOOT_REF = re.compile(r"\[\^((?:[^\[\]\\\s]|\\.)+)\]")
-SETEXT = re.compile(r" {0,3}(?:=+|-+)[ \t]*")
-OL_ONE = re.compile(r"1[.)](?:[ \t]|$)")
-BL_MARK = re.compile(r"[-*+](?:[ \t]|$)")
-
-
-def _quotes(line, limit):
-    """Consume up to limit blockquote markers; return (index, count)."""
-    k, q = 0, 0
-    while q < limit:
-        m = QUOTE_MARK.match(line, k)
-        if not m:
-            break
-        k = m.end()
-        q += 1
-    return k, q
-
-
-def _all_quotes(line):
-    k, q = 0, 0
-    while True:
-        m = QUOTE_MARK.match(line, k)
-        if not m:
-            return k, q
-        k = m.end()
-        q += 1
-
-
-def _interrupt(rest):
-    """rest (no container prefix, left-stripped) starts a block that interrupts a paragraph."""
-    if not rest:
-        return True
-    if ATX.match(rest) or THEMATIC.fullmatch(rest) or rest.startswith(">"):
-        return True
-    if BL_MARK.match(rest) or OL_ONE.match(rest):
-        return True
-    f = FENCE.fullmatch(rest)
-    if f and not (f.group(2)[0] == "\x60" and "\x60" in f.group(3)):
-        return True
-    # HTML blocks of types 1-6 interrupt a paragraph; a type 7 block (a lone complete tag) cannot
-    for rx in (RAW_OPEN, BLOCK_OPEN):
-        if rx.match(rest):
-            return True
-    if any(rx.match(rest) for rx, _, _ in SPECIAL):
-        return True
-    return False
-
-
-def paragraphs(lines, where):
-    """Group visible text lines into paragraphs the way the renderer does. Each group is a dict with
-    'lines' (source indices), 'parts' (inline text of each line, container prefixes removed),
-    'kind' ('para', 'def', 'foot')."""
-    groups = []
-    cur = None
-    for i, line in enumerate(lines):
-        if where[i] != "text" or not line.strip():
-            cur = None
-            continue
-        if cur is not None:
-            k, q = _quotes(line, cur["q"])
-            _, qall = _all_quotes(line)
-            rest = line[k:]
-            stripped = rest.lstrip(" \t")
-            new = False
-            if qall > cur["q"]:
-                new = True  # a deeper blockquote starts
-            elif _interrupt(stripped) and not (SETEXT.fullmatch(stripped) and cur["kind"] == "para"):
-                new = True
-            elif SETEXT.fullmatch(stripped) and cur["kind"] == "para" and not cur["list"]:
-                cur = None  # setext underline ends the paragraph and is not text
-                continue
-            elif SETEXT.fullmatch(stripped) and cur["kind"] == "para" and cur["list"] and stripped.startswith("-"):
-                new = True  # thematic break in a list
-            elif cur["kind"] == "def":
-                new = True
-            elif cur["kind"] == "foot":
-                col, _ = indent(stripped)
-                lead = len(rest) - len(stripped)
-                if lead < 4:
-                    new = True
-            if new:
-                cur = None
-            else:
-                cur["lines"].append(i)
-                cur["parts"].append(stripped)
-                continue
-        k, q = _all_quotes(line)
-        rest = line[k:]
-        col, kk = indent(rest)
-        body = rest[kk:]
-        in_list = False
-        if col < 4:
-            while True:
-                m = LIST_MARK_AT.match(body)
-                if not m:
-                    break
-                in_list = True
-                body = body[m.end():]
-                c2, k2 = indent(body)
-                body = body[k2:]
-        kind = "para"
-        if FOOT_DEF.match(body):
-            kind = "foot"
-        elif REF_DEF.match(body):
-            kind = "def"
-        cur = {"lines": [i], "parts": [body], "q": q, "list": in_list, "kind": kind}
-        groups.append(cur)
-    return groups
-
-
-
 def visible_segments(text):
     """Visible lines of one paragraph's joined inline text: markup tokenised on the raw text, entities
     decoded afterwards, marks dropped, hard breaks kept as line boundaries."""
@@ -1153,67 +1101,59 @@ def segment_field(v):
     return "Grade" if GRADE_DOT.match(v) else None
 
 
-def join_parts(parts):
-    """Join paragraph lines: a soft break is a space in the rendered text; a hard break (two or more
-    trailing spaces, or a trailing backslash) is a line break, kept as a newline."""
-    out = []
-    for j, p in enumerate(parts):
-        if j == len(parts) - 1:
-            out.append(p)
-            break
-        hard = False
-        if p.endswith("  "):
-            p = p.rstrip(" ")
-            hard = True
-        elif p.endswith(chr(92)):
-            bs = len(p) - len(p.rstrip(chr(92)))
-            if bs % 2 == 1:
-                p = p[:-1]
-                hard = True
-        out.append(p)
-        out.append(HARD if hard else chr(10))  # a soft break stays a newline: it ends angle destinations
-    return "".join(out)
-
-
-
-TABLE_DELIM = re.compile(r" {0,3}\|?[ 	]*:?-+:?[ 	]*(\|[ 	]*:?-+:?[ 	]*)*\|?[ 	]*")
-
-
-def split_cells(line):
-    cells, cur, k = [], [], 0
-    while k < len(line):
-        c = line[k]
-        if c == chr(92) and k + 1 < len(line) and line[k + 1] == "|":
-            cur.append("|")
-            k += 2
+def rendered_fields(tokens, inblock, out):
+    """Check the text at the start of each rendered paragraph, heading or table cell."""
+    ln = 1
+    shown = set()
+    for tok in tokens:
+        if tok.map:
+            ln = tok.map[0] + 1
+        if tok.nesting == 1 and tok.level + 1 >= MD.options["maxNesting"]:
+            fail(out, ln, "G12 unreadable-line", "Markdown nesting limit reached")
+            return
+        if tok.type != "inline":
             continue
-        if c == "|":
-            cells.append("".join(cur))
-            cur = []
-        else:
-            cur.append(c)
-        k += 1
-    cells.append("".join(cur))
-    return [c for c in cells if c.strip()]
-
-
-def table_cell_lines(lines, where):
-    """Indices of body and header rows of GFM pipe tables (a header row followed by a delimiter row)."""
-    out = []
-    n = len(lines)
-    i = 0
-    while i < n - 1:
-        if (where[i] == "text" and where[i + 1] == "text" and "|" in lines[i + 1]
-                and TABLE_DELIM.fullmatch(lines[i + 1]) and "|" in lines[i]):
-            out.append(i)
-            j = i + 2
-            while j < n and where[j] == "text" and lines[j].strip() and "|" in lines[j]:
-                out.append(j)
-                j += 1
-            i = j
+        if ln - 1 in inblock:
+            shown.add(ln - 1)
             continue
-        i += 1
-    return out
+        parts = []
+        for child in tok.children or ():
+            if child.type in ("text", "code_inline", "image"):
+                parts.append(child.content)
+            elif child.type == "softbreak":
+                parts.append(" ")
+            elif child.type == "hardbreak" or (
+                    child.type == "html_inline" and re.match(r"(?i)<br(?:[ /]|>)", child.content)):
+                parts.append(HARD)
+        for segment in "".join(parts).split(HARD):
+            value = _decode_text(segment).strip()
+            kind = segment_field(re.sub(r"^\[[ xX]?\]\s+", "", value))
+            if kind:
+                rule = "G3 one-block" if kind == "Grade" else "G11 detached-field"
+                fail(out, ln, rule, f"rendered {kind} field outside the grade block")
+
+    for line in sorted(inblock - shown):
+        fail(out, line + 1, "G2 placement", "field has no separate Markdown item")
+
+
+def parse_markdown(text, out):
+    try:
+        return MD.parse(text)
+    except (Unreadable, RecursionError) as exc:
+        fail(out, 1, "G12 unreadable-line", f"could not parse Markdown: {exc}")
+        return []
+
+
+def code_lines(tokens, out):
+    """Use fence maps for nested lists and quotes, including their continuation lines."""
+    fenced = set()
+    for t in tokens:
+        if t.type == "fence" and t.map:
+            start, end = t.map
+            if t.content.count("\n") + 2 > end - start:
+                fail(out, start + 1, "G2 placement", "unclosed Markdown fence")
+            fenced.update(range(start, end))
+    return fenced
 
 
 def check_text(text, exists):
@@ -1259,8 +1199,15 @@ def check_text(text, exists):
             block.append(j)
             j += 1
     inblock = set(block)
+    tokens = None
+    fenced = set()
+    if block and ("~~~" in text or "```" in text):
+        tokens = parse_markdown(text, out)
+        fenced = code_lines(tokens, out)
+        if fenced & inblock:
+            fail(out, block[0] + 1, "G2 placement", "structured grade inside a code fence")
     for i, l in enumerate(lines):
-        if i in inblock or where[i] in ("fence", "code"):
+        if i in inblock or i in fenced or where[i] in ("fence", "code"):
             continue
         try:
             shaped = (l.startswith(START) and structured(lines, i)) or attempt_shape(l)
@@ -1295,51 +1242,6 @@ def check_text(text, exists):
                  "this reads as a structured grade but is not written exactly '- Grade: <label>' at column 1 "
                  "(no indent, other list marker, quote, bold, code or HTML)")
 
-    # Paragraph-level inline parsing: inline constructs (links, tags, code spans, emphasis) may span
-    # line breaks inside one paragraph, so each paragraph is joined and tokenised as a whole. Findings
-    # are mapped back to the paragraph's first source line.
-    if starts or attempted:
-        groups = paragraphs(lines, where)
-        refs = set()
-        for gline in lines:
-            for m in FOOT_REF.finditer(gline):
-                refs.add(m.group(1).lower())
-        for grp in groups:
-            if grp["kind"] == "def":
-                continue
-            if grp["kind"] == "foot":
-                m = FOOT_DEF.match(grp["parts"][0])
-                label = m.group(1).lower() if m else ""
-                if label not in refs and ("[^" + (m.group(1) if m else "") + "]") not in "".join(lines):
-                    continue
-                body = grp["parts"][0][m.end():] if m else grp["parts"][0]
-                parts = [body] + grp["parts"][1:]
-            else:
-                parts = grp["parts"]
-            if len(grp["lines"]) == 1 and grp["kind"] == "para":
-                continue
-            if all(i in inblock for i in grp["lines"]):
-                continue
-            try:
-                segs = visible_segments(join_parts(parts))
-            except Unreadable as e:
-                fail(out, grp["lines"][0] + 1, "G12 unreadable-line",
-                     f"{e}; a line the checker cannot read is rejected, not skipped")
-                continue
-            for v in segs:
-                kind = segment_field(v)
-                if not kind:
-                    continue
-                ln = grp["lines"][0] + 1
-                if starts and kind == "Grade":
-                    fail(out, ln, "G3 one-block",
-                         f"another grade line, decorated or not; a file has exactly one grade block (at line {starts[0] + 1})")
-                elif starts and kind:
-                    fail(out, ln, "G11 detached-field",
-                         f"a '{kind}' field outside the grade block (at line {starts[0] + 1}); every field belongs in the one "
-                         "block, and old text that must stay word for word goes inside a fenced code block")
-
-
     # Text after the end marker of an HTML comment, processing instruction, declaration, CDATA or raw
     # block is on the same raw HTML line, but a reader sees it.
     if starts:
@@ -1361,27 +1263,19 @@ def check_text(text, exists):
                          f"a '{kind}' field outside the grade block (at line {starts[0] + 1}); every field belongs in the one "
                          "block, and old text that must stay word for word goes inside a fenced code block")
 
-    # GFM pipe tables: each cell is its own visible text, so a field in a cell that is not the first
-    # cell of the row is still read by the reader.
-    if starts:
-        for i in table_cell_lines(lines, where):
-            if i in inblock:
-                continue
-            for cell in split_cells(lines[i]):
-                try:
-                    kind = segment_field(visible_segments(cell)[0])
-                except Unreadable:
-                    continue
-                if kind == "Grade":
-                    fail(out, i + 1, "G3 one-block",
-                         f"another grade line, decorated or not; a file has exactly one grade block (at line {starts[0] + 1})")
-                elif kind:
-                    fail(out, i + 1, "G11 detached-field",
-                         f"a '{kind}' field in a table cell outside the grade block (at line {starts[0] + 1}); every field "
-                         "belongs in the one block")
-
     if block:
         parse_block(out, lines, block, crlf, exists)
+        # A literal list at byte zero has no preceding Markdown context.
+        # A blank line terminates its source block. This shortcut never applies
+        # to documents with a preamble or a possible second field.
+        if not out and tokens is None and block[0] == 0 and not may_show_field(
+                "\n".join(lines[block[-1] + 1:])):
+            return "OK", []
+        if not out:
+            if tokens is None:
+                tokens = parse_markdown(text, out)
+            if not out:
+                rendered_fields(tokens, inblock, out)
     if not out:
         return ("OK", []) if block else ("NONE", [])
     out = sorted(set(out))
