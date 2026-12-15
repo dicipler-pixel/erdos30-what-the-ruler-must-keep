@@ -415,6 +415,9 @@ MAX_ROUNDS = 1000
 # Regions a reader does not see as Markdown text: never decoded, never G12, wherever they sit.
 INVISIBLE = ("fence", "code", "html")
 
+_ASCII_SPECIAL = re.compile(r"[\x00-\x1f\x7f \t]")
+
+
 class Unreadable(Exception):
     """A line could not be normalised to a settled visible form; reported as a failure, never skipped."""
 
@@ -423,17 +426,245 @@ def _decode_text(s):
     """Decode entities and normalise the visible text (after markup has been tokenised)."""
     t = unescape(s)
     t = unicodedata.normalize("NFKC", t)
-    return "".join(" " if unicodedata.category(c) in ("Zs", "Zl", "Zp", "Cc") else c
+    if t.isascii():
+        # ASCII fast path: only space, tab and the control characters can change
+        if not _ASCII_SPECIAL.search(t):
+            return t
+        return "".join(" " if c != HARD and (c in " 	" or unicodedata.category(c) == "Cc") else c for c in t)
+    return "".join(c if c == HARD else " " if unicodedata.category(c) in ("Zs", "Zl", "Zp", "Cc") else c
                    for c in t if unicodedata.category(c) != "Cf")
 
 
+HARD = "\x1e"  # marks a hard line break (two spaces or a backslash before the newline)
+
+
+def _find_all(s, sub):
+    out, i = [], s.find(sub)
+    while i >= 0:
+        out.append(i)
+        i = s.find(sub, i + 1)
+    return out
+
+
+def _code_spans(s, esc):
+    """span[a] = end index (after the closing run) of the code span opened by the backtick run at a, or -1.
+    A backtick run opens a code span only if a later run of exactly the same length closes it."""
+    n = len(s)
+    span = {}
+    runs = []
+    k = 0
+    while k < n:
+        if s[k] == "\x60" and not esc[k]:
+            j = k
+            while j < n and s[j] == "\x60":
+                j += 1
+            runs.append((k, j - k))
+            k = j
+        else:
+            k += 1
+    by_len = {}
+    for idx, (k, ln) in enumerate(runs):
+        by_len.setdefault(ln, []).append(idx)
+    nxt = {}
+    for ln, ids in by_len.items():
+        for a, b in zip(ids, ids[1:]):
+            nxt[a] = b
+    used = set()
+    for idx, (k, ln) in enumerate(runs):
+        if idx in used:
+            continue
+        c = nxt.get(idx)
+        if c is not None:
+            span[k] = runs[c][0] + ln
+            used.add(c)
+            # runs strictly between opener and closer are content
+            for m in range(idx + 1, c):
+                used.add(m)
+    return span, {k for k, _ in runs}
+
+
+class _Scan:
+    """Left-to-right inline tokenizer over the raw text of one paragraph (lines joined by newlines)."""
+
+    def __init__(self, s):
+        self.s = s
+        self.n = len(s)
+        self.esc = _escape_flags(s)
+        self.spans, self.runs = _code_spans(s, self.esc)
+        self.close = None
+        self.paren = None
+        self.tables = None
+        self.noclose = {}
+        # positions of comment/PI/CDATA/declaration ends
+        self.ends = {}
+
+    def brackets(self):
+        if self.close is None:
+            s, n, esc = self.s, self.n, self.esc
+            close = [-1] * n
+            stack = []
+            k = 0
+            while k < n:
+                c = s[k]
+                if c == "\x60" and k in self.spans:
+                    k = self.spans[k]
+                    continue
+                if not esc[k]:
+                    if c == "[":
+                        stack.append(k)
+                    elif c == "]" and stack:
+                        close[stack.pop()] = k
+                k += 1
+            self.close = close
+        return self.close
+
+    def link_tables(self):
+        if self.tables is None:
+            s, n, esc = self.s, self.n, self.esc
+            self.paren = _match_parens(s, esc)
+            t = {}
+            for name, ch in (("gt", ">"), ("lt", "<"), ("dq", '"'), ("sq", "'"), ("rpb", ")")):
+                t[name] = [n] * (n + 1) if ch not in s else _next_table(s, ch, esc)
+            if chr(10) in s or HARD in s:
+                nl = _next_table(s, chr(10))
+                hb = _next_table(s, HARD) if HARD in s else [n] * (n + 1)
+                br = [min(a, b) for a, b in zip(nl, hb)]
+                t["gt"] = [min(a, b) for a, b in zip(t["gt"], br)]
+                t["lt"] = [min(a, b) for a, b in zip(t["lt"], br)]
+            self.tables = t
+        return self.tables
+
+    def end_of(self, opener, closer, start):
+        """Index after the first closer at or after start, or -1. Cached so failed searches stay linear."""
+        key = (opener, closer)
+        if key in self.noclose and start >= self.noclose[key]:
+            return -1
+        e = self.s.find(closer, start)
+        if e < 0:
+            self.noclose[key] = 0
+            return -1
+        return e + len(closer)
+
+    def html_at(self, a):
+        """If an inline HTML construct (comment, PI, declaration, CDATA, tag) starts at s[a]=='<',
+        return (end, 'hide'|'tag'); autolinks return (end, 'auto'). Else None."""
+        s, n = self.s, self.n
+        if s.startswith("<!-->", a):
+            return a + 5, "hide"
+        if s.startswith("<!--->", a):
+            return a + 6, "hide"
+        if s.startswith("<!--", a):
+            e = self.end_of("<!--", "-->", a + 4)
+            return (e, "hide") if e > 0 else None
+        if s.startswith("<![CDATA[", a):
+            e = self.end_of("<![CDATA[", "]]>", a + 9)
+            return (e, "hide") if e > 0 else None
+        if s.startswith("<?", a):
+            e = self.end_of("<?", "?>", a + 2)
+            return (e, "hide") if e > 0 else None
+        if s.startswith("<!", a) and a + 2 < n and s[a + 2].isascii() and s[a + 2].isalpha():
+            e = self.end_of("<!", ">", a + 3)
+            return (e, "hide") if e > 0 else None
+        m = AUTOLINK.match(s, a)
+        if m:
+            return m.end(), "auto"
+        e = _tag_end(s, a)
+        if e > 0:
+            return e, "tag"
+        return None
+
+    def link_at(self, a):
+        """If a link (inline or full/collapsed reference) starts at s[a]=='[', return (text_start, text_end, end)."""
+        s, n, esc = self.s, self.n, self.esc
+        close = self.brackets()
+        c = close[a]
+        if c < 0:
+            return None
+        after = c + 1
+        if after < n and s[after] == "(" and not esc[after]:
+            t = self.link_tables()
+            end = _link_tail_end(s, after, esc, self.paren, t["gt"], t["lt"], t["dq"], t["sq"], t["rpb"])
+            if end > 0:
+                return a + 1, c, end
+            return None
+        if after < n and s[after] == "[" and not esc[after]:
+            e = close[after]
+            if e >= 0:
+                return a + 1, c, e + 1
+        return None
+
+    def run(self, a=0, stop=None, depth=0):
+        s, n, esc = self.s, self.n, self.esc
+        if stop is None:
+            stop = n
+        out = []
+        i = a
+        while i < stop:
+            c = s[i]
+            if c == chr(92) and i + 1 < stop and esc[i + 1]:
+                out.append(s[i + 1])
+                i += 2
+                continue
+            if c == "\x60" and i in self.spans and not esc[i]:
+                e = self.spans[i]
+                j = i
+                while s[j] == "\x60":
+                    j += 1
+                content = s[j:e - (j - i)]
+                content = content.replace(chr(10), " ").replace(HARD, " ")
+                if len(content) >= 2 and content[0] == " " and content[-1] == " " and content.strip():
+                    content = content[1:-1]
+                out.append(content)
+                i = e
+                continue
+            if c == "<" and not esc[i]:
+                h = self.html_at(i)
+                if h:
+                    e, kind = h
+                    if kind == "auto":
+                        inner = s[i + 1:e - 1]
+                        if inner.lower().startswith("mailto:"):
+                            inner = inner[7:]
+                        out.append(inner)
+                    i = e
+                    continue
+                out.append(c)
+                i += 1
+                continue
+            if c == "[" and not esc[i]:
+                lk = self.link_at(i)
+                if lk:
+                    ts, te, end = lk
+                    bang = i > a and s[i - 1] == "!" and not esc[i - 1]
+                    if bang:
+                        out[-1] = out[-1][:-1]
+                    if depth < 8:
+                        out.append(self.run(ts, te, depth + 1))
+                    else:
+                        out.append(s[ts:te])
+                    i = end
+                    continue
+                out.append(c)
+                i += 1
+                continue
+            if c == chr(10):
+                out.append(" ")
+            else:
+                out.append(c)
+            i += 1
+        return "".join(out)
+
+
+AUTOLINK = re.compile(r"<[A-Za-z][A-Za-z0-9.+-]{1,31}:[^<>\x00-\x20]*>|<[^<>\x00-\x20@]+@[^<>\x00-\x20@]+\.[^<>\x00-\x20@]*>")
+
+
 def _strip_markup(s):
-    """Remove inline comments, links and tags, tokenising the RAW text: entity references and
-    backslash escapes inside attribute values, titles and destinations are plain content and never
-    end a delimiter."""
-    s = _strip_comments(s)
-    s = _strip_links(s)  # before tags: an angle-bracket destination <x> is not an HTML tag
-    return _strip_tags(s)
+    """Tokenise inline markup on the RAW text of a paragraph, left to right, the way the renderer
+    decides it: code spans, autolinks, comments (CommonMark 0.31: also <!--> and <!--->), processing
+    instructions, declarations, CDATA, tags with quoted attributes, links and images. Entity references
+    and backslash escapes inside attribute values, titles and destinations are plain content."""
+    return _Scan(s).run()
+
 
 
 def _drop_marks(s):
@@ -498,6 +729,18 @@ def attempt_shape(line):
     return bool(MARKER.match(line)) and re.fullmatch(r"(?i)grade\s*:\s*\S+", visible(line)) is not None
 
 
+def _lone_tag_line(line):
+    """A type 7 HTML block start: a complete open or closing tag alone on the line (up to 3 spaces of
+    indent), decided by the raw tag tokenizer so that a '>' inside a quoted attribute does not end it."""
+    k = 0
+    while k < len(line) and line[k] == " " and k < 4:
+        k += 1
+    if k >= len(line) or line[k] != "<" or k == 4:
+        return False
+    e = _tag_end(line, k)
+    return e > 0 and not line[e:].strip()
+
+
 def regions(lines):
     """Return (where, issues). where[i] is 'text', 'fence' or 'html'.
 
@@ -506,6 +749,8 @@ def regions(lines):
     """
     where = ["text"] * len(lines)
     issues = []
+    hkind = [None] * len(lines)  # which HTML block type each html line belongs to
+    tails = {}  # html-region lines -> text after the block's end marker, which a reader sees
     i, n = 0, len(lines)
     while i < n:
         line = lines[i]
@@ -546,6 +791,9 @@ def regions(lines):
                 j += 1
             for k in range(i, min(j, n - 1) + 1):
                 where[k] = "html"
+                hkind[k] = "raw:" + tag
+            if j < n and c:
+                tails[j] = lines[j][c.end():]
             if j >= n:
                 issues.append((i + 1, f"<{tag}> block opened here is never closed"))
             i = j + 1
@@ -559,20 +807,27 @@ def regions(lines):
                 j += 1
             for k in range(i, min(j, n - 1) + 1):
                 where[k] = "html"
-            if j >= n:
+                hkind[k] = "hidden"
+            if j < n:
+                seg = lines[j][start:] if j == i else lines[j]
+                tails[j] = seg[seg.find(end) + len(end):]
+            else:
                 issues.append((i + 1, f"{what} opened here is never closed"))
             i = j + 1
             continue
         prev_blank = i == 0 or not lines[i - 1].strip()
-        if BLOCK_OPEN.match(line) or (prev_blank and LONE_TAG.fullmatch(line)):
+        if BLOCK_OPEN.match(line) or (prev_blank and _lone_tag_line(line)):
             j = i
             while j < n and lines[j].strip():
                 where[j] = "html"
+                hkind[j] = "block"
                 j += 1
             i = j
             continue
         i += 1
     mark_code(lines, where)
+    regions.tails = tails
+    regions.hkind = hkind
     return where, issues
 
 
@@ -759,6 +1014,208 @@ def check_path(out, n, value, exists):
         fail(out, n, "G9 evidence-exists", status or f"Evidence '{value}' does not exist")
 
 
+
+LIST_MARK_AT = re.compile(r"(?:[-*+]|\d{1,9}[.)])(?:[ \t]+|$)")
+QUOTE_MARK = re.compile(r" {0,3}>[ \t]?")
+REF_DEF = re.compile(r" {0,3}\[(?:[^\[\]\\]|\\.)+\]:")
+FOOT_DEF = re.compile(r" {0,3}\[\^((?:[^\[\]\\\s]|\\.)+)\]:")
+FOOT_REF = re.compile(r"\[\^((?:[^\[\]\\\s]|\\.)+)\]")
+SETEXT = re.compile(r" {0,3}(?:=+|-+)[ \t]*")
+OL_ONE = re.compile(r"1[.)](?:[ \t]|$)")
+BL_MARK = re.compile(r"[-*+](?:[ \t]|$)")
+
+
+def _quotes(line, limit):
+    """Consume up to limit blockquote markers; return (index, count)."""
+    k, q = 0, 0
+    while q < limit:
+        m = QUOTE_MARK.match(line, k)
+        if not m:
+            break
+        k = m.end()
+        q += 1
+    return k, q
+
+
+def _all_quotes(line):
+    k, q = 0, 0
+    while True:
+        m = QUOTE_MARK.match(line, k)
+        if not m:
+            return k, q
+        k = m.end()
+        q += 1
+
+
+def _interrupt(rest):
+    """rest (no container prefix, left-stripped) starts a block that interrupts a paragraph."""
+    if not rest:
+        return True
+    if ATX.match(rest) or THEMATIC.fullmatch(rest) or rest.startswith(">"):
+        return True
+    if BL_MARK.match(rest) or OL_ONE.match(rest):
+        return True
+    f = FENCE.fullmatch(rest)
+    if f and not (f.group(2)[0] == "\x60" and "\x60" in f.group(3)):
+        return True
+    # HTML blocks of types 1-6 interrupt a paragraph; a type 7 block (a lone complete tag) cannot
+    for rx in (RAW_OPEN, BLOCK_OPEN):
+        if rx.match(rest):
+            return True
+    if any(rx.match(rest) for rx, _, _ in SPECIAL):
+        return True
+    return False
+
+
+def paragraphs(lines, where):
+    """Group visible text lines into paragraphs the way the renderer does. Each group is a dict with
+    'lines' (source indices), 'parts' (inline text of each line, container prefixes removed),
+    'kind' ('para', 'def', 'foot')."""
+    groups = []
+    cur = None
+    for i, line in enumerate(lines):
+        if where[i] != "text" or not line.strip():
+            cur = None
+            continue
+        if cur is not None:
+            k, q = _quotes(line, cur["q"])
+            _, qall = _all_quotes(line)
+            rest = line[k:]
+            stripped = rest.lstrip(" \t")
+            new = False
+            if qall > cur["q"]:
+                new = True  # a deeper blockquote starts
+            elif _interrupt(stripped) and not (SETEXT.fullmatch(stripped) and cur["kind"] == "para"):
+                new = True
+            elif SETEXT.fullmatch(stripped) and cur["kind"] == "para" and not cur["list"]:
+                cur = None  # setext underline ends the paragraph and is not text
+                continue
+            elif SETEXT.fullmatch(stripped) and cur["kind"] == "para" and cur["list"] and stripped.startswith("-"):
+                new = True  # thematic break in a list
+            elif cur["kind"] == "def":
+                new = True
+            elif cur["kind"] == "foot":
+                col, _ = indent(stripped)
+                lead = len(rest) - len(stripped)
+                if lead < 4:
+                    new = True
+            if new:
+                cur = None
+            else:
+                cur["lines"].append(i)
+                cur["parts"].append(stripped)
+                continue
+        k, q = _all_quotes(line)
+        rest = line[k:]
+        col, kk = indent(rest)
+        body = rest[kk:]
+        in_list = False
+        if col < 4:
+            while True:
+                m = LIST_MARK_AT.match(body)
+                if not m:
+                    break
+                in_list = True
+                body = body[m.end():]
+                c2, k2 = indent(body)
+                body = body[k2:]
+        kind = "para"
+        if FOOT_DEF.match(body):
+            kind = "foot"
+        elif REF_DEF.match(body):
+            kind = "def"
+        cur = {"lines": [i], "parts": [body], "q": q, "list": in_list, "kind": kind}
+        groups.append(cur)
+    return groups
+
+
+
+def visible_segments(text):
+    """Visible lines of one paragraph's joined inline text: markup tokenised on the raw text, entities
+    decoded afterwards, marks dropped, hard breaks kept as line boundaries."""
+    s = _clean(text)
+    segs = []
+    for seg in s.split(HARD):
+        pos = 0
+        while True:
+            m = PREFIX.match(seg, pos)
+            if not m or m.end() == pos:
+                break
+            pos = m.end()
+        segs.append(re.sub(r"[\[\]]", "", seg[pos:]).strip())
+    return segs
+
+
+def segment_field(v):
+    m = FIELD_NAME.match(v)
+    if m:
+        return CANON[m.group(1).lower()]
+    return "Grade" if GRADE_DOT.match(v) else None
+
+
+def join_parts(parts):
+    """Join paragraph lines: a soft break is a space in the rendered text; a hard break (two or more
+    trailing spaces, or a trailing backslash) is a line break, kept as a newline."""
+    out = []
+    for j, p in enumerate(parts):
+        if j == len(parts) - 1:
+            out.append(p)
+            break
+        hard = False
+        if p.endswith("  "):
+            p = p.rstrip(" ")
+            hard = True
+        elif p.endswith(chr(92)):
+            bs = len(p) - len(p.rstrip(chr(92)))
+            if bs % 2 == 1:
+                p = p[:-1]
+                hard = True
+        out.append(p)
+        out.append(HARD if hard else chr(10))  # a soft break stays a newline: it ends angle destinations
+    return "".join(out)
+
+
+
+TABLE_DELIM = re.compile(r" {0,3}\|?[ 	]*:?-+:?[ 	]*(\|[ 	]*:?-+:?[ 	]*)*\|?[ 	]*")
+
+
+def split_cells(line):
+    cells, cur, k = [], [], 0
+    while k < len(line):
+        c = line[k]
+        if c == chr(92) and k + 1 < len(line) and line[k + 1] == "|":
+            cur.append("|")
+            k += 2
+            continue
+        if c == "|":
+            cells.append("".join(cur))
+            cur = []
+        else:
+            cur.append(c)
+        k += 1
+    cells.append("".join(cur))
+    return [c for c in cells if c.strip()]
+
+
+def table_cell_lines(lines, where):
+    """Indices of body and header rows of GFM pipe tables (a header row followed by a delimiter row)."""
+    out = []
+    n = len(lines)
+    i = 0
+    while i < n - 1:
+        if (where[i] == "text" and where[i + 1] == "text" and "|" in lines[i + 1]
+                and TABLE_DELIM.fullmatch(lines[i + 1]) and "|" in lines[i]):
+            out.append(i)
+            j = i + 2
+            while j < n and where[j] == "text" and lines[j].strip() and "|" in lines[j]:
+                out.append(j)
+                j += 1
+            i = j
+            continue
+        i += 1
+    return out
+
+
 def check_text(text, exists):
     """Return ('OK'|'FAIL'|'NONE', failures) for one file's text.
 
@@ -812,9 +1269,20 @@ def check_text(text, exists):
             if where[i] not in INVISIBLE:
                 fail(out, i + 1, "G12 unreadable-line", f"{e}; a line the checker cannot read is rejected, not skipped")
             continue
-        if where[i] == "html":
+        hk = getattr(regions, "hkind", [])[i] if where[i] == "html" else None
+        shown_html = hk == "block" or hk == "raw:textarea"  # HTML block content a reader sees as text
+        if where[i] == "html" and not shown_html:
             if shaped or kind == "Grade":
                 fail(out, i + 1, "G2 placement", "grade line inside an HTML block or comment; a grade must be visible")
+        elif shown_html and starts and kind:
+            if kind == "Grade":
+                fail(out, i + 1, "G2 placement", "grade line inside an HTML block or comment; a grade must be visible")
+            else:
+                fail(out, i + 1, "G11 detached-field",
+                     f"a '{kind}' field inside an HTML block, outside the grade block (at line {starts[0] + 1}); "
+                     "the content of an HTML block such as <div> is shown to the reader")
+        elif shown_html and shaped:
+            fail(out, i + 1, "G2 placement", "grade line inside an HTML block or comment; a grade must be visible")
         elif starts and (kind == "Grade" or shaped):
             fail(out, i + 1, "G3 one-block",
                  f"another grade line, decorated or not; a file has exactly one grade block (at line {starts[0] + 1})")
@@ -826,6 +1294,92 @@ def check_text(text, exists):
             fail(out, i + 1, "G2 placement",
                  "this reads as a structured grade but is not written exactly '- Grade: <label>' at column 1 "
                  "(no indent, other list marker, quote, bold, code or HTML)")
+
+    # Paragraph-level inline parsing: inline constructs (links, tags, code spans, emphasis) may span
+    # line breaks inside one paragraph, so each paragraph is joined and tokenised as a whole. Findings
+    # are mapped back to the paragraph's first source line.
+    if starts or attempted:
+        groups = paragraphs(lines, where)
+        refs = set()
+        for gline in lines:
+            for m in FOOT_REF.finditer(gline):
+                refs.add(m.group(1).lower())
+        for grp in groups:
+            if grp["kind"] == "def":
+                continue
+            if grp["kind"] == "foot":
+                m = FOOT_DEF.match(grp["parts"][0])
+                label = m.group(1).lower() if m else ""
+                if label not in refs and ("[^" + (m.group(1) if m else "") + "]") not in "".join(lines):
+                    continue
+                body = grp["parts"][0][m.end():] if m else grp["parts"][0]
+                parts = [body] + grp["parts"][1:]
+            else:
+                parts = grp["parts"]
+            if len(grp["lines"]) == 1 and grp["kind"] == "para":
+                continue
+            if all(i in inblock for i in grp["lines"]):
+                continue
+            try:
+                segs = visible_segments(join_parts(parts))
+            except Unreadable as e:
+                fail(out, grp["lines"][0] + 1, "G12 unreadable-line",
+                     f"{e}; a line the checker cannot read is rejected, not skipped")
+                continue
+            for v in segs:
+                kind = segment_field(v)
+                if not kind:
+                    continue
+                ln = grp["lines"][0] + 1
+                if starts and kind == "Grade":
+                    fail(out, ln, "G3 one-block",
+                         f"another grade line, decorated or not; a file has exactly one grade block (at line {starts[0] + 1})")
+                elif starts and kind:
+                    fail(out, ln, "G11 detached-field",
+                         f"a '{kind}' field outside the grade block (at line {starts[0] + 1}); every field belongs in the one "
+                         "block, and old text that must stay word for word goes inside a fenced code block")
+
+
+    # Text after the end marker of an HTML comment, processing instruction, declaration, CDATA or raw
+    # block is on the same raw HTML line, but a reader sees it.
+    if starts:
+        for j, tail in sorted(getattr(regions, "tails", {}).items()):
+            if not tail.strip() or j in inblock:
+                continue
+            try:
+                segs = visible_segments(tail)
+            except Unreadable as e:
+                fail(out, j + 1, "G12 unreadable-line", f"{e}; a line the checker cannot read is rejected, not skipped")
+                continue
+            for v in segs:
+                kind = segment_field(v)
+                if kind == "Grade":
+                    fail(out, j + 1, "G3 one-block",
+                         f"another grade line, decorated or not; a file has exactly one grade block (at line {starts[0] + 1})")
+                elif kind:
+                    fail(out, j + 1, "G11 detached-field",
+                         f"a '{kind}' field outside the grade block (at line {starts[0] + 1}); every field belongs in the one "
+                         "block, and old text that must stay word for word goes inside a fenced code block")
+
+    # GFM pipe tables: each cell is its own visible text, so a field in a cell that is not the first
+    # cell of the row is still read by the reader.
+    if starts:
+        for i in table_cell_lines(lines, where):
+            if i in inblock:
+                continue
+            for cell in split_cells(lines[i]):
+                try:
+                    kind = segment_field(visible_segments(cell)[0])
+                except Unreadable:
+                    continue
+                if kind == "Grade":
+                    fail(out, i + 1, "G3 one-block",
+                         f"another grade line, decorated or not; a file has exactly one grade block (at line {starts[0] + 1})")
+                elif kind:
+                    fail(out, i + 1, "G11 detached-field",
+                         f"a '{kind}' field in a table cell outside the grade block (at line {starts[0] + 1}); every field "
+                         "belongs in the one block")
+
     if block:
         parse_block(out, lines, block, crlf, exists)
     if not out:

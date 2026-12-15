@@ -121,6 +121,16 @@ A `>` inside a quoted HTML attribute value does not end the tag (`<span title="a
 
 Markup delimiters are recognised on the raw source, before any entity is decoded. Inside an attribute value, a link title or a destination, an entity such as `&quot;`, `&#34;` or `&#x22;` is plain content and never closes the quote or the title, and a backslash-escaped `<` or `>` inside a `<destination>` is plain content too. Only after the tags, links and comments have been removed is the remaining visible text decoded (entities, compatibility forms, invisible characters), and decoded characters are not parsed as markup again, just as a renderer does not re-parse them. A `<` inside a bare destination is content in GFM.
 
+### Inline constructs across line breaks
+
+Links (text, destination, title), reference links, tags with attributes, code spans and emphasis can continue across a line break inside one paragraph. The checker therefore groups the visible lines of each paragraph, including continuation lines of list items and block quotes (lazy continuation included), joins them, and tokenises the joined text. A soft line break is a space in the rendered text; a hard break (two or more trailing spaces, or a trailing backslash) stays a line boundary. A blank line, or a line that starts a new block (list item, block quote, heading, thematic break, fence, HTML block of types 1-6, setext underline), ends the paragraph. A finding in a joined paragraph is reported at the paragraph's first line. Reference definitions are kept apart from the text around them. A footnote definition is checked as visible text, because a referenced footnote is shown at the end of the document.
+
+### One tokenizer for comments and HTML
+
+Comments, processing instructions, declarations, CDATA sections, tags and autolinks are recognised by one left-to-right scan of the raw text, together with code spans and links, so whichever construct starts first wins. A <!-- inside a quoted attribute value, a link title, a destination or a code span is plain content and does not open a comment. Inline comments follow CommonMark 0.31, where <!--> and <!---> are complete comments. A type 7 HTML block (a lone complete tag on a line after a blank line) is recognised by the same tag reader, so a > inside a quoted attribute does not end the tag.
+
+Text after the end marker of an HTML comment, processing instruction, declaration, CDATA section or raw block, on the closing line, is visible and is checked. The content of HTML blocks of types 6 and 7 (for example a div) and of textarea is shown to the reader, so Status, Evidence and Note lines there are G11 (a Grade line there stays G2). Comments, pre, script and style stay hidden. In a GFM pipe table each cell is its own visible text, so a field in any cell is checked.
+
 ### Invisible regions
 
 Fenced code, indented code, and HTML blocks and comments are invisible as Markdown text. They are skipped by one rule everywhere: never decoded, never G12, whether they come before, after or between grade blocks. A grade line inside an HTML region is still G2 when the file has or attempts a structured grade and the line can be read.

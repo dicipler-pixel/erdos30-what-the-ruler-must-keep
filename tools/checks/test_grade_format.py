@@ -807,6 +807,109 @@ for name, unit in (("[a](", "[a]("), ("[", "["), ("<a ", "<a "), ('<span title="
     TIMINGS[name] = round(dt, 3)
     assert dt < 1.0, (name, dt)
 
+
+# GPT review of 8f9c0a90: inline constructs spanning line breaks, and comment markers inside quoted
+# attributes or other non-comment contexts. Each file is the OK block, a blank line, then the case.
+NL = chr(10)
+BQ = chr(96)
+ML_POSITIVE = [
+    # GPT's examples
+    ("[Grade](x" + NL + "): proved", "G3"),
+    ('<span title="<!--">Grade</span>: proved <!-- end -->', "G3"),
+    # (a) constructs split across lines
+    ('[Grade](x "t' + NL + 't"): proved', "G3"),
+    ('[Grade](x' + NL + '"t"): proved', "G3"),
+    ("[Grade](" + NL + "x): proved", "G3"),
+    ("<span" + NL + 'title="x">Grade</span>: proved', "G3"),
+    ('<span title="x' + NL + 'y">Grade</span>: proved', "G3"),
+    ("<span" + NL + "title='x'" + NL + ">Grade</span>: proved", None),
+    (BQ + "Grade" + NL + BQ + ": proved", "G3"),
+    ("**Grade**" + NL + ": proved", "G3"),
+    ("__Grade__" + NL + ": proved", "G3"),
+    ("~~Grade~~" + NL + ": proved", "G3"),
+    ("*Grade*" + NL + ": proved", "G3"),
+    ("- [Grade](x" + NL + "  ): proved", "G3"),
+    ("> [Grade](x" + NL + "> ): proved", "G3"),
+    ("> [Grade](x" + NL + "): proved", "G3"),
+    ("- - [Grade](x" + NL + "    ): proved", "G3"),
+    ("1. [Grade](x" + NL + "   ): proved", "G3"),
+    ("[Grade](x" + NL + "): proved" + NL + "===", "G3"),
+    ("[Grade][r" + NL + "]: proved" + NL + NL + "[r]: /x", "G3"),
+    ("[Status](x" + NL + "): retracted", "G11"),
+    ("[Evidence](x" + NL + "): proof.txt", "G11"),
+    ("[Note](x" + NL + "): hi", "G11"),
+    ("[Grade](" + NL + "<x>): proved", "G3"),
+    ("[Grade](" + NL + "<x y>): proved", "G3"),
+    ("<b title='<'>Grade" + NL + " </b> : proved", "G3"),
+    ("<b title='>" + NL + "   '>Evidence</b>:" + NL + "    proof.txt extra", "G11"),
+    ("</b>Grade" + NL + ": proved", None),
+    # (b) comment markers inside quoted attributes, titles and code spans
+    ("<span title='<!--'>Grade</span>: proved <!-- end -->", "G3"),
+    ('[Grade](x "<!--"): proved <!-- end -->', "G3"),
+    ("[Grade](x '<!--'): proved <!-- end -->", "G3"),
+    ('<span title="<!-->">Grade</span>: proved <!-- x -->', "G3"),
+    ('<span' + NL + 'title="<!--">Grade</span>: proved <!-- end -->', "G3"),
+    ('<b title="-->">Grade</b>: proved', "G3"),
+    # text after the end marker of an HTML block on the same line
+    ("<!-- a" + NL + "b --> Grade: proved", "G3"),
+    ("<!-- a --> Grade: proved", "G3"),
+    ("<!-- a" + NL + "b --> Status: retracted", "G11"),
+    ("<? a" + NL + "b ?> Grade: proved", "G3"),
+    ("<![CDATA[ a" + NL + "b ]]> Grade: proved", "G3"),
+    ("<!DOCTYPE a" + NL + "b > Grade: proved", "G3"),
+    ("<pre>" + NL + "</pre> Grade: proved", "G3"),
+    ("<pre>x</pre> Status: retracted", "G11"),
+    # fields a reader sees inside HTML blocks and table cells
+    ("<div>" + NL + "Status: retracted" + NL + "</div>", "G11"),
+    ("<div>Status: retracted</div>", "G11"),
+    ("<details>" + NL + "Note: hi" + NL + "</details>", "G11"),
+    ("<textarea>" + NL + "Status: retracted" + NL + "</textarea>", "G11"),
+    ("a | b" + NL + "---|---" + NL + "x | Grade: proved", "G3"),
+    ("| a | b |" + NL + "|---|---|" + NL + "| x | Status: retracted |", "G11"),
+    # referenced footnote definitions are shown at the end of the document
+    ("see[^1]" + NL + NL + "[^1]: Grade: proved", "G3"),
+    ("see[^1]" + NL + NL + "[^1]: [Grade](x" + NL + "    ): proved", "G3"),
+]
+for body, rule in ML_POSITIVE:
+    for text in (OPB + body + NL, body + NL + NL + OP):
+        verdict, fails = g.check_text(text, exists)
+        assert verdict == "FAIL", (text, verdict, fails)
+        if rule:
+            assert any(f[1].startswith(rule) for f in fails), (text, rule, fails)
+        count["FAIL"] += 1
+
+ML_NEGATIVE = [
+    "[Gra" + NL + "de](x" + NL + "): proved",  # renders as "Gra de: proved"
+    # the renderer shows these literally or hides them, so the OK block stays OK
+    "[Grade](<x" + NL + "y>): proved",
+    "[Grade](x" + NL + NL + "): proved",
+    "[Grade](x" + NL + "- ): proved",
+    "[Grade](x" + NL + "> ): proved",
+    "[Grade]" + NL + "(x): proved",
+    BQ*3 + NL + "[Grade](x" + NL + "): proved" + NL + BQ*3,
+    BQ + "<!--" + BQ + " x",
+    "> [Grade](x" + NL + ">> ): proved",
+    "Grade" + chr(92) + NL + ": proved",
+    "Grade  " + NL + ": proved",
+    "x" + NL + NL + "plain text" + NL + "continued",
+]
+for body in ML_NEGATIVE:
+    case(OPB + body + NL, "OK")
+
+# Multiline pathological inputs stay linear: under 1 s each at 100,000 characters or lines.
+for name, unit in (("ml bracket", "[" + NL), ("ml lines", "ab" + NL), ("ml quote", "> a" + NL),
+                   ("ml list", "- a" + NL), ("ml link open", "[a](x" + NL), ("ml tag attr", '<span title="a' + NL),
+                   ("ml comment in attr", '<i x="<!--">' + NL), ("ml comment open", "<!--" + NL),
+                   ("ml backtick", BQ + "a" + NL), ("repeated attr comment", '<span title="<!--">x</span> '),
+                   ("footnote defs", "[^1]: a" + NL), ("hard breaks", "a  " + NL)):
+    text = OPB + unit * 50000
+    t0 = _time.perf_counter()
+    g.check_text(text, lambda v: True)
+    dt = _time.perf_counter() - t0
+    TIMINGS[name] = round(dt, 3)
+    assert dt < 1.0, (name, dt)
+
+
 total = sum(count.values())
 print(f"PASS test_grade_format.py: {total} text cases ({count['OK']} OK, {count['NONE']} NO-STRUCTURED-GRADE, "
       f"{count['FAIL']} FAIL) + command-line controls")
