@@ -1,0 +1,30 @@
+
+B213 Links:
+  contrasts B108 The same local record can lead to opposite futures. same form as B115 Three distances lose the triangle's orientation.
+  B108 TITLE      quoted 'The same local record can lead to opposite futures'
+        actual title: 'The same local record can lead to opposite futures'
+  B115 TITLE      quoted "Three distances lose the triangle's orientation"
+        actual title: 'Three distances lose the triangle’s orientation'
+
+B214 Links:
+  builds on B213 The relaxation keeps a witness; pruning may not pick one. contrasts B104 Silence is certified by finitely many moments.
+  B213 TITLE      quoted 'The relaxation keeps a witness; pruning may not pick one'
+        actual title: 'The relaxation keeps a witness; pruning may not pick one.'
+  B104 TITLE      quoted 'Silence is certified by finitely many moments'
+        actual title: 'Silence is certified by finitely many moments'
+
+B215 Links:
+  contrasts B138 Join edges force thickness three (its closed-when line is 'at r = 3 the count proves nothing there'). same form as B16 A direction costs one channel.
+  B138 TITLE      quoted 'Join edges force thickness three'
+        actual title: 'Join edges force thickness three: C₇[K₄] is not biplanar'
+  B16  TITLE      quoted 'A direction costs one channel'
+        actual title: 'A direction costs one channel'
+
+B216 Links:
+  contrasts B104 Silence is certified by finitely many moments. pairs with B80 The running is measured from two sides, two routes to one number sharing no machinery.
+  B104 TITLE      quoted 'Silence is certified by finitely many moments'
+        actual title: 'Silence is certified by finitely many moments'
+  B80  TITLE      quoted 'The running is measured from two sides,'
+        actual title: 'The running is measured from two sides'
+
+references with a MISSING phrase: 0
