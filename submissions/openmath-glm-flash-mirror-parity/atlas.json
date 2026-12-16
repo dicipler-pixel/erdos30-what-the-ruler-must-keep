@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "erdos30-mirror-parity-v1",
+  "origin": "A normalized finite integer Sidon set with at least three marks.",
+  "destination": "A distinct reflected Sidon set with the same positive differences.",
+  "operator": "Reflect each mark x to s - x about the midpoint of span s.",
+  "preserved": "Cardinality, span and positive differences.",
+  "lost": "The two orientations become indistinguishable in the difference set.",
+  "conditions": "Minimum zero, maximum s and at least three marks. Even counts require a mirror-closed family.",
+  "failure": "The two-mark set {0, 5} is Sidon and fixed by reflection.",
+  "evidence": "MirrorParity.lean proves the reflection lemma. The control enumerates 13740 symmetric candidates up to span 40 with two to eight marks.",
+  "novelty": "Formalizes the fixed-point exclusion and its parity consequence.",
+  "next_question": "Which constrained census families remain closed under reflection?",
+  "references": [
+    "DISTSUM UPDATE 5, end-pair correction",
+    "MirrorParity.lean, Erdos30Mirror.not_isSidon_of_self_mirror"
+  ],
+  "grade": "proved",
+  "replay": "replay.sh",
+  "receipt": "receipts/MirrorParity.axioms.txt",
+  "control": "receipts/MirrorParity_check.py"
+}
