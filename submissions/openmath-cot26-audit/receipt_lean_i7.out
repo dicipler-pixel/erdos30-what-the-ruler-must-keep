@@ -1,0 +1,8 @@
+'h_eq_convolution_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'f_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
