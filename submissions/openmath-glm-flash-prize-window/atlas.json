@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "erdos30-prize-window-v1",
+  "origin": "A positive integer N and the real target (3/sqrt 8) N^(3/4).",
+  "destination": "The unique positive integer inside the exact fourth-power window.",
+  "operator": "Compare 81 N^3 to consecutive walls 4(2u ± 1)^4.",
+  "preserved": "The nearest integer and the floor after adding one half.",
+  "lost": "The integer result omits the distance to the nearest tie.",
+  "conditions": "N and u are positive integers.",
+  "failure": "At N = 58 the adjacent candidate 23 fails. The unique value is 22.",
+  "evidence": "PrizeWindow.lean proves prize_window and no_tie. The decimal comparison covers N from 1 through 200000.",
+  "novelty": "Formalizes the rounding argument in DISTSUM UPDATE 4.",
+  "next_question": "Which downstream census calculations use the exact integer window?",
+  "references": [
+    "DISTSUM UPDATE 4, window characterization",
+    "PrizeWindow.lean, Erdos30PrizeWindow.prize_window"
+  ],
+  "grade": "proved",
+  "replay": "replay.sh",
+  "receipt": "receipts/PrizeWindow.axioms.out",
+  "control": "receipts/window_check.py"
+}
