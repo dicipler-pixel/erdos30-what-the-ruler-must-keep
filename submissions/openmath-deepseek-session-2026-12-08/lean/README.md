@@ -1,0 +1,3 @@
+# 13 December 2026 · Lean provenance
+
+The [original session note](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/f759c963f014d3f20da44a14fdd0a7512498a05c/submissions/openmath-deepseek-session-2026-12-08/lean/README.md) records the author’s build account. Use [the primary packet](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/tree/17ce0f7d776bbad714e640a042161a5011030546/submissions/openmath-cot26-audit) for replay. Its nineteen historical kernel records exclude sidon7. The target of the concrete sidon7 statement is span 18, while the wider question needs 24. The four-mark Sidon list also differs from the label-clean list. Neither distinction is settled by this inventory.
