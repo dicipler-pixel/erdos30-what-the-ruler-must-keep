@@ -1,0 +1,1371 @@
+{
+  "scope": {
+    "survey": "2026-12-13",
+    "owner": "dicipler-pixel",
+    "listed": 63,
+    "branchSurvey": 62,
+    "branchNames": 370,
+    "fullDefaultTrees": 60,
+    "publicDefaultReadmes": 53
+  },
+  "repos": [
+    {
+      "repo": "light-ledger-lean",
+      "branch": "handoff/erdos30",
+      "sha": "e7da19a55c9696025a40820429dfef3ca833f724",
+      "date": "2026-12-06T08:59:15Z",
+      "summary": "Add Lucas comparison and sharper floor proof update zip",
+      "url": "https://github.com/dicipler-pixel/light-ledger-lean/tree/e7da19a55c9696025a40820429dfef3ca833f724",
+      "entries": 1850,
+      "files": 1666,
+      "uniqueBlobs": 1590
+    },
+    {
+      "repo": "light-ledger-lean",
+      "branch": "main",
+      "sha": "885794f58355a6b035b52f0b0d851f3f1933692f",
+      "date": "2026-10-16T22:54:59Z",
+      "summary": "Distinguish inherited proofs from public LightSpectral additions",
+      "url": "https://github.com/dicipler-pixel/light-ledger-lean/tree/885794f58355a6b035b52f0b0d851f3f1933692f",
+      "entries": 39,
+      "files": 34,
+      "uniqueBlobs": 34
+    },
+    {
+      "repo": "dicipler-pixel",
+      "branch": "handoff/erdos30",
+      "sha": "4b7266f4e2f719aacd67e06f9507a79a010f1a37",
+      "date": "2026-12-01T10:56:01Z",
+      "summary": "Housekeeping from the three full reads (1 Dec 2026)",
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37",
+      "entries": 2976,
+      "files": 2269,
+      "uniqueBlobs": 2013
+    },
+    {
+      "repo": "dicipler-pixel",
+      "branch": "main",
+      "sha": "5bee6ca270aa8f5c36bd019eec5c77d192c2f055",
+      "date": "2026-11-01T16:59:54Z",
+      "summary": "Update profile README (current repos, papers, PR status)",
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/5bee6ca270aa8f5c36bd019eec5c77d192c2f055",
+      "entries": 4,
+      "files": 4,
+      "uniqueBlobs": 4
+    },
+    {
+      "repo": "erdos30-what-the-ruler-must-keep",
+      "branch": "dot-atlas-gate-v1",
+      "sha": "38eb0b5f17f78efbed80a5e01aa85c94f1308850",
+      "date": "2026-12-13T23:17:10Z",
+      "summary": "Keep multiline spans and escaped HTML openers literal in README grade parsing",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/tree/38eb0b5f17f78efbed80a5e01aa85c94f1308850",
+      "entries": 667,
+      "files": 587,
+      "uniqueBlobs": 559
+    },
+    {
+      "repo": "erdos30-what-the-ruler-must-keep",
+      "branch": "main",
+      "sha": "b67e016e50e4c97a6abc31142e183f3842e4b319",
+      "date": "2026-12-13T16:10:30Z",
+      "summary": "Merge pull request #59 from dicipler-pixel/dot-erdos-tools-archive-2026-12-08",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/tree/b67e016e50e4c97a6abc31142e183f3842e4b319",
+      "entries": 658,
+      "files": 579,
+      "uniqueBlobs": 551
+    },
+    {
+      "repo": "TauCetiRoadmap",
+      "branch": "main",
+      "sha": "c99407021ca54e77e61223896e876565b8c18aa4",
+      "date": "2026-10-28T18:45:09Z",
+      "summary": "chore: sync roadmap dropdowns and README list [skip ci]",
+      "url": "https://github.com/dicipler-pixel/TauCetiRoadmap/tree/c99407021ca54e77e61223896e876565b8c18aa4",
+      "entries": 999,
+      "files": 817,
+      "uniqueBlobs": 694
+    },
+    {
+      "repo": "TauCetiRoadmap",
+      "branch": "roadmap/golomb-rulers-planar-gap-certificates",
+      "sha": "9c75fc487b21b7372a29cefcf36f862a1ee22a1c",
+      "date": "2026-12-10T23:39:39Z",
+      "summary": "Merge upstream pins and repair roadmap rank hypotheses",
+      "url": "https://github.com/dicipler-pixel/TauCetiRoadmap/tree/9c75fc487b21b7372a29cefcf36f862a1ee22a1c",
+      "entries": 6713,
+      "files": 5514,
+      "uniqueBlobs": 4461
+    },
+    {
+      "repo": "operator-first",
+      "branch": "codex/samwise-rule-29",
+      "sha": "e27537e8b068a0f80490542edb54c19304829bc4",
+      "date": "2026-12-13T23:15:29Z",
+      "summary": "Correct license pilot to Rule 33 and replay frozen checks",
+      "url": "https://github.com/dicipler-pixel/operator-first/tree/e27537e8b068a0f80490542edb54c19304829bc4",
+      "entries": 2781,
+      "files": 2608,
+      "uniqueBlobs": 1826
+    },
+    {
+      "repo": "operator-first",
+      "branch": "dot-atlas-gate-v1",
+      "sha": "5634bc866881fae1a5b4720339ab4efe248573f0",
+      "date": "2026-12-13T23:17:09Z",
+      "summary": "Keep multiline spans and escaped HTML openers literal in README grade parsing",
+      "url": "https://github.com/dicipler-pixel/operator-first/tree/5634bc866881fae1a5b4720339ab4efe248573f0",
+      "entries": 2779,
+      "files": 2605,
+      "uniqueBlobs": 1823
+    },
+    {
+      "repo": "operator-first",
+      "branch": "main",
+      "sha": "ba30c5fe53b7fd15857e50097250b40a381b5e07",
+      "date": "2026-12-13T20:56:23Z",
+      "summary": "Merge pull request #71 from dicipler-pixel/atlas/register-2026-10-14",
+      "url": "https://github.com/dicipler-pixel/operator-first/tree/ba30c5fe53b7fd15857e50097250b40a381b5e07",
+      "entries": 2768,
+      "files": 2596,
+      "uniqueBlobs": 1814
+    }
+  ],
+  "upstream": {
+    "title": "Roadmap: Golomb rulers and planar gap certificates",
+    "url": "https://github.com/TauCetiProject/TauCetiRoadmap/pull/5288",
+    "state": "open",
+    "merged": false,
+    "head": "9c75fc487b21b7372a29cefcf36f862a1ee22a1c",
+    "base": "5c95ab4164dd3a910a062224d3b79480e15b23bd",
+    "updated": "2026-12-11T00:21:03Z",
+    "files": 3
+  },
+  "cross": [
+    {
+      "a": "Open Math",
+      "b": "Light",
+      "sharedBlobs": 8
+    },
+    {
+      "a": "Open Math",
+      "b": "Ruler",
+      "sharedBlobs": 1
+    },
+    {
+      "a": "Light",
+      "b": "Ruler",
+      "sharedBlobs": 1
+    }
+  ],
+  "swarms": [
+    {
+      "source": "Profile",
+      "id": "smwyd799j",
+      "files": 1,
+      "members": 1,
+      "markdown": 1,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwyd799j",
+      "topic": "Fano geometry • unrelated"
+    },
+    {
+      "source": "Profile",
+      "id": "smwyex7pt",
+      "files": 8,
+      "members": 6,
+      "markdown": 8,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwyex7pt",
+      "topic": "Small matrix trees • unrelated"
+    },
+    {
+      "source": "Profile",
+      "id": "smwyex7ua",
+      "files": 8,
+      "members": 6,
+      "markdown": 8,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwyex7ua",
+      "topic": "Sidon baseline and cyclic survey"
+    },
+    {
+      "source": "Profile",
+      "id": "smwyjgfng",
+      "files": 5,
+      "members": 5,
+      "markdown": 5,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwyjgfng",
+      "topic": "Matrix tree obstructions • unrelated"
+    },
+    {
+      "source": "Profile",
+      "id": "smwyl8dmm",
+      "files": 7,
+      "members": 6,
+      "markdown": 7,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwyl8dmm",
+      "topic": "Matrix tree reductions • unrelated"
+    },
+    {
+      "source": "Profile",
+      "id": "smwymw7g6",
+      "files": 10,
+      "members": 5,
+      "markdown": 9,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwymw7g6",
+      "topic": "Cyclic deficit counterexample at 134"
+    },
+    {
+      "source": "Profile",
+      "id": "smwyoayz4",
+      "files": 4,
+      "members": 3,
+      "markdown": 4,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwyoayz4",
+      "topic": "Cyclic witness series I"
+    },
+    {
+      "source": "Profile",
+      "id": "smwyod3eg",
+      "files": 16,
+      "members": 15,
+      "markdown": 16,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwyod3eg",
+      "topic": "Cyclic witness series II"
+    },
+    {
+      "source": "Profile",
+      "id": "smwypcif2",
+      "files": 16,
+      "members": 5,
+      "markdown": 16,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwypcif2",
+      "topic": "Cyclic band 307–342"
+    },
+    {
+      "source": "Profile",
+      "id": "smwz22pbt",
+      "files": 9,
+      "members": 1,
+      "markdown": 9,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwz22pbt",
+      "topic": "One Tree toolkit I"
+    },
+    {
+      "source": "Profile",
+      "id": "smwz2kkiw",
+      "files": 18,
+      "members": 2,
+      "markdown": 18,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwz2kkiw",
+      "topic": "One Tree toolkit II"
+    },
+    {
+      "source": "Profile",
+      "id": "smwz2wff1",
+      "files": 38,
+      "members": 16,
+      "markdown": 38,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwz2wff1",
+      "topic": "Atlas relevance scan"
+    },
+    {
+      "source": "Profile",
+      "id": "smwz3j208",
+      "files": 21,
+      "members": 15,
+      "markdown": 21,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwz3j208",
+      "topic": "Modulus 308 obstruction"
+    },
+    {
+      "source": "Profile",
+      "id": "smwz9o0gn",
+      "files": 8,
+      "members": 8,
+      "markdown": 8,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwz9o0gn",
+      "topic": "Modulus 319 local repair I"
+    },
+    {
+      "source": "Profile",
+      "id": "smwzajjww",
+      "files": 22,
+      "members": 14,
+      "markdown": 13,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzajjww",
+      "topic": "Modulus 319 local repair II"
+    },
+    {
+      "source": "Profile",
+      "id": "smwzciamz",
+      "files": 32,
+      "members": 12,
+      "markdown": 16,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzciamz",
+      "topic": "314 witness and transport"
+    },
+    {
+      "source": "Profile",
+      "id": "smwzekmh7",
+      "files": 13,
+      "members": 10,
+      "markdown": 13,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzekmh7",
+      "topic": "Compatible capacity"
+    },
+    {
+      "source": "Profile",
+      "id": "smwzhz6tf",
+      "files": 13,
+      "members": 9,
+      "markdown": 10,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzhz6tf",
+      "topic": "Outside-wall signatures"
+    },
+    {
+      "source": "Profile",
+      "id": "smwzizbh3",
+      "files": 16,
+      "members": 8,
+      "markdown": 9,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzizbh3",
+      "topic": "Atlas stratum audit"
+    },
+    {
+      "source": "Profile",
+      "id": "smwzjx2ve",
+      "files": 7,
+      "members": 6,
+      "markdown": 7,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzjx2ve",
+      "topic": "Smoothing floor • contested scope"
+    },
+    {
+      "source": "Profile",
+      "id": "smwzk834a",
+      "files": 9,
+      "members": 3,
+      "markdown": 9,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzk834a",
+      "topic": "Lean identifiability I"
+    },
+    {
+      "source": "Profile",
+      "id": "smwzl6xpo",
+      "files": 3,
+      "members": 1,
+      "markdown": 3,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzl6xpo",
+      "topic": "Lean identifiability II"
+    },
+    {
+      "source": "Profile",
+      "id": "smwzm5vgu",
+      "files": 10,
+      "members": 6,
+      "markdown": 8,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzm5vgu",
+      "topic": "Coupling obstruction"
+    },
+    {
+      "source": "Profile",
+      "id": "smwzp2jg5",
+      "files": 10,
+      "members": 4,
+      "markdown": 6,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzp2jg5",
+      "topic": "Non-normal excess I"
+    },
+    {
+      "source": "Profile",
+      "id": "smwzpet0d",
+      "files": 3,
+      "members": 2,
+      "markdown": 2,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzpet0d",
+      "topic": "Non-normal excess II"
+    },
+    {
+      "source": "Profile",
+      "id": "smwzqh2mk",
+      "files": 4,
+      "members": 4,
+      "markdown": 4,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzqh2mk",
+      "topic": "Integer averaging"
+    },
+    {
+      "source": "Profile",
+      "id": "smwzrqtyr",
+      "files": 5,
+      "members": 3,
+      "markdown": 3,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzrqtyr",
+      "topic": "Assignment replay"
+    },
+    {
+      "source": "Profile",
+      "id": "smwzsqfzc",
+      "files": 12,
+      "members": 4,
+      "markdown": 4,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzsqfzc",
+      "topic": "Conditioned budgets"
+    },
+    {
+      "source": "Profile",
+      "id": "smwzuxrns",
+      "files": 42,
+      "members": 16,
+      "markdown": 18,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzuxrns",
+      "topic": "Programme audit"
+    },
+    {
+      "source": "Profile",
+      "id": "smwzvubie",
+      "files": 21,
+      "members": 8,
+      "markdown": 18,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzvubie",
+      "topic": "Atlas and instruments"
+    },
+    {
+      "source": "Profile",
+      "id": "smwzzz6qe",
+      "files": 13,
+      "members": 6,
+      "markdown": 6,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzzz6qe",
+      "topic": "Second meeting"
+    },
+    {
+      "source": "Profile",
+      "id": "smx00kk0v",
+      "files": 15,
+      "members": 4,
+      "markdown": 9,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx00kk0v",
+      "topic": "Pair-slot duals"
+    },
+    {
+      "source": "Profile",
+      "id": "smx0ep4c6",
+      "files": 14,
+      "members": 5,
+      "markdown": 5,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx0ep4c6",
+      "topic": "Supplier capacity"
+    },
+    {
+      "source": "Profile",
+      "id": "smx0gillp",
+      "files": 29,
+      "members": 6,
+      "markdown": 14,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx0gillp",
+      "topic": "12-mark band and α₃"
+    },
+    {
+      "source": "Profile",
+      "id": "smx0gwujx",
+      "files": 21,
+      "members": 5,
+      "markdown": 9,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx0gwujx",
+      "topic": "Two books"
+    },
+    {
+      "source": "Profile",
+      "id": "smx0h3pmc",
+      "files": 17,
+      "members": 5,
+      "markdown": 9,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx0h3pmc",
+      "topic": "Moment ladder"
+    },
+    {
+      "source": "Profile",
+      "id": "smx0krovu",
+      "files": 20,
+      "members": 5,
+      "markdown": 12,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx0krovu",
+      "topic": "Second bridge"
+    },
+    {
+      "source": "Profile",
+      "id": "smx0te1lv",
+      "files": 14,
+      "members": 5,
+      "markdown": 6,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx0te1lv",
+      "topic": "Deletion budget"
+    },
+    {
+      "source": "Profile",
+      "id": "smx123kk2",
+      "files": 22,
+      "members": 5,
+      "markdown": 11,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx123kk2",
+      "topic": "Tradeoff"
+    },
+    {
+      "source": "Profile",
+      "id": "smx19l9cf",
+      "files": 19,
+      "members": 5,
+      "markdown": 18,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx19l9cf",
+      "topic": "Ball mapper I"
+    },
+    {
+      "source": "Profile",
+      "id": "smx1bpf5n",
+      "files": 24,
+      "members": 5,
+      "markdown": 18,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx1bpf5n",
+      "topic": "Ball mapper II"
+    },
+    {
+      "source": "Profile",
+      "id": "smx1u3jh7",
+      "files": 6,
+      "members": 2,
+      "markdown": 3,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx1u3jh7",
+      "topic": "Crowding S8"
+    },
+    {
+      "source": "Profile",
+      "id": "smx1zmf8u",
+      "files": 7,
+      "members": 2,
+      "markdown": 5,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx1zmf8u",
+      "topic": "Fixed box S9"
+    },
+    {
+      "source": "Profile",
+      "id": "smx2zpw44",
+      "files": 9,
+      "members": 2,
+      "markdown": 4,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx2zpw44",
+      "topic": "Adaptive order"
+    },
+    {
+      "source": "Profile",
+      "id": "smx31va8y",
+      "files": 28,
+      "members": 6,
+      "markdown": 28,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx31va8y",
+      "topic": "Figures I"
+    },
+    {
+      "source": "Profile",
+      "id": "smx31xy47",
+      "files": 4,
+      "members": 4,
+      "markdown": 4,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx31xy47",
+      "topic": "Figures II"
+    },
+    {
+      "source": "Profile",
+      "id": "smx32xlgx",
+      "files": 5,
+      "members": 4,
+      "markdown": 4,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx32xlgx",
+      "topic": "Figures III"
+    },
+    {
+      "source": "Profile",
+      "id": "smx36z3p1",
+      "files": 88,
+      "members": 6,
+      "markdown": 74,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx36z3p1",
+      "topic": "Idea review"
+    },
+    {
+      "source": "Profile",
+      "id": "smx39goqy",
+      "files": 36,
+      "members": 6,
+      "markdown": 14,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx39goqy",
+      "topic": "Quadratic costs"
+    },
+    {
+      "source": "Profile",
+      "id": "smx3c9adt",
+      "files": 13,
+      "members": 3,
+      "markdown": 7,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx3c9adt",
+      "topic": "Core gate"
+    },
+    {
+      "source": "Profile",
+      "id": "smx3c9alf",
+      "files": 17,
+      "members": 4,
+      "markdown": 9,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx3c9alf",
+      "topic": "Order invariant"
+    },
+    {
+      "source": "Profile",
+      "id": "smx3fpocp",
+      "files": 19,
+      "members": 8,
+      "markdown": 8,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx3fpocp",
+      "topic": "Singer package"
+    },
+    {
+      "source": "Profile",
+      "id": "smx3h8wol",
+      "files": 20,
+      "members": 8,
+      "markdown": 11,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx3h8wol",
+      "topic": "Raw-gap transfer"
+    },
+    {
+      "source": "Profile",
+      "id": "smx4e04ys",
+      "files": 25,
+      "members": 8,
+      "markdown": 8,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx4e04ys",
+      "topic": "Order-64 moments"
+    },
+    {
+      "source": "Light",
+      "id": "smx3fol7a",
+      "files": 40,
+      "members": 8,
+      "markdown": 9,
+      "url": "https://github.com/dicipler-pixel/light-ledger-lean/tree/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/openmath_swarms_2026-11-30/smx3fol7a",
+      "topic": "Effective projected gaps"
+    },
+    {
+      "source": "Light",
+      "id": "smx3gqycu",
+      "files": 137,
+      "members": 8,
+      "markdown": 12,
+      "url": "https://github.com/dicipler-pixel/light-ledger-lean/tree/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/openmath_swarms_2026-11-30/smx3gqycu",
+      "topic": "Smoothing certificates"
+    },
+    {
+      "source": "Light",
+      "id": "smx3lznub",
+      "files": 80,
+      "members": 7,
+      "markdown": 7,
+      "url": "https://github.com/dicipler-pixel/light-ledger-lean/tree/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/openmath_swarms_2026-11-30/smx3lznub",
+      "topic": "Diameter certificate"
+    },
+    {
+      "source": "Light",
+      "id": "smx3m35vq",
+      "files": 123,
+      "members": 8,
+      "markdown": 10,
+      "url": "https://github.com/dicipler-pixel/light-ledger-lean/tree/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/openmath_swarms_2026-11-30/smx3m35vq",
+      "topic": "Atlas databases I"
+    },
+    {
+      "source": "Light",
+      "id": "smx3m6grc",
+      "files": 63,
+      "members": 8,
+      "markdown": 11,
+      "url": "https://github.com/dicipler-pixel/light-ledger-lean/tree/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/openmath_swarms_2026-11-30/smx3m6grc",
+      "topic": "Atlas databases II"
+    }
+  ],
+  "parts": [
+    {
+      "part": "1",
+      "line": 8,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L8",
+      "topic": "Missing short lengths"
+    },
+    {
+      "part": "2",
+      "line": 26,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L26",
+      "topic": "Non-normal excess"
+    },
+    {
+      "part": "3",
+      "line": 59,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L59",
+      "topic": "Nine-mark replay"
+    },
+    {
+      "part": "4",
+      "line": 70,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L70",
+      "topic": "Integer averaging"
+    },
+    {
+      "part": "5",
+      "line": 80,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L80",
+      "topic": "Identifiability"
+    },
+    {
+      "part": "6",
+      "line": 90,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L90",
+      "topic": "Assignment model"
+    },
+    {
+      "part": "7",
+      "line": 131,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L131",
+      "topic": "First cross-check"
+    },
+    {
+      "part": "8",
+      "line": 176,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L176",
+      "topic": "Q budget"
+    },
+    {
+      "part": "9",
+      "line": 246,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L246",
+      "topic": "Rule R"
+    },
+    {
+      "part": "10",
+      "line": 276,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L276",
+      "topic": "Replay and programme audit"
+    },
+    {
+      "part": "11",
+      "line": 311,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L311",
+      "topic": "Lower-side audit"
+    },
+    {
+      "part": "12",
+      "line": 344,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L344",
+      "topic": "Corrections"
+    },
+    {
+      "part": "13",
+      "line": 393,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L393",
+      "topic": "Q correction"
+    },
+    {
+      "part": "14",
+      "line": 419,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L419",
+      "topic": "Team and Atlas history"
+    },
+    {
+      "part": "15",
+      "line": 458,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L458",
+      "topic": "Instrument tests"
+    },
+    {
+      "part": "16",
+      "line": 492,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L492",
+      "topic": "One Tree run"
+    },
+    {
+      "part": "17",
+      "line": 512,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L512",
+      "topic": "Four methods"
+    },
+    {
+      "part": "18",
+      "line": 533,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L533",
+      "topic": "Atlas adjudication"
+    },
+    {
+      "part": "19",
+      "line": 558,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L558",
+      "topic": "Rule R for nine marks"
+    },
+    {
+      "part": "20",
+      "line": 588,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L588",
+      "topic": "Rule R for ten marks"
+    },
+    {
+      "part": "21",
+      "line": 619,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L619",
+      "topic": "Conditioned model"
+    },
+    {
+      "part": "22",
+      "line": 657,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L657",
+      "topic": "Second meeting"
+    },
+    {
+      "part": "23",
+      "line": 687,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L687",
+      "topic": "Trap check"
+    },
+    {
+      "part": "24",
+      "line": 716,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L716",
+      "topic": "M4 at eleven marks"
+    },
+    {
+      "part": "25",
+      "line": 748,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L748",
+      "topic": "Complementary structure"
+    },
+    {
+      "part": "26",
+      "line": 772,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L772",
+      "topic": "Multiple suppliers"
+    },
+    {
+      "part": "27",
+      "line": 807,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L807",
+      "topic": "Two books and α₃"
+    },
+    {
+      "part": "28",
+      "line": 873,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L873",
+      "topic": "Moment ladder"
+    },
+    {
+      "part": "29",
+      "line": 925,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L925",
+      "topic": "Octet theorem • separate"
+    },
+    {
+      "part": "30",
+      "line": 969,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L969",
+      "topic": "Process review"
+    },
+    {
+      "part": "31",
+      "line": 1003,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1003",
+      "topic": "Bridge analogy"
+    },
+    {
+      "part": "32",
+      "line": 1030,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1030",
+      "topic": "Bridge • one direction"
+    },
+    {
+      "part": "33",
+      "line": 1077,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1077",
+      "topic": "Verifier repair"
+    },
+    {
+      "part": "34",
+      "line": 1125,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1125",
+      "topic": "Twelve-mark band"
+    },
+    {
+      "part": "35",
+      "line": 1167,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1167",
+      "topic": "Deletion budget"
+    },
+    {
+      "part": "36",
+      "line": 1207,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1207",
+      "topic": "Growing rows"
+    },
+    {
+      "part": "37",
+      "line": 1232,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1232",
+      "topic": "Tradeoff"
+    },
+    {
+      "part": "38",
+      "line": 1283,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1283",
+      "topic": "Ordered light reader"
+    },
+    {
+      "part": "39",
+      "line": 1343,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1343",
+      "topic": "Fifteen marks"
+    },
+    {
+      "part": "40",
+      "line": 1402,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1402",
+      "topic": "Clock and skipped draws"
+    },
+    {
+      "part": "41",
+      "line": 1443,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1443",
+      "topic": "Sixteen-mark cutoff"
+    },
+    {
+      "part": "42",
+      "line": 1487,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1487",
+      "topic": "Calibration"
+    },
+    {
+      "part": "43",
+      "line": 1518,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1518",
+      "topic": "Shuffle manifest"
+    },
+    {
+      "part": "44",
+      "line": 1549,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1549",
+      "topic": "Sixteen-mark outcome"
+    },
+    {
+      "part": "45",
+      "line": 1581,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1581",
+      "topic": "GAP 09"
+    },
+    {
+      "part": "46",
+      "line": 1602,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1602",
+      "topic": "Prime ladder"
+    },
+    {
+      "part": "47",
+      "line": 1616,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1616",
+      "topic": "Crowding pilot"
+    },
+    {
+      "part": "48",
+      "line": 1660,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1660",
+      "topic": "Clock tests"
+    },
+    {
+      "part": "49",
+      "line": 1686,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1686",
+      "topic": "Deferred work"
+    },
+    {
+      "part": "50",
+      "line": 1714,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1714",
+      "topic": "Fixed box obstruction"
+    },
+    {
+      "part": "51",
+      "line": 1761,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1761",
+      "topic": "Positions and labels"
+    },
+    {
+      "part": "52",
+      "line": 1802,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1802",
+      "topic": "Lean reconciliation"
+    },
+    {
+      "part": "53",
+      "line": 1816,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1816",
+      "topic": "Holdout staging"
+    },
+    {
+      "part": "54",
+      "line": 1846,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1846",
+      "topic": "Holdout tests"
+    },
+    {
+      "part": "55",
+      "line": 1876,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1876",
+      "topic": "Provenance"
+    },
+    {
+      "part": "53a",
+      "line": 1905,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1905",
+      "topic": "Workspace maintenance"
+    },
+    {
+      "part": "56",
+      "line": 1919,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1919",
+      "topic": "Adaptive order"
+    },
+    {
+      "part": "57",
+      "line": 1945,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1945",
+      "topic": "Skipped-draw erratum"
+    },
+    {
+      "part": "58",
+      "line": 1974,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1974",
+      "topic": "Figure work"
+    },
+    {
+      "part": "59",
+      "line": 1997,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1997",
+      "topic": "Visual requirements"
+    },
+    {
+      "part": "60",
+      "line": 2029,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2029",
+      "topic": "First plates"
+    },
+    {
+      "part": "61",
+      "line": 2052,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2052",
+      "topic": "Presentation constraints"
+    },
+    {
+      "part": "62",
+      "line": 2080,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2080",
+      "topic": "New ideas"
+    },
+    {
+      "part": "63",
+      "line": 2117,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2117",
+      "topic": "Mixed slack • see 69"
+    },
+    {
+      "part": "64",
+      "line": 2151,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2151",
+      "topic": "Signed costs • see 69"
+    },
+    {
+      "part": "65",
+      "line": 2175,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2175",
+      "topic": "Matched null"
+    },
+    {
+      "part": "66",
+      "line": 2198,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2198",
+      "topic": "Apéry proposal"
+    },
+    {
+      "part": "67",
+      "line": 2306,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2306",
+      "topic": "Ladder failure • see 69"
+    },
+    {
+      "part": "68",
+      "line": 2417,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2417",
+      "topic": "Half-distance argument"
+    },
+    {
+      "part": "69",
+      "line": 2468,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2468",
+      "topic": "Corrections and quadratic rows"
+    },
+    {
+      "part": "70",
+      "line": 2540,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2540",
+      "topic": "Apéry algebra"
+    },
+    {
+      "part": "71",
+      "line": 2581,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2581",
+      "topic": "Withheld rows"
+    },
+    {
+      "part": "72",
+      "line": 2625,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2625",
+      "topic": "Dual non-uniqueness"
+    },
+    {
+      "part": "73",
+      "line": 2668,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2668",
+      "topic": "Review • see 83"
+    },
+    {
+      "part": "74",
+      "line": 2711,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2711",
+      "topic": "Comparator stop"
+    },
+    {
+      "part": "75",
+      "line": 2730,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2730",
+      "topic": "Quadratic closure"
+    },
+    {
+      "part": "76",
+      "line": 2765,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2765",
+      "topic": "Two launches"
+    },
+    {
+      "part": "77",
+      "line": 2795,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2795",
+      "topic": "Invariant failure • see 78"
+    },
+    {
+      "part": "78",
+      "line": 2833,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2833",
+      "topic": "Corrected obstruction"
+    },
+    {
+      "part": "79",
+      "line": 2875,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2875",
+      "topic": "Coarseness"
+    },
+    {
+      "part": "80",
+      "line": 2905,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2905",
+      "topic": "Invariant closure"
+    },
+    {
+      "part": "81",
+      "line": 2942,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2942",
+      "topic": "Archive status"
+    },
+    {
+      "part": "82",
+      "line": 2970,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2970",
+      "topic": "Core concerns"
+    },
+    {
+      "part": "83",
+      "line": 3017,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L3017",
+      "topic": "Core verdict"
+    },
+    {
+      "part": "84",
+      "line": 3070,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L3070",
+      "topic": "Singer audit"
+    },
+    {
+      "part": "85",
+      "line": 3119,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L3119",
+      "topic": "Gap audit • see 86"
+    },
+    {
+      "part": "86",
+      "line": 3171,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L3171",
+      "topic": "Raw gaps"
+    },
+    {
+      "part": "87",
+      "line": 3220,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L3220",
+      "topic": "Timestamp erratum"
+    },
+    {
+      "part": "88",
+      "line": 3242,
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L3242",
+      "topic": "Moments at 64"
+    }
+  ],
+  "findings": [
+    {
+      "title": "The original assembly",
+      "status": "Historical ledger",
+      "result": "November 27 brought together modulus 314, compatible capacity, wall signatures and later attempts to improve the exponent. This predates the six-lane arrangement.",
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/MASTER_PLAN.md"
+    },
+    {
+      "title": "Cyclic cases",
+      "status": "Historical ledger",
+      "result": "The record reports a failure of the one-unit counting deficit at modulus 134, no 18-mark set at 308, a witness at 314 and a local repair obstruction at 319. Each statement has a different scope.",
+      "url": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/openmath_read.md"
+    },
+    {
+      "title": "M4 and the 12-mark rung",
+      "status": "Local witness check",
+      "result": "The archive covers spans 72 through 84 in its model. I verified the witness 0,2,6,24,29,40,43,55,68,75,76,85 has 66 unique positive distances. Its existence at 85 does not depend on the census at 90. The recorded relaxation leaves spans 66–71 open in that particular run.",
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1125"
+    },
+    {
+      "title": "Equal distances hide positions",
+      "status": "Local witness check",
+      "result": "The sets (0,2,7,18,22,31) and (0,2,15,20,24,31) have exactly the same 15 distinct distances. Their successive gaps differ even after reversal. Any difference-count-only test therefore ties them.",
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/ERDOS30_MASTER_RECORD_v1.md"
+    },
+    {
+      "title": "Two books and probes",
+      "status": "Historical ledger",
+      "result": "At k marks the recorded Sidon energy minimum is 2k²−k. The historical Face Lab reports exact readings on 72,188 five- and six-mark rulers. Identification alone gives no exclusion of a larger ruler.",
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/ERDOS30_MASTER_RECORD_v1.md"
+    },
+    {
+      "title": "Prime ladder",
+      "status": "Historical ledger",
+      "result": "The ten-mark test reports 4,431,613,550 candidate distance lists one unit below optimum. The reported finite exclusion gives no uniform prime-depth estimate.",
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1602"
+    },
+    {
+      "title": "The 15-mark correction",
+      "status": "Corrected",
+      "result": "Four of nine skipped draws needed more than six row pairs. The corrected counts replace a +1 indexing mistake. The prespecified threshold was five.",
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1945"
+    },
+    {
+      "title": "Instrument misses",
+      "status": "Negative result",
+      "result": "Ordered Light won 39/64 against 44/64 for the fixed list. Moving probes and the two-end clock have separate measurements. The result does not justify a uniform improvement.",
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1283"
+    },
+    {
+      "title": "Smoothing certificates",
+      "status": "Historical ledger",
+      "result": "The effective note reports an upper bound √N + 0.9428094912 N^(1/4) + 0.4483 from N = 1,500,625. This changes constants. No exponent improvement follows.",
+      "url": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/erdos30/L1_analytic/effective/README.md"
+    },
+    {
+      "title": "Smoothing floor",
+      "status": "Disputed",
+      "result": "The handoff substantiates ab ≥ 8/9 for m ≤ 4. The broader claim has conflicting grades. The unsupported m = 5 certificate was withdrawn. Reconcile the kernel classes and the E-BARRIER proof before reuse.",
+      "url": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/HOUSEKEEPING_2026-12-01.md"
+    },
+    {
+      "title": "Projection and lower bounds",
+      "status": "Historical ledger",
+      "result": "The archive reports 114 prime powers through 500. The projected 3/2 + ε improvement concerns a relaxation. It supplies no improved bound for the full gap or h(N).",
+      "url": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/erdos30/L2_instrument/lambda/CORRECTION_3HALVES.md"
+    },
+    {
+      "title": "Image versus order",
+      "status": "Open",
+      "result": "At q = 64 the maximum gap over dilates was 568. The log threshold 268 required moment order 11, and order 19 reached an empty interval of length 567. The required order as q grows remains unsettled.",
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L3242"
+    },
+    {
+      "title": "Raw gap growth",
+      "status": "Corrected",
+      "result": "The 16–4096 sample superseded the preliminary fixed-ratio description. Some larger inputs have only the secondary worker's verification. A trend over four or five sizes cannot establish divergence.",
+      "url": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L3171"
+    },
+    {
+      "title": "Ruler savings",
+      "status": "Open",
+      "result": "The historical excess ledger reaches integer excess 17 via at least 2,046 marks at N = 4,118,064. Any finite record is compatible with subpower excess. The linear and cyclic interpretations must stay distinct.",
+      "url": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/erdos30/G_excess/README.md"
+    },
+    {
+      "title": "Deletion bridge",
+      "status": "Corrected",
+      "result": "Part 32 supports a one-way implication. Do not promote it to an equivalence. The count correction in Parts 82–83 and the core minimality correction also matter.",
+      "url": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/HOUSEKEEPING_2026-12-01.md"
+    },
+    {
+      "title": "Failed routes",
+      "status": "Negative result",
+      "result": "The historical corrections withdraw mixed-slack and sign claims. Apéry algebra survived, while the attempted priced ladder failed. The B110/B114 order invariant and both core gates failed in the tested settings.",
+      "url": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/openmath_read.md"
+    },
+    {
+      "title": "Triple incidence and scale",
+      "status": "Open",
+      "result": "The December 1 job sheet asks for variance o(q²/log q) for the triple-ratio histogram. Its q^(5/2) estimate is short. The same sheet separates arrow fingerprints, holdout testing, doubling and two disputed ruler rows.",
+      "url": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/OPEN_MATH_JOBS_2026-12-01_v2.md"
+    },
+    {
+      "title": "Unfinished searches",
+      "status": "Stopped",
+      "result": "The true-side fourth build and false-side sixth breaker stopped without final reports. Logs alone cannot be counted as completed checks.",
+      "url": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/builder_breaker/STOPPED_2026-12-01.md"
+    },
+    {
+      "title": "Formal roadmap",
+      "status": "Open PR",
+      "result": "Upstream PR 5288 describes ordered windows and cyclic cuts, centered multipliers and prime-root chains. Three changed files constitute a roadmap proposal. It was open at inspection.",
+      "url": "https://github.com/TauCetiProject/TauCetiRoadmap/pull/5288"
+    },
+    {
+      "title": "Atlas validator",
+      "status": "Source comparison",
+      "result": "The two dot-atlas-gate-v1 heads share the exact validator blob 8bc0a103e91820a98f9a1bd7ca9853694eac4026. A matching validator only establishes common code. Each packet still needs its own check.",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/38eb0b5f17f78efbed80a5e01aa85c94f1308850/tools/checks/atlas/ATLAS_GATE.md"
+    }
+  ],
+  "sources": {
+    "historicalPlan": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/MASTER_PLAN.md",
+    "meeting": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md",
+    "manifest": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/README.md",
+    "master": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/ERDOS30_MASTER_RECORD_v1.md",
+    "swarmCrosswalk": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/openmath_read.md",
+    "fiveSwarms": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/openmath_swarms_2026-11-30/README.md",
+    "corrections": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/HOUSEKEEPING_2026-12-01.md",
+    "driveSnapshot": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/drive_read.md",
+    "handoffRead": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/branch_read.md",
+    "atlas": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/ATLAS_x_ERDOS30_NOTES_v1.md"
+  },
+  "limits": [
+    "Metadata and path discovery, selected source reads and the explicitly labeled witness tests only. Binary attachments were not extracted.",
+    "The 63 owner repositories included one excluded third-party collection. Of the other 62, 60 had complete recursive default-branch trees. One unrelated archive returned 404. The large TauCeti fork was screened at root and in the Combinatorics and NumberTheory subtrees. Only branches with relevant names or references received detailed checks.",
+    "Public results only. Private records are excluded from these links. Other installations, deleted branches, hidden local files, chat transcripts and complete source-level grep remain outside this inventory.",
+    "Swarm directories include unrelated work, figures, databases and copies. They are provenance records, not independent proofs. The 54 directories plus the README explain a 55-entry listing. The stopped smx4i343b run appears in the README but has no matching directory.",
+    "The profile archive explicitly omits approximately 4.9 GB of work products. The five-swarm handoff excludes approximately 22 MB of transcripts and additional tool caches."
+  ]
+}

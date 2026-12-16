@@ -1,0 +1,52 @@
+test_bad_evidence_files (test_gate.AtlasCLI.test_bad_evidence_files) ... ok
+test_each_field_required (test_gate.AtlasCLI.test_each_field_required) ... ok
+test_invalid_values (test_gate.AtlasCLI.test_invalid_values) ... ok
+test_malformed_records (test_gate.AtlasCLI.test_malformed_records) ... ok
+test_missing_record (test_gate.AtlasCLI.test_missing_record) ... ok
+test_mixed_batch_fails_in_either_order (test_gate.AtlasCLI.test_mixed_batch_fails_in_either_order) ... ok
+test_receipt_must_be_separate (test_gate.AtlasCLI.test_receipt_must_be_separate) ... ok
+test_supported_grades_and_shared_control (test_gate.AtlasCLI.test_supported_grades_and_shared_control) ... ok
+test_symlink_file_and_directory (test_gate.AtlasCLI.test_symlink_file_and_directory) ... ok
+test_examples_are_not_declarations (test_policy.Grade.test_examples_are_not_declarations) ... ok
+test_grade_must_match_the_record (test_policy.Grade.test_grade_must_match_the_record) ... ok
+test_inline_comment_preserves_conflicting_field (test_policy.Grade.test_inline_comment_preserves_conflicting_field) ... ok
+test_literal_openers_do_not_hide_a_grade (test_policy.Grade.test_literal_openers_do_not_hide_a_grade) ... ok
+test_manifest_required_only_on_erdos (test_policy.Grade.test_manifest_required_only_on_erdos) ... ok
+test_multiline_and_escaped_openers (test_policy.Grade.test_multiline_and_escaped_openers) ... ok
+test_negated_grade_and_proof_pending_fail (test_policy.Grade.test_negated_grade_and_proof_pending_fail) ... ok
+test_prose_never_declares_a_grade (test_policy.Grade.test_prose_never_declares_a_grade) ... ok
+test_retired_vocabulary_is_not_a_grade (test_policy.Grade.test_retired_vocabulary_is_not_a_grade) ... ok
+test_single_exact_grade_passes (test_policy.Grade.test_single_exact_grade_passes) ... ok
+test_two_grade_lines_fail (test_policy.Grade.test_two_grade_lines_fail) ... ok
+test_visible_suffix_is_part_of_grade (test_policy.Grade.test_visible_suffix_is_part_of_grade) ... ok
+test_ambiguous_ids_rejected_before_comparison (test_policy.Identity.test_ambiguous_ids_rejected_before_comparison) ... ok
+test_identifier_contract (test_policy.Identity.test_identifier_contract) ... ok
+test_other_operator_root_on_newer_base_counts (test_policy.Identity.test_other_operator_root_on_newer_base_counts) ... ok
+test_same_folder_can_keep_id (test_policy.Identity.test_same_folder_can_keep_id) ... ok
+test_two_packets_with_one_id_fail (test_policy.Identity.test_two_packets_with_one_id_fail) ... ok
+test_unchanged_base_id_cannot_be_reused (test_policy.Identity.test_unchanged_base_id_cannot_be_reused) ... ok
+test_existing_manifest_correction_is_a_note (test_policy.Legacy.test_existing_manifest_correction_is_a_note) ... ok
+test_existing_source_edit_fails_without_a_packet (test_policy.Legacy.test_existing_source_edit_fails_without_a_packet) ... ok
+test_manifest_shaped_edit_is_not_an_exemption (test_policy.Legacy.test_manifest_shaped_edit_is_not_an_exemption) ... ok
+test_manifest_shaped_name_is_not_an_exemption (test_policy.Legacy.test_manifest_shaped_name_is_not_an_exemption) ... ok
+test_new_file_in_a_legacy_operator_project_fails (test_policy.Legacy.test_new_file_in_a_legacy_operator_project_fails) ... ok
+test_ordinary_addition_fails (test_policy.Legacy.test_ordinary_addition_fails) ... ok
+test_packet_is_fully_validated_even_under_a_migration_entry (test_policy.Legacy.test_packet_is_fully_validated_even_under_a_migration_entry) ... ok
+test_upgrade_adding_a_packet_to_a_legacy_folder_passes (test_policy.Legacy.test_upgrade_adding_a_packet_to_a_legacy_folder_passes) ... ok
+test_cannot_remove_registration_even_with_matching_tree (test_policy.Migration.test_cannot_remove_registration_even_with_matching_tree) ... ok
+test_entry_added_by_the_pull_request_does_not_count (test_policy.Migration.test_entry_added_by_the_pull_request_does_not_count) ... ok
+test_entry_at_base_covering_the_tree_passes (test_policy.Migration.test_entry_at_base_covering_the_tree_passes) ... ok
+test_entry_for_another_tree_fails (test_policy.Migration.test_entry_for_another_tree_fails) ... ok
+test_expired_entry_fails (test_policy.Migration.test_expired_entry_fails) ... ok
+test_unrelated_expiry_does_not_stop_valid_packet (test_policy.Migration.test_unrelated_expiry_does_not_stop_valid_packet) ... ok
+test_adding_a_result_at_a_root_fails (test_policy.Shallow.test_adding_a_result_at_a_root_fails) ... ok
+test_editing_a_root_file_is_not_a_failure (test_policy.Shallow.test_editing_a_root_file_is_not_a_failure) ... ok
+test_committed_bytes_and_stale_hash (test_preflight.Preflight.test_committed_bytes_and_stale_hash) ... ok
+test_missing_record_is_not_a_legacy_exemption (test_preflight.Preflight.test_missing_record_is_not_a_legacy_exemption) ... ok
+test_paper_requires_record (test_preflight.Preflight.test_paper_requires_record) ... ok
+test_symlink_is_not_evidence (test_preflight.Preflight.test_symlink_is_not_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 47 tests in 3.710s
+
+OK

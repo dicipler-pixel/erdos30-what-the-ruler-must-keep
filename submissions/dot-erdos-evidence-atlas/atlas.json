@@ -1,0 +1,15 @@
+{
+ "schema_version": 1, "id": "dot-erdos-evidence-atlas-20261213", "grade": "measured",
+ "origin": "Three public Erdős research repositories and the six-lane GitHub review record",
+ "destination": "Topic and status index with links back to each source",
+ "operator": "Associate findings with pinned revisions and test recorded tips with main checkers and draft Atlas preflight",
+ "preserved": "Recorded branch identity, path membership, evidence scope, grade and review state",
+ "lost": "Workspace-only experiments, omitted transcripts, later updates and unrecorded decisions",
+ "conditions": "Snapshot at b67e016, 52 ruler branches and two handoff trees before the inventory contribution",
+ "failure": "A repeated PR number can inflate a ledger and a repeated distance can invalidate a ruler",
+ "evidence": "Run python3 -B replay.py and compare with receipt.out. See triage.md for the optional git sweep.",
+ "references": ["https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/tree/b67e016e50e4c97a6abc31142e183f3842e4b319", "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/67", "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37", "https://github.com/dicipler-pixel/light-ledger-lean/tree/e7da19a55c9696025a40820429dfef3ca833f724"],
+ "novelty": "Source census and retrospective packaging checks with no new mathematical priority claim",
+ "next_question": "Which of the flagged legacy packets can be mapped to a corrected successor with an independent current-head review?",
+ "replay": "replay.py", "control": "replay.py", "receipt": "receipt.out"
+}
