@@ -75,6 +75,9 @@ LEAN_PATH="$OUT:$LEAN_PATH" leanchecker --verbose TwoWindow || fail "TwoWindow k
   echo '#print axioms Erdos30.no_binding_span_ge_205'; } > "$OUT/tw.lean"
 LEAN_PATH="$OUT:$LEAN_PATH" lean "$OUT/tw.lean" > "$OUT/tw.ax.log" 2>&1 || fail "TwoWindow axiom check"
 allowlist_check "$OUT/tw.ax.log" TwoWindow-axioms
+cat "$OUT/cb.ax.log" "$OUT/tw.ax.log" > "$OUT/principal.ax.out"
+diff -u receipts/PrincipalTheorems.axioms.out "$OUT/principal.ax.out" \
+  || fail "principal-theorem axiom receipt differs"
 
 # ---- POSITIVE probes: each MUST compile ----
 # P1 (CountingBound): the bound bites — a 3-mark Sidon set at span 2 < C(3,2) = 3

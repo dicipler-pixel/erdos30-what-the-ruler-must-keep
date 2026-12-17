@@ -60,7 +60,8 @@ scratch, never to tracked receipts/). It exits nonzero unless: lean is
 installed; both modules build; every axiom line stays inside the exact
 allowlist (`[propext, Classical.choice, Quot.sound]` or fewer — no
 `sorryAx`); the axiom receipts of `span_ge_choose_two` AND of both
-`no_binding_span_ge_205*` theorems print through a scratch olean import;
+`no_binding_span_ge_205*` theorems print through a scratch olean import
+and exactly match `receipts/PrincipalTheorems.axioms.out`;
 five positive probes compile (the bound rejects span 2 < C(3,2) at k = 3;
 both no_binding signatures apply; the witness regression data holds; the
 full span-137 sub-threshold instance verifies); and two negative breakers
@@ -116,6 +117,14 @@ The second checks the recorded rows only.
 Its generator and selection of 1,235 configurations were unavailable.
 The v2 check uses an explicit domain of 12,378 configurations.
 The two counts are not interchangeable.
+
+### Historical partial queries
+
+The two former `receipts/fresh/` one-query transcripts are preserved under
+`receipts/historical/2026-12-13/`. Its `PROVENANCE.md` records their exact
+limited scopes and hashes. Current comparisons cover all seven CountingBound
+lines, all 17 TwoWindow lines, and the three principal-theorem queries;
+the old one-line records are not current full audits.
 
 ### Identical transcripts consolidated
 
