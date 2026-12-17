@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "openmath-glm-flash-component-budget",
+  "grade": "proved",
+  "replay": "replay.sh",
+  "control": "replay.sh",
+  "origin": "Binding Sidon sets with a close-pair graph",
+  "destination": "A necessary span budget for the component count",
+  "operator": "Split sorted adjacent gaps at threshold u and sum the two lower bounds.",
+  "preserved": "Distinct positive differences and the endpoint span",
+  "lost": "Individual gap addresses in the lower bound",
+  "conditions": "Increasing Sidon marks in [0,N), coverage through u-1 and the stated component count",
+  "failure": "Dropping the triangular correction reverses the recorded u=181 decision.",
+  "evidence": "ComponentBudget.component_budget and component_budget_gaps plus nine stored rows",
+  "novelty": "Lean formalization of the component budget in the window ledger",
+  "next_question": "Which component patterns attain equality?",
+  "references": [
+    "DISTSUM_FULL_STACK_SCAN.md in openmath-coordinator-window-ledger-review",
+    "ComponentBudget.lean in this submission"
+  ],
+  "receipt": "receipts/fresh/axioms.log"
+}

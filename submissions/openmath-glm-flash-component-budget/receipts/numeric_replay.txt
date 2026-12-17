@@ -1,0 +1,58 @@
+== python3 numeric_replay.py ==
+== (1) prize windows 4w^4 <= 81N^3 < 4(w+2)^4, w = 2u-1 ==
+  u =   12: N in [24, 26]  (window size 3), N_max - 1 = 25
+  u =   16: N in [36, 38]  (window size 3), N_max - 1 = 37
+  u =   19: N in [46, 48]  (window size 3), N_max - 1 = 47
+  u =   22: N in [56, 58]  (window size 3), N_max - 1 = 57
+  u =   28: N in [77, 80]  (window size 4), N_max - 1 = 79
+  u =   32: N in [92, 95]  (window size 4), N_max - 1 = 94
+  u =  131: N in [612, 618]  (window size 7), N_max - 1 = 617
+  u =  140: N in [669, 675]  (window size 7), N_max - 1 = 674
+  u =  177: N in [916, 922]  (window size 7), N_max - 1 = 921
+  u =  179: N in [930, 936]  (window size 7), N_max - 1 = 935
+  u =  181: N in [944, 950]  (window size 7), N_max - 1 = 949
+  u =  182: N in [951, 957]  (window size 7), N_max - 1 = 956
+  u =  191: N in [1014, 1020]  (window size 7), N_max - 1 = 1019
+  u =  203: N in [1100, 1106]  (window size 7), N_max - 1 = 1105
+  u =  213: N in [1173, 1179]  (window size 7), N_max - 1 = 1178
+  u =  229: N in [1292, 1298]  (window size 7), N_max - 1 = 1297
+  u =  241: N in [1383, 1390]  (window size 8), N_max - 1 = 1389
+  u =  700: N in [5741, 5751]  (window size 11), N_max - 1 = 5750
+
+== (2)+(3) the nine recorded four-clique rows, corrected k labels ==
+  k= 32 u= 131 blocks=(5, 11, 11, 5)   sum(b)= 32 sum C(b,2)= 130=u-1  N-1=  617  budget(c=4)=  802  DEAD
+  k= 32 u= 140 blocks=(14, 8, 5, 5)    sum(b)= 32 sum C(b,2)= 139=u-1  N-1=  674  budget(c=4)=  829  DEAD
+  k= 36 u= 177 blocks=(13, 13, 5, 5)   sum(b)= 36 sum C(b,2)= 176=u-1  N-1=  921  budget(c=4)= 1062  DEAD
+  k= 36 u= 179 blocks=(16, 8, 6, 6)    sum(b)= 36 sum C(b,2)= 178=u-1  N-1=  935  budget(c=4)= 1068  DEAD
+  k= 38 u= 203 blocks=(5, 14, 14, 5)   sum(b)= 38 sum C(b,2)= 202=u-1  N-1= 1105  budget(c=4)= 1207  DEAD
+  k= 40 u= 213 blocks=(6, 14, 14, 6)   sum(b)= 40 sum C(b,2)= 212=u-1  N-1= 1178  budget(c=4)= 1308  DEAD
+  k= 38 u= 191 blocks=(15, 11, 6, 6)   sum(b)= 38 sum C(b,2)= 190=u-1  N-1= 1019  budget(c=4)= 1171  DEAD
+  k= 40 u= 229 blocks=(18, 10, 6, 6)   sum(b)= 40 sum C(b,2)= 228=u-1  N-1= 1297  budget(c=4)= 1356  DEAD
+  k= 42 u= 241 blocks=(6, 15, 15, 6)   sum(b)= 42 sum C(b,2)= 240=u-1  N-1= 1389  budget(c=4)= 1467  DEAD
+
+  under the OLD (mislabelled) k = 36 for the last two corrected rows:
+  k= 36 u= 203 blocks=(5, 14, 14, 5)   budget(c=4)= 1140  DEAD
+  k= 36 u= 213 blocks=(6, 14, 14, 6)   budget(c=4)= 1170  ALIVE
+
+== the u = 181 arithmetic correction (m8 REPORT.md section 6) ==
+  blocks (4, 4, 6, 18): sum(b) = 32, sum C(b,2) = 180 = u-1: True
+  prize window at u=181: N in [944, 950], N_max - 1 = 949
+  budget(c=4) = C(29,2) + 3*181 + C(3,2) = 406 + 543 + 3 = 952
+  budget without the C(c-1,2) term = 949 (= the '949' quoted in m8's report)
+  verdict with the full bound: 952 > 949 -> DEAD at u = 181
+  first u with a c=4 survivor at k=32: u = 182 (budget 955 <= N_max-1 = 956)
+
+== (4) negative controls: the budget must not kill live configurations ==
+  calibration point k=7,N=26,u=12 (m8: 4 binding sets): budget = 21 <= 25? True
+  k=8 at u=16, N_max-1 = 37 (census minimum rho): budget = 28 <= 37? True
+  k=8 at u=16 with two components: budget = 37 <= 37? True
+
+== c_max at the campaign's design points (paper: c=4 first feasible at u=182 for k=32) ==
+  k=32, u= 131: N_max-1 = 617, c_max = 2
+  k=32, u= 177: N_max-1 = 921, c_max = 3
+  k=32, u= 179: N_max-1 = 935, c_max = 3
+  k=32, u= 181: N_max-1 = 949, c_max = 3
+  k=32, u= 182: N_max-1 = 956, c_max = 4
+  k=32, u= 203: N_max-1 = 1105, c_max = 4
+  k=32, u= 229: N_max-1 = 1297, c_max = 4
+exit status: 0
