@@ -1,0 +1,4 @@
+Run python3 receipts/MirrorParity_check.py from this submission.
+The exact stdout is in receipts/MirrorParity_check.out.
+The 40 endpoint pairs confirm the lower bound on cardinality is necessary.
+The search ends at span 40 and cardinality 8. The Lean proof is separate.
