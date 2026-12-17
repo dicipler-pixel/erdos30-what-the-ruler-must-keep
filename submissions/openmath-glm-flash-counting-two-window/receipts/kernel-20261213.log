@@ -1,0 +1,2 @@
+PASS 53/CountingBound.lean kernel.replay declarations=16 theorems=14 skippedUnsafeOrPartial=0
+PASS 53/TwoWindow.lean kernel.replay declarations=99 theorems=85 skippedUnsafeOrPartial=0

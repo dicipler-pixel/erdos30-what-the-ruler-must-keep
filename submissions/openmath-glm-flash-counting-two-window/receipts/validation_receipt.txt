@@ -1,0 +1,25 @@
+PASS A1 windows tile: L(N+1) - L(N) is 0 or 1 for every N <= 20001
+PASS A2 every N has its window index L and 3L < 2N (window widths tile)  max L/N over N<=20000 = 0.600000
+PASS A3 L(201) = 56  (span s = 200)  L(201)=56
+PASS A4 L(206) = 57  (span s = 205)  L(206)=57
+PASS A5 L(224) = 60  (span s = 223; the UPDATE 9 erratum says 61)  L(224)=60
+PASS A6 L = 61 at N = 224 is impossible  4*123^4 = 915546564 > 81*224^3 = 910393344
+PASS A7 L >= 57 for every N in [206, 20000] (window_L_ge_57)
+PASS A8 kernel core of window_L_ge_57: 4*115^4 <= 81*206^3  699602500 <= 708087096
+PASS A9 the case hypothesis 3L < S holds for every span S in [205, 20000]
+PASS B1 span >= C(k,2) on all 726180 exhaustive k<=8 sets with span <= 25
+PASS C1 far pairs >= a*b + 2*(k-a-b) (L2) on 1235 (set, L) configurations
+PASS C2 a*b + 2*(13-a-b) = (a-2)(b-2)+22 whenever a,b >= 2 and a+b <= 13
+PASS D1 the span-137 record set is Sidon
+PASS D2 its span 137 >= C(13,2) = 78
+PASS D3 the record set is binding at its window L = 42
+PASS D4 L1 for the record set: far pairs = 78 - L  far=36, 78-L=36
+PASS E1 budget_thirteen: a*b + 2*(13-a-b) >= 22 for all 2<=a,b, a+b<=13
+PASS E2 C(13,2) = 78 and the certified L_max(12) = 47 <= C(12,2) = 66
+PASS F1 all 322 committed binding census sets are Sidon with the stated span
+PASS F2 every committed set has span >= C(k,2) (counting bound)
+PASS F3 every committed set is binding at its window L = u-1
+PASS F4 L1 on all committed sets: far pairs = C(k,2) - L
+PASS F5 L2 on the committed sets with span > 3L
+
+FAILURES: none
