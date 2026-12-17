@@ -17,7 +17,7 @@ Grade: proved
 Formalized in Lean 4 (Mathlib at the pinned
 `leanprover/lean4:v4.35.0` toolchain); axiom receipt for the two principal
 theorems `[propext, Classical.choice, Quot.sound]`
-(`receipts/ComponentBudget.axioms.txt`, reproduced 2026-12-13 on Lean 4.35.0: both queries exit 0 and
+(`receipts/ComponentBudget.axioms.out`, reproduced 2026-12-13 on Lean 4.35.0: both queries exit 0 and
 report exactly `[propext, Classical.choice, Quot.sound]`; the module carries no in-file `#print axioms` lines
 — the asserting replay regenerates the two main ones via a scratch olean +
 import); no `sorry`, no `native_decide`, no
@@ -29,11 +29,11 @@ hypothesis.
 
 **Replay.** `./replay.sh` (asserting: requires `lean`; fails unless the
 build exits 0, the scratch olean + import yields the `component_budget`
-axiom line, and no `sorryAx` appears). The recorded transcripts are in the packet:
-`receipts/ComponentBudget.compile.log` (command, exit status **0**, empty output — a clean elaboration
-prints nothing), `receipts/ComponentBudget.axioms.txt` (the two `#print axioms` queries and their output,
-both commands exit **0**), `receipts/fresh/build.log` (a second, fresh run, same exit status) and
-`receipts/fresh/axioms.log`.
+axiom line, and no `sorryAx` appears). The canonical axiom receipt is `receipts/ComponentBudget.axioms.out`, two
+raw lines regenerated from a scratch olean and compared by the wrapper.
+Former annotated, duplicate and `fresh` logs are preserved under
+`receipts/historical/2026-12-13/` with old paths, hashes, commands and exit
+statuses in its `PROVENANCE.md`; they are not additional current runs.
 Expected output includes `REPLAY PASS` with status 0.
 
 **Negative control.** The typechecker is the control: the budget's constants
@@ -74,6 +74,6 @@ rows and the arithmetic boundary at u = 181 and 182. The wrapper compares
 the output with `receipts/numeric_replay_check.out`. The historical
 `numeric_replay.txt` is input. The unnamed search behind it is outside this replay.
 
-The former empty root logs now point to the canonical nonempty transcripts
-under `receipts/`. The axiom output is compared once, against the existing
-`receipts/fresh/axioms.log`. The negative Lean probe must fail at a type mismatch.
+The axiom output is compared once, against
+`receipts/ComponentBudget.axioms.out`. No tracked path is named `fresh`.
+The negative Lean probe must fail at a type mismatch.

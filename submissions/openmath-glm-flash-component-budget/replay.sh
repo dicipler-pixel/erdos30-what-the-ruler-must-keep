@@ -89,7 +89,7 @@ fi
 grep -q "error" "$OUT/n1.log" || fail "N1: no compile error recorded"
 grep -qi "type mismatch" "$OUT/n1.log" || fail "N1: failed for an unintended reason (no type mismatch)"
 grep -q "unknownIdentifier" "$OUT/n1.log" && fail "N1: failed at name resolution, not mathematics"
-diff -u receipts/fresh/axioms.log "$OUT/axioms.log" || fail "principal axiom output changed"
+diff -u receipts/ComponentBudget.axioms.out "$OUT/axioms.log" || fail "principal axiom output changed"
 
 # S2: the finite numeric receipt (nine four-block rows and the 181/182 boundary), regenerated and compared.
 python3 receipts/numeric_replay_check.py > "$OUT/numeric.out" 2>&1 \
