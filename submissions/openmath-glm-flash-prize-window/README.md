@@ -34,14 +34,20 @@ The wrapper verifies checksums, builds a temporary module, runs leanchecker,
 and checks 38 axiom reports against `receipts/PrizeWindow.axioms.out`.
 It also compares the exact output of `python3 receipts/window_check.py`
 with `receipts/window_check.out`. A successful run finishes with
-`REPLAY PASS` and exits zero. Generated logs stay in scratch.
+`REPLAY PASS` and exits zero. Generated logs stay in scratch. Those two
+`.out` files are the only current machine-compared axiom/numeric receipts.
+Former annotated and `fresh` logs are preserved under
+`receipts/historical/2026-12-13/`; its `PROVENANCE.md` maps every old path
+and digest. They are historical, not additional current runs.
 
 ## Negative control
 
 The typechecker must reject using the inequality at N = 2, m = 3 as
 an equality. A positive probe excludes the adjacent candidate 23 at
 N = 58. The separate decimal comparison covers N = 1 through 200000.
-The nearest half-integer distance was about 2.364e-6 at N = 80066.
+The nearest half-integer distance was about 2.364e-6 at N = 80066;
+`receipts/window_check.py` recomputes this decimal measurement and the
+wrapper compares its exact output.
 
 ## Not checked
 
