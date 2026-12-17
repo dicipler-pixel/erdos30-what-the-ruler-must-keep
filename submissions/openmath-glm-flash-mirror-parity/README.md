@@ -37,6 +37,9 @@ and checks 17 axiom reports against `receipts/MirrorParity.axioms.txt`.
 It also compares the exact output of `python3 receipts/MirrorParity_check.py`
 with `receipts/MirrorParity_check.out`. A successful run finishes with
 `REPLAY PASS` and exits zero. Generated logs stay in scratch.
+`receipts/MirrorParity.axioms.txt` is the sole canonical axiom transcript;
+the two former byte-identical log paths and their digest are recorded in
+`receipts/PROVENANCE-2026-12-13.md`, not presented as separate builds.
 
 ## Negative control
 
