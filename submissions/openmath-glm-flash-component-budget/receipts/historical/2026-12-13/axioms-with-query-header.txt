@@ -1,0 +1,11 @@
+# Reproduced axiom queries, 2026-12-13. Two commands, both from this folder:
+#     lean -o $SCRATCH/ComponentBudget.olean ComponentBudget.lean     # exit status: 0
+#     LEAN_PATH="$SCRATCH:$LEAN_PATH" lean $SCRATCH/ax.lean          # exit status: 0
+# where the axioms file was:
+#     import ComponentBudget
+#     #print axioms ComponentBudget.component_budget
+#     #print axioms ComponentBudget.component_budget_gaps
+# Output:
+'ComponentBudget.component_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ComponentBudget.component_budget_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+# Toolchain: Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
