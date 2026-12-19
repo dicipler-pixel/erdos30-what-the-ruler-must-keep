@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "erdos30-deepseek-session-inventory-v1",
+  "grade": "open",
+  "replay": "replay.sh",
+  "receipt": "receipt.out",
+  "control": "check_inventory.py",
+  "references": [
+    "Erdos 30 PR 66 at f759c963",
+    "Erdos 30 PRs 63 to 65 as pinned in inventory.tsv"
+  ],
+  "origin": "December 8 session with 49 paths",
+  "destination": "Inventory with one reference per original path",
+  "operator": "Compare historical and subsequent Git blobs by SHA-256",
+  "preserved": "Original revisions, paths and hashes for all 49 files",
+  "lost": "Historical matches do not show later revisions are equivalent",
+  "conditions": "History replay needs every pinned commit",
+  "failure": "Incomplete indexes, duplicate paths and malformed digests fail",
+  "evidence": "Offline structural receipt and separately reproduced Git history receipt",
+  "novelty": "Separates 25 exact matches from four revised copies and 20 unique paths",
+  "next_question": "Which unique records merit individual research follow-up?"
+}
