@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "id": "erdos30.openmath.l62.pruning-correction",
+  "origin": "Frozen L=62 separator with four gaps in 1 through 63.",
+  "destination": "Corrected node count under ascending a,b,c,d search.",
+  "operator": "Reject duplicate labels on every determined pair.",
+  "preserved": "All 7146 clean completions and zero exactly-once completions.",
+  "lost": "The earlier conclusion about optimal pruning is withdrawn.",
+  "conditions": "14 marks, fixed nine internal gaps, labels through 62.",
+  "failure": "Committing to one Hall matching discards all clean completions.",
+  "evidence": "Independent exhaustive enumeration matches the full ordered trace.",
+  "novelty": "Corrected duplicate pruning saves 2709 visits against the faulty baseline.",
+  "next_question": "Can a different sound rule reduce the search further?",
+  "grade": "exhaustively replayed",
+  "references": ["Erdos 30, L=62 separator, ADDRESS_TEST_01.md correction of 2026-12-08"],
+  "replay": "replay.sh",
+  "receipt": "receipt_brute.out",
+  "control": "control_four_mark.py"
+}

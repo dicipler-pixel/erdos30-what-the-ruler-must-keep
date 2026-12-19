@@ -1,0 +1,113 @@
+==============================================================================
+case m1   L=6 u=7   variables 2, admissible vectors 49
+  forced labels : [3, 5]
+  missing labels: [1, 2, 4, 6]
+  (1) count-only            : accept  (11 edges vs 4 labels)
+  (2) raw Hall              : accept
+  (3) Hall after local dup  : accept  (9 edges after filtering)
+  (4) weak joint coverage   : REJECT  (max simultaneous coverage 3 of 4 missing)
+      best vector {'g1': 1, 'g2': 1} covers [1, 4, 6] and misses [2]
+  (5) strong exactly-once   : REJECT  (max labels realised exactly once: 5 of 6)
+      best vector {'g1': 1, 'g2': 2}: missing [6], repeated {}
+==============================================================================
+case m2   L=11 u=12   variables 2, admissible vectors 144
+  forced labels : [1, 2, 3, 4, 5, 6, 7, 10]
+  missing labels: [8, 9, 11]
+  (1) count-only            : accept  (13 edges vs 3 labels)
+  (2) raw Hall              : accept
+  (3) Hall after local dup  : REJECT  (6 edges after filtering)
+      deficient Hall set: (8, 9, 11), neighbours [(0, 2, 3), (1, 2, 3)]
+  (4) weak joint coverage   : REJECT  (max simultaneous coverage 2 of 3 missing)
+      best vector {'tau': 1, 'sig': 1} covers [8, 11] and misses [9]
+  (5) strong exactly-once   : REJECT  (max labels realised exactly once: 10 of 11)
+      best vector {'tau': 8, 'sig': 9}: missing [11], repeated {}
+==============================================================================
+case m3   L=6 u=7   variables 2, admissible vectors 5
+  forced labels : [1, 2, 4, 6]
+  missing labels: [3, 5]
+  (1) count-only            : accept  (7 edges vs 2 labels)
+  (2) raw Hall              : accept
+  (3) Hall after local dup  : REJECT  (0 edges after filtering)
+      deficient Hall set: (3,), neighbours []
+  (4) weak joint coverage   : REJECT  (max simultaneous coverage 1 of 2 missing)
+      best vector {'x': 1, 'y': 5} covers [5] and misses [3]
+  (5) strong exactly-once   : REJECT  (max labels realised exactly once: 3 of 6)
+      best vector {'x': 1, 'y': 5}: missing [3], repeated {1: 2, 2: 2}
+==============================================================================
+case m5   L=12 u=13   variables 2, admissible vectors 169
+  forced labels : [3, 4, 5, 6, 7, 12]
+  missing labels: [1, 2, 8, 9, 10, 11]
+  (1) count-only            : accept  (28 edges vs 6 labels)
+  (2) raw Hall              : accept
+  (3) Hall after local dup  : REJECT  (6 edges after filtering)
+      deficient Hall set: (1,), neighbours []
+  (4) weak joint coverage   : REJECT  (max simultaneous coverage 3 of 6 missing)
+      best vector {'t1': 1, 't2': 2} covers [1, 2, 8] and misses [9, 10, 11]
+  (5) strong exactly-once   : REJECT  (max labels realised exactly once: 8 of 12)
+      best vector {'t1': 6, 't2': 1}: missing [2, 8, 11], repeated {6: 3}
+==============================================================================
+case m6   L=7 u=8   variables 2, admissible vectors 64
+  forced labels : [2, 4, 6]
+  missing labels: [1, 3, 5, 7]
+  (1) count-only            : accept  (13 edges vs 4 labels)
+  (2) raw Hall              : accept
+  (3) Hall after local dup  : accept  (13 edges after filtering)
+  (4) weak joint coverage   : REJECT  (max simultaneous coverage 3 of 4 missing)
+      best vector {'z': 1, 'w': 1} covers [1, 3, 5] and misses [7]
+  (5) strong exactly-once   : REJECT  (max labels realised exactly once: 6 of 7)
+      best vector {'z': 1, 'w': 5}: missing [7], repeated {}
+==============================================================================
+case m7   L=5 u=6   variables 2, admissible vectors 2
+  forced labels : [1, 3, 5]
+  missing labels: [2, 4]
+  (1) count-only            : accept  (4 edges vs 2 labels)
+  (2) raw Hall              : accept
+  (3) Hall after local dup  : REJECT  (0 edges after filtering)
+      deficient Hall set: (2,), neighbours []
+  (4) weak joint coverage   : accept  (max simultaneous coverage 2 of 2 missing)
+  (5) strong exactly-once   : REJECT  (max labels realised exactly once: 4 of 5)
+      best vector {'g1': 2, 'g2': 4}: missing [], repeated {3: 2}
+==============================================================================
+case m8   L=15 u=16   variables 2, admissible vectors 256
+  forced labels : [2, 3, 4, 5, 6, 7, 8, 9, 10]
+  missing labels: [1, 11, 12, 13, 14, 15]
+  (1) count-only            : accept  (32 edges vs 6 labels)
+  (2) raw Hall              : accept
+  (3) Hall after local dup  : REJECT  (10 edges after filtering)
+      deficient Hall set: (1,), neighbours []
+  (4) weak joint coverage   : REJECT  (max simultaneous coverage 4 of 6 missing)
+      best vector {'x': 5, 'y': 5} covers [11, 12, 13, 15] and misses [1, 14]
+  (5) strong exactly-once   : REJECT  (max labels realised exactly once: 12 of 15)
+      best vector {'x': 5, 'y': 5}: missing [1, 14], repeated {5: 3}
+==============================================================================
+case m4   L=15 u=16   variables 2, admissible vectors 256
+  forced labels : [1, 2, 3, 4, 5, 6, 7, 9, 13]
+  missing labels: [8, 10, 11, 12, 14, 15]
+  (1) count-only            : accept  (31 edges vs 6 labels)
+  (2) raw Hall              : accept
+  (3) Hall after local dup  : REJECT  (13 edges after filtering)
+      deficient Hall set: (8, 10, 11), neighbours [(0, 2, 3), (1, 2, 3)]
+  (4) weak joint coverage   : REJECT  (max simultaneous coverage 4 of 6 missing)
+      best vector {'x': 5, 'y': 8} covers [8, 10, 14, 15] and misses [11, 12]
+  (5) strong exactly-once   : REJECT  (max labels realised exactly once: 12 of 15)
+      best vector {'x': 5, 'y': 8}: missing [11, 12], repeated {5: 2}
+
+-- m8 read without its closedness clause: a fresh run may be adjoined --
+   runs [[2, 6, 16], [3, 7, 16], [4, 5], [1], [11], [12], [13], [14], [15]]
+   every label 1..15 realised exactly once: True
+
+-- negative controls --
+  control 1  count-only rejects a two-run fixture with labels 2..6 unrealisable: as required
+  control 2  raw Hall accepts m2 and the duplicate filter then rejects it: as required
+  control 3  m8 clause-free witness without label 15 rejects: as required
+
+==============================================================================
+case L   (1)    (2)    (3)    (4)    (5)   
+m1   6   acc    acc    acc    REJ    REJ   
+m2   11  acc    acc    REJ    REJ    REJ   
+m3   6   acc    acc    REJ    REJ    REJ   
+m5   12  acc    acc    REJ    REJ    REJ   
+m6   7   acc    acc    acc    REJ    REJ   
+m7   5   acc    acc    REJ    acc    REJ   
+m8   15  acc    acc    REJ    REJ    REJ   
+m4   15  acc    acc    REJ    REJ    REJ   
