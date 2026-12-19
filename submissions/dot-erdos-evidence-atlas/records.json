@@ -1,0 +1,3187 @@
+[
+ {
+  "title": "Erdős 30",
+  "area": "Goal",
+  "status": "open",
+  "result": "The question asks whether h(N)=√N+Oε(N^ε) for every ε>0. Main reports no change to the quarter-power exponent.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/OPEN_PROBLEMS.md · record date 2026-12-11",
+  "date": "2026-12-11"
+ },
+ {
+  "title": "Deficit and exponent",
+  "area": "Goal",
+  "status": "proved",
+  "result": "A uniform lower bound k²−Ck^α on optimal span, 1≤α<2, would imply an upper error (C/2+o(1))N^((α−1)/2). The hypothesis is the hard step.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/paper_v6/erdos30_ruler_v6.tex · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Six-lane provenance",
+  "area": "Review",
+  "status": "Historical",
+  "result": "Dec 6. Samwise records distinct Dot, Claude, Kimi, DeepSeek, GLM Flash and reviewer branches. Open Math coordinator is an additional intake lane. Branch labels identify responsibility, not independent models or proofs.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/f8a0545bd37ce128e71ad834ac0fe781e4b234e6/samwise/REVIEW.md"
+ },
+ {
+  "title": "Smoothing barrier",
+  "area": "Goal",
+  "status": "open",
+  "result": "Main credits external work for the upper constant 2√2/3. A matching barrier for the whole smoothing framework is recorded as unrefereed. That constant says nothing by itself about lowering the exponent.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/OPEN_PROBLEMS.md · record date 2026-12-11",
+  "date": "2026-12-11"
+ },
+ {
+  "title": "Exact window identity",
+  "area": "Window ledger",
+  "status": "proved",
+  "result": "Theorem A balances boundary, lag and variance terms at each window. At binding windows the residue reduces to a two-end crowding requirement.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/paper/main.tex · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Gap split and components",
+  "area": "Window ledger",
+  "status": "proved",
+  "result": "A binding k-mark set with c close-pair components must satisfy choose(k−c+1,2)+(c−1)u+choose(c−1,2) ≤ N−1.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/paper/main.tex · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Four-clique targets",
+  "area": "Window ledger",
+  "status": "exhaustively replayed",
+  "result": "Jeromie Beasley’s distance-sum obstruction plus the component budget reject all nine listed designs. A separate placement check must still exclude repeated cross distances in any surviving design.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/README.md · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Wider scan",
+  "area": "Window ledger",
+  "status": "measured",
+  "result": "At k=32–48 and u=131–700, the distance-sum screen leaves 6,516 of 8,308 design points. The combined screen leaves 3,447, of which 899 use only exact diameter inputs. These are candidate counts.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/DISTSUM_FULL_STACK_SCAN.md · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Distance-sum limitation",
+  "area": "Window ledger",
+  "status": "proved",
+  "result": "The distance-sum obstruction alone cannot settle the non-cluster case under the paper’s stated size and capacity hypotheses.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/paper/main.tex · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Two candidate challenges",
+  "area": "Window ledger",
+  "status": "open",
+  "result": "The five-block partition of 1–918 with cross-Sidon placement and the jammed 18-mark middle at k=26 remain proposed tests of the one-window conjecture. Neither is a constructed refutation.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/OPEN_PROBLEMS.md · record date 2026-12-11",
+  "date": "2026-12-11"
+ },
+ {
+  "title": "Cover maxima at four to eleven marks",
+  "area": "Window ledger",
+  "status": "exhaustively replayed",
+  "result": "For 4 through 11 marks the longest consecutive prefixes are 6, 9, 13, 18, 21, 28, 37 and 45. The q=10 and 11 cases reach the recorded ceiling.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/README.md · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Sliding-count obstruction",
+  "area": "Window ledger",
+  "status": "proved",
+  "result": "The cover length is O(q^(5/3)) in the mark count q, ruling out a fixed positive fraction of all pairs in the limit. The recorded numerical crossover correction uses q≥3,326.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/paper/main.tex · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Binding census",
+  "area": "Window ledger",
+  "status": "exhaustively replayed",
+  "result": "The k=8,9,10,11,12 counts are 54, 64, 68, 76, 60. The reported minimum ratio is 227529/109744. The high-order question is open.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/OPEN_PROBLEMS.md · record date 2026-12-11",
+  "date": "2026-12-11"
+ },
+ {
+  "title": "Census receipt gap",
+  "area": "Corrections",
+  "status": "measured",
+  "result": "The first k=12 receipt ended at span 156. Its original completion claim outran its evidence by six spans.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/paper/ERRATUM.md · record date 2026-12-08",
+  "date": "2026-12-08"
+ },
+ {
+  "title": "Census completion",
+  "area": "Window ledger",
+  "status": "measured",
+  "result": "Six separately preserved coordinator transcripts report zero solutions at spans 157–162, leaving 60 binding sets at k=12.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-k12-census-completion/README.md · record date 2026-12-08",
+  "date": "2026-12-08"
+ },
+ {
+  "title": "Thirteen-mark equality core",
+  "area": "Window ledger",
+  "status": "exhaustively replayed",
+  "result": "For spans 200–204 the prize window requires 56 short distances. Only 22 pairs can be far. With the twelve-mark Sidon cover bound, the equality core excludes all five spans. The smaller spans remain unsettled by this test.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/dot-cap200-equality-core/README.md · record date 2026-12-11",
+  "date": "2026-12-11"
+ },
+ {
+  "title": "Lean scope",
+  "area": "Formal review",
+  "status": "measured",
+  "result": "The coordinator supplies build instructions and an axiom record for 13 Lean modules. These formalize specific statements, not the entire campaign.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/lean/BUILD.md · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Paper v6",
+  "area": "Formal review",
+  "status": "measured",
+  "result": "The paper revision addresses the order invariant and preserves v5. Its build receipt is separate from mathematical verification.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/paper_v6/README.md · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Several centres",
+  "area": "Labels",
+  "status": "exhaustively replayed",
+  "result": "Requiring all contiguous spans to respect ruler minima lowers the relaxed edge cap. At L=11 with seven gaps the recorded joint maximum is 14. The anchored profile need not maximize the count.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/archive/private-dev-2026-12-06/addenda/atlas-multicentre-2026-12-05/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Shared reach",
+  "area": "Labels",
+  "status": "exhaustively replayed",
+  "result": "For synthetic t=21, H=14, K=19 the joint capacity is 185, versus 194 at independent centres. The bound did not yield a short-length improvement in the tested regime.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/archive/private-dev-2026-12-06/addenda/atlas-joint-centres-dot/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Counting ceiling",
+  "area": "Labels",
+  "status": "proved",
+  "result": "Span restrictions and an unlabelled supplier count alone cannot force a leading constant above 2 on √L by this method.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/archive/private-dev-2026-12-06/addenda/atlas-labelled-suppliers-dot/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Five-gap failure",
+  "area": "Labels",
+  "status": "exhaustively replayed",
+  "result": "At L=14 the marks 0,3,4,6,11,17 yield 14 short pairs but miss 9,10,12 and repeat 3,6,11. Six gaps are required when the labels must match.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/archive/private-dev-2026-12-06/addenda/atlas-labelled-suppliers-dot/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Initial staircase",
+  "area": "Labels",
+  "status": "exhaustively replayed",
+  "result": "Exact labels through L=26 raised the finite lower bound at q=32 from 51 to 52 and improved 17 tested prime-power bounds by one. Later inventory bounds are stronger.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/archive/private-dev-2026-12-06/addenda/atlas-labelled-integer-floor-dot/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Seven-gap census at L=22",
+  "area": "Labels",
+  "status": "exhaustively replayed",
+  "result": "Among 271,744,772 vectors with no repeated short sum, 34 missed exactly one label and none covered all 22. Eight gaps give 34 covers.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/archive/private-dev-2026-12-06/addenda/atlas-run-solid-2026-12-06/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Smith and Snell readings",
+  "area": "Motion",
+  "status": "exhaustively replayed",
+  "result": "Raw Smith magnitude locates the nearest wall in 31 of 34 near misses. The missing reading m can be added alone at an end exactly when m plus the end gap exceeds L. Twelve near misses finish this way.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/archive/private-dev-2026-12-06/addenda/atlas-run-solid-2026-12-06/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Reverse Smith ordering",
+  "area": "Motion",
+  "status": "measured",
+  "result": "Filling low lengths last found witnesses in roughly one sixth as many search steps at L=23–26. Lower cutoffs were mixed and reversing the face order was worse. An exhaustive exclusion gains no speed from mere reordering.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/archive/private-dev-2026-12-06/addenda/atlas-run-solid-2026-12-06/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Claude and Dot staircase",
+  "area": "Labels",
+  "status": "exhaustively replayed",
+  "result": "In the relaxed run model, 8 gaps suffice through 28. The next forced counts are 9 at 29, 10 at 38, 11 at 46 and 12 at 48. Two methods agree. This gives the genuine 12-mark cover maximum 47.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/claude-labelled-staircase-beyond-26/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Twelve gaps through 60",
+  "area": "Labels",
+  "status": "exhaustively replayed",
+  "result": "Separate runs may repeat lengths above the cutoff. Twelve gaps suffice from 48 to 60 in this relaxation. At 61 a witness and exhaustive exclusion give 13. Twelve gaps and twelve marks describe different questions.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/dot-staircase-50/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Fourteen-gap threshold",
+  "area": "Labels",
+  "status": "open",
+  "result": "Main asks for the first relaxed cutoff forcing 14 gaps, and whether labelled capacity eventually beats 2√L. A positive finite gain is insufficient.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/OPEN_PROBLEMS.md · record date 2026-12-11",
+  "date": "2026-12-11"
+ },
+ {
+  "title": "Two-window floor",
+  "area": "Planar gaps",
+  "status": "proved",
+  "result": "Combining L and 2L gives G≥1.5q+((5−2√2)/6)√q−O(q^(1/4)) for cyclic planar difference sets. The original finite table showed no additional integer gain.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/archive/private-dev-2026-12-06/addenda/atlas-two-scale-dot/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Halving closure",
+  "area": "Planar gaps",
+  "status": "proved",
+  "result": "Under doubling symmetry an even gap forces the half-length gap. The initial coefficient 1.6006862246 was later improved by the whole-circle calculation.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/archive/private-dev-2026-12-06/addenda/atlas-singer-gap-halving-dot/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Whole-circle division",
+  "area": "Planar gaps",
+  "status": "proved",
+  "result": "For fixed characteristic p the Singer floor has leading coefficient above 1.5. At p=2 it is approximately 1.60082823617. The q=32,768 lower bound is 52,457.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/replay/atlas-singer-frobenius-dot/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Hall multiplier bridge",
+  "area": "Planar gaps",
+  "status": "proved",
+  "result": "Centering extends gap division to cyclic planar perfect difference sets at any prime divisor of the order. The argument requires no assertion that every planar set is Singer.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/replay/atlas-cyclic-planar-multiplier-dot/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Exact planar minima",
+  "area": "Planar gaps",
+  "status": "exhaustively replayed",
+  "result": "At q=32,64,81,128 the smallest possible largest cyclic gaps are 76,185,245,464. These are minima over the specified planar sets, not maximum gaps of a selected family.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/replay/atlas-cyclic-planar-multiplier-dot/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Eight adjacent probes",
+  "area": "Planar gaps",
+  "status": "exhaustively replayed",
+  "result": "At order 32, checking repeated adjacent gaps at eight fixed lengths is sufficient to force 76. Seven do not suffice for this detector.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/replay/atlas-cyclic-planar-multiplier-dot/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Order 64 breaks the shortcut",
+  "area": "Planar gaps",
+  "status": "exhaustively replayed",
+  "result": "Two enumerations agree on 16,839,776 centred possibilities. Floors rise from 114 with repeats to 161 for distinct gaps and 185 on checking one- and two-gap spans together.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/replay/atlas-two-gap-scale-dot/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Two tests suffice at 64",
+  "area": "Planar gaps",
+  "status": "exhaustively replayed",
+  "result": "Of 572,818 centred candidates below 185, adjacent uniqueness leaves 74 and the single-gap versus two-gap collision test leaves six. Together they leave zero. The two separate uniqueness tests without cross comparison leave two.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/replay/atlas-eliminating-ruler-dot/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Order information survives",
+  "area": "Planar gaps",
+  "status": "exhaustively replayed",
+  "result": "At q=9 a third ordered witness distinguishes records passing the pair check. An inventory need not encode a realizable cyclic ordering.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/replay/atlas-singer-frobenius-dot/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Ranked halving at k=129",
+  "area": "Inventories",
+  "status": "exhaustively replayed",
+  "result": "Generic ranked constraints first meet the target at cap 210. The integer maximum is 16,538 there and 16,426 at 209 against a target of 16,513. The Lean check is limited to the witness.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/kimi-ranked-halving-k129/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Stronger short-label caps",
+  "area": "Inventories",
+  "status": "exhaustively replayed",
+  "result": "For q=128 and 256 the least exact-sum caps are 211 and 418 in this relaxation. At q=512 the threshold 829 attains at least the target. Equality there is unproved.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/dot-ranked-gap-halving/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Odd-root prefix inventories",
+  "area": "Inventories",
+  "status": "exhaustively replayed",
+  "result": "Using eleven labelled caps raises the finite floors at q=16 and 32 from 28 and 54 to 29 and 55. Orders 4,8,64 do not improve. These bounds assume doubling invariance.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-labelled-halving-join/README.md · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Proper-run restriction",
+  "area": "Corrections",
+  "status": "proved",
+  "result": "Full cyclic runs can invalidate the proper-run capacity argument. The failures start at T=154 for the q=16 example and T=562 for q=32.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-kimi-review-corrections-extended/CORRECTIONS.md · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Direction of the rank bound",
+  "area": "Corrections",
+  "status": "proved",
+  "result": "A₅=10 refutes A₅≥11. Smaller thresholds raise the bound. At q=25 the ceiling moves from 40 to 41 with the tighter caps. The source’s stronger conclusion is unsupported.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-kimi-review-corrections-extended/CORRECTIONS.md · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Label multiplicity correction",
+  "area": "Corrections",
+  "status": "exhaustively replayed",
+  "result": "For (L,H)=(3,2),(9,4),(13,5) the oriented counts are 2,4,4. The old 1,2,2 counts did not change feasibility thresholds.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-kimi-review-corrections/CORRECTIONS.md · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "From a circle to a ruler",
+  "area": "Singer",
+  "status": "proved",
+  "result": "Cutting a cyclic Sidon set across a gap G gives a linear ruler of span v−G. Empty starts at width r are the sum of max(g−r,0) over cyclic gaps g.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/paper_v6/erdos30_ruler_v6.tex · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Smallest gaps",
+  "area": "Singer",
+  "status": "proved",
+  "result": "At q≥3 a planar wheel has exactly one gap of length 1 and one of length 2. A collinear triple statistic in the four-site window decides whether it has a gap of length 3.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/paper_v6/erdos30_ruler_v6.tex · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Rank ceiling",
+  "area": "Singer",
+  "status": "proved",
+  "result": "The jth smallest cyclic gap is at most 1+choose(j,2). Distinctness and the total circumference turn these ceilings into a lower bound on the largest gap.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/paper_v6/erdos30_ruler_v6.tex · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Builder and breaker replay",
+  "area": "Singer",
+  "status": "exhaustively replayed",
+  "result": "The 3 December packet regenerated trace-zero catalogues, gap and occupancy counts at q=16 to 2,048 in powers of two. The role-swap record separates exact arithmetic from numerical tests and unavailable Lean builds.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/archive/private-dev-2026-12-06/sources/singer_builder_breaker_20261203/LEDGER.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Order 16,384",
+  "area": "Singer",
+  "status": "exhaustively replayed",
+  "result": "The archived sweep reports 571,140 through zero and 398,076 off zero. The strong finite trend does not establish growth faster than q.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/dot-addressed-window-witness/EVIDENCE_MAP.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Order 32,768 through zero",
+  "area": "Singer",
+  "status": "exhaustively replayed",
+  "result": "11,748,240 sign and doubling classes cover 1,057,341,600 units. Unit 19,613,435 gives a gap of 1,200,222 from −74,499 to +1,125,723. Ninety units attain the anchored maximum.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/archive/private-dev-2026-12-06/addenda/atlas-v6-dot/FOLLOWUP.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Large cut witness",
+  "area": "Singer",
+  "status": "exhaustively replayed",
+  "result": "The winning cut has 32,769 marks in 1,072,574,372 sites. Its wheel has 1,140,436 empty starts at width 340,697. The search does not certify the global off-zero maximum.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/archive/private-dev-2026-12-06/addenda/atlas-v6-dot/FOLLOWUP.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Forced sister",
+  "area": "Singer",
+  "status": "proved",
+  "result": "The interval across zero and its half-length sister use the same doubling orbits. For the 32,768 witness there are 600,110 odd interior addresses but only 595,695 distinct orbits. Treating the two intervals as independent fails.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/archive/private-dev-2026-12-06/addenda/atlas-orbit-null-dot/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Generator conversion at 8,192",
+  "area": "Singer",
+  "status": "exhaustively replayed",
+  "result": "All 8,193 addresses match between units 20,925,234 under polynomial 0x8000000093 and 1,664,655 under 0x8000000011. The gap is 184,060. Reusing the latter unit under the first generator gives 68,512.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-kimi-offzero-gap-pilot/README.md · record date 2026-12-11",
+  "date": "2026-12-11"
+ },
+ {
+  "title": "Frozen off-zero pilot",
+  "area": "Singer",
+  "status": "measured",
+  "result": "No member of 64 sampled dials matched 1,200,222. Unit 111 led the sample with 498,115. A separate control at unit 19,613,435 gives 600,111, a global off-zero lower bound only.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-kimi-offzero-gap-pilot/README.md · record date 2026-12-11",
+  "date": "2026-12-11"
+ },
+ {
+  "title": "Prefix screen benchmark",
+  "area": "Singer",
+  "status": "measured",
+  "result": "The 64-dial test reduced projected inputs from 2,097,216 to 1,425,409 and comparison calls from 40,087,516 to 23,448,332. No false negatives occurred at the three tested thresholds.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-kimi-offzero-gap-pilot/README.md · record date 2026-12-11",
+  "date": "2026-12-11"
+ },
+ {
+  "title": "Off-zero challenge",
+  "area": "Singer",
+  "status": "open",
+  "result": "Whether any gap avoiding zero exceeds 1,200,222 at order 32,768 remains open on this snapshot. The predicted size near 874,000 is a model output.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/OPEN_PROBLEMS.md · record date 2026-12-11",
+  "date": "2026-12-11"
+ },
+ {
+  "title": "Counting interior addresses",
+  "area": "Corrections",
+  "status": "proved",
+  "result": "Across zero with odd endpoints, the number of odd interior addresses is L₀/2−1. The length-biased mean, the all-address strict-interior average and the conditional average over nonmarks differ.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-kimi-review-corrections/CORRECTIONS.md · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Scope of the cyclic tests",
+  "area": "Corrections",
+  "status": "proved",
+  "result": "Sign-reduced representatives do not enumerate each unit address. Translation and coverage of every planar set are distinct issues. The earlier measured staircase ratio range had six violations.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-kimi-review-corrections-extended/CORRECTIONS.md · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Frequency labels matter",
+  "area": "Phase",
+  "status": "proved",
+  "result": "Unit dilation permutes the entire complex spectrum. At nonzero frequencies planar power equals q. Even all complex coefficients lose their distinction if the frequency addresses are discarded.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/paper/main.tex · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Window incidence",
+  "area": "Phase",
+  "status": "proved",
+  "result": "Binomial window moments count collinear subsets. The first two moments are dilate-independent. Order three can distinguish dilates. Vacancy corresponds to a line missing a segment.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/paper_v6/erdos30_ruler_v6.tex · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "One bispectrum row",
+  "area": "Phase",
+  "status": "proved",
+  "result": "Given nonvanishing power, the mean, powers and one indexed bispectrum row recover a set up to translation. Doubling symmetry allows further compression by orbits.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/paper_v6/erdos30_ruler_v6.tex · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Fourier reconstruction replay",
+  "area": "Phase",
+  "status": "exhaustively replayed",
+  "result": "Two finite fields per order gave 432 reconstructions at q=16,32,64 using 26,72,236 coefficients respectively. The larger cases in that orbit calculation count coefficients only.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/archive/private-dev-2026-12-06/sources/singer_builder_breaker_20261203/LEDGER.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Cubic obstruction",
+  "area": "Phase",
+  "status": "exhaustively replayed",
+  "result": "Direct witnesses at q=256 and 512 refute a single S₃ value determining target vacancy. The q=2,048 catalogue has 88 mixed groups. No positive cubic full-support certificate appeared in the tested families.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/archive/private-dev-2026-12-06/sources/singer_builder_breaker_20261203/LEDGER.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Indexed slice at 512",
+  "area": "Phase",
+  "status": "exhaustively replayed",
+  "result": "Width 2,011 collides on the target and 2,012 separates all target labels in this catalogue. Width 2,019 still collides on class identity and 2,020 separates translation classes.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/archive/private-dev-2026-12-06/sources/singer_builder_breaker_20261203/LEDGER.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Low-frequency comparison",
+  "area": "Phase",
+  "status": "measured",
+  "result": "Correlations 1.000, 0.972 and 0.945 were reported at orders 16,32,64. The label-free axis gave zero correlation. The random low-pass comparison remained unrepeated in that audit.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/archive/private-dev-2026-12-06/sources/singer_builder_breaker_20261203/LEDGER.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Six-phase obstruction",
+  "area": "Phase",
+  "status": "proved",
+  "result": "At six phases a common off-diagonal value −2/(3π) violates Gram positivity. The argument requires pairwise increments. Matching single-variable marginals leaves a countermodel.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/paper/main.tex · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Aperture strata at 512",
+  "area": "Phase",
+  "status": "measured",
+  "result": "The review separates class identification at K=1 from positivity-based vacancy detection first reported at K=162. At K=240 the latter covers 350 of 416 empty windows. These are distinct tasks and constructions.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/paper/main.tex · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Matched window test",
+  "area": "Certificates",
+  "status": "exhaustively replayed",
+  "result": "At width 3,196 the q=512 multipliers 1229 and 515 have 0 and 416 empty starts. The projective bundle checks directed differences throughout but samples line tags at stride 317.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/dot-research-instrument-archive/README.md · record date 2026-12-13",
+  "date": "2026-12-13"
+ },
+ {
+  "title": "Addressed window",
+  "area": "Certificates",
+  "status": "exhaustively replayed",
+  "result": "At q=512, unit 515 and start 261,264, 97 supplied marks certify all 3,196 empty sites through integer equalities. Minimality is unknown.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/dot-addressed-window-witness/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Half a Dot",
+  "area": "Certificates",
+  "status": "proved",
+  "result": "For the same window the degree-466 Fourier roof is below 0.998907. All lower degrees in that family fail. It certifies 37 of 416 empty starts. Other test polynomials need not share that cutoff.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/dot-half-a-dot-roof/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Address exclusion",
+  "area": "Certificates",
+  "status": "proved",
+  "result": "If M is a known subset of planar D, then M+M−M outside M excludes sites from D. A sparse certificate exists of order k^(2/3)(log k)^(1/3). Knowing positive marks is an assumption.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/paper_v6/erdos30_ruler_v6.tex · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Repaired count",
+  "area": "Certificates",
+  "status": "proved",
+  "result": "For s known marks S, the size of S+S−S is at most s(s²−s+2)/2. Only S itself can overlap the planar set. The earlier counting argument needed correction.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-kimi-addressed-certificates/README.md · record date 2026-12-08",
+  "date": "2026-12-08"
+ },
+ {
+  "title": "Small raw windows",
+  "area": "Certificates",
+  "status": "exhaustively replayed",
+  "result": "The minimum numbers of supplied marks for the three specified windows are 10 at order 16, 13 at order 32, and between 14 and 19 at order 64. No exact optimum is reported for the last.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-kimi-addressed-certificates/README.md · record date 2026-12-08",
+  "date": "2026-12-08"
+ },
+ {
+  "title": "Illustrated order 1,024 record",
+  "area": "Certificates",
+  "status": "measured",
+  "result": "Multiplier 18,079 gives maximum gap 22,134 on that dial. With the stored pooled histogram the order-15 dual and primal agree. The order-14 control and order-27 Bonferroni crossing are preserved.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/dot-research-instrument-archive/INTAKE-2.md · record date 2026-12-13",
+  "date": "2026-12-13"
+ },
+ {
+  "title": "Hotel four-cell matrix",
+  "area": "Certificates",
+  "status": "exhaustively replayed",
+  "result": "Across all 512 selectable cutoffs the address test was replayed. At L=62 the aligned fixture pairs 62 of 62 labels and shifting only the doubled view pairs none. The test concerns mismatched views, not all translations.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/dot-research-instrument-archive/README.md · record date 2026-12-13",
+  "date": "2026-12-13"
+ },
+ {
+  "title": "Wide-band counterexample",
+  "area": "Limits",
+  "status": "proved",
+  "result": "At N=55 and u=14 the marks 0,1,23,30,33,35,41,50,54 give θ=2365/23324 below 1/9. This refutes the wide-band formulation, leaving the narrower problem separate.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/paper/main.tex · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Other unsuccessful routes",
+  "area": "Limits",
+  "status": "measured",
+  "result": "The coordinator records shortfalls of prefix envelopes, counting alone, one-sided boundary tests, translation-sensitive first marks and a grid minimum capped by construction. Dilation alone passes the lag condition.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/paper/main.tex · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Calibration failures",
+  "area": "Limits",
+  "status": "measured",
+  "result": "The review records zero of 20 comparable calibration passes. At span 34 only two oriented eight-mark rulers exist, undermining a matched-span null. The counts statistic saturates at fixed sample counts.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/paper/main.tex · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Conditional ceiling",
+  "area": "Limits",
+  "status": "open",
+  "result": "The review’s all-measure ceiling 1/2+π²/32 still has a uniformity step described as a sketch. Transferring a second-order constant to a zero-width band does not give the desired prize-window result.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/paper/main.tex · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Minimum ruler spans",
+  "area": "Linear rulers",
+  "status": "exhaustively replayed",
+  "result": "Minimum spans at 4–13 marks are 6,11,17,25,34,44,55,72,85,106. These are replayed benchmark values. They differ from prefix coverage maxima.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-split-span-8-9/README.md · record date 2026-12-11",
+  "date": "2026-12-11"
+ },
+ {
+  "title": "One repeated length",
+  "area": "Linear rulers",
+  "status": "exhaustively replayed",
+  "result": "For eight marks at spans through 33, four configurations pass the local and endpoint tests. All four repeat distance 15. The final test is fitted to this finite domain.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/replay/atlas-eliminating-ruler-dot/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Balanced seams",
+  "area": "Linear rulers",
+  "status": "proved",
+  "result": "The two balanced internal blocks provide choose(k,2)−floor(k²/4) fixed pair probes, minimal in this detector class. Each selected distance must still be checked against the full list.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/dot-addressed-window-witness/EVIDENCE_MAP.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Measurement graph",
+  "area": "Linear rulers",
+  "status": "proved",
+  "result": "When path sums recover distances, k−2 measured edges suffice and are minimal. The minimal graph consists of two trees spanning complementary contiguous blocks. The derived distances still face the full ruler.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/paper/main.tex · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Donor rule",
+  "area": "Linear rulers",
+  "status": "proved",
+  "result": "Once both blocks have jointly distinct internal lengths H, exactly the translations in H+L−R are forbidden for a separated join. A cross-pair repetition would force a shared internal distance.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/archive/private-dev-2026-12-06/addenda/atlas-v6-dot/FOLLOWUP.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "The span-34 reference",
+  "area": "Linear rulers",
+  "status": "exhaustively replayed",
+  "result": "Two span-39 donors locked to their own halves yield 0,1,4,9,15,22,32,34 under cross-joining. The normalized right half 0,7,17,19 shifts by 15. No eight-mark ruler of span at most 33 was found by exhaustive search.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/archive/private-dev-2026-12-06/addenda/atlas-v6-roleswap-2026-12-05/ROLE_SWAP_AND_EYE.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Donor negative control",
+  "area": "Linear rulers",
+  "status": "measured",
+  "result": "The tested span-38 donors did not give the same both-locked shortcut. Joining different partners is distinct from a continuous path of legal local moves.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/archive/private-dev-2026-12-06/addenda/atlas-v6-dot/FOLLOWUP.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Four Methods instrument",
+  "area": "Linear rulers",
+  "status": "measured",
+  "result": "The archived arithmetic replay accepts 21 of 116 shifts, first at 139. Shift 101 fails. It also records 43,362 occupied grade sums, 6,720 nonzero brackets and 32,768 binary lifts.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/dot-research-instrument-archive/INTAKE-2.md · record date 2026-12-13",
+  "date": "2026-12-13"
+ },
+ {
+  "title": "Walls and directions",
+  "area": "Motion",
+  "status": "proved",
+  "result": "At fixed diameter k≥4 there are choose(k+1,4)+k−1 walls. Parallel normals reduce to choose(k+1,4)+k−3 directions. Five marks give 34 faces and eight marks give 262.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/paper_v6/erdos30_ruler_v6.tex · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Face Lab mesh",
+  "area": "Motion",
+  "status": "measured",
+  "result": "The five-mark reference has 24 addressed records, 19 distinct wall equations and 17 unoriented directions, producing a mesh with 34 faces and 58 vertices. Selected checks cover 78 horizons and 136 legal extensions.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/dot-research-instrument-archive/README.md · record date 2026-12-13",
+  "date": "2026-12-13"
+ },
+ {
+  "title": "FFT landing costs",
+  "area": "Motion",
+  "status": "measured",
+  "result": "All 9,372 values agreed with direct counts. No single interior mark in the tested optimal rulers from 7 to 16 marks could move to a different valid site in the same span.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/archive/private-dev-2026-12-06/records/sidon-fft-next-obstruction-2026-12-05/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Twin and ladder moves",
+  "area": "Motion",
+  "status": "measured",
+  "result": "A twin move escapes a single-mark lock at seven marks, reaching 0,3,4,12,18,23,25. None of the selected slide probes escapes the tested 8–16 mark fixtures.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/archive/private-dev-2026-12-06/records/sidon-fft-next-obstruction-2026-12-05/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Half-tick exit",
+  "area": "Motion",
+  "status": "exhaustively replayed",
+  "result": "In 1,468 oriented eight-mark rulers through span 40, the two tested same-chamber triple moves with all six intermediate whole-tick corners blocked occur at span 40. The featured box has 44 monotone half-tick paths.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/dot-research-instrument-archive/README.md · record date 2026-12-13",
+  "date": "2026-12-13"
+ },
+ {
+  "title": "Rank plus slack",
+  "area": "Motion",
+  "status": "proved",
+  "result": "Span equals adjacent rank sum plus missing-distance slack. The final step of a 38→39→38→37 path raises the rank sum 33→34 and drops slack 5→3. A largest-gap planar cut has zero slack.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/dot-addressed-window-witness/EVIDENCE_MAP.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Hidden return layer",
+  "area": "Motion",
+  "status": "exhaustively replayed",
+  "result": "Of 182 span-38 starts, 22 reach span at most 37 with cap 38 and 26 do so with cap 39 or 40 under the specified moves. A Schur complement retains excursions into the hidden layer.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-coordinator-window-ledger-review/paper_v6/erdos30_ruler_v6.tex · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Frozen hit",
+  "area": "Motion",
+  "status": "exhaustively replayed",
+  "result": "Among 15,586 ordered initial shifts, 15,458 break the ruler. Only 602 admit the prescribed repair. Intersecting the colliding endpoint sets excludes 9,218 immediately.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/dot-frozen-hit-repair/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Same collisions, different repairs",
+  "area": "Motion",
+  "status": "exhaustively replayed",
+  "result": "At span 38, displacing 34 to 33 gives matching collision records in two examples. Moving 1 to 2 repairs one and creates repeats at 6 and 30 in the other.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/dot-frozen-hit-repair/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Wrap-deletion sieve",
+  "area": "Motion",
+  "status": "exhaustively replayed",
+  "result": "For 156,004 historical cases the labelled two-mark cut closes the four remaining gaps in the combined packing test. At modulus 19 an integer lower bound of three beats the fractional value two.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/dot-labelled-overlap-sieve/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Greedy deletion failure",
+  "area": "Motion",
+  "status": "measured",
+  "result": "Pair-first ordering starts an optimal deletion on all 8,716 selected small cases but fails twice on seeded larger tests. It is a search ordering, not a rejection certificate.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/dot-labelled-overlap-sieve/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Order invariant",
+  "area": "Homometry",
+  "status": "proved",
+  "result": "With a nonempty pool of genuine rulers at fixed mark count and span, m* is a maximum of first differences. It is infinite on genuine rulers and cannot rank them. An empty pool gives 1 by definition.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-order-invariant/README.md · record date 2026-12-06",
+  "date": "2026-12-06"
+ },
+ {
+  "title": "Recovery below six marks",
+  "area": "Homometry",
+  "status": "proved",
+  "result": "For four and five marks the multiset of distances determines the set up to reflection at every span. The m* statistic is reflection invariant.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-homometry-small-k/README.md · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "First split",
+  "area": "Homometry",
+  "status": "exhaustively replayed",
+  "result": "At seven marks and span 25 a quartet sharing a multiset has m* values 2,1,1,2. No smaller span admits a split. The six-mark search covers spans through 60 only.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-split-class-span/README.md · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Eight- and nine-mark splits",
+  "area": "Homometry",
+  "status": "exhaustively replayed",
+  "result": "The first split spans are 35 and 45 respectively. There is one splitting class at the former and 237 at the latter.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-split-span-8-9/README.md · record date 2026-12-11",
+  "date": "2026-12-11"
+ },
+ {
+  "title": "Lean replay control",
+  "area": "Formal review",
+  "status": "measured",
+  "result": "The short certificate passes with seven negative controls. The long Split7 file remains a timeout in this receipt. The compiled native_decide trust assumption is explicit in the submission.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-split-span-8-9/REPLAY_2026-12-08.md · record date 2026-12-11",
+  "date": "2026-12-11"
+ },
+ {
+  "title": "Order-invariant corrections",
+  "area": "Corrections",
+  "status": "exhaustively replayed",
+  "result": "Nine defects include the missing nonempty-pool assumption. At six marks and span 17, 20 non-rulers have m*=4 and four have m*=5, exceeding the ruler-to-ruler spread.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-mstar-corrections/CORRECTIONS.md · record date 2026-12-07",
+  "date": "2026-12-07"
+ },
+ {
+  "title": "Credit correction C10",
+  "area": "Corrections",
+  "status": "measured",
+  "result": "The claimed review citation for the five-mark reconstruction could not be found in PR 36. The erratum corrects provenance rather than a count.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/submissions/openmath-homometry-small-k/ERRATUM.md · record date 2026-12-11",
+  "date": "2026-12-11"
+ },
+ {
+  "title": "Formal and search questions",
+  "area": "Goal",
+  "status": "open",
+  "result": "Main still asks for broader formal coverage of gap division, the multiplier bridge, seam selection and the labelled staircase, plus fair-budget move comparisons at larger sizes.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/b67e016e50e4c97a6abc31142e183f3842e4b319/OPEN_PROBLEMS.md · record date 2026-12-11",
+  "date": "2026-12-11"
+ },
+ {
+  "title": "Samwise independent binding census",
+  "area": "Census",
+  "status": "Reported",
+  "result": "Dec 6 archive. Oriented binding counts for k=8 to 12 were 54, 64, 68, 76, 60. The smallest reported ratio was 227529/109744 at k=9. The 322 counts include reflections.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/f8a0545bd37ce128e71ad834ac0fe781e4b234e6/samwise/checks/binding_census/README.md"
+ },
+ {
+  "title": "Samwise comment harvest",
+  "area": "Review",
+  "status": "Historical",
+  "result": "Dec 6. The archive indexes 77 comments on 32 pull requests. The proposed erratum pointer test found six unmarked occurrences of superseded wording in one merged packet.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/f8a0545bd37ce128e71ad834ac0fe781e4b234e6/samwise/checks/comment-harvest/LEDGER.md"
+ },
+ {
+  "title": "DeepSeek m* scope repair",
+  "area": "Moments",
+  "status": "Correction",
+  "result": "Dec 6–7. The maximum formula needs a nonempty pool. At (k,D)=(6,17), 20 non-rulers have level 4 and four have level 5, exceeding the genuine-ruler pair ceiling of 3. Counts survive the prose correction.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/f133681f2c6f9d9810f47af2cee9af5df8be2d3a/submissions/openmath-mstar-corrections/CORRECTIONS.md"
+ },
+ {
+  "title": "Kimi addressed exclusion",
+  "area": "Singer",
+  "status": "Reported",
+  "result": "Dec 6. For a planar difference set of k marks the b+c−d representation count is k+(k−1)1_D(x). Every empty address has k admissible witnesses. Their number cannot rank empty addresses.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/49e2abb08067787e70ec7f2df5b07d77a3f5bdfc/submissions/kimi-addressed-exclusion-reviewed/README.md"
+ },
+ {
+  "title": "Kimi trace-zero dilates",
+  "area": "Singer",
+  "status": "Reported",
+  "result": "Dec 6. At q=8192 the branch lists 728,208 classes with minimum largest gap 52,711 and maximum 260,834. Scope is the given dilate family.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/49e2abb08067787e70ec7f2df5b07d77a3f5bdfc/submissions/kimi-addressed-exclusion-reviewed/README.md"
+ },
+ {
+  "title": "Kimi arc and rank argument",
+  "area": "Singer",
+  "status": "Correction",
+  "result": "Dec 6. The sorted j-th gap obeys g(j)≤1+choose(j,2). The branch withdrew its claimed obstruction to improving the halving constant by rank. Reported minimum largest gaps at q=256,512,1024 are 990,2202,4895.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/49e2abb08067787e70ec7f2df5b07d77a3f5bdfc/submissions/kimi-arc-rank-dilates-reviewed/README.md"
+ },
+ {
+  "title": "Kimi small relaxed inventory",
+  "area": "Gap inventory",
+  "status": "Reported",
+  "result": "Dec 6. The first rank-and-halving caps meeting the sum targets for k=17,33,65 are 28,54,107. Feasible inventories need not embed on a circle.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/49e2abb08067787e70ec7f2df5b07d77a3f5bdfc/submissions/kimi-halving-rank-small-reviewed/README.md"
+ },
+ {
+  "title": "Kimi row-sum ceiling",
+  "area": "Staircase",
+  "status": "Historical",
+  "result": "Dec 6. The historical relaxation records last L values 28,37,45,47 for 8,9,10,11 gaps. It argues that this row-sum method alone saturates at leading constant 3/2 while finite integer gains remain possible.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/49e2abb08067787e70ec7f2df5b07d77a3f5bdfc/submissions/kimi-labelled-staircase-reviewed/README.md"
+ },
+ {
+  "title": "Kimi relaxed k=129 threshold",
+  "area": "Gap inventory",
+  "status": "Reported",
+  "result": "Dec 6. Exact maxima claimed for this relaxation are 16,426 at cap 209 and 16,538 at 210 against target 16,513. This is distinct from a geometric minimum.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/49e2abb08067787e70ec7f2df5b07d77a3f5bdfc/submissions/kimi-ranked-halving-k129-reviewed/README.md"
+ },
+ {
+  "title": "Kimi address bias",
+  "area": "Singer",
+  "status": "Measured",
+  "result": "Dec 6. Powers of two q=4 through 4096 in the table have the same maximum through zero as over all gaps. Off-zero maximum at 4096 is 99,369 versus 112,664. A universal identity remains open.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/49e2abb08067787e70ec7f2df5b07d77a3f5bdfc/submissions/kimi-singer-zero-address-reviewed/README.md"
+ },
+ {
+  "title": "Four-component count corrected",
+  "area": "Windows",
+  "status": "Historical",
+  "result": "Dec 6, update 5. The campaign revises 151 to 152 surviving design points from 8,308, then 146 after parity. The omitted multiset was (2,11,13,17). Superseded targets remain useful controls.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/cd115111c18d21698aa36d773668dffa9102e5a9/submissions/openmath-coordinator-window-ledger-review-v2/DISTSUM_FULL_STACK_SCAN.md"
+ },
+ {
+  "title": "Marginal end profiles lose information",
+  "area": "Windows",
+  "status": "Historical",
+  "result": "Dec 6, update 6. The monotone end-profile relaxation falls below 1 at (11,79) and (12,93) while recorded binding ratios exceed 1. This diagnoses those constraints only.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/cd115111c18d21698aa36d773668dffa9102e5a9/submissions/openmath-coordinator-window-ledger-review-v2/DISTSUM_FULL_STACK_SCAN.md"
+ },
+ {
+  "title": "Binding restriction tested at k=8,9",
+  "area": "Census",
+  "status": "Historical",
+  "result": "Dec 6. Reported full-window sweeps of 1,697,946 and 134,952,980 sets found the same minima with and without the binding restriction. No extrapolation to larger k.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/cd115111c18d21698aa36d773668dffa9102e5a9/submissions/openmath-coordinator-window-ledger-review-v2/DISTSUM_FULL_STACK_SCAN.md"
+ },
+ {
+  "title": "Relaxed L=62 exclusion evidence",
+  "area": "Staircase",
+  "status": "Open",
+  "result": "Dec 7–8. Updates 7 and 11 report a 14-gap witness and exclusions for the four 13-gap splits. The early 1–50 shard gap required a later run. Current #61 does not replay the entire exclusion.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/cd115111c18d21698aa36d773668dffa9102e5a9/submissions/openmath-coordinator-window-ledger-review-v2/DISTSUM_FULL_STACK_SCAN.md"
+ },
+ {
+  "title": "k=13 source and metric caution",
+  "area": "Census",
+  "status": "Open",
+  "result": "Dec 8. Update 11 reports 76 binding rulers over 106–223 and minimum 1072641/397535 at 137. Complete logs are missing. A relaxed 12-gap witness alone cannot certify an exact all-distance Sidon prefix of 60.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/cd115111c18d21698aa36d773668dffa9102e5a9/submissions/openmath-coordinator-window-ledger-review-v2/DISTSUM_FULL_STACK_SCAN.md"
+ },
+ {
+  "title": "Reconstructed k=13 controls",
+  "area": "Census",
+  "status": "Correction",
+  "result": "Dec 13, #61 revision. Default replay checks 118 cutoffs over 106–223 and four reconstructed rulers, two each at 142 and 143. Each covers 1–47 against cutoff 43. Full historical census and original transcripts remain unverified.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/cd115111c18d21698aa36d773668dffa9102e5a9/submissions/openmath-coordinator-window-ledger-review-v2/README.md"
+ },
+ {
+  "title": "Window 223 and cap dependencies",
+  "area": "Census",
+  "status": "Correction",
+  "result": "Dec 8. Correct L at span 223 is 60. The original 580-case search and the separate #57 calculation of 6,272 candidates at spans 200–204 must not be conflated.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/55"
+ },
+ {
+  "title": "Second k=12 census check",
+  "area": "Census",
+  "status": "Partial",
+  "result": "Dec 8. Re-executions 157–161 reportedly matched five zero-result receipts. Span 162 remained unfinished in this check only. The main #56 record is separate.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/58"
+ },
+ {
+  "title": "Dot integer window check",
+  "area": "Census",
+  "status": "Partial",
+  "result": "Dec 13. The five windows for 157–161 are 47,47,48,48,48. The packet reports rejection of 15 tamper tests. Counts are compared with #56, with no new exhaustive enumeration.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/68"
+ },
+ {
+  "title": "GLM Flash revised ledger modules",
+  "area": "Lean",
+  "status": "Correction",
+  "result": "Dec 13. Thirteen modules received headers and TheoremD a corrected empty-window comment. No theorem proof changed. The superseded bundle and the revised copy must not be counted twice.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/49"
+ },
+ {
+  "title": "Mirror parity",
+  "area": "Lean",
+  "status": "Reported",
+  "result": "Dec 7. For k≥3 a span mirror cannot fix a Sidon set. Complete oriented counts are even. A missing pair may still escape this check.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/50"
+ },
+ {
+  "title": "Prize-window rounding",
+  "area": "Lean",
+  "status": "Reported",
+  "result": "Dec 7. Unique integer u satisfies 4(2u−1)^4 ≤ 81N³ < 4(2u+1)^4. The packet gives a no-ties proof and links the integer and rounded versions.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/51"
+ },
+ {
+  "title": "Component budget",
+  "area": "Lean",
+  "status": "Reported",
+  "result": "Dec 7. For k marks in N sites with c components under differences below u, choose(k−c+1,2)+(c−1)u+choose(c−1,2) ≤ N−1.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/52"
+ },
+ {
+  "title": "Two-window exclusion repaired",
+  "area": "Lean",
+  "status": "Conditional",
+  "result": "Dec 7 packet #53. A 12-mark unrestricted cover of 1–48 refutes the old premise. Current NoCover12 explicitly requires SidonMarks. The k=13 span≥205 Lean result still requires the restricted no-cover input.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/88dd7dfc11b57a33b10682e7f3063c7a4ecb43ba/submissions/openmath-glm-flash-counting-two-window/README.md"
+ },
+ {
+  "title": "DeepSeek eight frozen seam cases",
+  "area": "Staircase",
+  "status": "Reported",
+  "result": "Dec 8. All eight pass raw Hall. Six fail after the duplicate filter. The remaining m1 and m6 fail joint placement. Only m7 reaches weak coverage and none reaches exactly once.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/60"
+ },
+ {
+  "title": "L=62 separator baseline",
+  "area": "Staircase",
+  "status": "Correction",
+  "result": "Dec 9, #64. Counting every constant pair changes 42,841 nodes to 40,132 under the specified order. Among 63^4 completions, 7,146 are clean and zero exactly once. Forcing one Hall assignment destroys all clean completions.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/6451c950a92bf9d81f2fed0a712d3a51ebd0e4fc/submissions/openmath-l62-pruning-correction/README.md"
+ },
+ {
+  "title": "Twenty-four order extrema",
+  "area": "Staircase",
+  "status": "Correction",
+  "result": "Dec 13 inspection. The 24 recorded node counts range from 32,194 to 185,158. These supersede 32,446 to 171,298 in the PR body. Both 0,12,1,11 and 12,0,1,11 reach the maximum.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/6451c950a92bf9d81f2fed0a712d3a51ebd0e4fc/submissions/openmath-l62-pruning-correction/receipt_orders.out"
+ },
+ {
+  "title": "Single-shard joint placement",
+  "area": "Staircase",
+  "status": "Historical",
+  "result": "Dec 8. On one branch weighted matching reached 844/844 while joint placement rejected after 88,387 nodes. This gives a binary rejection and zero weighted deficit.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/5785b0b82d5d7f8bea68d99f75faf64875bca254/submissions/openmath-deepseek-session-2026-12-08/notes/ledger_l62/L62_BRANCH_ARMS.md"
+ },
+ {
+  "title": "Three-free-gap F1 miss",
+  "area": "Staircase",
+  "status": "Negative",
+  "result": "Dec 8. Of 2,000 tested layouts 12 passed raw Hall. None passed duplicate-filtered Hall. The experiment never reached joint placement.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/5785b0b82d5d7f8bea68d99f75faf64875bca254/submissions/openmath-deepseek-session-2026-12-08/notes/ledger_l62/SEARCH_F1_RESULT.md"
+ },
+ {
+  "title": "Historical skill inventory",
+  "area": "Review",
+  "status": "Historical",
+  "result": "Dec 8. Open Math reported answers from 25 of 27 project skills. DaRT failed and SnapPy was blocked. Tool availability and mathematical relevance are separate.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/5785b0b82d5d7f8bea68d99f75faf64875bca254/submissions/openmath-deepseek-session-2026-12-08/notes/skill_gauntlet_2026-12-08/GAUNTLET.md"
+ },
+ {
+  "title": "COT26 v1 audit limitations",
+  "area": "Audit",
+  "status": "Open",
+  "result": "Dec 9–13. The audit records 16 concerns including inversion tests at (30,613) and (483,213681). Contributor assessments remain open. The Young hypothesis and section 7 optimization were unchecked. No paper refutation follows.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/65"
+ },
+ {
+  "title": "Archived Lean count corrected",
+  "area": "Review",
+  "status": "Correction",
+  "result": "Dec 13. The 49-path list contains 23 local Lean paths including duplicates and a probe. A byte inventory cannot establish the earlier claim of 18 accepted Lean files.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/66"
+ },
+ {
+  "title": "DeepSeek B213–B216 namespace",
+  "area": "Atlas",
+  "status": "Correction",
+  "result": "Dec 9. The four method cards concern existential witnesses, constant spans, robust case bounds and inversion at a boundary. Three link labels were repaired. Coordinator cards with the same ids describe different results.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/63"
+ },
+ {
+  "title": "Coordinator card gaps",
+  "area": "Atlas",
+  "status": "Correction",
+  "result": "Dec 9. The file title says B213–B234. Its tables contain B213–226 and B235–238. B227–234 are referenced or skipped. Keep this series distinct from PR #63.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/ac3ba9981e0f58b4a92686bd75f063b7493fa44e/ATLAS_EXTENSION_B213-B234.md"
+ },
+ {
+  "title": "Coordinator B213–216",
+  "area": "Windows",
+  "status": "Historical",
+  "result": "Dec 9. Binding ratio ρ=9Y in the cited normalization. One fixed θ below 1 retains the quarter-power term in this method. The saturated u=N window discards shape. The θ=1 equivalence needs a square-remainder condition.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/ac3ba9981e0f58b4a92686bd75f063b7493fa44e/ATLAS_EXTENSION_B213-B234.md"
+ },
+ {
+  "title": "Coordinator B217 and B235",
+  "area": "Singer",
+  "status": "Open",
+  "result": "Dec 9. Initial Singer-family gap record 1,438 versus target 1,443 at k=129. B235 extends the claim using a classification citation and finite searches. The citation and full unrestricted replay require separate verification.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/ac3ba9981e0f58b4a92686bd75f063b7493fa44e/ATLAS_EXTENSION_B213-B234.md"
+ },
+ {
+  "title": "Coordinator B218",
+  "area": "Moments",
+  "status": "Historical",
+  "result": "Dec 9. For power sums through r=1 to 4, seeds and a common-core construction report nonuniqueness for k≥r+1. Addressed triples preserve information that pooling erases.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/ac3ba9981e0f58b4a92686bd75f063b7493fa44e/ATLAS_EXTENSION_B213-B234.md"
+ },
+ {
+  "title": "Coordinator B219–222",
+  "area": "Singer",
+  "status": "Historical",
+  "result": "Dec 9. Small cyclic classifications and multiplier-orbit tests, 27 planar binding examples, and a nonplanar v=307 example with gap 106 but missing residue 35. A large gap alone cannot certify binding off planarity.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/ac3ba9981e0f58b4a92686bd75f063b7493fa44e/ATLAS_EXTENSION_B213-B234.md"
+ },
+ {
+  "title": "Coordinator B223",
+  "area": "Staircase",
+  "status": "Open",
+  "result": "Dec 9. The card claims an all-distance 14-mark prefix maximum of 60 plus witnesses at k=15,17. These require the referenced long exclusions to be checked separately.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/ac3ba9981e0f58b4a92686bd75f063b7493fa44e/ATLAS_EXTENSION_B213-B234.md"
+ },
+ {
+  "title": "Coordinator B225–226",
+  "area": "Moments",
+  "status": "Historical",
+  "result": "Dec 9. Differences of a complete second-moment profile recover distance multiplicities. One binding window is blind. The same packet warns against relaxing Sidon constraints to fixed higher multiplicity.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/ac3ba9981e0f58b4a92686bd75f063b7493fa44e/ATLAS_EXTENSION_B213-B234.md"
+ },
+ {
+  "title": "Coordinator B236 crossings",
+  "area": "Singer",
+  "status": "Historical",
+  "result": "Dec 9. A finite scan reports failed planar cuts at q=81 and 128, with success again at q=125 and 137. This supports checking each order separately.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/ac3ba9981e0f58b4a92686bd75f063b7493fa44e/ATLAS_EXTENSION_B213-B234.md"
+ },
+ {
+  "title": "Coordinator B224 superseded by B237",
+  "area": "Staircase",
+  "status": "Correction",
+  "result": "Dec 9. A99 misses 89 and 100 in 1–101, so 99 labels give prefix 88. The corrected reported witnesses W91 and W19 give prefixes 91 at k=18 and 105 at k=19. Direct marks and receipts still needed here.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/ac3ba9981e0f58b4a92686bd75f063b7493fa44e/ATLAS_EXTENSION_B213-B234.md"
+ },
+ {
+  "title": "Coordinator B238 frontier",
+  "area": "Staircase",
+  "status": "Open",
+  "result": "Dec 9. Three billion-node budgeted searches at spans 317, 400 and 600 are reported. Family caps and a close-pair identity leave general 18-mark 101-coverage unresolved. Keep prefix and total count separate.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/ac3ba9981e0f58b4a92686bd75f063b7493fa44e/ATLAS_EXTENSION_B213-B234.md"
+ },
+ {
+  "title": "Shared budgets before order pruning",
+  "area": "Hotel",
+  "status": "Conditional",
+  "result": "Dec 12. In the linear single-parity model through distance 124 the proposed floor is 42. The archived depth tests leave 199 profiles. No extension to general cyclic dials follows.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/ad7152cacbeb3c192a89cfa1e88b5313baab719b/submissions/shared-budgets-20261212/README.md"
+ },
+ {
+  "title": "Sign strip on exact partitions",
+  "area": "Windows",
+  "status": "Conditional",
+  "result": "Dec 12. If internal differences partition 1 through L exactly with no extras, periodic sign autocorrelation gives L≤3(k−1) for L≥7. At k=92, L=918 the forced energy is −263,160.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/ad7152cacbeb3c192a89cfa1e88b5313baab719b/submissions/shared-budgets-20261212/windows/Erdos30-Plan.md"
+ },
+ {
+  "title": "Jammed ends at span 619",
+  "area": "Windows",
+  "status": "Conditional",
+  "result": "Dec 12. In the 4+18+4 model, gaps ≥132, end spans ≤131, 1–131 coverage and ρ<1 give a contradictory maximum energy bound −480 across 3,403 relaxed span pairs. This does not exclude arbitrary 18-mark covers.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/ad7152cacbeb3c192a89cfa1e88b5313baab719b/submissions/shared-budgets-20261212/windows/Erdos30-Plan.md"
+ },
+ {
+  "title": "Width-five triple control",
+  "area": "Moments",
+  "status": "Measured",
+  "result": "Dec 12. The two homometric six-mark rulers have identical pair distances but one versus zero triples in the sliding width-five count. The threshold matters.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/ad7152cacbeb3c192a89cfa1e88b5313baab719b/submissions/shared-budgets-20261212/windows/Erdos30-Plan.md"
+ },
+ {
+  "title": "Neighboring Singer orders and deletions",
+  "area": "Singer",
+  "status": "Measured",
+  "result": "Dec 12. Over 43 prime powers through 127, deletion improves the family baseline at 9,570 of 16,129 sizes. Maximum gain falls from 13 in the prime-only pilot to 8 with powers. The finite calculation needs no RH.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/ad7152cacbeb3c192a89cfa1e88b5313baab719b/submissions/shared-budgets-20261212/singer/README.md"
+ },
+ {
+  "title": "Global averaging loses the address",
+  "area": "Moments",
+  "status": "Negative",
+  "result": "Dec 12. Twice the total triple span equals (k−2) times total pair span. At six marks the four-span signal with distances fixed reduces to the central gap. No complexity lower bound transfers.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/ad7152cacbeb3c192a89cfa1e88b5313baab719b/submissions/shared-budgets-20261212/singer/README.md"
+ },
+ {
+  "title": "Mode 1 wins most displacement tests",
+  "area": "Geometry",
+  "status": "Measured",
+  "result": "Dec 12. The slowest fixed-end mode won strictly for 1,182/1,468 oriented eight-mark rulers, tied for first in 28 more, and failed to win in the rest. A majority prediction survives, a universal law fails.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/ad7152cacbeb3c192a89cfa1e88b5313baab719b/submissions/shared-budgets-20261212/MODE-RESULT.md"
+ },
+ {
+  "title": "The original assembly",
+  "area": "Archive · results",
+  "status": "Historical ledger",
+  "result": "November 27 brought together modulus 314, compatible capacity, wall signatures and later attempts to improve the exponent. This predates the six-lane arrangement.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/MASTER_PLAN.md"
+ },
+ {
+  "title": "Cyclic cases",
+  "area": "Archive · results",
+  "status": "Historical ledger",
+  "result": "The record reports a failure of the one-unit counting deficit at modulus 134, no 18-mark set at 308, a witness at 314 and a local repair obstruction at 319. Each statement has a different scope.",
+  "source": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/openmath_read.md"
+ },
+ {
+  "title": "M4 and the 12-mark rung",
+  "area": "Archive · results",
+  "status": "Local witness check",
+  "result": "The archive covers spans 72 through 84 in its model. I verified the witness 0,2,6,24,29,40,43,55,68,75,76,85 has 66 unique positive distances. Its existence at 85 does not depend on the census at 90. The recorded relaxation leaves spans 66–71 open in that particular run.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1125"
+ },
+ {
+  "title": "Equal distances hide positions",
+  "area": "Archive · results",
+  "status": "Local witness check",
+  "result": "The sets (0,2,7,18,22,31) and (0,2,15,20,24,31) have exactly the same 15 distinct distances. Their successive gaps differ even after reversal. Any difference-count-only test therefore ties them.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/ERDOS30_MASTER_RECORD_v1.md"
+ },
+ {
+  "title": "Two books and probes",
+  "area": "Archive · results",
+  "status": "Historical ledger",
+  "result": "At k marks the recorded Sidon energy minimum is 2k²−k. The historical Face Lab reports exact readings on 72,188 five- and six-mark rulers. Identification alone gives no exclusion of a larger ruler.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/ERDOS30_MASTER_RECORD_v1.md"
+ },
+ {
+  "title": "Prime ladder",
+  "area": "Archive · results",
+  "status": "Historical ledger",
+  "result": "The ten-mark test reports 4,431,613,550 candidate distance lists one unit below optimum. The reported finite exclusion gives no uniform prime-depth estimate.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1602"
+ },
+ {
+  "title": "The 15-mark correction",
+  "area": "Archive · results",
+  "status": "Corrected",
+  "result": "Four of nine skipped draws needed more than six row pairs. The corrected counts replace a +1 indexing mistake. The prespecified threshold was five.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1945"
+ },
+ {
+  "title": "Instrument misses",
+  "area": "Archive · results",
+  "status": "Negative result",
+  "result": "Ordered Light won 39/64 against 44/64 for the fixed list. Moving probes and the two-end clock have separate measurements. The result does not justify a uniform improvement.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1283"
+ },
+ {
+  "title": "Smoothing certificates",
+  "area": "Archive · results",
+  "status": "Historical ledger",
+  "result": "The effective note reports an upper bound √N + 0.9428094912 N^(1/4) + 0.4483 from N = 1,500,625. This changes constants. No exponent improvement follows.",
+  "source": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/erdos30/L1_analytic/effective/README.md"
+ },
+ {
+  "title": "Smoothing floor",
+  "area": "Archive · results",
+  "status": "Disputed",
+  "result": "The handoff substantiates ab ≥ 8/9 for m ≤ 4. The broader claim has conflicting grades. The unsupported m = 5 certificate was withdrawn. Reconcile the kernel classes and the E-BARRIER proof before reuse.",
+  "source": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/HOUSEKEEPING_2026-12-01.md"
+ },
+ {
+  "title": "Projection and lower bounds",
+  "area": "Archive · results",
+  "status": "Historical ledger",
+  "result": "The archive reports 114 prime powers through 500. The projected 3/2 + ε improvement concerns a relaxation. It supplies no improved bound for the full gap or h(N).",
+  "source": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/erdos30/L2_instrument/lambda/CORRECTION_3HALVES.md"
+ },
+ {
+  "title": "Image versus order",
+  "area": "Archive · results",
+  "status": "Open",
+  "result": "At q = 64 the maximum gap over dilates was 568. The log threshold 268 required moment order 11, and order 19 reached an empty interval of length 567. The required order as q grows remains unsettled.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L3242"
+ },
+ {
+  "title": "Raw gap growth",
+  "area": "Archive · results",
+  "status": "Corrected",
+  "result": "The 16–4096 sample superseded the preliminary fixed-ratio description. Some larger inputs have only the secondary worker's verification. A trend over four or five sizes cannot establish divergence.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L3171"
+ },
+ {
+  "title": "Ruler savings",
+  "area": "Archive · results",
+  "status": "Open",
+  "result": "The historical excess ledger reaches integer excess 17 via at least 2,046 marks at N = 4,118,064. Any finite record is compatible with subpower excess. The linear and cyclic interpretations must stay distinct.",
+  "source": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/erdos30/G_excess/README.md"
+ },
+ {
+  "title": "Deletion bridge",
+  "area": "Archive · results",
+  "status": "Corrected",
+  "result": "Part 32 supports a one-way implication. Do not promote it to an equivalence. The count correction in Parts 82–83 and the core minimality correction also matter.",
+  "source": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/HOUSEKEEPING_2026-12-01.md"
+ },
+ {
+  "title": "Failed routes",
+  "area": "Archive · results",
+  "status": "Negative result",
+  "result": "The historical corrections withdraw mixed-slack and sign claims. Apéry algebra survived, while the attempted priced ladder failed. The B110/B114 order invariant and both core gates failed in the tested settings.",
+  "source": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/openmath_read.md"
+ },
+ {
+  "title": "Triple incidence and scale",
+  "area": "Archive · results",
+  "status": "Open",
+  "result": "The December 1 job sheet asks for variance o(q²/log q) for the triple-ratio histogram. Its q^(5/2) estimate is short. The same sheet separates arrow fingerprints, holdout testing, doubling and two disputed ruler rows.",
+  "source": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/OPEN_MATH_JOBS_2026-12-01_v2.md"
+ },
+ {
+  "title": "Unfinished searches",
+  "area": "Archive · results",
+  "status": "Stopped",
+  "result": "The true-side fourth build and false-side sixth breaker stopped without final reports. Logs alone cannot be counted as completed checks.",
+  "source": "https://github.com/dicipler-pixel/light-ledger-lean/blob/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/builder_breaker/STOPPED_2026-12-01.md"
+ },
+ {
+  "title": "Formal roadmap",
+  "area": "Archive · results",
+  "status": "Open PR",
+  "result": "Upstream PR 5288 describes ordered windows and cyclic cuts, centered multipliers and prime-root chains. Three changed files constitute a roadmap proposal. It was open at inspection.",
+  "source": "https://github.com/TauCetiProject/TauCetiRoadmap/pull/5288"
+ },
+ {
+  "title": "Atlas validator",
+  "area": "Archive · results",
+  "status": "Source comparison",
+  "result": "The two dot-atlas-gate-v1 heads share the exact validator blob 8bc0a103e91820a98f9a1bd7ca9853694eac4026. A matching validator only establishes common code. Each packet still needs its own check.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/blob/38eb0b5f17f78efbed80a5e01aa85c94f1308850/tools/checks/atlas/ATLAS_GATE.md"
+ },
+ {
+  "title": "Meeting 1 · Missing short lengths",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 1 of the original Open Math ledger. Use the pinned reference at line 8 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L8"
+ },
+ {
+  "title": "Meeting 2 · Non-normal excess",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 2 of the original Open Math ledger. Use the pinned reference at line 26 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L26"
+ },
+ {
+  "title": "Meeting 3 · Nine-mark replay",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 3 of the original Open Math ledger. Use the pinned reference at line 59 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L59"
+ },
+ {
+  "title": "Meeting 4 · Integer averaging",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 4 of the original Open Math ledger. Use the pinned reference at line 70 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L70"
+ },
+ {
+  "title": "Meeting 5 · Identifiability",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 5 of the original Open Math ledger. Use the pinned reference at line 80 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L80"
+ },
+ {
+  "title": "Meeting 6 · Assignment model",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 6 of the original Open Math ledger. Use the pinned reference at line 90 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L90"
+ },
+ {
+  "title": "Meeting 7 · First cross-check",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 7 of the original Open Math ledger. Use the pinned reference at line 131 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L131"
+ },
+ {
+  "title": "Meeting 8 · Q budget",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 8 of the original Open Math ledger. Use the pinned reference at line 176 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L176"
+ },
+ {
+  "title": "Meeting 9 · Rule R",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 9 of the original Open Math ledger. Use the pinned reference at line 246 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L246"
+ },
+ {
+  "title": "Meeting 10 · Replay and programme audit",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 10 of the original Open Math ledger. Use the pinned reference at line 276 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L276"
+ },
+ {
+  "title": "Meeting 11 · Lower-side audit",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 11 of the original Open Math ledger. Use the pinned reference at line 311 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L311"
+ },
+ {
+  "title": "Meeting 12 · Corrections",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 12 of the original Open Math ledger. Use the pinned reference at line 344 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L344"
+ },
+ {
+  "title": "Meeting 13 · Q correction",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 13 of the original Open Math ledger. Use the pinned reference at line 393 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L393"
+ },
+ {
+  "title": "Meeting 14 · Team and Atlas history",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 14 of the original Open Math ledger. Use the pinned reference at line 419 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L419"
+ },
+ {
+  "title": "Meeting 15 · Instrument tests",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 15 of the original Open Math ledger. Use the pinned reference at line 458 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L458"
+ },
+ {
+  "title": "Meeting 16 · One Tree run",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 16 of the original Open Math ledger. Use the pinned reference at line 492 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L492"
+ },
+ {
+  "title": "Meeting 17 · Four methods",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 17 of the original Open Math ledger. Use the pinned reference at line 512 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L512"
+ },
+ {
+  "title": "Meeting 18 · Atlas adjudication",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 18 of the original Open Math ledger. Use the pinned reference at line 533 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L533"
+ },
+ {
+  "title": "Meeting 19 · Rule R for nine marks",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 19 of the original Open Math ledger. Use the pinned reference at line 558 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L558"
+ },
+ {
+  "title": "Meeting 20 · Rule R for ten marks",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 20 of the original Open Math ledger. Use the pinned reference at line 588 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L588"
+ },
+ {
+  "title": "Meeting 21 · Conditioned model",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 21 of the original Open Math ledger. Use the pinned reference at line 619 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L619"
+ },
+ {
+  "title": "Meeting 22 · Second meeting",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 22 of the original Open Math ledger. Use the pinned reference at line 657 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L657"
+ },
+ {
+  "title": "Meeting 23 · Trap check",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 23 of the original Open Math ledger. Use the pinned reference at line 687 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L687"
+ },
+ {
+  "title": "Meeting 24 · M4 at eleven marks",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 24 of the original Open Math ledger. Use the pinned reference at line 716 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L716"
+ },
+ {
+  "title": "Meeting 25 · Complementary structure",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 25 of the original Open Math ledger. Use the pinned reference at line 748 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L748"
+ },
+ {
+  "title": "Meeting 26 · Multiple suppliers",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 26 of the original Open Math ledger. Use the pinned reference at line 772 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L772"
+ },
+ {
+  "title": "Meeting 27 · Two books and α₃",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 27 of the original Open Math ledger. Use the pinned reference at line 807 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L807"
+ },
+ {
+  "title": "Meeting 28 · Moment ladder",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 28 of the original Open Math ledger. Use the pinned reference at line 873 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L873"
+ },
+ {
+  "title": "Meeting 29 · Octet theorem • separate",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 29 of the original Open Math ledger. Use the pinned reference at line 925 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L925"
+ },
+ {
+  "title": "Meeting 30 · Process review",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 30 of the original Open Math ledger. Use the pinned reference at line 969 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L969"
+ },
+ {
+  "title": "Meeting 31 · Bridge analogy",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 31 of the original Open Math ledger. Use the pinned reference at line 1003 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1003"
+ },
+ {
+  "title": "Meeting 32 · Bridge • one direction",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 32 of the original Open Math ledger. Use the pinned reference at line 1030 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1030"
+ },
+ {
+  "title": "Meeting 33 · Verifier repair",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 33 of the original Open Math ledger. Use the pinned reference at line 1077 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1077"
+ },
+ {
+  "title": "Meeting 34 · Twelve-mark band",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 34 of the original Open Math ledger. Use the pinned reference at line 1125 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1125"
+ },
+ {
+  "title": "Meeting 35 · Deletion budget",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 35 of the original Open Math ledger. Use the pinned reference at line 1167 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1167"
+ },
+ {
+  "title": "Meeting 36 · Growing rows",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 36 of the original Open Math ledger. Use the pinned reference at line 1207 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1207"
+ },
+ {
+  "title": "Meeting 37 · Tradeoff",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 37 of the original Open Math ledger. Use the pinned reference at line 1232 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1232"
+ },
+ {
+  "title": "Meeting 38 · Ordered light reader",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 38 of the original Open Math ledger. Use the pinned reference at line 1283 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1283"
+ },
+ {
+  "title": "Meeting 39 · Fifteen marks",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 39 of the original Open Math ledger. Use the pinned reference at line 1343 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1343"
+ },
+ {
+  "title": "Meeting 40 · Clock and skipped draws",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 40 of the original Open Math ledger. Use the pinned reference at line 1402 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1402"
+ },
+ {
+  "title": "Meeting 41 · Sixteen-mark cutoff",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 41 of the original Open Math ledger. Use the pinned reference at line 1443 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1443"
+ },
+ {
+  "title": "Meeting 42 · Calibration",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 42 of the original Open Math ledger. Use the pinned reference at line 1487 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1487"
+ },
+ {
+  "title": "Meeting 43 · Shuffle manifest",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 43 of the original Open Math ledger. Use the pinned reference at line 1518 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1518"
+ },
+ {
+  "title": "Meeting 44 · Sixteen-mark outcome",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 44 of the original Open Math ledger. Use the pinned reference at line 1549 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1549"
+ },
+ {
+  "title": "Meeting 45 · GAP 09",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 45 of the original Open Math ledger. Use the pinned reference at line 1581 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1581"
+ },
+ {
+  "title": "Meeting 46 · Prime ladder",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 46 of the original Open Math ledger. Use the pinned reference at line 1602 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1602"
+ },
+ {
+  "title": "Meeting 47 · Crowding pilot",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 47 of the original Open Math ledger. Use the pinned reference at line 1616 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1616"
+ },
+ {
+  "title": "Meeting 48 · Clock tests",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 48 of the original Open Math ledger. Use the pinned reference at line 1660 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1660"
+ },
+ {
+  "title": "Meeting 49 · Deferred work",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 49 of the original Open Math ledger. Use the pinned reference at line 1686 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1686"
+ },
+ {
+  "title": "Meeting 50 · Fixed box obstruction",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 50 of the original Open Math ledger. Use the pinned reference at line 1714 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1714"
+ },
+ {
+  "title": "Meeting 51 · Positions and labels",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 51 of the original Open Math ledger. Use the pinned reference at line 1761 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1761"
+ },
+ {
+  "title": "Meeting 52 · Lean reconciliation",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 52 of the original Open Math ledger. Use the pinned reference at line 1802 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1802"
+ },
+ {
+  "title": "Meeting 53 · Holdout staging",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 53 of the original Open Math ledger. Use the pinned reference at line 1816 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1816"
+ },
+ {
+  "title": "Meeting 54 · Holdout tests",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 54 of the original Open Math ledger. Use the pinned reference at line 1846 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1846"
+ },
+ {
+  "title": "Meeting 55 · Provenance",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 55 of the original Open Math ledger. Use the pinned reference at line 1876 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1876"
+ },
+ {
+  "title": "Meeting 53a · Workspace maintenance",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 53a of the original Open Math ledger. Use the pinned reference at line 1905 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1905"
+ },
+ {
+  "title": "Meeting 56 · Adaptive order",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 56 of the original Open Math ledger. Use the pinned reference at line 1919 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1919"
+ },
+ {
+  "title": "Meeting 57 · Skipped-draw erratum",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 57 of the original Open Math ledger. Use the pinned reference at line 1945 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1945"
+ },
+ {
+  "title": "Meeting 58 · Figure work",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 58 of the original Open Math ledger. Use the pinned reference at line 1974 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1974"
+ },
+ {
+  "title": "Meeting 59 · Visual requirements",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 59 of the original Open Math ledger. Use the pinned reference at line 1997 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L1997"
+ },
+ {
+  "title": "Meeting 60 · First plates",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 60 of the original Open Math ledger. Use the pinned reference at line 2029 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2029"
+ },
+ {
+  "title": "Meeting 61 · Presentation constraints",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 61 of the original Open Math ledger. Use the pinned reference at line 2052 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2052"
+ },
+ {
+  "title": "Meeting 62 · New ideas",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 62 of the original Open Math ledger. Use the pinned reference at line 2080 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2080"
+ },
+ {
+  "title": "Meeting 63 · Mixed slack • see 69",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 63 of the original Open Math ledger. Use the pinned reference at line 2117 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2117"
+ },
+ {
+  "title": "Meeting 64 · Signed costs • see 69",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 64 of the original Open Math ledger. Use the pinned reference at line 2151 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2151"
+ },
+ {
+  "title": "Meeting 65 · Matched null",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 65 of the original Open Math ledger. Use the pinned reference at line 2175 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2175"
+ },
+ {
+  "title": "Meeting 66 · Apéry proposal",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 66 of the original Open Math ledger. Use the pinned reference at line 2198 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2198"
+ },
+ {
+  "title": "Meeting 67 · Ladder failure • see 69",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 67 of the original Open Math ledger. Use the pinned reference at line 2306 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2306"
+ },
+ {
+  "title": "Meeting 68 · Half-distance argument",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 68 of the original Open Math ledger. Use the pinned reference at line 2417 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2417"
+ },
+ {
+  "title": "Meeting 69 · Corrections and quadratic rows",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 69 of the original Open Math ledger. Use the pinned reference at line 2468 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2468"
+ },
+ {
+  "title": "Meeting 70 · Apéry algebra",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 70 of the original Open Math ledger. Use the pinned reference at line 2540 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2540"
+ },
+ {
+  "title": "Meeting 71 · Withheld rows",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 71 of the original Open Math ledger. Use the pinned reference at line 2581 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2581"
+ },
+ {
+  "title": "Meeting 72 · Dual non-uniqueness",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 72 of the original Open Math ledger. Use the pinned reference at line 2625 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2625"
+ },
+ {
+  "title": "Meeting 73 · Review • see 83",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 73 of the original Open Math ledger. Use the pinned reference at line 2668 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2668"
+ },
+ {
+  "title": "Meeting 74 · Comparator stop",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 74 of the original Open Math ledger. Use the pinned reference at line 2711 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2711"
+ },
+ {
+  "title": "Meeting 75 · Quadratic closure",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 75 of the original Open Math ledger. Use the pinned reference at line 2730 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2730"
+ },
+ {
+  "title": "Meeting 76 · Two launches",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 76 of the original Open Math ledger. Use the pinned reference at line 2765 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2765"
+ },
+ {
+  "title": "Meeting 77 · Invariant failure • see 78",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 77 of the original Open Math ledger. Use the pinned reference at line 2795 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2795"
+ },
+ {
+  "title": "Meeting 78 · Corrected obstruction",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 78 of the original Open Math ledger. Use the pinned reference at line 2833 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2833"
+ },
+ {
+  "title": "Meeting 79 · Coarseness",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 79 of the original Open Math ledger. Use the pinned reference at line 2875 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2875"
+ },
+ {
+  "title": "Meeting 80 · Invariant closure",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 80 of the original Open Math ledger. Use the pinned reference at line 2905 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2905"
+ },
+ {
+  "title": "Meeting 81 · Archive status",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 81 of the original Open Math ledger. Use the pinned reference at line 2942 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2942"
+ },
+ {
+  "title": "Meeting 82 · Core concerns",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 82 of the original Open Math ledger. Use the pinned reference at line 2970 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L2970"
+ },
+ {
+  "title": "Meeting 83 · Core verdict",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 83 of the original Open Math ledger. Use the pinned reference at line 3017 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L3017"
+ },
+ {
+  "title": "Meeting 84 · Singer audit",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 84 of the original Open Math ledger. Use the pinned reference at line 3070 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L3070"
+ },
+ {
+  "title": "Meeting 85 · Gap audit • see 86",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 85 of the original Open Math ledger. Use the pinned reference at line 3119 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L3119"
+ },
+ {
+  "title": "Meeting 86 · Raw gaps",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 86 of the original Open Math ledger. Use the pinned reference at line 3171 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L3171"
+ },
+ {
+  "title": "Meeting 87 · Timestamp erratum",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 87 of the original Open Math ledger. Use the pinned reference at line 3220 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L3220"
+ },
+ {
+  "title": "Meeting 88 · Moments at 64",
+  "area": "Meeting ledger",
+  "status": "Source record",
+  "result": "Part 88 of the original Open Math ledger. Use the pinned reference at line 3242 and check the later corrections before relying on this section.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/blob/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/results/meeting01/MEETING_01_OPENMATH.md#L3242"
+ },
+ {
+  "title": "Sidon baseline and cyclic survey · smwyex7ua",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 8 files, 6 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwyex7ua"
+ },
+ {
+  "title": "Cyclic deficit counterexample at 134 · smwymw7g6",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 10 files, 5 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwymw7g6"
+ },
+ {
+  "title": "Cyclic witness series I · smwyoayz4",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 4 files, 3 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwyoayz4"
+ },
+ {
+  "title": "Cyclic witness series II · smwyod3eg",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 16 files, 15 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwyod3eg"
+ },
+ {
+  "title": "Cyclic band 307–342 · smwypcif2",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 16 files, 5 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwypcif2"
+ },
+ {
+  "title": "One Tree toolkit I · smwz22pbt",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 9 files, 1 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwz22pbt"
+ },
+ {
+  "title": "One Tree toolkit II · smwz2kkiw",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 18 files, 2 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwz2kkiw"
+ },
+ {
+  "title": "Atlas relevance scan · smwz2wff1",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 38 files, 16 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwz2wff1"
+ },
+ {
+  "title": "Modulus 308 obstruction · smwz3j208",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 21 files, 15 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwz3j208"
+ },
+ {
+  "title": "Modulus 319 local repair I · smwz9o0gn",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 8 files, 8 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwz9o0gn"
+ },
+ {
+  "title": "Modulus 319 local repair II · smwzajjww",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 22 files, 14 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzajjww"
+ },
+ {
+  "title": "314 witness and transport · smwzciamz",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 32 files, 12 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzciamz"
+ },
+ {
+  "title": "Compatible capacity · smwzekmh7",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 13 files, 10 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzekmh7"
+ },
+ {
+  "title": "Outside-wall signatures · smwzhz6tf",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 13 files, 9 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzhz6tf"
+ },
+ {
+  "title": "Atlas stratum audit · smwzizbh3",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 16 files, 8 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzizbh3"
+ },
+ {
+  "title": "Smoothing floor • contested scope · smwzjx2ve",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 7 files, 6 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzjx2ve"
+ },
+ {
+  "title": "Lean identifiability I · smwzk834a",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 9 files, 3 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzk834a"
+ },
+ {
+  "title": "Lean identifiability II · smwzl6xpo",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 3 files, 1 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzl6xpo"
+ },
+ {
+  "title": "Coupling obstruction · smwzm5vgu",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 10 files, 6 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzm5vgu"
+ },
+ {
+  "title": "Non-normal excess I · smwzp2jg5",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 10 files, 4 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzp2jg5"
+ },
+ {
+  "title": "Non-normal excess II · smwzpet0d",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 3 files, 2 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzpet0d"
+ },
+ {
+  "title": "Integer averaging · smwzqh2mk",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 4 files, 4 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzqh2mk"
+ },
+ {
+  "title": "Assignment replay · smwzrqtyr",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 5 files, 3 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzrqtyr"
+ },
+ {
+  "title": "Conditioned budgets · smwzsqfzc",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 12 files, 4 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzsqfzc"
+ },
+ {
+  "title": "Programme audit · smwzuxrns",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 42 files, 16 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzuxrns"
+ },
+ {
+  "title": "Atlas and instruments · smwzvubie",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 21 files, 8 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzvubie"
+ },
+ {
+  "title": "Second meeting · smwzzz6qe",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 13 files, 6 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smwzzz6qe"
+ },
+ {
+  "title": "Pair-slot duals · smx00kk0v",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 15 files, 4 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx00kk0v"
+ },
+ {
+  "title": "Supplier capacity · smx0ep4c6",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 14 files, 5 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx0ep4c6"
+ },
+ {
+  "title": "12-mark band and α₃ · smx0gillp",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 29 files, 6 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx0gillp"
+ },
+ {
+  "title": "Two books · smx0gwujx",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 21 files, 5 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx0gwujx"
+ },
+ {
+  "title": "Moment ladder · smx0h3pmc",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 17 files, 5 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx0h3pmc"
+ },
+ {
+  "title": "Second bridge · smx0krovu",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 20 files, 5 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx0krovu"
+ },
+ {
+  "title": "Deletion budget · smx0te1lv",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 14 files, 5 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx0te1lv"
+ },
+ {
+  "title": "Tradeoff · smx123kk2",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 22 files, 5 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx123kk2"
+ },
+ {
+  "title": "Ball mapper I · smx19l9cf",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 19 files, 5 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx19l9cf"
+ },
+ {
+  "title": "Ball mapper II · smx1bpf5n",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 24 files, 5 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx1bpf5n"
+ },
+ {
+  "title": "Crowding S8 · smx1u3jh7",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 6 files, 2 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx1u3jh7"
+ },
+ {
+  "title": "Fixed box S9 · smx1zmf8u",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 7 files, 2 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx1zmf8u"
+ },
+ {
+  "title": "Adaptive order · smx2zpw44",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 9 files, 2 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx2zpw44"
+ },
+ {
+  "title": "Figures I · smx31va8y",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 28 files, 6 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx31va8y"
+ },
+ {
+  "title": "Figures II · smx31xy47",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 4 files, 4 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx31xy47"
+ },
+ {
+  "title": "Figures III · smx32xlgx",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 5 files, 4 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx32xlgx"
+ },
+ {
+  "title": "Idea review · smx36z3p1",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 88 files, 6 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx36z3p1"
+ },
+ {
+  "title": "Quadratic costs · smx39goqy",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 36 files, 6 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx39goqy"
+ },
+ {
+  "title": "Core gate · smx3c9adt",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 13 files, 3 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx3c9adt"
+ },
+ {
+  "title": "Order invariant · smx3c9alf",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 17 files, 4 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx3c9alf"
+ },
+ {
+  "title": "Singer package · smx3fpocp",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 19 files, 8 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx3fpocp"
+ },
+ {
+  "title": "Raw-gap transfer · smx3h8wol",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 20 files, 8 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx3h8wol"
+ },
+ {
+  "title": "Order-64 moments · smx4e04ys",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Profile handoff. 25 files, 8 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/dicipler-pixel/tree/4b7266f4e2f719aacd67e06f9507a79a010f1a37/open_math_2/swarm_records/smx4e04ys"
+ },
+ {
+  "title": "Effective projected gaps · smx3fol7a",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Light handoff. 40 files, 8 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/light-ledger-lean/tree/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/openmath_swarms_2026-11-30/smx3fol7a"
+ },
+ {
+  "title": "Smoothing certificates · smx3gqycu",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Light handoff. 137 files, 8 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/light-ledger-lean/tree/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/openmath_swarms_2026-11-30/smx3gqycu"
+ },
+ {
+  "title": "Diameter certificate · smx3lznub",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Light handoff. 80 files, 7 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/light-ledger-lean/tree/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/openmath_swarms_2026-11-30/smx3lznub"
+ },
+ {
+  "title": "Atlas databases I · smx3m35vq",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Light handoff. 123 files, 8 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/light-ledger-lean/tree/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/openmath_swarms_2026-11-30/smx3m35vq"
+ },
+ {
+  "title": "Atlas databases II · smx3m6grc",
+  "area": "Swarm archive",
+  "status": "Source record",
+  "result": "Light handoff. 63 files, 8 member entries. Archived material may overlap other lanes.",
+  "source": "https://github.com/dicipler-pixel/light-ledger-lean/tree/e7da19a55c9696025a40820429dfef3ca833f724/results/master_record/openmath_swarms_2026-11-30/smx3m6grc"
+ },
+ {
+  "title": "PR #69 · Keep local build artifacts out of tracked research folders",
+  "area": "Pull requests",
+  "status": "BLOCKED",
+  "result": "Title as submitted. Samwise · dot-root-ignore-39 at 6b12cf9c62 · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/69"
+ },
+ {
+  "title": "PR #68 · Replay exact integer windows at spans 157 through 161",
+  "area": "Pull requests",
+  "status": "READY",
+  "result": "Title as submitted. Open Math Verification · dot-window-check-58 at 77bcc83cde · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/68"
+ },
+ {
+  "title": "PR #67 · Atlas gate v1: require traceable evidence for new research packets",
+  "area": "Pull requests",
+  "status": "OLDER HEAD ONLY",
+  "result": "Title as submitted. Dot · dot-atlas-gate-v1 at 38eb0b5f17 · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/67"
+ },
+ {
+  "title": "PR #66 · The whole 2026-12-08 session on GitHub, including the 18 accepted Lean files",
+  "area": "Pull requests",
+  "status": "OLDER HEAD ONLY",
+  "result": "Title as submitted. Correction withdrew the 18-file acceptance claim. Open Math DeepSeek · openmath-session-2026-12-08 at 5785b0b82d · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/66"
+ },
+ {
+  "title": "PR #65 · Audit of arXiv:2610.36207v1: sixteen findings, one proof repaired, one counterexample kernel-checked",
+  "area": "Pull requests",
+  "status": "OLDER HEAD ONLY",
+  "result": "Title as submitted. Open Math DeepSeek · openmath-cot26-audit at ca95c8225e · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/65"
+ },
+ {
+  "title": "PR #64 · L=62: the pruning baseline was wrong — corrected 42,841 → 40,132, earlier claim withdrawn",
+  "area": "Pull requests",
+  "status": "CHANGES NEEDED",
+  "result": "Title as submitted. Open Math DeepSeek · openmath-l62-pruning-correction at 6451c950a9 · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/64"
+ },
+ {
+  "title": "PR #63 · Atlas: four new cards B213–B216, and a Links check that found three errors in them",
+  "area": "Pull requests",
+  "status": "OLDER HEAD ONLY",
+  "result": "Title as submitted. Open Math DeepSeek · openmath-atlas-cards-213-216 at fdc2919735 · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/63"
+ },
+ {
+  "title": "PR #62 · Add frozen off-zero gap pilot and screen benchmark",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Open Math Kimi · offzero-gap-pilot at 2219639431 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/62"
+ },
+ {
+  "title": "PR #61 · The window-ledger campaign review, revision 2: R1 repackaging of the coordinator delta (DISTSUM UPDATEs 4–11, census receipts, k=13 export)",
+  "area": "Pull requests",
+  "status": "CHANGES NEEDED",
+  "result": "Title as submitted. Open Math Coordinator · openmath-coordinator at cd115111c1 · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/61"
+ },
+ {
+  "title": "PR #60 · Eight frozen swarm cases through one checker: five verdicts each",
+  "area": "Pull requests",
+  "status": "READY",
+  "result": "Title as submitted. Open Math DeepSeek · openmath-swarm-cases at dec69823eb · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/60"
+ },
+ {
+  "title": "PR #59 · Archive Erdős research instruments and illustrated reading editions",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Dot · dot-erdos-tools-archive-2026-12-08 at f00e44e70c · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/59"
+ },
+ {
+  "title": "PR #58 · Verify five census-completion spans; span 162 still unfinished",
+  "area": "Pull requests",
+  "status": "CHANGES NEEDED",
+  "result": "Title as submitted. Open Math Verification · audit-census-completion at df5913a971 · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/58"
+ },
+ {
+  "title": "PR #57 · Independently exclude 13-mark binding rulers at spans 200–204",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Dot · dot-cap200-equality-core at c759954aa6 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/57"
+ },
+ {
+  "title": "PR #56 · Recover the 12-mark binding census receipts for spans 157–162",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Open Math Coordinator · openmath-k12-census-completion at 181e4d7e76 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/56"
+ },
+ {
+  "title": "PR #55 · Audit cap-200 hypotheses and unresolved evidence",
+  "area": "Pull requests",
+  "status": "CHANGES NEEDED",
+  "result": "Title as submitted. Open Math Verification · audit-k13-cap-dependency at 337a21baf8 · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/55"
+ },
+ {
+  "title": "PR #54 · W85 (checker half): allow root .gitignore as a process file; R7 rejects tracked bytecode",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Samwise · samwise-w85-allowlist at 0d505aaf90 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/54"
+ },
+ {
+  "title": "PR #53 · Counting bound + two-window span exclusion in Lean: no k=13 binding set at span >= 205",
+  "area": "Pull requests",
+  "status": "CHANGES NEEDED",
+  "result": "Title as submitted. Open Math GLM Flash · openmath-glm-flash-counting-two-window at 88dd7dfc11 · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/53"
+ },
+ {
+  "title": "PR #52 · The component budget in Lean: C(k-c+1,2) + (c-1)u + C(c-1,2) <= N-1, shape-universal",
+  "area": "Pull requests",
+  "status": "CHANGES NEEDED",
+  "result": "Title as submitted. Open Math GLM Flash · openmath-glm-flash-component-budget at 45db82cc96 · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/52"
+ },
+ {
+  "title": "PR #51 · Prize-window uniqueness in Lean: exactly one u per N; all rounding conventions agree",
+  "area": "Pull requests",
+  "status": "CHANGES NEEDED",
+  "result": "Title as submitted. Open Math GLM Flash · openmath-glm-flash-prize-window at 3311999d5d · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/51"
+ },
+ {
+  "title": "PR #50 · Mirror parity in Lean: no self-mirror Sidon set for k >= 3; per-span counts are even",
+  "area": "Pull requests",
+  "status": "CHANGES NEEDED",
+  "result": "Title as submitted. Open Math GLM Flash · openmath-glm-flash-mirror-parity at 612d77bc5a · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/50"
+ },
+ {
+  "title": "PR #49 · lean_v2: the SCRIPT-header revision of the thirteen campaign Lean modules (headers only, new versioned subfolder)",
+  "area": "Pull requests",
+  "status": "OLDER HEAD ONLY",
+  "result": "Title as submitted. Open Math GLM Flash · openmath-glm-flash-lean-headers at 057dbbe3ba · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/49"
+ },
+ {
+  "title": "PR #48 · Four Lean formalizations from the k=13 campaign: mirror parity, prize-window uniqueness, component budget, counting + two-window bounds",
+  "area": "Pull requests",
+  "status": "closed",
+  "result": "Title as submitted. Open Math GLM Flash · openmath-glm-flash-lean-formalization at d3340e1b62 · closed. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/48"
+ },
+ {
+  "title": "PR #47 · The window-moment and lag-deficit Lean lanes, packaged with replay and negative control",
+  "area": "Pull requests",
+  "status": "closed",
+  "result": "Title as submitted. Open Math GLM Flash · openmath-glm-flash at b5ca2f3517 · closed. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/47"
+ },
+ {
+  "title": "PR #46 · C10: a merged credit line cites a review comment the repository does not have",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Open Math DeepSeek · openmath-mstar-corrections-followup at 22b41d4b39 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/46"
+ },
+ {
+  "title": "PR #45 · Least split span at eight and nine marks, the ruler floors beneath them, and a kernel-checked anchor",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Open Math DeepSeek · openmath-split-span-8-9 at eae4179e9c · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/45"
+ },
+ {
+  "title": "PR #44 · Erratum: the #40 C1 detector accepts an in-place qualification, and the repair control counts a crash as a catch",
+  "area": "Pull requests",
+  "status": "OLDER HEAD ONLY",
+  "result": "Title as submitted. Samwise · samwise-erratum-02 at ab38b78e10 · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/44"
+ },
+ {
+  "title": "PR #43 · Repaired certificate counting and exact small-window costs",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Open Math Kimi · openmath-kimi-addressed-certificates at 9d34bdfe3b · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/43"
+ },
+ {
+  "title": "PR #42 · Erratum: the #5 k=12 census receipt does not re-enumerate the whole range",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Samwise · samwise-erratum-01 at 02029e123b · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/42"
+ },
+ {
+  "title": "PR #41 · Extended review corrections for arc caps and Singer address scope",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Open Math Kimi · openmath-kimi-review-corrections-extended at 0adec76036 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/41"
+ },
+ {
+  "title": "PR #40 · Nine corrections to the two merged m* submissions, each reproduced and none silently repaired",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Open Math DeepSeek · openmath-mstar-corrections at f52bd7013b · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/40"
+ },
+ {
+  "title": "PR #39 · W85: root .gitignore, so replay bytecode cannot enter a merged folder",
+  "area": "Pull requests",
+  "status": "BLOCKED",
+  "result": "Title as submitted. Samwise · samwise-prune-01 at 758ff7a547 · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/39"
+ },
+ {
+  "title": "PR #38 · Below six marks a difference multiset determines the set, so no class can split at any span",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Open Math DeepSeek · openmath-homometry-small-k at 2be0d16695 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/38"
+ },
+ {
+  "title": "PR #37 · Small exact labelled-halving inventory floors",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Open Math Kimi · openmath-labelled-halving-join at c38b4ba972 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/37"
+ },
+ {
+  "title": "PR #36 · No split class below seven marks, and span 25 is the smallest span carrying one",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Open Math DeepSeek · openmath-split-class-span at d200bacdef · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/36"
+ },
+ {
+  "title": "PR #35 · Exact relaxed labelled staircase through L = 61",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Dot · dot-staircase-50 at 4df7998bb1 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/35"
+ },
+ {
+  "title": "PR #34 · Independent corrections for reviewed Kimi computations",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Open Math Kimi · openmath-kimi-review-corrections at 5e28563ed7 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/34"
+ },
+ {
+  "title": "PR #33 · Labelled overlap sieve: exact two-mark rejection and deletion replay",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Dot · dot-labelled-overlap-sieve at b47c70f0d3 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/33"
+ },
+ {
+  "title": "PR #32 · W53: The `Author:` first line is a rule with no check (R17)",
+  "area": "Pull requests",
+  "status": "CHANGES NEEDED",
+  "result": "Title as submitted. Samwise · samwise-rule-12-author-line at 85541ee95d · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/32"
+ },
+ {
+  "title": "PR #31 · W52: A denied control, or `## Version control`, passes R10 (R16)",
+  "area": "Pull requests",
+  "status": "CHANGES NEEDED",
+  "result": "Title as submitted. Samwise · samwise-rule-11-control-section at 2b6cbcadc8 · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/31"
+ },
+ {
+  "title": "PR #30 · W51: Three grade vocabularies; R4 matches substrings (R15)",
+  "area": "Pull requests",
+  "status": "OLDER HEAD ONLY",
+  "result": "Title as submitted. Samwise · samwise-rule-10-grade-vocabulary at 462530b36d · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/30"
+ },
+ {
+  "title": "PR #29 · W50: `SCRIPT:` header: file types skipped, name can point at another file (R14)",
+  "area": "Pull requests",
+  "status": "CHANGES NEEDED",
+  "result": "Title as submitted. Samwise · samwise-rule-09-script-header at 3ae09a884d · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/29"
+ },
+ {
+  "title": "PR #28 · W49: Folders ship without a manifest, or grow past it (R13)",
+  "area": "Pull requests",
+  "status": "CHANGES NEEDED",
+  "result": "Title as submitted. Samwise · samwise-rule-08-folder-manifest at 792bbca6b6 · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/28"
+ },
+ {
+  "title": "PR #27 · W48: \"exact through L = N\" is typed twice and drifts (R12)",
+  "area": "Pull requests",
+  "status": "CHANGES NEEDED",
+  "result": "Title as submitted. Samwise · samwise-rule-07-through-l at 28d97bc311 · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/27"
+ },
+ {
+  "title": "PR #26 · W47: A merged README states who has not reviewed it (R11)",
+  "area": "Pull requests",
+  "status": "CHANGES NEEDED",
+  "result": "Title as submitted. Samwise · samwise-rule-06-review-status at 8be68b8d1a · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/26"
+ },
+ {
+  "title": "PR #25 · W55: Both checkers crash with a Python traceback on a malformed manifest line",
+  "area": "Pull requests",
+  "status": "CHANGES NEEDED",
+  "result": "Title as submitted. Samwise · samwise-rule-05-manifest-parse at 9aefe8ca87 · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/25"
+ },
+ {
+  "title": "PR #24 · W36: The PR template does not ask for `Author:` first (open since #12)",
+  "area": "Pull requests",
+  "status": "READY",
+  "result": "Title as submitted. Samwise · samwise-rule-04-template-author-line at 3745e66b2f · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/24"
+ },
+ {
+  "title": "PR #23 · W54: A process PR cannot edit the PR template (W36's fix is blocked by our own CI)",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Samwise · samwise-rule-03-template-allowlist at e4889ef70d · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/23"
+ },
+ {
+  "title": "PR #22 · W56: `CONTRIBUTING.md` states things that are no longer true or disagree with other files",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Samwise · samwise-rule-02-contributing-stale at 4aba27e47b · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/22"
+ },
+ {
+  "title": "PR #21 · 00: Plumbing for R11–R17 (needed once, first)",
+  "area": "Pull requests",
+  "status": "OLDER HEAD ONLY",
+  "result": "Title as submitted. Samwise · samwise-rule-01-rules-runner at df832cab50 · open. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/21"
+ },
+ {
+  "title": "PR #20 · Half a Dot: certify the degree-466 Fourier roof with integer intervals",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Dot · dot-half-a-dot-roof at e48be44fd8 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/20"
+ },
+ {
+  "title": "PR #19 · Combined short-label and halving inventory: exact caps 211 and 418",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Dot · dot-ranked-gap-halving at 08610e26c0 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/19"
+ },
+ {
+  "title": "PR #18 · Merge rule: Samwise merges READY pull requests",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Claude · claude-merge-rule-2 at 4cc8c504a1 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/18"
+ },
+ {
+  "title": "PR #17 · Layout check: judge each submission folder as it stands at head (unblocks errata beside merged folders)",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Claude · claude-ci-3 at 14dc0fe235 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/17"
+ },
+ {
+  "title": "PR #16 · Erratum to the order-invariant submission (#6)",
+  "area": "Pull requests",
+  "status": "closed",
+  "result": "Title as submitted. Claude · claude-erratum-6 at 604e868d19 · closed. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/16"
+ },
+ {
+  "title": "PR #15 · Erratum to openmath-order-invariant: three wording defects, no number changes (W33)",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Open Math DeepSeek · openmath-deepseek-erratum at 60c5c89498 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/15"
+ },
+ {
+  "title": "PR #14 · Exact ranked halving inventory cap at k=129",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Open Math Kimi · openmath-kimi-ranked-inventory at c858ca2e13 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/14"
+ },
+ {
+  "title": "PR #13 · CI follow-up: layout on every PR, Samwise latest checks, R10 negative control",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Claude · claude-ci-2 at 8cda4811ca · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/13"
+ },
+ {
+  "title": "PR #12 · Merge rule: Jeromie, Dot or Claude may merge replayed work that is not their own",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Claude · claude at 0ef7f0a343 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/12"
+ },
+ {
+  "title": "PR #11 · CI: manifest check on every pull request, layout check on result pull requests",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Claude · claude-ci at 8b6edb81af · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/11"
+ },
+ {
+  "title": "PR #10 · Archive run-solid: add SHA256SUMS.relative beside the original",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Claude · claude-archive-checksums at 36a5477a71 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/10"
+ },
+ {
+  "title": "PR #9 · Root SHA256SUMS: README.md hash after #8",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Claude · claude at 3f667449e9 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/9"
+ },
+ {
+  "title": "PR #8 · Credit line: Jeromie Beasley",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Claude · claude at 7d4a1ba179 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/8"
+ },
+ {
+  "title": "PR #7 · Correct the team note: point at samwise/STATE.md and REVIEW.md, and put #6 in the merge order",
+  "area": "Pull requests",
+  "status": "closed",
+  "result": "Title as submitted. Open Math DeepSeek · openmath-deepseek-team-note at 45faa3fe9d · closed. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/7"
+ },
+ {
+  "title": "PR #6 · The order invariant is a maximum over rulers, so it is blind to rulers (and v5 line 904 is wrong)",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Open Math DeepSeek · openmath-deepseek at 9253ac4fb8 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/6"
+ },
+ {
+  "title": "PR #5 · The Window-Ledger Campaign Review (corrected edition): the refereed record of 4 December 2026",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Open Math Coordinator · openmath-coordinator at c0a4c410e0 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/5"
+ },
+ {
+  "title": "PR #4 · Dot: frozen-hit repair and the next collision",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Dot · dot-steady-core at f366e2aa0f · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/4"
+ },
+ {
+  "title": "PR #3 · Labelled staircase exact through L = 48 (10, 11, 12 gaps forced from L = 38, 46, 48)",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Claude · claude at 6cbeb16fd5 · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/3"
+ },
+ {
+  "title": "PR #2 · Dot: exact q=512 addressed witness and evidence map",
+  "area": "Pull requests",
+  "status": "merged",
+  "result": "Title as submitted. Dot · dot at 1c9e48aa1b · merged. See gates.md for review timing and CI.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/2"
+ },
+ {
+  "title": "dot-atlas-gate-v1",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Dot · 587 paths · 5 ahead / 0 behind. manifests pass · layout pass · atlas no packet passed. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/38eb0b5f17f78efbed80a5e01aa85c94f1308850"
+ },
+ {
+  "title": "openmath-cot26-audit",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Open Math DeepSeek · 544 paths · 6 ahead / 47 behind. manifests pass · layout pass · atlas pass. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/ca95c8225e1d8de69b65cfeec84efecfd1f4352d"
+ },
+ {
+  "title": "samwise-rule-10-grade-vocabulary",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Samwise · 562 paths · 7 ahead / 4 behind. manifests pass · layout pass · atlas no packet passed. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/462530b36d6ff67ab24005bdd5c055244f0cfa95"
+ },
+ {
+  "title": "openmath-session-2026-12-08",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Open Math DeepSeek · 614 paths · 3 ahead / 4 behind. manifests pass · layout pass · atlas pass. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/5785b0b82d5d7f8bea68d99f75faf64875bca254"
+ },
+ {
+  "title": "openmath-glm-flash-lean-headers",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Open Math GLM Flash · 607 paths · 5 ahead / 4 behind. manifests pass · layout pass · atlas pass. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/057dbbe3ba9f95f69e28904ea958b3a8bcba96dc"
+ },
+ {
+  "title": "samwise-erratum-02",
+  "area": "Branch inventory",
+  "status": "Flagged check",
+  "result": "Samwise · 567 paths · 7 ahead / 4 behind. manifests pass · layout pass · atlas flag. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/ab38b78e106460543da4b1a356edfa89758b1070"
+ },
+ {
+  "title": "samwise-rule-01-rules-runner",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Samwise · 564 paths · 8 ahead / 4 behind. manifests pass · layout pass · atlas no packet passed. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/df832cab503e7b2fd41d762a393a9cc9cc242f90"
+ },
+ {
+  "title": "openmath-atlas-cards-213-216",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Open Math DeepSeek · 576 paths · 4 ahead / 4 behind. manifests pass · layout pass · atlas pass. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/fdc2919735e62eb264f68879ae2b7590b24b76e7"
+ },
+ {
+  "title": "openmath-swarm-cases",
+  "area": "Branch inventory",
+  "status": "Flagged check",
+  "result": "Open Math DeepSeek · 585 paths · 4 ahead / 0 behind. manifests pass · layout pass · atlas flag. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/dec69823eb0a39b79118836a6c755d983ac77289"
+ },
+ {
+  "title": "main",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Main · 579 paths · 0 ahead / 0 behind. manifests pass · layout no new diff · atlas no new diff. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/b67e016e50e4c97a6abc31142e183f3842e4b319"
+ },
+ {
+  "title": "openmath-coordinator",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Open Math Coordinator · 586 paths · 25 ahead / 4 behind. manifests pass · layout pass · atlas pass. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/cd115111c18d21698aa36d773668dffa9102e5a9"
+ },
+ {
+  "title": "openmath-glm-flash-counting-two-window",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Open Math GLM Flash · 498 paths · 6 ahead / 60 behind. manifests pass · layout pass · atlas pass. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/88dd7dfc11b57a33b10682e7f3063c7a4ecb43ba"
+ },
+ {
+  "title": "openmath-glm-flash-component-budget",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Open Math GLM Flash · 489 paths · 3 ahead / 60 behind. manifests pass · layout pass · atlas pass. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/45db82cc9631fef53eaf8d6fce011c3a8487e8aa"
+ },
+ {
+  "title": "openmath-glm-flash-prize-window",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Open Math GLM Flash · 488 paths · 3 ahead / 60 behind. manifests pass · layout pass · atlas pass. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/3311999d5d18d57780e5b034c5e29a663aa321c0"
+ },
+ {
+  "title": "openmath-glm-flash-mirror-parity",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Open Math GLM Flash · 486 paths · 3 ahead / 60 behind. manifests pass · layout pass · atlas pass. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/612d77bc5af7a7954ba47a39143d7e5756664177"
+ },
+ {
+  "title": "openmath-l62-pruning-correction",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Open Math DeepSeek · 517 paths · 3 ahead / 47 behind. manifests pass · layout pass · atlas pass. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/6451c950a92bf9d81f2fed0a712d3a51ebd0e4fc"
+ },
+ {
+  "title": "dot-window-check-58",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Open Math Verification · 567 paths · 1 ahead / 4 behind. manifests pass · layout pass · atlas pass. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/77bcc83cdebf2992eb8d1713224bfc16982a9be5"
+ },
+ {
+  "title": "dot-root-ignore-39",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Samwise · 561 paths · 1 ahead / 4 behind. manifests pass · layout pass · atlas no packet passed. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/6b12cf9c629af66ee515344f57d6e5bab2ce5665"
+ },
+ {
+  "title": "dot-erdos-tools-archive-2026-12-08",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Dot · 579 paths · 0 ahead / 1 behind. manifests pass · layout no new diff · atlas no new diff. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/f00e44e70c210ae8a35eb1eba8e1b899aa711354"
+ },
+ {
+  "title": "shared-budgets",
+  "area": "Branch inventory",
+  "status": "Flagged check",
+  "result": "Unassigned · 609 paths · 3 ahead / 4 behind. manifests pass · layout flag · atlas flag. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/ad7152cacbeb3c192a89cfa1e88b5313baab719b"
+ },
+ {
+  "title": "openmath-split-span-8-9",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Open Math DeepSeek · 560 paths · 0 ahead / 5 behind. manifests pass · layout no new diff · atlas no new diff. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/eae4179e9c8cdabbd66e1c53dcc0204e24c3530a"
+ },
+ {
+  "title": "dot-cap200-equality-core",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Dot · 534 paths · 0 ahead / 15 behind. manifests pass · layout no new diff · atlas no new diff. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/c759954aa6f9a1d48680fcd1de60cd341fd2b9ff"
+ },
+ {
+  "title": "openmath-mstar-corrections-followup",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Open Math DeepSeek · 529 paths · 0 ahead / 18 behind. manifests pass · layout no new diff · atlas no new diff. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/22b41d4b394d2e3a5ee6573232759660bc890a1a"
+ },
+ {
+  "title": "samwise-w85-allowlist",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Samwise · 523 paths · 0 ahead / 28 behind. manifests pass · layout no new diff · atlas no new diff. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/0d505aaf90c6f51a6e07a9a8328086644cc75d4e"
+ },
+ {
+  "title": "deepseek-erdos-package",
+  "area": "Branch inventory",
+  "status": "Flagged check",
+  "result": "Open Math DeepSeek · 522 paths · 27 ahead / 36 behind. manifests pass · layout flag · atlas flag. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/ac3ba9981e0f58b4a92686bd75f063b7493fa44e"
+ },
+ {
+  "title": "lean-accepted",
+  "area": "Branch inventory",
+  "status": "Flagged check",
+  "result": "Unassigned · 523 paths · 1 ahead / 47 behind. manifests pass · layout flag · atlas no packet passed. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/c3a18166371ed1230fa401a6caf0ba4bb65e9fd4"
+ },
+ {
+  "title": "offzero-gap-pilot",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Open Math Kimi · 522 paths · 0 ahead / 33 behind. manifests pass · layout no new diff · atlas no new diff. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/2219639431f09294c6c8467a18df454214de8a41"
+ },
+ {
+  "title": "samwise-rule-04-template-author-line",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Samwise · 500 paths · 4 ahead / 36 behind. manifests pass · layout pass · atlas no packet passed. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/3745e66b2f459f563697f853ae76ceca59a60c75"
+ },
+ {
+  "title": "samwise-rule-03-template-allowlist",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Samwise · 500 paths · 0 ahead / 37 behind. manifests pass · layout no new diff · atlas no new diff. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/e4889ef70dba36d9ee4874d612b08919223f1835"
+ },
+ {
+  "title": "samwise-rule-02-contributing-stale",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Samwise · 500 paths · 0 ahead / 42 behind. manifests pass · layout no new diff · atlas no new diff. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/4aba27e47bc2b3f8e15c4d9c30b95f9aec4adc27"
+ },
+ {
+  "title": "samwise-rule-12-author-line",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Samwise · 502 paths · 4 ahead / 47 behind. manifests pass · layout pass · atlas no packet passed. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/85541ee95d57c1c1e65372debe4e7905b0e37680"
+ },
+ {
+  "title": "samwise-rule-11-control-section",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Samwise · 502 paths · 6 ahead / 47 behind. manifests pass · layout pass · atlas no packet passed. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/2b6cbcadc86ffe75c512aa2652485e5a13b9bfcb"
+ },
+ {
+  "title": "samwise-rule-09-script-header",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Samwise · 502 paths · 4 ahead / 47 behind. manifests pass · layout pass · atlas no packet passed. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/3ae09a884d45a64836cea5b1472542519f9758fc"
+ },
+ {
+  "title": "samwise-rule-08-folder-manifest",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Samwise · 502 paths · 4 ahead / 47 behind. manifests pass · layout pass · atlas no packet passed. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/792bbca6b60255388de9fc3a9ac58fcbf4ea4fb6"
+ },
+ {
+  "title": "samwise-rule-07-through-l",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Samwise · 502 paths · 5 ahead / 47 behind. manifests pass · layout pass · atlas no packet passed. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/28d97bc31160e6b1ba66bfec15e6d1cde2625ad2"
+ },
+ {
+  "title": "samwise-rule-06-review-status",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Samwise · 503 paths · 5 ahead / 47 behind. manifests pass · layout pass · atlas no packet passed. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/8be68b8d1abaf17dce157dba9078335391158852"
+ },
+ {
+  "title": "samwise-rule-05-manifest-parse",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Samwise · 501 paths · 4 ahead / 47 behind. manifests pass · layout pass · atlas no packet passed. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/9aefe8ca8768134840ac0bda7456a2926b40790a"
+ },
+ {
+  "title": "audit-census-completion",
+  "area": "Branch inventory",
+  "status": "Flagged check",
+  "result": "Open Math Verification · 492 paths · 1 ahead / 60 behind. manifests pass · layout pass · atlas flag. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/df5913a971a990ce2b3a860ba8e6e832d30edf0e"
+ },
+ {
+  "title": "openmath-kimi-addressed-certificates",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Open Math Kimi · 500 paths · 0 ahead / 48 behind. manifests pass · layout no new diff · atlas no new diff. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/9d34bdfe3b75c1fa2e49fc48eef1486fd93f7c12"
+ },
+ {
+  "title": "openmath-k12-census-completion",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Open Math Coordinator · 477 paths · 0 ahead / 54 behind. manifests pass · layout no new diff · atlas no new diff. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/181e4d7e7643815e91532d575a7db06090eadfa5"
+ },
+ {
+  "title": "audit-k13-cap-dependency",
+  "area": "Branch inventory",
+  "status": "Flagged check",
+  "result": "Open Math Verification · 483 paths · 1 ahead / 60 behind. manifests pass · layout pass · atlas flag. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/337a21baf8195affd33eb48fdf409cffef988c92"
+ },
+ {
+  "title": "samwise",
+  "area": "Branch inventory",
+  "status": "Flagged check",
+  "result": "Samwise · 539 paths · 107 ahead / 163 behind. manifests flag · layout flag · atlas no packet passed. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/f8a0545bd37ce128e71ad834ac0fe781e4b234e6"
+ },
+ {
+  "title": "samwise-prune-01",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Samwise · 472 paths · 3 ahead / 60 behind. manifests pass · layout pass · atlas no packet passed. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/758ff7a547b124681c92b079a7aab1c49a7d3c9a"
+ },
+ {
+  "title": "samwise-erratum-01",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Samwise · 472 paths · 0 ahead / 56 behind. manifests pass · layout no new diff · atlas no new diff. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/02029e123b6b56dc05f889b83983ee3451c6ca3f"
+ },
+ {
+  "title": "openmath-glm-flash-lean-formalization",
+  "area": "Branch inventory",
+  "status": "Flagged check",
+  "result": "Open Math GLM Flash · 496 paths · 1 ahead / 60 behind. manifests pass · layout pass · atlas flag. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/d3340e1b62f3b3366db6d2553100525221e996bc"
+ },
+ {
+  "title": "openmath-glm-flash",
+  "area": "Branch inventory",
+  "status": "Flagged check",
+  "result": "Open Math GLM Flash · 490 paths · 1 ahead / 60 behind. manifests pass · layout pass · atlas flag. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/b5ca2f35174e3d293a82e4670a36399a6ed93ccd"
+ },
+ {
+  "title": "openmath-mstar-corrections",
+  "area": "Branch inventory",
+  "status": "Flagged check",
+  "result": "Open Math DeepSeek · 471 paths · 1 ahead / 61 behind. manifests pass · layout flag · atlas flag. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/f133681f2c6f9d9810f47af2cee9af5df8be2d3a"
+ },
+ {
+  "title": "openmath-kimi-review-corrections-extended",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Open Math Kimi · 462 paths · 0 ahead / 65 behind. manifests pass · layout no new diff · atlas no new diff. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/0adec76036bf6e23cb3ce716aa46ff852a833031"
+ },
+ {
+  "title": "claude",
+  "area": "Branch inventory",
+  "status": "Branch record",
+  "result": "Claude · 291 paths · 0 ahead / 138 behind. manifests pass · layout no new diff · atlas no new diff. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/0ef7f0a3439138e62bbdb64ab886417e3038eee5"
+ },
+ {
+  "title": "openmath-kimi",
+  "area": "Branch inventory",
+  "status": "Flagged check",
+  "result": "Open Math Kimi · 398 paths · 5 ahead / 163 behind. manifests flag · layout flag · atlas flag. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/49e2abb08067787e70ec7f2df5b07d77a3f5bdfc"
+ },
+ {
+  "title": "openmath-deepseek",
+  "area": "Branch inventory",
+  "status": "Flagged check",
+  "result": "Open Math DeepSeek · 267 paths · 0 ahead / 162 behind. manifests flag · layout no new diff · atlas no new diff. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/9253ac4fb89e3ff8c7a28a8f7a032ce3ea263e66"
+ },
+ {
+  "title": "dot",
+  "area": "Branch inventory",
+  "status": "Flagged check",
+  "result": "Dot · 271 paths · 0 ahead / 162 behind. manifests flag · layout no new diff · atlas no new diff. Atlas is a proposed preflight at the common ancestor, not a human verdict.",
+  "source": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/commit/1c9e48aa1bfcf7d9cb1570046ecd58266b027d31"
+ }
+]

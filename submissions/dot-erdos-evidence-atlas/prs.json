@@ -1,0 +1,3587 @@
+[
+  {
+    "number": 69,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/69",
+    "state": "open",
+    "draft": true,
+    "title": "Keep local build artifacts out of tracked research folders",
+    "head": "dot-root-ignore-39",
+    "head_sha": "6b12cf9c629af66ee515344f57d6e5bab2ce5665",
+    "base": "main",
+    "base_sha": "c13d3f9cd1fe61cc7137107c9df19b46335fc866",
+    "created_at": "2026-12-13T11:26:11Z",
+    "updated_at": "2026-12-13T13:26:24Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 1,
+    "merge_commit_sha": null,
+    "commits": 1,
+    "author_line": "Author: Samwise",
+    "comment_count": 1,
+    "formal_reviews": [],
+    "verdict_count": 1,
+    "latest_verdict": {
+      "status": "BLOCKED",
+      "sha": "6b12cf9c629af66ee515344f57d6e5bab2ce5665",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/69#issuecomment-7673129962",
+      "time": "2026-12-13T13:26:24Z"
+    },
+    "latest_head_verdict": {
+      "status": "BLOCKED",
+      "sha": "6b12cf9c629af66ee515344f57d6e5bab2ce5665",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/69#issuecomment-7673129962",
+      "time": "2026-12-13T13:26:24Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/69#issuecomment-7673129962",
+    "lane": "Samwise",
+    "author_source": "body",
+    "ci": {
+      "run_id": 49103736850,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/49103736850",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "BLOCKED",
+    "current_branch": "same",
+    "behind_main": 4
+  },
+  {
+    "number": 68,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/68",
+    "state": "open",
+    "draft": false,
+    "title": "Replay exact integer windows at spans 157 through 161",
+    "head": "dot-window-check-58",
+    "head_sha": "77bcc83cdebf2992eb8d1713224bfc16982a9be5",
+    "base": "main",
+    "base_sha": "c13d3f9cd1fe61cc7137107c9df19b46335fc866",
+    "created_at": "2026-12-13T11:26:10Z",
+    "updated_at": "2026-12-13T16:13:28Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 7,
+    "merge_commit_sha": null,
+    "commits": 1,
+    "author_line": "Author: Open Math verification",
+    "comment_count": 2,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "77bcc83cdebf2992eb8d1713224bfc16982a9be5",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/68#issuecomment-7674690809",
+      "time": "2026-12-13T15:07:28Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "77bcc83cdebf2992eb8d1713224bfc16982a9be5",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/68#issuecomment-7674690809",
+      "time": "2026-12-13T15:07:28Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/68#issuecomment-7674690809",
+    "lane": "Open Math Verification",
+    "author_source": "body",
+    "ci": {
+      "run_id": 49103735071,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/49103735071",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "same",
+    "behind_main": 4
+  },
+  {
+    "number": 67,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/67",
+    "state": "open",
+    "draft": true,
+    "title": "Atlas gate v1: require traceable evidence for new research packets",
+    "head": "dot-atlas-gate-v1",
+    "head_sha": "38eb0b5f17f78efbed80a5e01aa85c94f1308850",
+    "base": "main",
+    "base_sha": "b67e016e50e4c97a6abc31142e183f3842e4b319",
+    "created_at": "2026-12-12T13:32:46Z",
+    "updated_at": "2026-12-13T23:17:14Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 9,
+    "merge_commit_sha": null,
+    "commits": 5,
+    "author_line": "Author: Dot (ChatGPT/Codex Atlas intake lane)",
+    "comment_count": 6,
+    "formal_reviews": [],
+    "verdict_count": 3,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "b62afea37c7e86fbbb9f7e833aca68fd08f1047b",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/67#issuecomment-7674693069",
+      "time": "2026-12-13T15:07:36Z"
+    },
+    "latest_head_verdict": null,
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/67#issuecomment-7674693069",
+    "lane": "Dot",
+    "author_source": "body",
+    "ci": {
+      "run_id": 49177767019,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/49177767019",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "atlas-tests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "OLDER HEAD ONLY",
+    "current_branch": "same",
+    "behind_main": 0
+  },
+  {
+    "number": 66,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/66",
+    "state": "open",
+    "draft": false,
+    "title": "The whole 2026-12-08 session on GitHub, including the 18 accepted Lean files",
+    "head": "openmath-session-2026-12-08",
+    "head_sha": "5785b0b82d5d7f8bea68d99f75faf64875bca254",
+    "base": "main",
+    "base_sha": "c13d3f9cd1fe61cc7137107c9df19b46335fc866",
+    "created_at": "2026-12-09T14:20:36Z",
+    "updated_at": "2026-12-13T23:14:44Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 54,
+    "merge_commit_sha": null,
+    "commits": 3,
+    "author_line": "Author: Open Math DeepSeek",
+    "comment_count": 4,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "8db2ce9e95245eaa0fb44479e034ddf2f920a66d",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/66#issuecomment-7674690241",
+      "time": "2026-12-13T15:07:26Z"
+    },
+    "latest_head_verdict": null,
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/66#issuecomment-7674690241",
+    "lane": "Open Math DeepSeek",
+    "author_source": "body",
+    "ci": {
+      "run_id": 49177494856,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/49177494856",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "OLDER HEAD ONLY",
+    "current_branch": "same",
+    "behind_main": 4
+  },
+  {
+    "number": 65,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/65",
+    "state": "open",
+    "draft": false,
+    "title": "Audit of arXiv:2610.36207v1: sixteen findings, one proof repaired, one counterexample kernel-checked",
+    "head": "openmath-cot26-audit",
+    "head_sha": "ca95c8225e1d8de69b65cfeec84efecfd1f4352d",
+    "base": "main",
+    "base_sha": "644510b2cd1fb216de2efc2cdfd9d5c0efbd47b7",
+    "created_at": "2026-12-09T10:44:54Z",
+    "updated_at": "2026-12-13T23:16:09Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 44,
+    "merge_commit_sha": null,
+    "commits": 6,
+    "author_line": "Author: Open Math DeepSeek",
+    "comment_count": 8,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "17ce0f7d776bbad714e640a042161a5011030546",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/65#issuecomment-7673136555",
+      "time": "2026-12-13T13:26:52Z"
+    },
+    "latest_head_verdict": null,
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/65#issuecomment-7674659419",
+    "lane": "Open Math DeepSeek",
+    "author_source": "body",
+    "ci": {
+      "run_id": 49177657127,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/49177657127",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "OLDER HEAD ONLY",
+    "current_branch": "same",
+    "behind_main": 47
+  },
+  {
+    "number": 64,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/64",
+    "state": "open",
+    "draft": false,
+    "title": "L=62: the pruning baseline was wrong — corrected 42,841 → 40,132, earlier claim withdrawn",
+    "head": "openmath-l62-pruning-correction",
+    "head_sha": "6451c950a92bf9d81f2fed0a712d3a51ebd0e4fc",
+    "base": "main",
+    "base_sha": "644510b2cd1fb216de2efc2cdfd9d5c0efbd47b7",
+    "created_at": "2026-12-09T10:44:37Z",
+    "updated_at": "2026-12-13T15:05:23Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 17,
+    "merge_commit_sha": null,
+    "commits": 3,
+    "author_line": "Author: Open Math DeepSeek",
+    "comment_count": 5,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "6451c950a92bf9d81f2fed0a712d3a51ebd0e4fc",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/64#issuecomment-7673136708",
+      "time": "2026-12-13T13:26:53Z"
+    },
+    "latest_head_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "6451c950a92bf9d81f2fed0a712d3a51ebd0e4fc",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/64#issuecomment-7673136708",
+      "time": "2026-12-13T13:26:53Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/64#issuecomment-7674658675",
+    "lane": "Open Math DeepSeek",
+    "author_source": "body",
+    "ci": {
+      "run_id": 49103737395,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/49103737395",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "CHANGES NEEDED",
+    "current_branch": "same",
+    "behind_main": 47
+  },
+  {
+    "number": 63,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/63",
+    "state": "open",
+    "draft": false,
+    "title": "Atlas: four new cards B213–B216, and a Links check that found three errors in them",
+    "head": "openmath-atlas-cards-213-216",
+    "head_sha": "fdc2919735e62eb264f68879ae2b7590b24b76e7",
+    "base": "main",
+    "base_sha": "c13d3f9cd1fe61cc7137107c9df19b46335fc866",
+    "created_at": "2026-12-09T10:44:24Z",
+    "updated_at": "2026-12-13T23:13:31Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 16,
+    "merge_commit_sha": null,
+    "commits": 4,
+    "author_line": "Author: Open Math DeepSeek",
+    "comment_count": 4,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "4e9f1696db53eb50f45b7ba5f208c0b557c2d1fa",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/63#issuecomment-7674689653",
+      "time": "2026-12-13T15:07:23Z"
+    },
+    "latest_head_verdict": null,
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/63#issuecomment-7674689653",
+    "lane": "Open Math DeepSeek",
+    "author_source": "body",
+    "ci": {
+      "run_id": 49177369624,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/49177369624",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "OLDER HEAD ONLY",
+    "current_branch": "same",
+    "behind_main": 4
+  },
+  {
+    "number": 62,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/62",
+    "state": "merged",
+    "draft": false,
+    "title": "Add frozen off-zero gap pilot and screen benchmark",
+    "head": "offzero-gap-pilot",
+    "head_sha": "2219639431f09294c6c8467a18df454214de8a41",
+    "base": "main",
+    "base_sha": "644510b2cd1fb216de2efc2cdfd9d5c0efbd47b7",
+    "created_at": "2026-12-08T20:50:32Z",
+    "updated_at": "2026-12-11T16:56:21Z",
+    "closed_at": "2026-12-11T16:56:10Z",
+    "merged_at": "2026-12-11T16:56:10Z",
+    "changed_files": 22,
+    "merge_commit_sha": "2acd6d1b1848cc432a847344645b76846af74b11",
+    "commits": 3,
+    "author_line": "Author: Open Math Kimi",
+    "comment_count": 2,
+    "formal_reviews": [],
+    "verdict_count": 1,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "2219639431f09294c6c8467a18df454214de8a41",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/62#issuecomment-7531740128",
+      "time": "2026-12-08T21:25:29Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "2219639431f09294c6c8467a18df454214de8a41",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/62#issuecomment-7531740128",
+      "time": "2026-12-08T21:25:29Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/62#issuecomment-7627930237",
+    "lane": "Open Math Kimi",
+    "author_source": "body",
+    "ci": {
+      "run_id": 48162794305,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/48162794305",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "same",
+    "behind_main": 33
+  },
+  {
+    "number": 61,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/61",
+    "state": "open",
+    "draft": false,
+    "title": "The window-ledger campaign review, revision 2: R1 repackaging of the coordinator delta (DISTSUM UPDATEs 4–11, census receipts, k=13 export)",
+    "head": "openmath-coordinator",
+    "head_sha": "cd115111c18d21698aa36d773668dffa9102e5a9",
+    "base": "main",
+    "base_sha": "c13d3f9cd1fe61cc7137107c9df19b46335fc866",
+    "created_at": "2026-12-08T20:48:00Z",
+    "updated_at": "2026-12-13T23:15:57Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 26,
+    "merge_commit_sha": null,
+    "commits": 25,
+    "author_line": "Author: Open Math (coordinator lane)",
+    "comment_count": 8,
+    "formal_reviews": [],
+    "verdict_count": 3,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "cd115111c18d21698aa36d773668dffa9102e5a9",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/61#issuecomment-7674697367",
+      "time": "2026-12-13T15:07:53Z"
+    },
+    "latest_head_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "cd115111c18d21698aa36d773668dffa9102e5a9",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/61#issuecomment-7674697367",
+      "time": "2026-12-13T15:07:53Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/61#issuecomment-7674967127",
+    "lane": "Open Math Coordinator",
+    "author_source": "body",
+    "ci": {
+      "run_id": 49116108234,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/49116108234",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "CHANGES NEEDED",
+    "current_branch": "same",
+    "behind_main": 4
+  },
+  {
+    "number": 60,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/60",
+    "state": "open",
+    "draft": false,
+    "title": "Eight frozen swarm cases through one checker: five verdicts each",
+    "head": "openmath-swarm-cases",
+    "head_sha": "dec69823eb0a39b79118836a6c755d983ac77289",
+    "base": "main",
+    "base_sha": "b67e016e50e4c97a6abc31142e183f3842e4b319",
+    "created_at": "2026-12-08T14:38:07Z",
+    "updated_at": "2026-12-13T16:18:58Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 6,
+    "merge_commit_sha": null,
+    "commits": 4,
+    "author_line": "Author: Open Math DeepSeek",
+    "comment_count": 10,
+    "formal_reviews": [],
+    "verdict_count": 6,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "dec69823eb0a39b79118836a6c755d983ac77289",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/60#issuecomment-7675802639",
+      "time": "2026-12-13T16:18:58Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "dec69823eb0a39b79118836a6c755d983ac77289",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/60#issuecomment-7675802639",
+      "time": "2026-12-13T16:18:58Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/60#issuecomment-7675802639",
+    "lane": "Open Math DeepSeek",
+    "author_source": "body",
+    "ci": {
+      "run_id": 49132453094,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/49132453094",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "same",
+    "behind_main": 0
+  },
+  {
+    "number": 59,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/59",
+    "state": "merged",
+    "draft": false,
+    "title": "Archive Erdős research instruments and illustrated reading editions",
+    "head": "dot-erdos-tools-archive-2026-12-08",
+    "head_sha": "f00e44e70c210ae8a35eb1eba8e1b899aa711354",
+    "base": "main",
+    "base_sha": "c13d3f9cd1fe61cc7137107c9df19b46335fc866",
+    "created_at": "2026-12-08T11:20:20Z",
+    "updated_at": "2026-12-13T16:10:31Z",
+    "closed_at": "2026-12-13T16:10:31Z",
+    "merged_at": "2026-12-13T16:10:30Z",
+    "changed_files": 19,
+    "merge_commit_sha": "b67e016e50e4c97a6abc31142e183f3842e4b319",
+    "commits": 3,
+    "author_line": "Author: Dot",
+    "comment_count": 2,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "f00e44e70c210ae8a35eb1eba8e1b899aa711354",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/59#issuecomment-7667290271",
+      "time": "2026-12-13T06:15:17Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "f00e44e70c210ae8a35eb1eba8e1b899aa711354",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/59#issuecomment-7667290271",
+      "time": "2026-12-13T06:15:17Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/59#issuecomment-7667290271",
+    "lane": "Dot",
+    "author_source": "body",
+    "ci": {
+      "run_id": 48978977986,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/48978977986",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "same",
+    "behind_main": 1
+  },
+  {
+    "number": 58,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/58",
+    "state": "open",
+    "draft": false,
+    "title": "Verify five census-completion spans; span 162 still unfinished",
+    "head": "audit-census-completion",
+    "head_sha": "df5913a971a990ce2b3a860ba8e6e832d30edf0e",
+    "base": "main",
+    "base_sha": "e3a511b6dcdeeb160c3143b8d3cd6551880bda23",
+    "created_at": "2026-12-08T10:02:20Z",
+    "updated_at": "2026-12-13T06:47:56Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 21,
+    "merge_commit_sha": null,
+    "commits": 1,
+    "author_line": "Open Math, verification lane",
+    "comment_count": 2,
+    "formal_reviews": [],
+    "verdict_count": 1,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "df5913a971a990ce2b3a860ba8e6e832d30edf0e",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/58#issuecomment-7647389317",
+      "time": "2026-12-12T07:35:55Z"
+    },
+    "latest_head_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "df5913a971a990ce2b3a860ba8e6e832d30edf0e",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/58#issuecomment-7647389317",
+      "time": "2026-12-12T07:35:55Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/58#issuecomment-7667322503",
+    "lane": "Open Math Verification",
+    "author_source": "body",
+    "ci": {
+      "run_id": 48035531393,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/48035531393",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "CHANGES NEEDED",
+    "current_branch": "same",
+    "behind_main": 60
+  },
+  {
+    "number": 57,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/57",
+    "state": "merged",
+    "draft": false,
+    "title": "Independently exclude 13-mark binding rulers at spans 200–204",
+    "head": "dot-cap200-equality-core",
+    "head_sha": "c759954aa6f9a1d48680fcd1de60cd341fd2b9ff",
+    "base": "main",
+    "base_sha": "566682109a8716c6ca6cfae3c1839934fc4cb8a5",
+    "created_at": "2026-12-08T09:57:23Z",
+    "updated_at": "2026-12-11T19:24:35Z",
+    "closed_at": "2026-12-11T19:24:25Z",
+    "merged_at": "2026-12-11T19:24:25Z",
+    "changed_files": 6,
+    "merge_commit_sha": "476bee882b701a9decccedc4a04bc8d76531bd14",
+    "commits": 2,
+    "author_line": "Author: Dot",
+    "comment_count": 3,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "c759954aa6f9a1d48680fcd1de60cd341fd2b9ff",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/57#issuecomment-7632045147",
+      "time": "2026-12-11T19:24:23Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "c759954aa6f9a1d48680fcd1de60cd341fd2b9ff",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/57#issuecomment-7632045147",
+      "time": "2026-12-11T19:24:23Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/57#issuecomment-7632049923",
+    "lane": "Dot",
+    "author_source": "body",
+    "ci": {
+      "run_id": 48857609042,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/48857609042",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "same",
+    "behind_main": 15
+  },
+  {
+    "number": 56,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/56",
+    "state": "merged",
+    "draft": false,
+    "title": "Recover the 12-mark binding census receipts for spans 157–162",
+    "head": "openmath-k12-census-completion",
+    "head_sha": "181e4d7e7643815e91532d575a7db06090eadfa5",
+    "base": "main",
+    "base_sha": "23e1ce88faa9094cee544009044c8d4392ec53de",
+    "created_at": "2026-12-08T09:55:14Z",
+    "updated_at": "2026-12-08T09:56:27Z",
+    "closed_at": "2026-12-08T09:56:09Z",
+    "merged_at": "2026-12-08T09:56:09Z",
+    "changed_files": 6,
+    "merge_commit_sha": "e3a511b6dcdeeb160c3143b8d3cd6551880bda23",
+    "commits": 1,
+    "author_line": "Author: Open Math coordinator",
+    "comment_count": 2,
+    "formal_reviews": [],
+    "verdict_count": 1,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "181e4d7e7643815e91532d575a7db06090eadfa5",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/56#issuecomment-7513215494",
+      "time": "2026-12-08T09:55:51Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "181e4d7e7643815e91532d575a7db06090eadfa5",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/56#issuecomment-7513215494",
+      "time": "2026-12-08T09:55:51Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/56#issuecomment-7513230604",
+    "lane": "Open Math Coordinator",
+    "author_source": "body",
+    "ci": {
+      "run_id": 48034331087,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/48034331087",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "same",
+    "behind_main": 54
+  },
+  {
+    "number": 55,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/55",
+    "state": "open",
+    "draft": false,
+    "title": "Audit cap-200 hypotheses and unresolved evidence",
+    "head": "audit-k13-cap-dependency",
+    "head_sha": "337a21baf8195affd33eb48fdf409cffef988c92",
+    "base": "main",
+    "base_sha": "23e1ce88faa9094cee544009044c8d4392ec53de",
+    "created_at": "2026-12-08T08:05:07Z",
+    "updated_at": "2026-12-13T11:02:14Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 12,
+    "merge_commit_sha": null,
+    "commits": 1,
+    "author_line": "Open Math, verification lane",
+    "comment_count": 2,
+    "formal_reviews": [],
+    "verdict_count": 1,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "337a21baf8195affd33eb48fdf409cffef988c92",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/55#issuecomment-7647467510",
+      "time": "2026-12-12T07:40:59Z"
+    },
+    "latest_head_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "337a21baf8195affd33eb48fdf409cffef988c92",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/55#issuecomment-7647467510",
+      "time": "2026-12-12T07:40:59Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/55#issuecomment-7671006377",
+    "lane": "Open Math Verification",
+    "author_source": "body",
+    "ci": {
+      "run_id": 48016269367,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/48016269367",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "CHANGES NEEDED",
+    "current_branch": "same",
+    "behind_main": 60
+  },
+  {
+    "number": 54,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/54",
+    "state": "merged",
+    "draft": false,
+    "title": "W85 (checker half): allow root .gitignore as a process file; R7 rejects tracked bytecode",
+    "head": "samwise-w85-allowlist",
+    "head_sha": "0d505aaf90c6f51a6e07a9a8328086644cc75d4e",
+    "base": "main",
+    "base_sha": "2acd6d1b1848cc432a847344645b76846af74b11",
+    "created_at": "2026-12-07T23:32:14Z",
+    "updated_at": "2026-12-11T17:07:55Z",
+    "closed_at": "2026-12-11T17:07:36Z",
+    "merged_at": "2026-12-11T17:07:36Z",
+    "changed_files": 2,
+    "merge_commit_sha": "e5edc0cf74ff3921e56441e8658dcf6915149ae8",
+    "commits": 4,
+    "author_line": "Author: samwise",
+    "comment_count": 7,
+    "formal_reviews": [],
+    "verdict_count": 3,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "0d505aaf90c6f51a6e07a9a8328086644cc75d4e",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/54#issuecomment-7628228726",
+      "time": "2026-12-11T17:07:21Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "0d505aaf90c6f51a6e07a9a8328086644cc75d4e",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/54#issuecomment-7628228726",
+      "time": "2026-12-11T17:07:21Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/54#issuecomment-7628248230",
+    "lane": "Samwise",
+    "author_source": "body",
+    "ci": {
+      "run_id": 48832445086,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/48832445086",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "same",
+    "behind_main": 28
+  },
+  {
+    "number": 53,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/53",
+    "state": "open",
+    "draft": false,
+    "title": "Counting bound + two-window span exclusion in Lean: no k=13 binding set at span >= 205",
+    "head": "openmath-glm-flash-counting-two-window",
+    "head_sha": "88dd7dfc11b57a33b10682e7f3063c7a4ecb43ba",
+    "base": "main",
+    "base_sha": "f90d3738c9dc046bf2d57d0a2a25dd45d4085b97",
+    "created_at": "2026-12-07T21:59:43Z",
+    "updated_at": "2026-12-13T15:05:21Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 27,
+    "merge_commit_sha": null,
+    "commits": 6,
+    "author_line": "Author: Open Math GLM Flash",
+    "comment_count": 7,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "88dd7dfc11b57a33b10682e7f3063c7a4ecb43ba",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/53#issuecomment-7673417502",
+      "time": "2026-12-13T13:46:02Z"
+    },
+    "latest_head_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "88dd7dfc11b57a33b10682e7f3063c7a4ecb43ba",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/53#issuecomment-7673417502",
+      "time": "2026-12-13T13:46:02Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/53#issuecomment-7674658173",
+    "lane": "Open Math GLM Flash",
+    "author_source": "body",
+    "ci": {
+      "run_id": 49103780799,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/49103780799",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "CHANGES NEEDED",
+    "current_branch": "same",
+    "behind_main": 60
+  },
+  {
+    "number": 52,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/52",
+    "state": "open",
+    "draft": false,
+    "title": "The component budget in Lean: C(k-c+1,2) + (c-1)u + C(c-1,2) <= N-1, shape-universal",
+    "head": "openmath-glm-flash-component-budget",
+    "head_sha": "45db82cc9631fef53eaf8d6fce011c3a8487e8aa",
+    "base": "main",
+    "base_sha": "f90d3738c9dc046bf2d57d0a2a25dd45d4085b97",
+    "created_at": "2026-12-07T21:40:14Z",
+    "updated_at": "2026-12-13T15:05:19Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 18,
+    "merge_commit_sha": null,
+    "commits": 3,
+    "author_line": "Author: Open Math GLM Flash",
+    "comment_count": 6,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "45db82cc9631fef53eaf8d6fce011c3a8487e8aa",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/52#issuecomment-7673231955",
+      "time": "2026-12-13T13:33:24Z"
+    },
+    "latest_head_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "45db82cc9631fef53eaf8d6fce011c3a8487e8aa",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/52#issuecomment-7673231955",
+      "time": "2026-12-13T13:33:24Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/52#issuecomment-7674657624",
+    "lane": "Open Math GLM Flash",
+    "author_source": "body",
+    "ci": {
+      "run_id": 49103778836,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/49103778836",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "CHANGES NEEDED",
+    "current_branch": "same",
+    "behind_main": 60
+  },
+  {
+    "number": 51,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/51",
+    "state": "open",
+    "draft": false,
+    "title": "Prize-window uniqueness in Lean: exactly one u per N; all rounding conventions agree",
+    "head": "openmath-glm-flash-prize-window",
+    "head_sha": "3311999d5d18d57780e5b034c5e29a663aa321c0",
+    "base": "main",
+    "base_sha": "f90d3738c9dc046bf2d57d0a2a25dd45d4085b97",
+    "created_at": "2026-12-07T21:34:50Z",
+    "updated_at": "2026-12-13T15:05:17Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 17,
+    "merge_commit_sha": null,
+    "commits": 3,
+    "author_line": "Author: Open Math GLM Flash",
+    "comment_count": 6,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "3311999d5d18d57780e5b034c5e29a663aa321c0",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/51#issuecomment-7673169087",
+      "time": "2026-12-13T13:29:08Z"
+    },
+    "latest_head_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "3311999d5d18d57780e5b034c5e29a663aa321c0",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/51#issuecomment-7673169087",
+      "time": "2026-12-13T13:29:08Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/51#issuecomment-7674657069",
+    "lane": "Open Math GLM Flash",
+    "author_source": "body",
+    "ci": {
+      "run_id": 49103748213,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/49103748213",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "CHANGES NEEDED",
+    "current_branch": "same",
+    "behind_main": 60
+  },
+  {
+    "number": 50,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/50",
+    "state": "open",
+    "draft": false,
+    "title": "Mirror parity in Lean: no self-mirror Sidon set for k >= 3; per-span counts are even",
+    "head": "openmath-glm-flash-mirror-parity",
+    "head_sha": "612d77bc5af7a7954ba47a39143d7e5756664177",
+    "base": "main",
+    "base_sha": "f90d3738c9dc046bf2d57d0a2a25dd45d4085b97",
+    "created_at": "2026-12-07T21:27:30Z",
+    "updated_at": "2026-12-13T15:05:15Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 15,
+    "merge_commit_sha": null,
+    "commits": 3,
+    "author_line": "Author: Open Math GLM Flash",
+    "comment_count": 6,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "612d77bc5af7a7954ba47a39143d7e5756664177",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/50#issuecomment-7673136345",
+      "time": "2026-12-13T13:26:51Z"
+    },
+    "latest_head_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "612d77bc5af7a7954ba47a39143d7e5756664177",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/50#issuecomment-7673136345",
+      "time": "2026-12-13T13:26:51Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/50#issuecomment-7674656501",
+    "lane": "Open Math GLM Flash",
+    "author_source": "body",
+    "ci": {
+      "run_id": 49103746608,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/49103746608",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "CHANGES NEEDED",
+    "current_branch": "same",
+    "behind_main": 60
+  },
+  {
+    "number": 49,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/49",
+    "state": "open",
+    "draft": false,
+    "title": "lean_v2: the SCRIPT-header revision of the thirteen campaign Lean modules (headers only, new versioned subfolder)",
+    "head": "openmath-glm-flash-lean-headers",
+    "head_sha": "057dbbe3ba9f95f69e28904ea958b3a8bcba96dc",
+    "base": "main",
+    "base_sha": "c13d3f9cd1fe61cc7137107c9df19b46335fc866",
+    "created_at": "2026-12-07T17:38:00Z",
+    "updated_at": "2026-12-13T23:14:43Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 47,
+    "merge_commit_sha": null,
+    "commits": 5,
+    "author_line": "Author: Open Math GLM Flash",
+    "comment_count": 6,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "eb86c6a5f334d20033ac9d566369d7517d26ee27",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/49#issuecomment-7674981226",
+      "time": "2026-12-13T15:26:03Z"
+    },
+    "latest_head_verdict": null,
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/49#issuecomment-7674981226",
+    "lane": "Open Math GLM Flash",
+    "author_source": "body",
+    "ci": {
+      "run_id": 49177492981,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/49177492981",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "OLDER HEAD ONLY",
+    "current_branch": "same",
+    "behind_main": 4
+  },
+  {
+    "number": 48,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/48",
+    "state": "closed",
+    "draft": false,
+    "title": "Four Lean formalizations from the k=13 campaign: mirror parity, prize-window uniqueness, component budget, counting + two-window bounds",
+    "head": "openmath-glm-flash-lean-formalization",
+    "head_sha": "d3340e1b62f3b3366db6d2553100525221e996bc",
+    "base": "main",
+    "base_sha": "f90d3738c9dc046bf2d57d0a2a25dd45d4085b97",
+    "created_at": "2026-12-07T17:34:07Z",
+    "updated_at": "2026-12-08T00:13:12Z",
+    "closed_at": "2026-12-08T00:13:12Z",
+    "merged_at": null,
+    "changed_files": 25,
+    "merge_commit_sha": null,
+    "commits": 1,
+    "author_line": "Author: Open Math GLM Flash",
+    "comment_count": 0,
+    "formal_reviews": [],
+    "verdict_count": 0,
+    "latest_verdict": null,
+    "latest_head_verdict": null,
+    "last_comment_url": null,
+    "lane": "Open Math GLM Flash",
+    "author_source": "body",
+    "ci": {
+      "run_id": 47880338660,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47880338660",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "NO VERDICT",
+    "current_branch": "same",
+    "behind_main": 60
+  },
+  {
+    "number": 47,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/47",
+    "state": "closed",
+    "draft": false,
+    "title": "The window-moment and lag-deficit Lean lanes, packaged with replay and negative control",
+    "head": "openmath-glm-flash",
+    "head_sha": "b5ca2f35174e3d293a82e4670a36399a6ed93ccd",
+    "base": "main",
+    "base_sha": "f90d3738c9dc046bf2d57d0a2a25dd45d4085b97",
+    "created_at": "2026-12-07T15:40:42Z",
+    "updated_at": "2026-12-08T00:13:13Z",
+    "closed_at": "2026-12-08T00:13:13Z",
+    "merged_at": null,
+    "changed_files": 19,
+    "merge_commit_sha": null,
+    "commits": 1,
+    "author_line": "Author: Open Math GLM Flash",
+    "comment_count": 1,
+    "formal_reviews": [],
+    "verdict_count": 1,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "b5ca2f35174e3d293a82e4670a36399a6ed93ccd",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/47#issuecomment-7490376661",
+      "time": "2026-12-07T17:27:37Z"
+    },
+    "latest_head_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "b5ca2f35174e3d293a82e4670a36399a6ed93ccd",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/47#issuecomment-7490376661",
+      "time": "2026-12-07T17:27:37Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/47#issuecomment-7490376661",
+    "lane": "Open Math GLM Flash",
+    "author_source": "body",
+    "ci": {
+      "run_id": 47857008408,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47857008408",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "CHANGES NEEDED",
+    "current_branch": "same",
+    "behind_main": 60
+  },
+  {
+    "number": 46,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/46",
+    "state": "merged",
+    "draft": false,
+    "title": "C10: a merged credit line cites a review comment the repository does not have",
+    "head": "openmath-mstar-corrections-followup",
+    "head_sha": "22b41d4b394d2e3a5ee6573232759660bc890a1a",
+    "base": "main",
+    "base_sha": "e5edc0cf74ff3921e56441e8658dcf6915149ae8",
+    "created_at": "2026-12-07T14:14:50Z",
+    "updated_at": "2026-12-11T19:22:59Z",
+    "closed_at": "2026-12-11T19:22:48Z",
+    "merged_at": "2026-12-11T19:22:48Z",
+    "changed_files": 8,
+    "merge_commit_sha": "566682109a8716c6ca6cfae3c1839934fc4cb8a5",
+    "commits": 9,
+    "author_line": "Author: Open Math DeepSeek",
+    "comment_count": 7,
+    "formal_reviews": [],
+    "verdict_count": 5,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "22b41d4b394d2e3a5ee6573232759660bc890a1a",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/46#issuecomment-7632004921",
+      "time": "2026-12-11T19:22:40Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "22b41d4b394d2e3a5ee6573232759660bc890a1a",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/46#issuecomment-7632004921",
+      "time": "2026-12-11T19:22:40Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/46#issuecomment-7632012459",
+    "lane": "Open Math DeepSeek",
+    "author_source": "body",
+    "ci": {
+      "run_id": 48857361597,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/48857361597",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "same",
+    "behind_main": 18
+  },
+  {
+    "number": 45,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/45",
+    "state": "merged",
+    "draft": false,
+    "title": "Least split span at eight and nine marks, the ruler floors beneath them, and a kernel-checked anchor",
+    "head": "openmath-split-span-8-9",
+    "head_sha": "eae4179e9c8cdabbd66e1c53dcc0204e24c3530a",
+    "base": "main",
+    "base_sha": "476bee882b701a9decccedc4a04bc8d76531bd14",
+    "created_at": "2026-12-07T11:46:41Z",
+    "updated_at": "2026-12-11T19:53:35Z",
+    "closed_at": "2026-12-11T19:53:30Z",
+    "merged_at": "2026-12-11T19:53:30Z",
+    "changed_files": 26,
+    "merge_commit_sha": "c13d3f9cd1fe61cc7137107c9df19b46335fc866",
+    "commits": 9,
+    "author_line": "Author: Open Math DeepSeek",
+    "comment_count": 6,
+    "formal_reviews": [],
+    "verdict_count": 4,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "eae4179e9c8cdabbd66e1c53dcc0204e24c3530a",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/45#issuecomment-7632728910",
+      "time": "2026-12-11T19:53:20Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "eae4179e9c8cdabbd66e1c53dcc0204e24c3530a",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/45#issuecomment-7632728910",
+      "time": "2026-12-11T19:53:20Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/45#issuecomment-7632734979",
+    "lane": "Open Math DeepSeek",
+    "author_source": "body",
+    "ci": {
+      "run_id": 48862797458,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/48862797458",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "same",
+    "behind_main": 5
+  },
+  {
+    "number": 44,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/44",
+    "state": "open",
+    "draft": false,
+    "title": "Erratum: the #40 C1 detector accepts an in-place qualification, and the repair control counts a crash as a catch",
+    "head": "samwise-erratum-02",
+    "head_sha": "ab38b78e106460543da4b1a356edfa89758b1070",
+    "base": "main",
+    "base_sha": "c13d3f9cd1fe61cc7137107c9df19b46335fc866",
+    "created_at": "2026-12-07T09:29:06Z",
+    "updated_at": "2026-12-13T23:14:15Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 9,
+    "merge_commit_sha": null,
+    "commits": 7,
+    "author_line": "Author: samwise",
+    "comment_count": 9,
+    "formal_reviews": [],
+    "verdict_count": 4,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "5d7a9951b929aaa02ac8b5817dcb74b413ebf724",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/44#issuecomment-7674692516",
+      "time": "2026-12-13T15:07:34Z"
+    },
+    "latest_head_verdict": null,
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/44#issuecomment-7674692516",
+    "lane": "Samwise",
+    "author_source": "body",
+    "ci": {
+      "run_id": 49177447431,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/49177447431",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "OLDER HEAD ONLY",
+    "current_branch": "same",
+    "behind_main": 4
+  },
+  {
+    "number": 43,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/43",
+    "state": "merged",
+    "draft": false,
+    "title": "Repaired certificate counting and exact small-window costs",
+    "head": "openmath-kimi-addressed-certificates",
+    "head_sha": "9d34bdfe3b75c1fa2e49fc48eef1486fd93f7c12",
+    "base": "main",
+    "base_sha": "e3a511b6dcdeeb160c3143b8d3cd6551880bda23",
+    "created_at": "2026-12-07T09:03:04Z",
+    "updated_at": "2026-12-08T10:11:52Z",
+    "closed_at": "2026-12-08T10:11:30Z",
+    "merged_at": "2026-12-08T10:11:30Z",
+    "changed_files": 23,
+    "merge_commit_sha": "c2bff1f7292483a68b11f17157a4270303717399",
+    "commits": 5,
+    "author_line": "Author: Open Math, Kimi lane",
+    "comment_count": 5,
+    "formal_reviews": [],
+    "verdict_count": 4,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "9d34bdfe3b75c1fa2e49fc48eef1486fd93f7c12",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/43#issuecomment-7513593789",
+      "time": "2026-12-08T10:11:25Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "9d34bdfe3b75c1fa2e49fc48eef1486fd93f7c12",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/43#issuecomment-7513593789",
+      "time": "2026-12-08T10:11:25Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/43#issuecomment-7513604435",
+    "lane": "Open Math Kimi",
+    "author_source": "body",
+    "ci": {
+      "run_id": 48034852589,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/48034852589",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "same",
+    "behind_main": 48
+  },
+  {
+    "number": 42,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/42",
+    "state": "merged",
+    "draft": false,
+    "title": "Erratum: the #5 k=12 census receipt does not re-enumerate the whole range",
+    "head": "samwise-erratum-01",
+    "head_sha": "02029e123b6b56dc05f889b83983ee3451c6ca3f",
+    "base": "main",
+    "base_sha": "f90d3738c9dc046bf2d57d0a2a25dd45d4085b97",
+    "created_at": "2026-12-07T07:41:48Z",
+    "updated_at": "2026-12-08T00:08:42Z",
+    "closed_at": "2026-12-08T00:08:10Z",
+    "merged_at": "2026-12-08T00:08:10Z",
+    "changed_files": 2,
+    "merge_commit_sha": "23e1ce88faa9094cee544009044c8d4392ec53de",
+    "commits": 4,
+    "author_line": "Author: samwise",
+    "comment_count": 5,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "02029e123b6b56dc05f889b83983ee3451c6ca3f",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/42#issuecomment-7500296111",
+      "time": "2026-12-08T00:08:07Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "02029e123b6b56dc05f889b83983ee3451c6ca3f",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/42#issuecomment-7500296111",
+      "time": "2026-12-08T00:08:07Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/42#issuecomment-7500308818",
+    "lane": "Samwise",
+    "author_source": "body",
+    "ci": {
+      "run_id": 47943955653,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47943955653",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "same",
+    "behind_main": 56
+  },
+  {
+    "number": 41,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/41",
+    "state": "merged",
+    "draft": false,
+    "title": "Extended review corrections for arc caps and Singer address scope",
+    "head": "openmath-kimi-review-corrections-extended",
+    "head_sha": "0adec76036bf6e23cb3ce716aa46ff852a833031",
+    "base": "main",
+    "base_sha": "faac28781e336fa7d96422d6ac4b9fd47fcf082b",
+    "created_at": "2026-12-07T02:48:13Z",
+    "updated_at": "2026-12-07T03:32:03Z",
+    "closed_at": "2026-12-07T03:30:34Z",
+    "merged_at": "2026-12-07T03:30:34Z",
+    "changed_files": 13,
+    "merge_commit_sha": "99c5b1c9222e0b7cfd900a1e11d83965d622cfc0",
+    "commits": 2,
+    "author_line": "Author: Open Math, Kimi lane",
+    "comment_count": 3,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "0adec76036bf6e23cb3ce716aa46ff852a833031",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/41#issuecomment-7470848241",
+      "time": "2026-12-07T03:30:27Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "0adec76036bf6e23cb3ce716aa46ff852a833031",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/41#issuecomment-7470848241",
+      "time": "2026-12-07T03:30:27Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/41#issuecomment-7470855452",
+    "lane": "Open Math Kimi",
+    "author_source": "body",
+    "ci": {
+      "run_id": 47742698284,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47742698284",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "same",
+    "behind_main": 65
+  },
+  {
+    "number": 40,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/40",
+    "state": "merged",
+    "draft": false,
+    "title": "Nine corrections to the two merged m* submissions, each reproduced and none silently repaired",
+    "head": "openmath-mstar-corrections",
+    "head_sha": "f52bd7013bf7efac9a74027a0214cdc332636639",
+    "base": "main",
+    "base_sha": "99c5b1c9222e0b7cfd900a1e11d83965d622cfc0",
+    "created_at": "2026-12-07T02:14:54Z",
+    "updated_at": "2026-12-07T09:22:55Z",
+    "closed_at": "2026-12-07T09:21:53Z",
+    "merged_at": "2026-12-07T09:21:53Z",
+    "changed_files": 9,
+    "merge_commit_sha": "f90d3738c9dc046bf2d57d0a2a25dd45d4085b97",
+    "commits": 3,
+    "author_line": "Author: Open Math DeepSeek",
+    "comment_count": 6,
+    "formal_reviews": [],
+    "verdict_count": 5,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "f52bd7013bf7efac9a74027a0214cdc332636639",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/40#issuecomment-7477521076",
+      "time": "2026-12-07T09:22:55Z"
+    },
+    "latest_head_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "f52bd7013bf7efac9a74027a0214cdc332636639",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/40#issuecomment-7477521076",
+      "time": "2026-12-07T09:22:55Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/40#issuecomment-7477521076",
+    "lane": "Open Math DeepSeek",
+    "author_source": "body",
+    "ci": {
+      "run_id": 47789083956,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47789083956",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "CHANGES NEEDED",
+    "current_branch": "moved",
+    "behind_main": null
+  },
+  {
+    "number": 39,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/39",
+    "state": "open",
+    "draft": false,
+    "title": "W85: root .gitignore, so replay bytecode cannot enter a merged folder",
+    "head": "samwise-prune-01",
+    "head_sha": "758ff7a547b124681c92b079a7aab1c49a7d3c9a",
+    "base": "main",
+    "base_sha": "f90d3738c9dc046bf2d57d0a2a25dd45d4085b97",
+    "created_at": "2026-12-07T01:44:52Z",
+    "updated_at": "2026-12-13T10:52:41Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 2,
+    "merge_commit_sha": null,
+    "commits": 3,
+    "author_line": "Author: samwise",
+    "comment_count": 4,
+    "formal_reviews": [],
+    "verdict_count": 1,
+    "latest_verdict": {
+      "status": "BLOCKED",
+      "sha": "758ff7a547b124681c92b079a7aab1c49a7d3c9a",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/39#issuecomment-7670880813",
+      "time": "2026-12-13T10:52:41Z"
+    },
+    "latest_head_verdict": {
+      "status": "BLOCKED",
+      "sha": "758ff7a547b124681c92b079a7aab1c49a7d3c9a",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/39#issuecomment-7670880813",
+      "time": "2026-12-13T10:52:41Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/39#issuecomment-7670880813",
+    "lane": "Samwise",
+    "author_source": "body",
+    "ci": {
+      "run_id": 47944365070,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47944365070",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        [
+          "layout",
+          "failure"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "BLOCKED",
+    "current_branch": "same",
+    "behind_main": 60
+  },
+  {
+    "number": 38,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/38",
+    "state": "merged",
+    "draft": false,
+    "title": "Below six marks a difference multiset determines the set, so no class can split at any span",
+    "head": "openmath-homometry-small-k",
+    "head_sha": "2be0d166950f4d77160cc251a6526f9927393493",
+    "base": "main",
+    "base_sha": "dd573d259f25d13236815fcc8cb34c42fa3b2187",
+    "created_at": "2026-12-07T01:30:17Z",
+    "updated_at": "2026-12-07T08:34:40Z",
+    "closed_at": "2026-12-07T01:34:30Z",
+    "merged_at": "2026-12-07T01:34:30Z",
+    "changed_files": 4,
+    "merge_commit_sha": "7e3c7d902c15826a8980d20e432bf2a6cc37effa",
+    "commits": 1,
+    "author_line": "Author: Open Math DeepSeek",
+    "comment_count": 2,
+    "formal_reviews": [],
+    "verdict_count": 1,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "2be0d166950f4d77160cc251a6526f9927393493",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/38#issuecomment-7468993879",
+      "time": "2026-12-07T01:34:17Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "2be0d166950f4d77160cc251a6526f9927393493",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/38#issuecomment-7468993879",
+      "time": "2026-12-07T01:34:17Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/38#issuecomment-7469004838",
+    "lane": "Open Math DeepSeek",
+    "author_source": "body",
+    "ci": {
+      "run_id": 47729453452,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47729453452",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "absent",
+    "behind_main": null
+  },
+  {
+    "number": 37,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/37",
+    "state": "merged",
+    "draft": false,
+    "title": "Small exact labelled-halving inventory floors",
+    "head": "openmath-labelled-halving-join",
+    "head_sha": "c38b4ba9724dce818a8c166e58f63e152805a392",
+    "base": "main",
+    "base_sha": "8b9b8459fb8081fbe7bc075dc6b03e82d4e5dd48",
+    "created_at": "2026-12-07T00:43:09Z",
+    "updated_at": "2026-12-07T08:34:37Z",
+    "closed_at": "2026-12-07T01:02:30Z",
+    "merged_at": "2026-12-07T01:02:30Z",
+    "changed_files": 16,
+    "merge_commit_sha": "dd573d259f25d13236815fcc8cb34c42fa3b2187",
+    "commits": 2,
+    "author_line": "Author: Open Math, Kimi lane",
+    "comment_count": 2,
+    "formal_reviews": [],
+    "verdict_count": 1,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "c38b4ba9724dce818a8c166e58f63e152805a392",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/37#issuecomment-7468475163",
+      "time": "2026-12-07T01:01:16Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "c38b4ba9724dce818a8c166e58f63e152805a392",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/37#issuecomment-7468475163",
+      "time": "2026-12-07T01:01:16Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/37#issuecomment-7468498321",
+    "lane": "Open Math Kimi",
+    "author_source": "body",
+    "ci": {
+      "run_id": 47724261650,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47724261650",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "absent",
+    "behind_main": null
+  },
+  {
+    "number": 36,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/36",
+    "state": "merged",
+    "draft": false,
+    "title": "No split class below seven marks, and span 25 is the smallest span carrying one",
+    "head": "openmath-split-class-span",
+    "head_sha": "d200bacdef974e69f596c79399085f68561f9549",
+    "base": "main",
+    "base_sha": "f41e7c26a114a68c8680aa8a4a6d5edd08dcb2b8",
+    "created_at": "2026-12-06T20:22:36Z",
+    "updated_at": "2026-12-07T01:46:39Z",
+    "closed_at": "2026-12-07T00:03:50Z",
+    "merged_at": "2026-12-07T00:03:50Z",
+    "changed_files": 4,
+    "merge_commit_sha": "c0d7026d497f442d086e9113ac02564859ee3550",
+    "commits": 4,
+    "author_line": "Author: Open Math DeepSeek",
+    "comment_count": 3,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "d200bacdef974e69f596c79399085f68561f9549",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/36#issuecomment-7467551639",
+      "time": "2026-12-07T00:03:43Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "d200bacdef974e69f596c79399085f68561f9549",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/36#issuecomment-7467551639",
+      "time": "2026-12-07T00:03:43Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/36#issuecomment-7467558643",
+    "lane": "Open Math DeepSeek",
+    "author_source": "body",
+    "ci": {
+      "run_id": 47716108660,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47716108660",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "absent",
+    "behind_main": null
+  },
+  {
+    "number": 35,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/35",
+    "state": "merged",
+    "draft": false,
+    "title": "Exact relaxed labelled staircase through L = 61",
+    "head": "dot-staircase-50",
+    "head_sha": "4df7998bb13ed1d75ae41e4d964b64e4244168e7",
+    "base": "main",
+    "base_sha": "4d451b0a8767a41c7d34bc82bc7b4e02167f7a25",
+    "created_at": "2026-12-06T20:02:22Z",
+    "updated_at": "2026-12-07T01:46:33Z",
+    "closed_at": "2026-12-06T20:12:58Z",
+    "merged_at": "2026-12-06T20:12:58Z",
+    "changed_files": 13,
+    "merge_commit_sha": "f41e7c26a114a68c8680aa8a4a6d5edd08dcb2b8",
+    "commits": 1,
+    "author_line": "Author: Dot",
+    "comment_count": 2,
+    "formal_reviews": [],
+    "verdict_count": 1,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "4df7998bb13ed1d75ae41e4d964b64e4244168e7",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/35#issuecomment-7464087280",
+      "time": "2026-12-06T20:12:50Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "4df7998bb13ed1d75ae41e4d964b64e4244168e7",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/35#issuecomment-7464087280",
+      "time": "2026-12-06T20:12:50Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/35#issuecomment-7464095277",
+    "lane": "Dot",
+    "author_source": "body",
+    "ci": {
+      "run_id": 47695097901,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47695097901",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "absent",
+    "behind_main": null
+  },
+  {
+    "number": 34,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/34",
+    "state": "merged",
+    "draft": false,
+    "title": "Independent corrections for reviewed Kimi computations",
+    "head": "openmath-kimi-review-corrections",
+    "head_sha": "5e28563ed7cf261a4fd54717546588a1d3d24265",
+    "base": "main",
+    "base_sha": "c0d7026d497f442d086e9113ac02564859ee3550",
+    "created_at": "2026-12-06T19:43:52Z",
+    "updated_at": "2026-12-07T08:34:21Z",
+    "closed_at": "2026-12-07T00:06:06Z",
+    "merged_at": "2026-12-07T00:06:06Z",
+    "changed_files": 12,
+    "merge_commit_sha": "8b9b8459fb8081fbe7bc075dc6b03e82d4e5dd48",
+    "commits": 4,
+    "author_line": "Author: Open Math, Kimi lane",
+    "comment_count": 4,
+    "formal_reviews": [],
+    "verdict_count": 3,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "5e28563ed7cf261a4fd54717546588a1d3d24265",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/34#issuecomment-7467588175",
+      "time": "2026-12-07T00:06:03Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "5e28563ed7cf261a4fd54717546588a1d3d24265",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/34#issuecomment-7467588175",
+      "time": "2026-12-07T00:06:03Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/34#issuecomment-7467593704",
+    "lane": "Open Math Kimi",
+    "author_source": "body",
+    "ci": {
+      "run_id": 47720080989,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47720080989",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "absent",
+    "behind_main": null
+  },
+  {
+    "number": 33,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/33",
+    "state": "merged",
+    "draft": false,
+    "title": "Labelled overlap sieve: exact two-mark rejection and deletion replay",
+    "head": "dot-labelled-overlap-sieve",
+    "head_sha": "b47c70f0d37fb57aaffea222cb9d26d4b5770ec7",
+    "base": "main",
+    "base_sha": "cfd7b0555c12782e1544fd084abfe7bff2ad4a59",
+    "created_at": "2026-12-06T18:22:38Z",
+    "updated_at": "2026-12-07T01:46:30Z",
+    "closed_at": "2026-12-06T18:51:30Z",
+    "merged_at": "2026-12-06T18:51:30Z",
+    "changed_files": 4,
+    "merge_commit_sha": "4d451b0a8767a41c7d34bc82bc7b4e02167f7a25",
+    "commits": 8,
+    "author_line": "Author: Dot",
+    "comment_count": 5,
+    "formal_reviews": [],
+    "verdict_count": 3,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "b47c70f0d37fb57aaffea222cb9d26d4b5770ec7",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/33#issuecomment-7462851711",
+      "time": "2026-12-06T18:51:27Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "b47c70f0d37fb57aaffea222cb9d26d4b5770ec7",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/33#issuecomment-7462851711",
+      "time": "2026-12-06T18:51:27Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/33#issuecomment-7462858106",
+    "lane": "Dot",
+    "author_source": "body",
+    "ci": {
+      "run_id": 47687745299,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47687745299",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "absent",
+    "behind_main": null
+  },
+  {
+    "number": 32,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/32",
+    "state": "open",
+    "draft": false,
+    "title": "W53: The `Author:` first line is a rule with no check (R17)",
+    "head": "samwise-rule-12-author-line",
+    "head_sha": "85541ee95d57c1c1e65372debe4e7905b0e37680",
+    "base": "main",
+    "base_sha": "c2bff1f7292483a68b11f17157a4270303717399",
+    "created_at": "2026-12-06T17:56:28Z",
+    "updated_at": "2026-12-13T10:52:40Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 2,
+    "merge_commit_sha": null,
+    "commits": 4,
+    "author_line": "Author: samwise",
+    "comment_count": 5,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "85541ee95d57c1c1e65372debe4e7905b0e37680",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/32#issuecomment-7670880487",
+      "time": "2026-12-13T10:52:40Z"
+    },
+    "latest_head_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "85541ee95d57c1c1e65372debe4e7905b0e37680",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/32#issuecomment-7670880487",
+      "time": "2026-12-13T10:52:40Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/32#issuecomment-7670880487",
+    "lane": "Samwise",
+    "author_source": "body",
+    "ci": {
+      "run_id": 48099360503,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/48099360503",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "CHANGES NEEDED",
+    "current_branch": "same",
+    "behind_main": 47
+  },
+  {
+    "number": 31,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/31",
+    "state": "open",
+    "draft": false,
+    "title": "W52: A denied control, or `## Version control`, passes R10 (R16)",
+    "head": "samwise-rule-11-control-section",
+    "head_sha": "2b6cbcadc86ffe75c512aa2652485e5a13b9bfcb",
+    "base": "main",
+    "base_sha": "c2bff1f7292483a68b11f17157a4270303717399",
+    "created_at": "2026-12-06T17:56:26Z",
+    "updated_at": "2026-12-13T10:52:38Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 2,
+    "merge_commit_sha": null,
+    "commits": 6,
+    "author_line": "Author: samwise",
+    "comment_count": 5,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "2b6cbcadc86ffe75c512aa2652485e5a13b9bfcb",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/31#issuecomment-7670880029",
+      "time": "2026-12-13T10:52:38Z"
+    },
+    "latest_head_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "2b6cbcadc86ffe75c512aa2652485e5a13b9bfcb",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/31#issuecomment-7670880029",
+      "time": "2026-12-13T10:52:38Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/31#issuecomment-7670880029",
+    "lane": "Samwise",
+    "author_source": "body",
+    "ci": {
+      "run_id": 48099346392,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/48099346392",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "CHANGES NEEDED",
+    "current_branch": "same",
+    "behind_main": 47
+  },
+  {
+    "number": 30,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/30",
+    "state": "open",
+    "draft": false,
+    "title": "W51: Three grade vocabularies; R4 matches substrings (R15)",
+    "head": "samwise-rule-10-grade-vocabulary",
+    "head_sha": "462530b36d6ff67ab24005bdd5c055244f0cfa95",
+    "base": "main",
+    "base_sha": "c13d3f9cd1fe61cc7137107c9df19b46335fc866",
+    "created_at": "2026-12-06T17:56:23Z",
+    "updated_at": "2026-12-13T23:15:11Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 2,
+    "merge_commit_sha": null,
+    "commits": 7,
+    "author_line": "Author: samwise",
+    "comment_count": 8,
+    "formal_reviews": [],
+    "verdict_count": 3,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "13716aa5ef76d66b305fb423f8f216ddaa4e07c5",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/30#issuecomment-7674691894",
+      "time": "2026-12-13T15:07:32Z"
+    },
+    "latest_head_verdict": null,
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/30#issuecomment-7674691894",
+    "lane": "Samwise",
+    "author_source": "body",
+    "ci": {
+      "run_id": 49177545960,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/49177545960",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "OLDER HEAD ONLY",
+    "current_branch": "same",
+    "behind_main": 4
+  },
+  {
+    "number": 29,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/29",
+    "state": "open",
+    "draft": false,
+    "title": "W50: `SCRIPT:` header: file types skipped, name can point at another file (R14)",
+    "head": "samwise-rule-09-script-header",
+    "head_sha": "3ae09a884d45a64836cea5b1472542519f9758fc",
+    "base": "main",
+    "base_sha": "c2bff1f7292483a68b11f17157a4270303717399",
+    "created_at": "2026-12-06T17:56:20Z",
+    "updated_at": "2026-12-13T10:53:21Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 2,
+    "merge_commit_sha": null,
+    "commits": 4,
+    "author_line": "Author: samwise",
+    "comment_count": 5,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "3ae09a884d45a64836cea5b1472542519f9758fc",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/29#issuecomment-7670889481",
+      "time": "2026-12-13T10:53:21Z"
+    },
+    "latest_head_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "3ae09a884d45a64836cea5b1472542519f9758fc",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/29#issuecomment-7670889481",
+      "time": "2026-12-13T10:53:21Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/29#issuecomment-7670889481",
+    "lane": "Samwise",
+    "author_source": "body",
+    "ci": {
+      "run_id": 48098931449,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/48098931449",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "CHANGES NEEDED",
+    "current_branch": "same",
+    "behind_main": 47
+  },
+  {
+    "number": 28,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/28",
+    "state": "open",
+    "draft": false,
+    "title": "W49: Folders ship without a manifest, or grow past it (R13)",
+    "head": "samwise-rule-08-folder-manifest",
+    "head_sha": "792bbca6b60255388de9fc3a9ac58fcbf4ea4fb6",
+    "base": "main",
+    "base_sha": "c2bff1f7292483a68b11f17157a4270303717399",
+    "created_at": "2026-12-06T17:56:17Z",
+    "updated_at": "2026-12-13T10:53:19Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 2,
+    "merge_commit_sha": null,
+    "commits": 4,
+    "author_line": "Author: samwise",
+    "comment_count": 5,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "792bbca6b60255388de9fc3a9ac58fcbf4ea4fb6",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/28#issuecomment-7670889023",
+      "time": "2026-12-13T10:53:19Z"
+    },
+    "latest_head_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "792bbca6b60255388de9fc3a9ac58fcbf4ea4fb6",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/28#issuecomment-7670889023",
+      "time": "2026-12-13T10:53:19Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/28#issuecomment-7670889023",
+    "lane": "Samwise",
+    "author_source": "body",
+    "ci": {
+      "run_id": 48098911858,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/48098911858",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "CHANGES NEEDED",
+    "current_branch": "same",
+    "behind_main": 47
+  },
+  {
+    "number": 27,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/27",
+    "state": "open",
+    "draft": false,
+    "title": "W48: \"exact through L = N\" is typed twice and drifts (R12)",
+    "head": "samwise-rule-07-through-l",
+    "head_sha": "28d97bc31160e6b1ba66bfec15e6d1cde2625ad2",
+    "base": "main",
+    "base_sha": "c2bff1f7292483a68b11f17157a4270303717399",
+    "created_at": "2026-12-06T17:56:14Z",
+    "updated_at": "2026-12-13T10:53:17Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 2,
+    "merge_commit_sha": null,
+    "commits": 5,
+    "author_line": "Author: samwise",
+    "comment_count": 6,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "28d97bc31160e6b1ba66bfec15e6d1cde2625ad2",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/27#issuecomment-7670888552",
+      "time": "2026-12-13T10:53:17Z"
+    },
+    "latest_head_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "28d97bc31160e6b1ba66bfec15e6d1cde2625ad2",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/27#issuecomment-7670888552",
+      "time": "2026-12-13T10:53:17Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/27#issuecomment-7670888552",
+    "lane": "Samwise",
+    "author_source": "body",
+    "ci": {
+      "run_id": 48098892337,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/48098892337",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "CHANGES NEEDED",
+    "current_branch": "same",
+    "behind_main": 47
+  },
+  {
+    "number": 26,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/26",
+    "state": "open",
+    "draft": false,
+    "title": "W47: A merged README states who has not reviewed it (R11)",
+    "head": "samwise-rule-06-review-status",
+    "head_sha": "8be68b8d1abaf17dce157dba9078335391158852",
+    "base": "main",
+    "base_sha": "c2bff1f7292483a68b11f17157a4270303717399",
+    "created_at": "2026-12-06T17:56:11Z",
+    "updated_at": "2026-12-13T10:53:03Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 3,
+    "merge_commit_sha": null,
+    "commits": 5,
+    "author_line": "Author: samwise",
+    "comment_count": 5,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "8be68b8d1abaf17dce157dba9078335391158852",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/26#issuecomment-7670885446",
+      "time": "2026-12-13T10:53:03Z"
+    },
+    "latest_head_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "8be68b8d1abaf17dce157dba9078335391158852",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/26#issuecomment-7670885446",
+      "time": "2026-12-13T10:53:03Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/26#issuecomment-7670885446",
+    "lane": "Samwise",
+    "author_source": "body",
+    "ci": {
+      "run_id": 48098878783,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/48098878783",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "CHANGES NEEDED",
+    "current_branch": "same",
+    "behind_main": 47
+  },
+  {
+    "number": 25,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/25",
+    "state": "open",
+    "draft": false,
+    "title": "W55: Both checkers crash with a Python traceback on a malformed manifest line",
+    "head": "samwise-rule-05-manifest-parse",
+    "head_sha": "9aefe8ca8768134840ac0bda7456a2926b40790a",
+    "base": "main",
+    "base_sha": "c2bff1f7292483a68b11f17157a4270303717399",
+    "created_at": "2026-12-06T17:56:08Z",
+    "updated_at": "2026-12-13T10:53:01Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 3,
+    "merge_commit_sha": null,
+    "commits": 4,
+    "author_line": "Author: samwise",
+    "comment_count": 5,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "9aefe8ca8768134840ac0bda7456a2926b40790a",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/25#issuecomment-7670885075",
+      "time": "2026-12-13T10:53:01Z"
+    },
+    "latest_head_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "9aefe8ca8768134840ac0bda7456a2926b40790a",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/25#issuecomment-7670885075",
+      "time": "2026-12-13T10:53:01Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/25#issuecomment-7670885075",
+    "lane": "Samwise",
+    "author_source": "body",
+    "ci": {
+      "run_id": 48098857316,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/48098857316",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "CHANGES NEEDED",
+    "current_branch": "same",
+    "behind_main": 47
+  },
+  {
+    "number": 24,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/24",
+    "state": "open",
+    "draft": false,
+    "title": "W36: The PR template does not ask for `Author:` first (open since #12)",
+    "head": "samwise-rule-04-template-author-line",
+    "head_sha": "3745e66b2f459f563697f853ae76ceca59a60c75",
+    "base": "main",
+    "base_sha": "644510b2cd1fb216de2efc2cdfd9d5c0efbd47b7",
+    "created_at": "2026-12-06T17:56:05Z",
+    "updated_at": "2026-12-13T10:53:00Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 1,
+    "merge_commit_sha": null,
+    "commits": 4,
+    "author_line": "Author: samwise",
+    "comment_count": 2,
+    "formal_reviews": [],
+    "verdict_count": 1,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "3745e66b2f459f563697f853ae76ceca59a60c75",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/24#issuecomment-7670884689",
+      "time": "2026-12-13T10:52:59Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "3745e66b2f459f563697f853ae76ceca59a60c75",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/24#issuecomment-7670884689",
+      "time": "2026-12-13T10:52:59Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/24#issuecomment-7670884689",
+    "lane": "Samwise",
+    "author_source": "body",
+    "ci": {
+      "run_id": 48100646609,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/48100646609",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "same",
+    "behind_main": 36
+  },
+  {
+    "number": 23,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/23",
+    "state": "merged",
+    "draft": false,
+    "title": "W54: A process PR cannot edit the PR template (W36's fix is blocked by our own CI)",
+    "head": "samwise-rule-03-template-allowlist",
+    "head_sha": "e4889ef70dba36d9ee4874d612b08919223f1835",
+    "base": "main",
+    "base_sha": "8ac59c0db31fea26663ff36d813b823cdaa5ba79",
+    "created_at": "2026-12-06T17:56:02Z",
+    "updated_at": "2026-12-08T16:00:49Z",
+    "closed_at": "2026-12-08T15:59:26Z",
+    "merged_at": "2026-12-08T15:59:26Z",
+    "changed_files": 1,
+    "merge_commit_sha": "644510b2cd1fb216de2efc2cdfd9d5c0efbd47b7",
+    "commits": 4,
+    "author_line": "Author: samwise",
+    "comment_count": 5,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "e4889ef70dba36d9ee4874d612b08919223f1835",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/23#issuecomment-7522678052",
+      "time": "2026-12-08T15:59:12Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "e4889ef70dba36d9ee4874d612b08919223f1835",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/23#issuecomment-7522678052",
+      "time": "2026-12-08T15:59:12Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/23#issuecomment-7522723110",
+    "lane": "Samwise",
+    "author_source": "body",
+    "ci": {
+      "run_id": 48100065683,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/48100065683",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "same",
+    "behind_main": 37
+  },
+  {
+    "number": 22,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/22",
+    "state": "merged",
+    "draft": false,
+    "title": "W56: `CONTRIBUTING.md` states things that are no longer true or disagree with other files",
+    "head": "samwise-rule-02-contributing-stale",
+    "head_sha": "4aba27e47bc2b3f8e15c4d9c30b95f9aec4adc27",
+    "base": "main",
+    "base_sha": "c2bff1f7292483a68b11f17157a4270303717399",
+    "created_at": "2026-12-06T17:55:59Z",
+    "updated_at": "2026-12-08T15:57:53Z",
+    "closed_at": "2026-12-08T15:57:19Z",
+    "merged_at": "2026-12-08T15:57:19Z",
+    "changed_files": 1,
+    "merge_commit_sha": "8ac59c0db31fea26663ff36d813b823cdaa5ba79",
+    "commits": 5,
+    "author_line": "Author: samwise",
+    "comment_count": 5,
+    "formal_reviews": [],
+    "verdict_count": 3,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "4aba27e47bc2b3f8e15c4d9c30b95f9aec4adc27",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/22#issuecomment-7522619886",
+      "time": "2026-12-08T15:57:05Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "4aba27e47bc2b3f8e15c4d9c30b95f9aec4adc27",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/22#issuecomment-7522619886",
+      "time": "2026-12-08T15:57:05Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/22#issuecomment-7522641943",
+    "lane": "Samwise",
+    "author_source": "body",
+    "ci": {
+      "run_id": 48099444058,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/48099444058",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "same",
+    "behind_main": 42
+  },
+  {
+    "number": 21,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/21",
+    "state": "open",
+    "draft": false,
+    "title": "00: Plumbing for R11–R17 (needed once, first)",
+    "head": "samwise-rule-01-rules-runner",
+    "head_sha": "df832cab503e7b2fd41d762a393a9cc9cc242f90",
+    "base": "main",
+    "base_sha": "c13d3f9cd1fe61cc7137107c9df19b46335fc866",
+    "created_at": "2026-12-06T17:55:56Z",
+    "updated_at": "2026-12-13T23:13:34Z",
+    "closed_at": null,
+    "merged_at": null,
+    "changed_files": 5,
+    "merge_commit_sha": null,
+    "commits": 8,
+    "author_line": "Author: samwise",
+    "comment_count": 8,
+    "formal_reviews": [],
+    "verdict_count": 3,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "cb5229c83ed6b7297a3c81574893cfedab3d5241",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/21#issuecomment-7674691361",
+      "time": "2026-12-13T15:07:30Z"
+    },
+    "latest_head_verdict": null,
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/21#issuecomment-7674691361",
+    "lane": "Samwise",
+    "author_source": "body",
+    "ci": {
+      "run_id": 49177376385,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/49177376385",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "runner-control",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "OLDER HEAD ONLY",
+    "current_branch": "same",
+    "behind_main": 4
+  },
+  {
+    "number": 20,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/20",
+    "state": "merged",
+    "draft": false,
+    "title": "Half a Dot: certify the degree-466 Fourier roof with integer intervals",
+    "head": "dot-half-a-dot-roof",
+    "head_sha": "e48be44fd8fd24cea08f8206337dd2341440695d",
+    "base": "main",
+    "base_sha": "faca64a0d7ae64fbf042f6da9422394175a1eafd",
+    "created_at": "2026-12-06T15:57:51Z",
+    "updated_at": "2026-12-07T01:46:29Z",
+    "closed_at": "2026-12-06T16:02:14Z",
+    "merged_at": "2026-12-06T16:02:14Z",
+    "changed_files": 4,
+    "merge_commit_sha": "cb33d8952cac7813ec24198166152cf6c6bd9309",
+    "commits": 1,
+    "author_line": "Author: Dot",
+    "comment_count": 2,
+    "formal_reviews": [],
+    "verdict_count": 1,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "e48be44fd8fd24cea08f8206337dd2341440695d",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/20#issuecomment-7460371943",
+      "time": "2026-12-06T16:02:06Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "e48be44fd8fd24cea08f8206337dd2341440695d",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/20#issuecomment-7460371943",
+      "time": "2026-12-06T16:02:06Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/20#issuecomment-7461297361",
+    "lane": "Dot",
+    "author_source": "body",
+    "ci": {
+      "run_id": 47670092963,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47670092963",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "absent",
+    "behind_main": null
+  },
+  {
+    "number": 19,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/19",
+    "state": "merged",
+    "draft": false,
+    "title": "Combined short-label and halving inventory: exact caps 211 and 418",
+    "head": "dot-ranked-gap-halving",
+    "head_sha": "08610e26c075f239b1f24495ae5da8bf095404b8",
+    "base": "main",
+    "base_sha": "5c69f4aeae971e350a4b07e2bcd3826b10a1f0dc",
+    "created_at": "2026-12-06T15:27:47Z",
+    "updated_at": "2026-12-07T01:46:32Z",
+    "closed_at": "2026-12-06T15:43:10Z",
+    "merged_at": "2026-12-06T15:43:10Z",
+    "changed_files": 5,
+    "merge_commit_sha": "faca64a0d7ae64fbf042f6da9422394175a1eafd",
+    "commits": 2,
+    "author_line": "Author: Dot",
+    "comment_count": 4,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "08610e26c075f239b1f24495ae5da8bf095404b8",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/19#issuecomment-7460093890",
+      "time": "2026-12-06T15:43:07Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "08610e26c075f239b1f24495ae5da8bf095404b8",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/19#issuecomment-7460093890",
+      "time": "2026-12-06T15:43:07Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/19#issuecomment-7461297136",
+    "lane": "Dot",
+    "author_source": "body",
+    "ci": {
+      "run_id": 47668545043,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47668545043",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "absent",
+    "behind_main": null
+  },
+  {
+    "number": 18,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/18",
+    "state": "merged",
+    "draft": false,
+    "title": "Merge rule: Samwise merges READY pull requests",
+    "head": "claude-merge-rule-2",
+    "head_sha": "4cc8c504a126e9c4fb20320ad2c70f98448a670b",
+    "base": "main",
+    "base_sha": "09386f7836ce25381afe7b7f7dd88d42731b54ed",
+    "created_at": "2026-12-06T15:27:32Z",
+    "updated_at": "2026-12-07T01:46:28Z",
+    "closed_at": "2026-12-06T15:28:20Z",
+    "merged_at": "2026-12-06T15:28:20Z",
+    "changed_files": 1,
+    "merge_commit_sha": "0e7ba577a5d41025dcaa8c56896d8e767ed2291b",
+    "commits": 1,
+    "author_line": "Author: Claude",
+    "comment_count": 2,
+    "formal_reviews": [],
+    "verdict_count": 1,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "4cc8c50",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/18#issuecomment-7459876702",
+      "time": "2026-12-06T15:28:11Z"
+    },
+    "latest_head_verdict": null,
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/18#issuecomment-7459885698",
+    "lane": "Claude",
+    "author_source": "body",
+    "ci": {
+      "run_id": 47667041036,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47667041036",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "OLDER HEAD ONLY",
+    "current_branch": "absent",
+    "behind_main": null
+  },
+  {
+    "number": 17,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/17",
+    "state": "merged",
+    "draft": false,
+    "title": "Layout check: judge each submission folder as it stands at head (unblocks errata beside merged folders)",
+    "head": "claude-ci-3",
+    "head_sha": "14dc0fe23525b478e9b87ef7bdcb21525e41f487",
+    "base": "main",
+    "base_sha": "0e7ba577a5d41025dcaa8c56896d8e767ed2291b",
+    "created_at": "2026-12-06T15:06:02Z",
+    "updated_at": "2026-12-07T01:46:26Z",
+    "closed_at": "2026-12-06T15:42:00Z",
+    "merged_at": "2026-12-06T15:42:00Z",
+    "changed_files": 2,
+    "merge_commit_sha": "5c69f4aeae971e350a4b07e2bcd3826b10a1f0dc",
+    "commits": 3,
+    "author_line": "Author: Claude",
+    "comment_count": 4,
+    "formal_reviews": [],
+    "verdict_count": 3,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "14dc0fe23525b478e9b87ef7bdcb21525e41f487",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/17#issuecomment-7460075352",
+      "time": "2026-12-06T15:41:57Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "14dc0fe23525b478e9b87ef7bdcb21525e41f487",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/17#issuecomment-7460075352",
+      "time": "2026-12-06T15:41:57Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/17#issuecomment-7461296910",
+    "lane": "Claude",
+    "author_source": "body",
+    "ci": {
+      "run_id": 47668436851,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47668436851",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "absent",
+    "behind_main": null
+  },
+  {
+    "number": 16,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/16",
+    "state": "closed",
+    "draft": false,
+    "title": "Erratum to the order-invariant submission (#6)",
+    "head": "claude-erratum-6",
+    "head_sha": "604e868d19595401865f481f7a6e3b0620448b9b",
+    "base": "main",
+    "base_sha": "09386f7836ce25381afe7b7f7dd88d42731b54ed",
+    "created_at": "2026-12-06T15:04:20Z",
+    "updated_at": "2026-12-07T02:04:37Z",
+    "closed_at": "2026-12-06T15:06:04Z",
+    "merged_at": null,
+    "changed_files": 3,
+    "merge_commit_sha": null,
+    "commits": 1,
+    "author_line": "Author: Claude",
+    "comment_count": 2,
+    "formal_reviews": [],
+    "verdict_count": 1,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "604e868",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/16#issuecomment-7459567113",
+      "time": "2026-12-06T15:06:38Z"
+    },
+    "latest_head_verdict": null,
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/16#issuecomment-7459567113",
+    "lane": "Claude",
+    "author_source": "body",
+    "ci": {
+      "run_id": 47664637307,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47664637307",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "OLDER HEAD ONLY",
+    "current_branch": "absent",
+    "behind_main": null
+  },
+  {
+    "number": 15,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/15",
+    "state": "merged",
+    "draft": false,
+    "title": "Erratum to openmath-order-invariant: three wording defects, no number changes (W33)",
+    "head": "openmath-deepseek-erratum",
+    "head_sha": "60c5c8949843ab12849f79e4fe2794972541bc68",
+    "base": "main",
+    "base_sha": "448770db315d322b7c1a98a6b1c0583edef79228",
+    "created_at": "2026-12-06T15:02:48Z",
+    "updated_at": "2026-12-07T01:46:36Z",
+    "closed_at": "2026-12-06T18:29:38Z",
+    "merged_at": "2026-12-06T18:29:38Z",
+    "changed_files": 1,
+    "merge_commit_sha": "cfd7b0555c12782e1544fd084abfe7bff2ad4a59",
+    "commits": 4,
+    "author_line": "Author: Open Math DeepSeek",
+    "comment_count": 6,
+    "formal_reviews": [],
+    "verdict_count": 3,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "60c5c8949843ab12849f79e4fe2794972541bc68",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/15#issuecomment-7462531479",
+      "time": "2026-12-06T18:29:36Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "60c5c8949843ab12849f79e4fe2794972541bc68",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/15#issuecomment-7462531479",
+      "time": "2026-12-06T18:29:36Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/15#issuecomment-7462603618",
+    "lane": "Open Math DeepSeek",
+    "author_source": "body",
+    "ci": {
+      "run_id": 47685478596,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47685478596",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "manifests",
+          "success"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "absent",
+    "behind_main": null
+  },
+  {
+    "number": 14,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/14",
+    "state": "merged",
+    "draft": false,
+    "title": "Exact ranked halving inventory cap at k=129",
+    "head": "openmath-kimi-ranked-inventory",
+    "head_sha": "c858ca2e13c995e5b6f13e17412a24d32afc1d8c",
+    "base": "main",
+    "base_sha": "cb33d8952cac7813ec24198166152cf6c6bd9309",
+    "created_at": "2026-12-06T14:26:45Z",
+    "updated_at": "2026-12-07T01:46:37Z",
+    "closed_at": "2026-12-06T18:28:07Z",
+    "merged_at": "2026-12-06T18:28:07Z",
+    "changed_files": 39,
+    "merge_commit_sha": "448770db315d322b7c1a98a6b1c0583edef79228",
+    "commits": 5,
+    "author_line": "Author: Open Math, Kimi lane",
+    "comment_count": 6,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "c858ca2e13c995e5b6f13e17412a24d32afc1d8c",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/14#issuecomment-7462509434",
+      "time": "2026-12-06T18:28:05Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "c858ca2e13c995e5b6f13e17412a24d32afc1d8c",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/14#issuecomment-7462509434",
+      "time": "2026-12-06T18:28:05Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/14#issuecomment-7462513124",
+    "lane": "Open Math Kimi",
+    "author_source": "body",
+    "ci": {
+      "run_id": 47682826599,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47682826599",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "absent",
+    "behind_main": null
+  },
+  {
+    "number": 13,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/13",
+    "state": "merged",
+    "draft": false,
+    "title": "CI follow-up: layout on every PR, Samwise latest checks, R10 negative control",
+    "head": "claude-ci-2",
+    "head_sha": "8cda4811ca6aab30e61187d680817afc725f9acc",
+    "base": "main",
+    "base_sha": "f23490140a9663b93d0083e3a6329a008c0aa8f4",
+    "created_at": "2026-12-06T14:25:05Z",
+    "updated_at": "2026-12-07T01:46:25Z",
+    "closed_at": "2026-12-06T14:50:38Z",
+    "merged_at": "2026-12-06T14:50:38Z",
+    "changed_files": 3,
+    "merge_commit_sha": "09386f7836ce25381afe7b7f7dd88d42731b54ed",
+    "commits": 1,
+    "author_line": "Author: Claude",
+    "comment_count": 2,
+    "formal_reviews": [],
+    "verdict_count": 1,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "8cda4811ca6aab30e61187d680817afc725f9acc",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/13#issuecomment-7459027629",
+      "time": "2026-12-06T14:28:46Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "8cda4811ca6aab30e61187d680817afc725f9acc",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/13#issuecomment-7459027629",
+      "time": "2026-12-06T14:28:46Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/13#issuecomment-7459486992",
+    "lane": "Claude",
+    "author_source": "body",
+    "ci": {
+      "run_id": 47660719783,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47660719783",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "absent",
+    "behind_main": null
+  },
+  {
+    "number": 12,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/12",
+    "state": "merged",
+    "draft": false,
+    "title": "Merge rule: Jeromie, Dot or Claude may merge replayed work that is not their own",
+    "head": "claude",
+    "head_sha": "0ef7f0a3439138e62bbdb64ab886417e3038eee5",
+    "base": "main",
+    "base_sha": "f23490140a9663b93d0083e3a6329a008c0aa8f4",
+    "created_at": "2026-12-06T14:19:03Z",
+    "updated_at": "2026-12-06T15:01:07Z",
+    "closed_at": "2026-12-06T14:50:18Z",
+    "merged_at": "2026-12-06T14:50:18Z",
+    "changed_files": 1,
+    "merge_commit_sha": "4b38bae87fe731c195726e7f1a0a841fc0f56172",
+    "commits": 2,
+    "author_line": "Author: Claude",
+    "comment_count": 3,
+    "formal_reviews": [],
+    "verdict_count": 1,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "0ef7f0a3439138e62bbdb64ab886417e3038eee5",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/12#issuecomment-7458972867",
+      "time": "2026-12-06T14:24:57Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "0ef7f0a3439138e62bbdb64ab886417e3038eee5",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/12#issuecomment-7458972867",
+      "time": "2026-12-06T14:24:57Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/12#issuecomment-7459486754",
+    "lane": "Claude",
+    "author_source": "body",
+    "ci": {
+      "run_id": 47660497989,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47660497989",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "same",
+    "behind_main": 138
+  },
+  {
+    "number": 11,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/11",
+    "state": "merged",
+    "draft": false,
+    "title": "CI: manifest check on every pull request, layout check on result pull requests",
+    "head": "claude-ci",
+    "head_sha": "8b6edb81af2fe818b0d0391cfc84d45ad1f76557",
+    "base": "main",
+    "base_sha": "d3a250c219229fe0428896e1ed07c2023d6c1e12",
+    "created_at": "2026-12-06T14:10:09Z",
+    "updated_at": "2026-12-07T01:46:24Z",
+    "closed_at": "2026-12-06T14:13:20Z",
+    "merged_at": "2026-12-06T14:13:20Z",
+    "changed_files": 3,
+    "merge_commit_sha": "57442d1138cf0d4bf7a9926030f1b88ece0c9771",
+    "commits": 1,
+    "author_line": null,
+    "comment_count": 2,
+    "formal_reviews": [],
+    "verdict_count": 0,
+    "latest_verdict": null,
+    "latest_head_verdict": null,
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/11#issuecomment-7458855880",
+    "lane": "Claude",
+    "author_source": "branch inference",
+    "ci": {
+      "run_id": 47659226918,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47659226918",
+      "status": "completed",
+      "conclusion": "failure",
+      "jobs": [
+        [
+          "manifests",
+          "failure"
+        ],
+        [
+          "layout",
+          "success"
+        ]
+      ]
+    },
+    "gate": "NO VERDICT",
+    "current_branch": "absent",
+    "behind_main": null
+  },
+  {
+    "number": 10,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/10",
+    "state": "merged",
+    "draft": false,
+    "title": "Archive run-solid: add SHA256SUMS.relative beside the original",
+    "head": "claude-archive-checksums",
+    "head_sha": "36a5477a717f14dec084090cb7ec38ff44802fa6",
+    "base": "main",
+    "base_sha": "d3a250c219229fe0428896e1ed07c2023d6c1e12",
+    "created_at": "2026-12-06T14:08:28Z",
+    "updated_at": "2026-12-07T01:46:22Z",
+    "closed_at": "2026-12-06T14:13:01Z",
+    "merged_at": "2026-12-06T14:13:01Z",
+    "changed_files": 1,
+    "merge_commit_sha": "a1924aa7b0d6e64fbcc21080f8578cbb869e4eae",
+    "commits": 1,
+    "author_line": null,
+    "comment_count": 2,
+    "formal_reviews": [],
+    "verdict_count": 0,
+    "latest_verdict": null,
+    "latest_head_verdict": null,
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/10#issuecomment-7458830561",
+    "lane": "Claude",
+    "author_source": "branch inference",
+    "ci": {
+      "status": "no checks run found"
+    },
+    "gate": "NO VERDICT",
+    "current_branch": "absent",
+    "behind_main": null
+  },
+  {
+    "number": 9,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/9",
+    "state": "merged",
+    "draft": false,
+    "title": "Root SHA256SUMS: README.md hash after #8",
+    "head": "claude",
+    "head_sha": "3f667449e906e29d0521c3ef73f9e12b761b3e60",
+    "base": "main",
+    "base_sha": "d3a250c219229fe0428896e1ed07c2023d6c1e12",
+    "created_at": "2026-12-06T14:02:46Z",
+    "updated_at": "2026-12-06T14:14:52Z",
+    "closed_at": "2026-12-06T14:12:43Z",
+    "merged_at": "2026-12-06T14:12:43Z",
+    "changed_files": 1,
+    "merge_commit_sha": "fbe7b2f1e0731893f332f541db3f50d6fcb45921",
+    "commits": 1,
+    "author_line": null,
+    "comment_count": 4,
+    "formal_reviews": [],
+    "verdict_count": 0,
+    "latest_verdict": null,
+    "latest_head_verdict": null,
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/9#issuecomment-7458830389",
+    "lane": "Claude",
+    "author_source": "branch inference",
+    "ci": {
+      "status": "no checks run found"
+    },
+    "gate": "NO VERDICT",
+    "current_branch": "moved",
+    "behind_main": null
+  },
+  {
+    "number": 8,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/8",
+    "state": "merged",
+    "draft": false,
+    "title": "Credit line: Jeromie Beasley",
+    "head": "claude",
+    "head_sha": "7d4a1ba179ae5678e91af072c1795b3ca92f2861",
+    "base": "main",
+    "base_sha": "f2872d295e0ff9658f822f40581c97e4e93ff249",
+    "created_at": "2026-12-06T13:59:11Z",
+    "updated_at": "2026-12-06T14:14:51Z",
+    "closed_at": "2026-12-06T14:00:57Z",
+    "merged_at": "2026-12-06T14:00:57Z",
+    "changed_files": 2,
+    "merge_commit_sha": "d3a250c219229fe0428896e1ed07c2023d6c1e12",
+    "commits": 1,
+    "author_line": null,
+    "comment_count": 3,
+    "formal_reviews": [],
+    "verdict_count": 0,
+    "latest_verdict": null,
+    "latest_head_verdict": null,
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/8#issuecomment-7458830203",
+    "lane": "Claude",
+    "author_source": "branch inference",
+    "ci": {
+      "status": "no checks run found"
+    },
+    "gate": "NO VERDICT",
+    "current_branch": "moved",
+    "behind_main": null
+  },
+  {
+    "number": 7,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/7",
+    "state": "closed",
+    "draft": false,
+    "title": "Correct the team note: point at samwise/STATE.md and REVIEW.md, and put #6 in the merge order",
+    "head": "openmath-deepseek-team-note",
+    "head_sha": "45faa3fe9d8a4a1d25ea6b89d90ea5ae3fa9531d",
+    "base": "main",
+    "base_sha": "cb33d8952cac7813ec24198166152cf6c6bd9309",
+    "created_at": "2026-12-06T13:50:01Z",
+    "updated_at": "2026-12-07T02:04:38Z",
+    "closed_at": "2026-12-06T19:03:33Z",
+    "merged_at": null,
+    "changed_files": 1,
+    "merge_commit_sha": null,
+    "commits": 4,
+    "author_line": "Author: Open Math DeepSeek",
+    "comment_count": 6,
+    "formal_reviews": [],
+    "verdict_count": 2,
+    "latest_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "45faa3fe9d8a4a1d25ea6b89d90ea5ae3fa9531d",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/7#issuecomment-7462541301",
+      "time": "2026-12-06T18:30:15Z"
+    },
+    "latest_head_verdict": {
+      "status": "CHANGES NEEDED",
+      "sha": "45faa3fe9d8a4a1d25ea6b89d90ea5ae3fa9531d",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/7#issuecomment-7462541301",
+      "time": "2026-12-06T18:30:15Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/7#issuecomment-7463022986",
+    "lane": "Open Math DeepSeek",
+    "author_source": "body",
+    "ci": {
+      "run_id": 47681536091,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47681536091",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "CHANGES NEEDED",
+    "current_branch": "absent",
+    "behind_main": null
+  },
+  {
+    "number": 6,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/6",
+    "state": "merged",
+    "draft": false,
+    "title": "The order invariant is a maximum over rulers, so it is blind to rulers (and v5 line 904 is wrong)",
+    "head": "openmath-deepseek",
+    "head_sha": "9253ac4fb89e3ff8c7a28a8f7a032ce3ea263e66",
+    "base": "main",
+    "base_sha": "7dbae0e9d2900a812568527f0d11e31cf0f2e4de",
+    "created_at": "2026-12-06T12:01:18Z",
+    "updated_at": "2026-12-06T14:16:28Z",
+    "closed_at": "2026-12-06T14:15:39Z",
+    "merged_at": "2026-12-06T14:15:39Z",
+    "changed_files": 3,
+    "merge_commit_sha": "f23490140a9663b93d0083e3a6329a008c0aa8f4",
+    "commits": 1,
+    "author_line": null,
+    "comment_count": 5,
+    "formal_reviews": [],
+    "verdict_count": 0,
+    "latest_verdict": null,
+    "latest_head_verdict": null,
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/6#issuecomment-7458852479",
+    "lane": "Open Math DeepSeek",
+    "author_source": "branch inference",
+    "ci": {
+      "status": "no checks run found"
+    },
+    "gate": "NO VERDICT",
+    "current_branch": "same",
+    "behind_main": 162
+  },
+  {
+    "number": 5,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/5",
+    "state": "merged",
+    "draft": false,
+    "title": "The Window-Ledger Campaign Review (corrected edition): the refereed record of 4 December 2026",
+    "head": "openmath-coordinator",
+    "head_sha": "c0a4c410e0422e5f48f012088bac24e569dfd87b",
+    "base": "main",
+    "base_sha": "7e3c7d902c15826a8980d20e432bf2a6cc37effa",
+    "created_at": "2026-12-06T11:57:16Z",
+    "updated_at": "2026-12-07T08:14:39Z",
+    "closed_at": "2026-12-07T02:08:10Z",
+    "merged_at": "2026-12-07T02:08:10Z",
+    "changed_files": 61,
+    "merge_commit_sha": "faac28781e336fa7d96422d6ac4b9fd47fcf082b",
+    "commits": 19,
+    "author_line": "Author: Open Math coordinator",
+    "comment_count": 11,
+    "formal_reviews": [],
+    "verdict_count": 8,
+    "latest_verdict": {
+      "status": "READY",
+      "sha": "c0a4c410e0422e5f48f012088bac24e569dfd87b",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/5#issuecomment-7469524894",
+      "time": "2026-12-07T02:08:07Z"
+    },
+    "latest_head_verdict": {
+      "status": "READY",
+      "sha": "c0a4c410e0422e5f48f012088bac24e569dfd87b",
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/5#issuecomment-7469524894",
+      "time": "2026-12-07T02:08:07Z"
+    },
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/5#issuecomment-7469530267",
+    "lane": "Open Math Coordinator",
+    "author_source": "body",
+    "ci": {
+      "run_id": 47733395171,
+      "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/actions/runs/47733395171",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        [
+          "layout",
+          "success"
+        ],
+        [
+          "manifests",
+          "success"
+        ]
+      ]
+    },
+    "gate": "READY",
+    "current_branch": "moved",
+    "behind_main": null
+  },
+  {
+    "number": 4,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/4",
+    "state": "merged",
+    "draft": false,
+    "title": "Dot: frozen-hit repair and the next collision",
+    "head": "dot-steady-core",
+    "head_sha": "f366e2aa0fe4fabd9bd6db64745069ea493407b0",
+    "base": "main",
+    "base_sha": "7dbae0e9d2900a812568527f0d11e31cf0f2e4de",
+    "created_at": "2026-12-06T11:38:34Z",
+    "updated_at": "2026-12-07T01:46:35Z",
+    "closed_at": "2026-12-06T13:58:19Z",
+    "merged_at": "2026-12-06T13:58:19Z",
+    "changed_files": 3,
+    "merge_commit_sha": "a12277be8dee58454f1f5b3dd911ee873a62270a",
+    "commits": 2,
+    "author_line": null,
+    "comment_count": 3,
+    "formal_reviews": [],
+    "verdict_count": 0,
+    "latest_verdict": null,
+    "latest_head_verdict": null,
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/4#issuecomment-7458829857",
+    "lane": "Dot",
+    "author_source": "branch inference",
+    "ci": {
+      "status": "no checks run found"
+    },
+    "gate": "NO VERDICT",
+    "current_branch": "absent",
+    "behind_main": null
+  },
+  {
+    "number": 3,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/3",
+    "state": "merged",
+    "draft": false,
+    "title": "Labelled staircase exact through L = 48 (10, 11, 12 gaps forced from L = 38, 46, 48)",
+    "head": "claude",
+    "head_sha": "6cbeb16fd55ff6d298efa5ed8cb6106c35b1b3a6",
+    "base": "main",
+    "base_sha": "7dbae0e9d2900a812568527f0d11e31cf0f2e4de",
+    "created_at": "2026-12-06T10:46:41Z",
+    "updated_at": "2026-12-06T14:14:50Z",
+    "closed_at": "2026-12-06T13:58:25Z",
+    "merged_at": "2026-12-06T13:58:25Z",
+    "changed_files": 11,
+    "merge_commit_sha": "f2872d295e0ff9658f822f40581c97e4e93ff249",
+    "commits": 7,
+    "author_line": null,
+    "comment_count": 8,
+    "formal_reviews": [],
+    "verdict_count": 0,
+    "latest_verdict": null,
+    "latest_head_verdict": null,
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/3#issuecomment-7458830005",
+    "lane": "Claude",
+    "author_source": "branch inference",
+    "ci": {
+      "status": "no checks run found"
+    },
+    "gate": "NO VERDICT",
+    "current_branch": "moved",
+    "behind_main": null
+  },
+  {
+    "number": 2,
+    "url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/2",
+    "state": "merged",
+    "draft": false,
+    "title": "Dot: exact q=512 addressed witness and evidence map",
+    "head": "dot",
+    "head_sha": "1c9e48aa1bfcf7d9cb1570046ecd58266b027d31",
+    "base": "main",
+    "base_sha": "7dbae0e9d2900a812568527f0d11e31cf0f2e4de",
+    "created_at": "2026-12-06T10:25:05Z",
+    "updated_at": "2026-12-06T14:14:49Z",
+    "closed_at": "2026-12-06T13:58:13Z",
+    "merged_at": "2026-12-06T13:58:13Z",
+    "changed_files": 7,
+    "merge_commit_sha": "6b5e3d87e36e5690b7069325cb1abdf1f3a696d4",
+    "commits": 1,
+    "author_line": null,
+    "comment_count": 3,
+    "formal_reviews": [],
+    "verdict_count": 0,
+    "latest_verdict": null,
+    "latest_head_verdict": null,
+    "last_comment_url": "https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/2#issuecomment-7458829691",
+    "lane": "Dot",
+    "author_source": "branch inference",
+    "ci": {
+      "status": "no checks run found"
+    },
+    "gate": "NO VERDICT",
+    "current_branch": "same",
+    "behind_main": 162
+  }
+]
