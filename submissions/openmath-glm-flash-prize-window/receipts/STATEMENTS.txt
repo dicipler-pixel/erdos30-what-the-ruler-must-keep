@@ -1,0 +1,36 @@
+# Statement dump — the headline statements of PrizeWindow.lean, as printed by `#check`
+
+Statement-audit discipline: these are the exact elaborated types.  Compare with the
+refereed prose (README.md § "The refereed claim, verbatim").
+`Erdos30PrizeWindow.x N` is the definition `(3 / Real.sqrt 8) * (N : ℝ) ^ (3 / 4 : ℝ)`,
+i.e. literally `(3/√8)·N^{3/4}`.
+
+Erdos30PrizeWindow.prize_window : ∀ (N : ℕ),
+  1 ≤ N → ∃! u, 1 ≤ u ∧ (8 * u ^ 2 - 8 * u + 2) ^ 2 ≤ 81 * N ^ 3 ∧ 81 * N ^ 3 < (8 * u ^ 2 + 8 * u + 2) ^ 2
+Erdos30PrizeWindow.prize_window_iff_round : ∀ (N u : ℕ),
+  1 ≤ u →
+    ((8 * u ^ 2 - 8 * u + 2) ^ 2 ≤ 81 * N ^ 3 ∧ 81 * N ^ 3 < (8 * u ^ 2 + 8 * u + 2) ^ 2 ↔
+      ↑u - 1 / 2 ≤ Erdos30PrizeWindow.x N ∧ Erdos30PrizeWindow.x N < ↑u + 1 / 2)
+Erdos30PrizeWindow.prize_window_main : ∀ (N : ℕ),
+  1 ≤ N →
+    ∃ u,
+      1 ≤ u ∧
+        (8 * u ^ 2 - 8 * u + 2) ^ 2 ≤ 81 * N ^ 3 ∧
+          81 * N ^ 3 < (8 * u ^ 2 + 8 * u + 2) ^ 2 ∧
+            ⌊Erdos30PrizeWindow.x N + 1 / 2⌋ = ↑u ∧
+              (↑u - 1 / 2 ≤ Erdos30PrizeWindow.x N ∧ Erdos30PrizeWindow.x N < ↑u + 1 / 2) ∧
+                (∀ (v : ℤ), |Erdos30PrizeWindow.x N - ↑v| < 1 / 2 → v = ↑u) ∧
+                  ∀ (v : ℕ), 1 ≤ v → Erdos30PrizeWindow.InWindow N v → v = u
+Erdos30PrizeWindow.no_tie : ∀ (N m : ℕ), 1 ≤ N → Odd m → 81 * N ^ 3 ≠ 4 * m ^ 4
+Erdos30PrizeWindow.no_half : ∀ (N u : ℕ),
+  1 ≤ N → 1 ≤ u → Erdos30PrizeWindow.x N ≠ ↑u - 1 / 2 ∧ Erdos30PrizeWindow.x N ≠ ↑u + 1 / 2
+Erdos30PrizeWindow.round_exists_unique : ∀ (N : ℕ), 1 ≤ N → ∃! u, |Erdos30PrizeWindow.x N - ↑u| < 1 / 2
+Erdos30PrizeWindow.round_halfopen : ∀ (N : ℕ),
+  1 ≤ N → ∃! u, ↑u - 1 / 2 ≤ Erdos30PrizeWindow.x N ∧ Erdos30PrizeWindow.x N < ↑u + 1 / 2
+Erdos30PrizeWindow.prizeU_floor : ∀ (N : ℕ), 1 ≤ N → ⌊Erdos30PrizeWindow.x N + 1 / 2⌋ = ↑(Erdos30PrizeWindow.prizeU N)
+Erdos30PrizeWindow.prizeU_spec : ∀ (N : ℕ),
+  1 ≤ N → 1 ≤ Erdos30PrizeWindow.prizeU N ∧ Erdos30PrizeWindow.InWindow N (Erdos30PrizeWindow.prizeU N)
+Erdos30PrizeWindow.lo_eq : ∀ (u : ℕ), 1 ≤ u → Erdos30PrizeWindow.lo u = 4 * (2 * u - 1) ^ 4
+Erdos30PrizeWindow.hi_eq : ∀ (u : ℕ), Erdos30PrizeWindow.hi u = 4 * (2 * u + 1) ^ 4
+Erdos30PrizeWindow.inWindow_iff : ∀ (N u : ℕ),
+  1 ≤ u → (Erdos30PrizeWindow.InWindow N u ↔ 4 * (2 * u - 1) ^ 4 ≤ 81 * N ^ 3 ∧ 81 * N ^ 3 < 4 * (2 * u + 1) ^ 4)
