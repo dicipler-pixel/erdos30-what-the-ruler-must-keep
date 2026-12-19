@@ -1,0 +1,7 @@
+# Portable reproduction. Run from the packet with the pinned Lake environment.
+set -eu
+out=$(mktemp -d)
+trap 'rm -rf -- "$out"' EXIT
+export LEAN_PATH=$(lake env printenv LEAN_PATH)
+lean -o "$out/Foundation.olean" Foundation.lean
+LEAN_PATH="$out:$LEAN_PATH" lean M4Check.lean

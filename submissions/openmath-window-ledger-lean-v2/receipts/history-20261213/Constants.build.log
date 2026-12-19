@@ -1,0 +1,6 @@
+'Erdos30Constants.ab_le_ceiling_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30Constants.eight_ninths_lt_ab' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30Constants.ab_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30Constants.sqrt_ab_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30Constants.two_sqrt_two_thirds_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30Constants.barrier_lt_gamma_le_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]

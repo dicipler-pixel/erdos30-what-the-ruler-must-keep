@@ -1,0 +1,10 @@
+FlatSpectra.lean:34:0: warning: automatically included section variable(s) unused in theorem `diffCount_dilate`:
+  [NeZero N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NeZero N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'flat_spectra_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'flat_spectra_core_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'diffCount_dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'planar_dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
