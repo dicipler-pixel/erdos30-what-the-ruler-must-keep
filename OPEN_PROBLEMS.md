@@ -58,3 +58,5 @@ The full list, with context, is in the paper (Section 13 of v5, `archive/private
 ---
 
 **Erratum C10: a merged credit line cites a review comment that does not exist.** `submissions/openmath-homometry-small-k/README.md:75` credits the five-mark reconstruction to a review of `submissions/openmath-split-class-span/` that carries no such comment. It is the tenth correction of the m\* pack, whose merged folder documents nine; the record, a detector for that sentence and an eight-case control are in `submissions/openmath-homometry-small-k/ERRATUM.md`, with their receipts beside it.
+
+**Erratum to the merged m* corrections (#40).** The committed C1 detector still accepts an in-place qualification of the cited sentence, and the repair control counts a late crash as a caught repair. The only recommended replay is `check_defects_v2.py`, `repair_control_v2.py`, and `erratum_control.py`; the original `check_defects.py` and `repair_control.py` are kept unchanged as historical evidence and must not be run or copied as the checker (`submissions/openmath-mstar-corrections/ERRATUM.md`).

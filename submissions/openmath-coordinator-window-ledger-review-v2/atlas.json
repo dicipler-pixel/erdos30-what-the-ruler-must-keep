@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "erdos30-window-ledger-review-v1",
+  "grade": "open",
+  "replay": "replay.sh",
+  "receipt": "receipt_windows.out",
+  "control": "windows.py",
+  "references": [
+    "Erdos 30 PR 61 at 14d0fdf6",
+    "Erdos 30 PR 56 and PR 57 at main c13d3f9c"
+  ],
+  "origin": "Window ledger for spans 106 through 223",
+  "destination": "Checkable cutoffs and example rulers at 142 and 143",
+  "operator": "Integer cutoff tests and reflected core insertion",
+  "preserved": "Exact marks, their first missing differences and all 118 cutoffs",
+  "lost": "Historical search coverage is unverified",
+  "conditions": "Thirteen marks with distinct positive differences and required initial coverage",
+  "failure": "Wrong orientation or a repeated endpoint invalidates insertion",
+  "evidence": "Four explicit oriented rulers and cutoff replay",
+  "novelty": "Reconstructs witnesses from the reflected core",
+  "next_question": "Can the raw census inputs be recovered and replayed?"
+}
