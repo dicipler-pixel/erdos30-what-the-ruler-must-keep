@@ -1,0 +1,25 @@
+(1) the slack in Corollary 1.1 is exactly c^2 k/(1+c/sqrt k) - 1
+    k = 2          slack = 0.07063479684973846811
+    k = 3          slack = 0.73336045926659192030
+    k = 4          slack = 1.42587436332767402376
+    k = 10         slack = 5.87558339397998317713
+    k = 100        slack = 80.5920511649154865235
+    k = 10000      slack = 8845.64916538709198078
+    k = 1000000    slack = 892180.888115730634550
+    k = 1000000000 slack = 892998313.063549210273
+    minimum over 2 <= k <= 10^6 is at k = 2: 0.070634796849738468
+
+(2) the demand: does k = R(N) satisfy the diameter constraint?
+    If it did, the substitution argument of the paper's line 484 would fail.
+    Cor 1.1: N = 41      R(N) = 9.241389  k = 10  k^2 - b k^{3/2} - (N-1) = -537.670
+           k = R(N) would satisfy the constraint: True
+    Cor 1.2: N = 213269  R(N) = 482.5209  k = 483  k^2 - b k^{3/2} - (N-1) = -9649960
+           k = R(N) would satisfy the constraint: True
+
+(3) the additive constant the inversion actually gives
+    c = 0.945    stated e = 0.447     c^2/2 = 0.4465125   c^2 = 0.893025
+    c = 0.94304  stated e = 0.44466   c^2/2 = 0.44466222  c^2 = 0.88932444
+
+(4) the internal inconsistency in the 'previous best' constant
+    the paper writes b_bar_inf <= 1.887 for Hou-Zhao's 0.9435, i.e. b = 2c;
+    by the same rule CHO25's 0.98183 gives b = 1.96366 not 1.98183
