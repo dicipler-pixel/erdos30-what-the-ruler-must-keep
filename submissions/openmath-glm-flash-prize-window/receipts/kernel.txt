@@ -1,0 +1,4 @@
+2026-12-13 previously recorded Lean.Kernel.Environment.replay, trusted Mathlib imports
+Lean 4.35.0, Mathlib 1e75e9dd53d483fa01eff9ac7d4ea0472ce9d1fa
+f8386988b2463fa4a28543c717d734d99c9afb765a6974a0222a3dbd66a5f673  PrizeWindow.lean
+PASS 51/PrizeWindow.lean kernel.replay declarations=67 theorems=61 skippedUnsafeOrPartial=0
