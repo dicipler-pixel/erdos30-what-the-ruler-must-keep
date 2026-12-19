@@ -27,10 +27,18 @@ def is_manifest(path):
 
 def entries(man):
     out = []
-    for line in blob(man).decode("utf8", "replace").splitlines():
+    try:
+        text = blob(man).decode("utf-8")
+    except UnicodeDecodeError as exc:
+        return [(None, f"invalid UTF-8 at byte {exc.start}")]
+    for line in text.splitlines():
         if not line.strip():
             continue
-        h, name = line.split(None, 1)
+        parts = line.split(None, 1)
+        if len(parts) < 2:
+            out.append((None, line.strip()))
+            continue
+        h, name = parts
         name = name.strip().lstrip("*")
         if name.startswith("./"):
             name = name[2:]
@@ -41,6 +49,9 @@ def check(man):
     d = man[: len(man) - len(man.split("/")[-1])]
     ok, failed = 0, []
     for h, name in entries(man):
+        if h is None:
+            failed.append((name[:40], "malformed line; each line must be '<sha256>  <name>', regenerate with sha256sum"))
+            continue
         try:
             good = hashlib.sha256(blob(d + name)).hexdigest() == h
             why = "hash differs"
@@ -58,7 +69,7 @@ for man, (ok, failed) in results.items():
     side = man + ".relative"
     if failed and man.split("/")[-1] == "SHA256SUMS" and side in results and not results[side][1]:
         orig, rel = entries(man), entries(side)
-        if sorted(h for h, _ in orig) == sorted(h for h, _ in rel) and all(
+        if None not in [h for h, _ in orig + rel] and sorted(h for h, _ in orig) == sorted(h for h, _ in rel) and all(
             any(n == r or n.endswith("/" + r) for hh, r in rel if hh == h) for h, n in orig
         ):
             print(f"SUPR {man}: {ok}/{ok + len(failed)} from its folder; superseded by {side} (same hashes, relative paths)")
