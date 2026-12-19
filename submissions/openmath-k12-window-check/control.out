@@ -1,0 +1,13 @@
+# independent source: submissions/openmath-k12-census-completion/coordinator-157-162.out (6 spans parsed)
+ok   span 157: nodes=1561381118 rejected by the same validator -> span 157: nodes=1561381118 but the coordinator record has nodes=1561381117
+ok   span 158: nodes=1598908104 rejected by the same validator -> span 158: nodes=1598908104 but the coordinator record has nodes=1598908103
+ok   span 159: nodes=988447257 rejected by the same validator -> span 159: nodes=988447257 but the coordinator record has nodes=988447256
+ok   span 160: nodes=1002558761 rejected by the same validator -> span 160: nodes=1002558761 but the coordinator record has nodes=1002558760
+ok   span 161: nodes=1016651188 rejected by the same validator -> span 161: nodes=1016651188 but the coordinator record has nodes=1016651187
+ok   five identical mutations also rejected: 5 error(s)
+ok   span 157: paired wrong U=47 rejected by the inequality
+ok   span 158: paired wrong U=47 rejected by the inequality
+ok   span 159: paired wrong U=48 rejected by the inequality
+ok   span 160: paired wrong U=48 rejected by the inequality
+ok   span 161: paired wrong U=48 rejected by the inequality
+PASS control (5 count changes, 5 repeats, 5 paired window changes)

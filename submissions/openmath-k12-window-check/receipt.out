@@ -1,0 +1,7 @@
+# independent source: submissions/openmath-k12-census-completion/coordinator-157-162.out (6 spans parsed)
+ok   span 157 N=158 u=47 nodes=1561381117: count matches the coordinator record, and u is the unique integer in 1..399 satisfying 4(2u-1)^4 <= 81N^3 < 4(2u+1)^4
+ok   span 158 N=159 u=47 nodes=1598908103: count matches the coordinator record, and u is the unique integer in 1..399 satisfying 4(2u-1)^4 <= 81N^3 < 4(2u+1)^4
+ok   span 159 N=160 u=48 nodes=988447256: count matches the coordinator record, and u is the unique integer in 1..399 satisfying 4(2u-1)^4 <= 81N^3 < 4(2u+1)^4
+ok   span 160 N=161 u=48 nodes=1002558760: count matches the coordinator record, and u is the unique integer in 1..399 satisfying 4(2u-1)^4 <= 81N^3 < 4(2u+1)^4
+ok   span 161 N=162 u=48 nodes=1016651187: count matches the coordinator record, and u is the unique integer in 1..399 satisfying 4(2u-1)^4 <= 81N^3 < 4(2u+1)^4
+PASS window check (5 verified spans, 0 failure(s)); span 162 not claimed
