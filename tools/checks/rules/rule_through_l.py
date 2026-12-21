@@ -12,8 +12,9 @@ Which receipt a claim is about (first match wins):
   If no receipt is found by 1-3 the claim is not checked (nothing is guessed from an unrelated folder).
 Historical clauses are skipped. The clause is the text around the claim between '(' ')' ';' ':' or '. ' and it is
 historical if it holds a marker phrase (at the time, as of, at that point, back then, earlier, previously, formerly,
-superseded, no longer, used to) or a past-tense verb (was, were, had been, stopped, settled, ended): a sentence that
-says 'was exact through L = 22' is a statement about the past, one that says 'is exact through L = 22' is a claim.
+superseded, no longer, used to) or a past-tense verb bound to that claim (was, were, had been, stopped, settled,
+ended). A contrast or a later present-tense marker (is, are, now, currently, remains, stands, has been) binds the
+claim to the present instead: 'The old record was 18, but the staircase is now exact through L = 22' is checked.
 Only the clause is looked at, so '(earlier record: ..., through L = 26)' elsewhere in the sentence does not hide a
 current claim. A dated or PR-cited note is written the same way: 'in PR #3 the staircase was exact through L = 22'.
 Also: a folder README may not grade a higher L ('for every step through L = M') than its own receipt reaches."""
@@ -25,6 +26,8 @@ GRADE = re.compile(r"every step through L = (\d+)", re.I)
 CITE = re.compile(r"submissions/([A-Za-z0-9._-]+)")
 MARK = re.compile(r"\b(at the time|as of|at that point|back then|earlier|previously|formerly|superseded|no longer|used to)\b", re.I)
 PAST = re.compile(r"\b(was|were|had been|stopped|settled|ended)\b", re.I)
+PRESENT = re.compile(r"\b(is|are|now|currently|remains?|stands?|has been|have been)\b", re.I)
+CONTRAST = re.compile(r"\b(but|however|whereas|yet)\b", re.I)
 SPLIT = re.compile(r"[();:]|\.(?:\s|$)")
 
 def clause(line, start, end):
@@ -33,7 +36,19 @@ def clause(line, start, end):
     return line[a:(m.start() if m else len(line))]
 
 def historical(text):
-    return bool(MARK.search(text) or PAST.search(text))
+    if MARK.search(text):
+        return True
+    claim = CLAIM.search(text) or GRADE.search(text)
+    prefix = text[:claim.start()] if claim else text
+    # A past verb in an earlier contrast does not date the claim after it.
+    prefix = CONTRAST.split(prefix)[-1]
+    past = list(PAST.finditer(prefix))
+    if not past:
+        return False
+    present = list(PRESENT.finditer(prefix))
+    # The nearest tense marker owns this claim; an old record's "was" does
+    # not suppress a later "is now exact" assertion.
+    return not present or past[-1].start() > present[-1].start()
 
 def reaches(c):
     reach = {}
