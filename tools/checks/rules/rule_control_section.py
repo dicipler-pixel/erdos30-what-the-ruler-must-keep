@@ -39,9 +39,29 @@ REJECTION = re.compile(
     r"found none|no-hit|no \d+-mark|none of .*passes|nonzero|exit [1-9]\d*)\b|→",
     re.I)
 
+# A rejected *outcome* is not evidence that the planted case is rejected.
+# Mask only those non-outcomes so a separate, affirmative control in the same
+# section can still count. This covers, for example, "did not reject",
+# "was not rejected", "failed to detect", and "no mismatch".
+OUTCOME_WORD = r"(?:fail\w*|reject\w*|refus\w*|exclud\w*|violat\w*|refut\w*|mismatch\w*|detect\w*)"
+NEGATED_REJECTION = re.compile(
+    rf"\b(?:"
+    rf"(?:do|does|did|will|would|shall|should|can|could|must|may|might)\s+not\s+{OUTCOME_WORD}"
+    rf"|\w+n['’]t\s+{OUTCOME_WORD}"
+    rf"|cannot\s+{OUTCOME_WORD}"
+    rf"|never\s+{OUTCOME_WORD}"
+    rf"|no\s+longer\s+{OUTCOME_WORD}"
+    rf"|not\s+(?:a\s+)?{OUTCOME_WORD}"
+    rf"|without\s+{OUTCOME_WORD}"
+    rf"|(?:fail\w*|failure)\s+to\s+{OUTCOME_WORD}"
+    rf"|no\s+(?:failure|rejection|refusal|exclusion|violation|refutation|mismatch|detection)"
+    rf")",
+    re.I)
+
 
 def describes_rejection(text):
-    return bool(CASE.search(text) and REJECTION.search(text))
+    affirmative = NEGATED_REJECTION.sub(" ", text)
+    return bool(CASE.search(affirmative) and REJECTION.search(affirmative))
 
 
 def denied(text):

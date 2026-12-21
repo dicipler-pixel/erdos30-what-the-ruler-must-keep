@@ -1,11 +1,14 @@
 # SCRIPT: test_rule_control_section.py
-"""Regression cases for R16 (REVIEW.md W38, W60). No git required.
+"""Regression cases for R16 (REVIEW.md W38, W52, W60, W62).
 
 Usage: python3 test_rule_control_section.py [--repo <git-repo>] [--ref <ref>]
+  Every case runs directly through stated() and through the actual run_rules.sh.
   --repo/--ref: also run stated() against every submissions/*/README.md at that ref
                (default: origin/main in the current repo, if git is available).
-Exit 0 only if every case and every README on the ref passes as expected."""
-import os, subprocess, sys
+Exit 0 only if every direct/runner case and every README on the ref passes as expected."""
+import os, shutil, subprocess, sys
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from rule_control_section import stated
 
 # #20 README phrasing (submissions/dot-half-a-dot-roof/README.md on main): a real
@@ -122,6 +125,12 @@ CASES = [
     ("generic test prose lacks a specific case", "## Negative control\nThe test ran.\nThe program finally printed FAIL.", False),
     ("planted case and expected rejection", "## Negative control\nChange the cutoff from 42 to 43.\nThe checker must reject the witness.", True),
     ("section body is the whole line 'None.'", S_NONE_LINE, False),
+    ("positive 'rejects it' outcome", "## Negative control\nWe planted a wrong cap. The checker rejects it.", True),
+    ("negated 'did not reject it' outcome", "## Negative control\nWe planted a wrong cap. The checker did not reject it.", False),
+    ("negated contraction outcome", "## Negative control\nWe planted a wrong cap. The checker doesn't reject it.", False),
+    ("failed detection is not an outcome", "## Negative control\nWe planted a wrong cap. The checker failed to detect it.", False),
+    ("absent rejection is not an outcome", "## Negative control\nWe planted a wrong cap. No rejection was recorded.", False),
+    ("repaired outcome after historical failure", "## Negative control\nWe planted a wrong cap. The old checker did not reject it; the repaired checker rejects it.", True),
 ]
 
 
@@ -137,6 +146,56 @@ def git_readmes(repo, ref):
             yield p, text
 
 
+def fixture_git(repo, *args):
+    subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True)
+
+
+def runner_cases(cases):
+    """Run every documentation fixture through main's actual trusted-base runner."""
+    here = Path(__file__).resolve().parent
+    rule = here / "rule_control_section.py"
+    lib = here / "_lib.py"
+    runner = here.parent / "run_rules.sh"
+    bad = 0
+    for name, text, want in cases:
+        with TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            rules = repo / "tools/checks/rules"
+            rules.mkdir(parents=True)
+            shutil.copyfile(rule, rules / rule.name)
+            shutil.copyfile(lib, rules / lib.name)
+            fixture_git(repo, "init", "-q")
+            fixture_git(repo, "config", "user.name", "Fixture")
+            fixture_git(repo, "config", "user.email", "fixture@example.invalid")
+            fixture_git(repo, "add", ".")
+            fixture_git(repo, "commit", "-qm", "trusted base")
+            fixture_git(repo, "branch", "-M", "main")
+            fixture_git(repo, "checkout", "-qb", "candidate")
+            readme = repo / "submissions/sample/README.md"
+            readme.parent.mkdir(parents=True)
+            readme.write_text(text, encoding="utf-8")
+            fixture_git(repo, "add", ".")
+            fixture_git(repo, "commit", "-qm", "candidate README")
+            (repo / "rt").mkdir()
+            env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "RUNNER_TEMP": str(repo / "rt")}
+            result = subprocess.run(
+                ["bash", str(runner), "main", "HEAD"], cwd=repo, env=env,
+                capture_output=True, text=True, encoding="utf-8")
+            if want:
+                ok = result.returncode == 0 and "R16 control-is-stated PASS" in result.stdout
+            else:
+                ok = result.returncode != 0 and "FAIL R16 control-is-stated:" in result.stdout
+            ok = ok and "Traceback" not in result.stdout + result.stderr
+            if ok:
+                print(f"ok   runner {name}: exit {result.returncode}")
+            else:
+                print(f"FAIL runner {name}: exit {result.returncode}, want stated={want}")
+                print(result.stdout, end="")
+                print(result.stderr, end="")
+                bad += 1
+    return bad
+
+
 def main():
     fails = 0
     for name, text, want in CASES:
@@ -146,6 +205,8 @@ def main():
             fails += 1
         else:
             print(f"ok   {name}: stated={got}")
+
+    fails += runner_cases(CASES)
 
     repo, ref = None, "origin/main"
     argv = sys.argv[1:]
