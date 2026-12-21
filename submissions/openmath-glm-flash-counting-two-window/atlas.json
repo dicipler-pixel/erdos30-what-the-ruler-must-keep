@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "openmath-glm-flash-counting-two-window",
+  "grade": "proved",
+  "replay": "replay.sh",
+  "control": "replay.sh",
+  "origin": "Sidon difference counting and covered initial distances",
+  "destination": "Conditional exclusion of 13-mark binding sets of span at least 205",
+  "operator": "Count far pairs in two endpoint windows and apply the 12-mark Sidon bound.",
+  "preserved": "Exact integer window, span, coverage and Sidon conditions",
+  "lost": "No assertion of census completeness",
+  "conditions": "NoCover12 48 with Sidon required, plus the stated binding and endpoint hypotheses",
+  "failure": "An unrestricted 12-mark cover exists and the bound cannot be applied below threshold.",
+  "evidence": "CountingBound.lean and TwoWindow.lean plus finite census controls",
+  "novelty": "Formal conditional reduction with an explicit regression for the unrestricted statement",
+  "next_question": "Can the external Sidon staircase bound be certified independently?",
+  "references": [
+    "TwoWindow.lean in this submission",
+    "Census k8..k12 in openmath-coordinator-window-ledger-review"
+  ],
+  "receipt": "receipts/TwoWindow.v2.axioms.txt"
+}
