@@ -2,6 +2,14 @@
 # SCRIPT: replay.sh -- reproduce dependency counterexample and conditional Lean compilation.
 set -euo pipefail
 cd "$(dirname "$0")"
+# Required environment: Lean leanprover/lean4:v4.35.0 and already built
+# Mathlib 1e75e9dd53d483fa01eff9ac7d4ea0472ce9d1fa on LEAN_PATH.
+actual_lean=$(lean --version)
+case "$actual_lean" in
+  "Lean (version 4.35.0,"*) ;;
+  *) printf 'FAIL: Lean 4.35.0 required; got %s\n' "$actual_lean" >&2; exit 2 ;;
+esac
+printf '%s\n' 'Required pins: Lean 4.35.0; Mathlib 1e75e9dd53d483fa01eff9ac7d4ea0472ce9d1fa.'
 mkdir -p _build
 python3 check_counterexample.py > _build/counterexample.out
 cmp receipts/counterexample.out _build/counterexample.out

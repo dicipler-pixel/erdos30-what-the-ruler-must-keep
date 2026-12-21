@@ -10,6 +10,35 @@ The coordinator source is `4967a6de` on `openmath-coordinator`. PR #48's
 `TwoWindow.lean` is at `d3340fe` and is preserved here byte-for-byte. Those two
 sources are not interchangeable evidence.
 
+## Dated status at the 2026-12-21 rebuild
+
+The original audit at PR #55 head
+`337a21baf8195affd33eb48fdf409cffef988c92` describes the evidence available on
+2026-12-08. The following later developments supersede only its historical
+availability statements, not its counterexample or arithmetic:
+
+- [PR #57](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/57),
+  head `c759954aa6f9a1d48680fcd1de60cd341fd2b9ff`, is merged and reachable
+  from this rebuild's base `164d9e97e10eceb8ef6f15f350644b3b03284d50`.
+  Its [`dot-cap200-equality-core`](../dot-cap200-equality-core/README.md)
+  packet independently constructs and checks **6,272 literal candidate chains
+  per span** at 200–204, with zero survivors. Its stated result is conditional
+  on the separately merged 12-mark Sidon cover bound through 47. This is a new
+  complete candidate construction, not recovery of the original reported 580
+  candidates and not a Lean formalization of the 200–204 search.
+- [PR #53](https://github.com/dicipler-pixel/erdos30-what-the-ruler-must-keep/pull/53),
+  reviewed here at head `88dd7dfc11b57a33b10682e7f3063c7a4ecb43ba`, is not
+  an ancestor of that base. Its separate `TwoWindow.lean` now restricts
+  `NoCover12` with `SidonMarks`, proves `sidonMarks_subset` for endpoint
+  erasure, and retains `unrestricted_NoCover12_48_false` as a regression. That
+  is the requested repair in a different packet; it is not claimed to have
+  landed here. The defective PR #48 source remains archived below unchanged as
+  the counterexample target.
+
+This packet still supplies no standalone cap proof. The unconditional cap is
+neither proved nor refuted **by this packet**, and the later search's explicit
+staircase dependency must not be erased.
+
 ## Exact hypotheses used below
 
 Normalize a 13-mark set $A$ to contain 0 and its maximum $S$. Require it to be
@@ -52,9 +81,9 @@ Counting alone is **not** a valid substitute for that endpoint argument and
 there is no universal all-$B$ Golomb hypothesis hiding in the definition of
 binding alone: binding sets are Sidon by definition.
 
-## The actual Lean hypothesis is different
+## The archived PR #48 Lean hypothesis (historical defect)
 
-The PR's declaration is
+The archived PR #48 declaration is
 
 ```lean
 def NoCover12 (c : ℕ) : Prop := ∀ B : Finset ℕ, B.card = 12 →
@@ -80,9 +109,10 @@ promised bridge from the committed staircase to that proposition fails as
 stated. A correct repair must add a Sidon predicate to `NoCover12` and prove
 Sidonness for the endpoint-erased subset; it need not change the intended
 counting proof or refute the actual cap. Such a repair has **not** been
-performed in this package.
+performed in this package. PR #53's separate implementation is identified in
+the dated status above; it does not alter this archived counterexample target.
 
-## The independent 200–204 problem and what is still missing
+## The original 200–204 evidence gap (2026-12-08)
 
 Exact integer evaluation gives $L=56$ for spans 200–204, $L=57$ for 205–208,
 $L=58$ for 209–213, $L=59$ for 214–218, and $L=60$ for 219–223. Every one has
@@ -101,15 +131,19 @@ one can normalize the remainder as $\{0\}\cup(C+1)$ for an oriented optimal
 labeled new, not a recovered reproduction of the coordinator's program or a
 proof that the originally reported 580-element list exists.
 
-The report asserts an enumeration over two optimal 10-mark rulers and 580
-candidates, with no admissible result. I found its Markdown report but no
-complete source or receipt defining those 580 candidates. To replay that step,
-the required evidence is the `L56`/`L55`/`L55b` sources, exact commands, both
-ruler inputs and a completeness argument for them, the explicit
-admissibility/candidate construction and zero per-span results. Those are
-necessary evidence, not optional decoration. No suitable source or receipt is
-in supplied main or this coordinator commit. Hence **cap-200 is not promoted
-here as replayed**.
+At the original 2026-12-08 audit, the report asserted an enumeration over two
+optimal 10-mark rulers and 580 candidates, with no admissible result. The audit
+found its Markdown report but no complete source or receipt defining those 580
+candidates. To replay that original step, the required evidence is the
+`L56`/`L55`/`L55b` sources, exact commands, both ruler inputs and a completeness
+argument for them, the explicit admissibility/candidate construction and zero
+per-span results. Those are necessary evidence for that original construction,
+not optional decoration. No suitable original source or receipt was in the
+then-supplied main or this coordinator commit. Hence **the coordinator's
+original 580-candidate cap-200 report was not promoted as replayed by this
+audit**. As of this dated rebuild the original construction remains unrecovered
+here; merged #57 is a distinct later 6,272-candidate construction, as described
+above.
 
 ### Dependency, not a circular support relation
 
@@ -121,7 +155,8 @@ with the 200–204 special case. However:
    an instance of the theorem in `TwoWindow.lean`.
 3. PR #48's particular unrestricted premise is not an admissible discharger of
    the staircase input, so it also cannot be cited as an independent support
-   without repair.
+   without repair. The separate #53 repair does not make the archived premise
+   valid.
 
 The outer range beyond span 223 depends on a different staircase cap; this
 package does not claim either 205 argument establishes it. Do not mix these
@@ -135,8 +170,13 @@ This optional table correction does not affect the $L\ge57$ contradiction.
 
 ## Replay and negative control
 
-Run `./replay.sh` from this folder. It compares fresh `_build/` files with the
-committed receipts instead of overwriting receipts. It:
+Run `./replay.sh` from this folder with **Lean
+`leanprover/lean4:v4.35.0`** and already built **Mathlib
+`1e75e9dd53d483fa01eff9ac7d4ea0472ce9d1fa`** exposed through `LEAN_PATH`.
+`SOURCE.json` records the same two pins. The script checks the Lean version;
+the caller must provision the stated Mathlib checkout, since a global
+`LEAN_PATH` does not disclose its Git commit. It compares fresh `_build/`
+files with the committed receipts instead of overwriting receipts. It:
 
 - recomputes the counterexample's complete 66-pair set and reports any missing
   value in 1..48;
@@ -148,16 +188,17 @@ This tests the named checks only. A successful compile is not a discharged
 cap proof, and absence of replay sources for the original 580 cases is not
 silently turned into a successful search. `SHA256SUMS` pins all supplied files.
 No network, package installation, or acceptance of merely declared results is
-required.
+required. Output from any other Lean/Mathlib build is only a non-pinned smoke
+test, never a reproduction of the pinned compile receipt.
 
 ## Not checked
 
-- No original `L56`/`L55`/`L55b` source, exact 580-candidate definition or zero-result receipt was available, so cap-200 itself is not replayed here.
-- The commonly cited Sidon staircase fact still needs its Sidon wrapper in the formal Lean premise; the direct all-$B$ counterexample is not evidence against Golomb covers.
-- Pruning soundness of the coordinator's search code and the completeness of the claimed two-ruler list are not re-derived in this addendum.
-- No finite exhaustive ${200,\ldots,204}$ admissibility search is supplied, and no repair to the formal endpoint-erasure/Sidon lemma is implemented.
-- No `lake build` is claimed. This replay uses `lean` against the project's already built pinned Mathlib.
-- These artifacts are audit evidence awaiting independent review, not an independent READY verdict or a commit to main.
+- At the 2026-12-08 audit, no original `L56`/`L55`/`L55b` source, exact 580-candidate definition or zero-result receipt was available. That original recovery is still absent from this packet on 2026-12-21; cap-200 itself is not replayed by this packet. See merged #57 for the distinct later exact replay.
+- The archived PR #48 premise still needs its Sidon wrapper; the direct all-$B$ counterexample is not evidence against Golomb covers. PR #53 implements that wrapper separately, but neither its repair nor its pinned replay is included in this packet.
+- Pruning soundness of the coordinator's original search code and the completeness of its claimed two-ruler list are not re-derived in this addendum. This historical gap is not a criticism of #57's independently constructed candidate family.
+- No finite exhaustive ${200,\ldots,204}$ admissibility search and no endpoint-erasure/Sidon repair is supplied **in this packet**. Those omissions must not be misread as claims that #57 or #53 is absent from its own location.
+- No `lake build` is claimed. The pinned compile receipt uses Lean 4.35.0 with Mathlib `1e75e9dd53d483fa01eff9ac7d4ea0472ce9d1fa`; this packet does not provision either dependency.
+- Green packaging or replay checks do not change the mathematical scope stated here.
 
 ## Credit and status
 
@@ -167,6 +208,8 @@ included unchanged; the two small checkers retain only packaging SCRIPT headers.
 The counterexample and dependency audit are separately identified checks, not a
 new authority or the role of curator.
 
-This package is an errata/dependency assessment. Its limited assertions above
-are supported by the receipts; cap-200 itself remains unproved at the intended
-independent level here.
+This package is a dated errata/dependency assessment. Its own limited
+assertions above are supported by the receipts; it does not by itself prove
+cap-200. The original 580-candidate evidence gap, merged #57's independent
+6,272-candidate replay, and #53's separate Sidon repair are three different
+objects and must not be conflated.
