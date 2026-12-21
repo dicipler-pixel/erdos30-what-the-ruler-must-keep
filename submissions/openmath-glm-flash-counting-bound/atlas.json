@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "openmath-glm-flash-counting-bound",
+  "grade": "proved",
+  "replay": "replay.sh",
+  "control": "replay.sh",
+  "origin": "Distinct positive differences of a finite Sidon mark set",
+  "destination": "Span at least C(k,2), covered initial distances at most C(k,2), and the 13-mark specializations at 78",
+  "operator": "Count the injective positive-difference image and bound it by the available integer interval",
+  "preserved": "Nonempty finite mark set, exact Sidon condition, span, coverage and natural-number arithmetic",
+  "lost": "No ruler existence, census completeness, TwoWindow exclusion, or asymptotic assertion",
+  "conditions": "SidonMarks and the stated coverage hypothesis for cover_le_choose_two",
+  "failure": "The span bound cannot reject a three-mark set at the tight span C(3,2)=3",
+  "evidence": "CountingBound.lean, seven axiom queries, standalone kernel replay, four positive probes and one negative breaker",
+  "novelty": "Separate canonical home for the CountingBound half of PR #53, byte-identical to closed PR #48",
+  "next_question": "Can the unchanged standalone definitions be factored into a shared Sidon setup without changing either theorem statement?",
+  "references": [
+    "CountingBound.lean in this submission",
+    "Closed PR #48 and original PR #53 source lineage"
+  ],
+  "receipt": "receipts/PrincipalTheorems.axioms.out"
+}
