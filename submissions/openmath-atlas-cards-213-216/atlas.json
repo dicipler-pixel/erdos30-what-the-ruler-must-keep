@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "erdos30-atlas-cards-213-216-v1",
+  "grade": "measured",
+  "replay": "replay.sh",
+  "receipt": "receipt_links.out",
+  "control": "controls.py",
+  "references": [
+    "Atlas v6 ledger in archive/private-dev-2026-12-06/addenda/atlas-v6-dot",
+    "Erdos 30 PR 63 at 1a785d18"
+  ],
+  "origin": "Four proposed v5 format Atlas cards",
+  "destination": "Validated title references to the v6 ledger and the proposed B213",
+  "operator": "Regenerate cards and compare eight references against titles",
+  "preserved": "Four cards, their text and expected reference sets",
+  "lost": "No validation of underlying mathematical claims",
+  "conditions": "All cards and title sources present and nonempty",
+  "failure": "Empty data and wrong quotations must be rejected",
+  "evidence": "Eight title matches and eighteen negative cases",
+  "novelty": "Distinguishes card titles from similar body text",
+  "next_question": "Should these cards enter the next edition?"
+}
