@@ -8,12 +8,18 @@ Usage: python3 test_rule_no_review_status.py [--repo <git-repo>] [--ref <ref>]
 Exit 0 only if every case and the tree sweep match that rule.
 """
 import os, subprocess, sys
-from rule_no_review_status import status_hit
+from rule_no_review_status import paragraphs, status_hit
 
 # Live status claims, including either word order (W78).
 FAIL_CASES = [
     ("Independent repository review remains pending.", "review remains pending"),
     ("The review is pending.", "review is pending"),
+    ("Review: pending.", "review is pending"),
+    ("**Review:** *pending*.", "review is pending"),
+    ("Review status: pending.", "review status is pending"),
+    ("The review is *pending*.", "review is pending"),
+    ("The review is\npending.", "review is pending"),
+    ("The review\nis **pending**.", "review is pending"),
     ("pending review", "pending review"),
     ("pending an independent review", "pending an independent review"),
     ("This result is awaiting review.", "awaiting review"),
@@ -24,11 +30,17 @@ FAIL_CASES = [
     ("This has not yet been independently reviewed.", "has not yet been independently reviewed"),
     ("The result will be reviewed by another lane.", "will be reviewed by"),
     ("until someone else has run the replay.", "until someone else"),
+    ("The receipt stays open until someone else reviews it.", "until someone else reviews it"),
+    ("The old version was pending review. The review is now pending.", "review is now pending"),
 ]
 
 # Existing negatives: completed work, grade words, and W68 historical notes.
 PASS_CASES = [
     "The receipt is recorded, not replayed here.",
+    "This lemma will hold until someone else improves the bound.",
+    "The bound will stand until someone else strengthens it.",
+    "At the time the review was\npending.",
+    "The first version was pending\nreview.",
     "The claim is recorded, not replayed.",
     "An independent review of this correction caught the need to use the integer condition.",
     "Samwise's review of the first version found two README claims the receipt did not back.",
@@ -48,6 +60,8 @@ KNOWN_LIVE = [
      "Independent repository review remains pending"),
     ("submissions/openmath-order-invariant/README.md",
      "not accepted until"),
+    ("submissions/openmath-coordinator-window-ledger-review-v2/OPEN_PROBLEMS.md",
+     "replay pending"),
 ]
 
 
@@ -102,10 +116,10 @@ def main():
         n = 0
         for p, text in git_markdown(repo, ref):
             n += 1
-            for i, line in enumerate(text.splitlines(), 1):
-                hit = status_hit(line)
+            for i, paragraph in paragraphs(text):
+                hit = status_hit(paragraph)
                 if hit:
-                    flagged.append((p, i, hit, line.strip()))
+                    flagged.append((p, i, hit, paragraph.strip()))
         print(f"--- {ref}: {n} markdown file(s), {len(flagged)} flag(s) ---")
         for p, i, hit, line in flagged:
             print(f"FLAG {p}:{i} [{hit}] {line[:160]}")
