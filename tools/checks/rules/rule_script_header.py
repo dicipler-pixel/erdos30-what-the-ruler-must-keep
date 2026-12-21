@@ -8,6 +8,10 @@ import re
 from _lib import run
 
 EXT = (".py", ".js", ".mjs", ".ts", ".cpp", ".c", ".h", ".rs", ".sh")
+# The directive must be the contents of a real comment, not a substring in
+# NOTSCRIPT, a string, or other prose. Support line and block-comment forms.
+HEADER = re.compile(r"^\s*(?:#|//|/\*+|\*)\s*SCRIPT:\s*([^\s*]+)\s*(?:\*/)?\s*$")
+
 
 def rule(c):
     tree = c.tree()
@@ -17,10 +21,14 @@ def rule(c):
             continue
         base = p.rsplit("/", 1)[-1]
         head = (c.text(p) or "").splitlines()[:5]
-        names = [m.group(1) for l in head if (m := re.search(r"SCRIPT:\s*(\S+)", l))]
+        names = [m.group(1) for line in head if (m := HEADER.match(line))]
         if not names:
             yield "FAIL", f"{p} has no `SCRIPT: NAME` line in its first 5 lines. Fix: add `# SCRIPT: {base}` (`// ` for C-like files)."
-        elif names[0] != base and names[0] in basenames:
-            yield "FAIL", f"{p} says `SCRIPT: {names[0]}`, which is the name of a different file. Fix: change it to `SCRIPT: {base}`."
+            continue
+        if len(set(names)) > 1:
+            yield "FAIL", f"{p} has conflicting `SCRIPT:` declarations ({', '.join(names)}). Fix: keep one consistent source name."
+        for name in names:
+            if name != base and name in basenames:
+                yield "FAIL", f"{p} says `SCRIPT: {name}`, which is the name of a different file. Fix: change it to `SCRIPT: {base}`."
 
 run("R14 script-header", rule)
