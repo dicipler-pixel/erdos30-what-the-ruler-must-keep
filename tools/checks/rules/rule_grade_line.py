@@ -98,13 +98,20 @@ def plain(line):
 
 def negated_field(lines, labelled):
     active = False
-    for line in lines:
+    field = []
+    # A soft-wrapped grade field is one rendered paragraph. Match the whole
+    # field so a line break cannot hide "not verified" or "not yet measured".
+    # The sentinel also checks a field that reaches end-of-file.
+    for line in [*lines, ""]:
         if OPENER.match(line) or labelled.match(line):
             active = True
         elif not line.strip() or re.match(r"\s*#{1,6}(?:\s|$)", line):
+            if active and NEGATION.search(plain("\n".join(field))):
+                return True
             active = False
-        if active and NEGATION.search(plain(line)):
-            return True
+            field = []
+        if active:
+            field.append(line)
     return False
 
 

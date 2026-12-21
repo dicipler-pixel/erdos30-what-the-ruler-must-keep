@@ -41,6 +41,9 @@ with TemporaryDirectory() as d:
         ("Grade: measured in trial A; the report wasn’t verified", 1),
         ("Grade: open, with no supporting evidence", 1),
         ("Grade: proved by induction\nthough never verified.", 1),
+        # A Markdown soft wrap is not a place to hide a negated status.
+        ("Grade: proved, though not\nverified", 1),
+        ("Grade: measured, but not yet\nmeasured", 1),
         ("Grade:\n- **Proved:** inversion.\n- **Measured:** still unconfirmed.", 1),
         ("**Proved:** inversion.\n\n**Measured:** timing\n  but not verified.", 1),
         ("Grade: measured by a notable observer using notation.", 0),
