@@ -1,0 +1,38 @@
+{
+  "base_main": "f90d3738c9dc046bf2d57d0a2a25dd45d4085b97",
+  "coordinator_cap_commit": "4967a6deb9cfe8ac4936cedf48cc76bfa17e895b",
+  "coordinator_head": "21d129a328161094c78ab067438b853f5bc6be79",
+  "credit": "Existing coordinator and PR labels identify source provenance; this is a separately prepared audit and replay, not a reassignment of authorship or curator authority.",
+  "direct_formal_premise_defect": "TwoWindow.NoCover12 lacks SidonMarks, and the supplied 12-mark non-Sidon example covers every 1..48, so it contradicts that unrestricted proposition. The Sidon-restricted staircase evidence does not instantiate this definition.",
+  "independent_l56_reduction": "The derived endpoint analysis forces 11 rather than 10 marks, with both truncation gaps equal to 1 and diameter 56; this is new analysis, not the claimed original replay.",
+  "lean_source_sha256": "2c78c444f1ba8cb8048f7ebbea6fbb530e456bce7d0a68a45e3b93067e800527",
+  "not_claimed": [
+    "finished original 580-case replay",
+    "standalone or unconditional k=13 cap-200 proof by this packet",
+    "completion of a Lake build or inclusion of the separate PR #53 Sidon-restriction repair"
+  ],
+  "original_580_case_replay": "2026-12-08 audit; still not recovered in this packet at the 2026-12-21 rebuild: no original source file, complete finite candidate definition, source receipt, or exact command was supplied in the then-inspected commit/local artifacts. Merged #57 is a distinct later 6,272-candidate-per-span construction, not recovery of the reported 580 candidates.",
+  "pr48_two_window_commit": "d3340e1b62f3b3366db6d2553100525221e996bc",
+  "source_receipt_policy": "Only the coordinator prose is treated as a claim needing a proof. Source and receipt files are compared exactly; original cases and historical paper are not silently rewritten.",
+  "span223_window": 60,
+  "validation_scope": [
+    "counterexample pairs and coverage",
+    "24 case exact window table",
+    "conditional compilation of original TwoWindow.lean"
+  ],
+  "rebuild": {
+    "date": "2026-12-21",
+    "source_pr": 55,
+    "source_head": "337a21baf8195affd33eb48fdf409cffef988c92",
+    "base_main": "164d9e97e10eceb8ef6f15f350644b3b03284d50",
+    "pr57_head": "c759954aa6f9a1d48680fcd1de60cd341fd2b9ff",
+    "pr57_status": "merged and reachable from base_main; independent 6,272 candidates per span at 200-204",
+    "pr53_head_reviewed": "88dd7dfc11b57a33b10682e7f3063c7a4ecb43ba",
+    "pr53_status": "not an ancestor of base_main; separate SidonMarks/sidonMarks_subset repair with unrestricted regression"
+  },
+  "replay_pins": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_commit": "1e75e9dd53d483fa01eff9ac7d4ea0472ce9d1fa",
+    "environment": "already built Mathlib exposed through LEAN_PATH; no dependency download is performed"
+  }
+}
