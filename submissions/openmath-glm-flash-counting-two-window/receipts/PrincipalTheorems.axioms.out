@@ -1,3 +1,0 @@
-'Erdos30.span_ge_choose_two' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Erdos30.no_binding_span_ge_205_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Erdos30.no_binding_span_ge_205' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,4 @@
+'Erdos30.span_ge_choose_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.cover_le_choose_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.span_ge_78' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos30.cover_le_78' depends on axioms: [propext, Classical.choice, Quot.sound]

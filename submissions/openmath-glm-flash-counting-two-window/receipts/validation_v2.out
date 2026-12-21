@@ -1,5 +1,0 @@
-A: all integer windows 1..20001, L(201,206,224) = 56,57,60
-B: normalized sets k=3..8 span <=25 726180 Sidon 8988
-C: all covered positive L with 3L < span on those Sidon sets 12378
-D: span 137, 78 distinct differences, L=42, far=36
-E: budget >=22 for a,b >=2 and a+b <=13. NoCover12 48 remains a hypothesis.
